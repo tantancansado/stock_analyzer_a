@@ -1,0 +1,35 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 27,
+      "publicadas": 23,
+      "excluidos": [
+        {
+          "ticker": "ESLOY",
+          "paso": "verificador_ia",
+          "motivo": "upside_requiere_verificacion: true (descuento grande), pero los datos sugieren una trampa: analyst_upside_pct es 39.9% muy por encima de target_price_dcf_upside_pct (15.7%). Modelos_acuerdo es DISPERSOS (20.3 pts), coherente con esa divergencia. · PEG ratio de 20.39 es extremadamente alto con rev_growth_yoy de solo 7.5%. Esto indica el mercado no cree en el crecimiento o hay error severo de escala. FCF yield de 4.73% tampoco sostiene upside grande.",
+          "score": 51.8
+        },
+        {
+          "ticker": "RELX",
+          "paso": "verificador_ia",
+          "motivo": "modelos_acuerdo: DISPERSOS (42.0 pts) pero upside_triangulated_pct es 12.7%, que coincide exactamente con analyst_upside_pct (12.7%) y muy cerca de DCF (11.8%), no del PE (53.8%). Según contrato, cuando modelos están en desacuerdo severo y hay upside_divergence, upside_triangulated debería estar vacío O usar el menor. Aquí usa el DCF/analyst (el menor), coherente, PERO la etiqueta upside_divergence falta (no está en el JSON). · Más grave: rev_growth_yoy de 1.7% con PE upside de 53.8% es irracional sin otro factor. O el PE está calculado sobre un beneficio distinto del que reporta rev_growth (error de divisa/unidad), o hay manipulación de múltiplo. EBIT_EV_yield de 1.02% es sospechosamente bajo para justificar PE upside de 54%. Contradicción severa entre las valoraciones sugiere error de dato o escala oculta. BLOCK: datos irreconciliables.",
+          "score": 50.7
+        },
+        {
+          "ticker": "DVA",
+          "paso": "verificador_ia",
+          "motivo": "upside_requiere_verificacion: true (descuento grande), pero análisis del descuento falla: target_price_dcf_upside_pct (123.7%) es enormemente mayor que target_price_pe_upside_pct (5.3%), dispersión de 118.4 pts — máxima en dataset. Upside_triangulated toma analyst (35.1%), pero DCF sugiere +124%. · Modelo DCF ve una oportunidad enorme que el PE rechaza. Falta verificación clara: rev_growth_yoy es 4.6% (modesto), FCF yield es 9.62% (bueno), pero Piotroski es 6.0 y per_norm es 15.3 vs mediana 16.06 (apenas por debajo). Sin detalles de margen o crecimiento esperado, no puedo confirmar si DCF es realista o está usando supuestos de crecimiento futuro que la ficha no soporta. Con dispersión tan extrema y falta de sustancia fundamental clara, el descuento es potencialmente una trampa. BLOCK: análisis insuficiente para justificar descuento de 35% con modelos tan divergentes.",
+          "score": 50.3
+        },
+        {
+          "ticker": "COF",
+          "paso": "verificador_ia",
+          "motivo": "upside_divergence: MEDIA pero upside_requiere_verificacion: true (descuento grande). Analyst ve 36.6% upside vs PE de 15.8% — divergencia muy grande, documentada como MEDIA (correcto). · Pero los datos no sostienen el descuento: rev_growth_yoy es 6.4% (modesto), y lo crítico: FCF_yield de 23.6% es extremadamente alto — tercer valor más alto del dataset. Esto sugiere o bien el FCF está en unidad distinta (dividido por 10), o bien el precio está tan deprimido que genera yield artificial. Ventas_anual_pct de 33.6% es alto (sector financiero, posible ingresos netos), pero no conecta con FCF_yield de 23.6% a menos que haya error de escala.",
+          "score": 41.5
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30T08:31:20Z"
+}

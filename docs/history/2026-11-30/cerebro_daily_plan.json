@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-30",
+  "macro_regime": "WATCH",
+  "composite_score": 4.5,
+  "sesgo": "DEFENSIVO",
+  "confianza": 55,
+  "situacion": "Mercado en vigilancia (WATCH +4.5/30) con rotaci\u00f3n defensiva hacia oro y defensa, d\u00f3lar en m\u00e1ximos percentil y curva 2s10s empin\u00e1ndose.",
+  "narrativa": "El d\u00f3lar en percentil 99.3 junto con VVIX elevado sugiere tensi\u00f3n latente pese a ausencia de riesgos sist\u00e9micos activos. La fortaleza simult\u00e1nea de oro, defensa y bonos largos (TLT yield 5.32%) indica que el smart money se posiciona defensivamente antes del NFP, mientras los inversores VALUE deben priorizar calidad con FCF s\u00f3lido como ADBE sobre nombres m\u00e1s especulativos.",
+  "acciones_inmediatas": [
+    {
+      "prioridad": 1,
+      "accion": "VIGILAR",
+      "instrumento": "DXY",
+      "razon": "D\u00f3lar en percentil 99.3 puede presionar earnings de multinacionales y comprimir m\u00e1rgenes.",
+      "catalizador": "Non-Farm Payrolls 2026-12-04",
+      "size_hint": "peque\u00f1a (1-2%)",
+      "invalidacion": "Ruptura bajista de DXY por debajo de soporte de 20d"
+    },
+    {
+      "prioridad": 2,
+      "accion": "COMPRAR",
+      "instrumento": "ADBE",
+      "razon": "Score VALUE 98.1 con grade A y FCF 11.59%, el pick m\u00e1s s\u00f3lido del d\u00eda.",
+      "catalizador": "Resultados sectoriales de Technology y estabilidad macro",
+      "size_hint": "media (3-4%)",
+      "invalidacion": "Deterioro de guidance o ca\u00edda de FCF por debajo de 8%"
+    },
+    {
+      "prioridad": 3,
+      "accion": "COMPRAR",
+      "instrumento": "TLT",
+      "razon": "Yield 30yr en 5.32% es zona hist\u00f3ricamente atractiva para entrada en bonos largos (score 95).",
+      "catalizador": "Datos de empleo d\u00e9biles el 2026-12-04 reforzar\u00edan la tesis",
+      "size_hint": "media (3-4%)",
+      "invalidacion": "Yield 30yr rompe por encima de 5.6% de forma sostenida"
+    },
+    {
+      "prioridad": 4,
+      "accion": "VENDER",
+      "instrumento": "BSX",
+      "razon": "Se\u00f1al EXIT activada por Cerebro, deterioro de tesis t\u00e9cnica/fundamental.",
+      "catalizador": "Se\u00f1al de salida confirmada en el modelo Cerebro",
+      "size_hint": "peque\u00f1a (1-2%)",
+      "invalidacion": "N/A, seguir se\u00f1al de salida"
+    },
+    {
+      "prioridad": 5,
+      "accion": "VIGILAR",
+      "instrumento": "CPRT",
+      "razon": "Earnings en 1 d\u00eda, alta sensibilidad a sorpresas con el mercado en modo WATCH.",
+      "catalizador": "Publicaci\u00f3n de resultados CPRT",
+      "size_hint": "peque\u00f1a (1-2%)",
+      "invalidacion": "Resultado en l\u00ednea con expectativas sin sorpresas"
+    }
+  ],
+  "macro_plays": [
+    {
+      "instrument": "TLT/VGLT",
+      "direction": "LONG",
+      "thesis": "Yield 30yr en 5.32% \u2014 zona hist\u00f3ricamente atractiva para bonos largos",
+      "historical": "2018-19: TLT +18% cuando yields revertieron desde 3.25%",
+      "risk": "La Fed puede mantener tipos altos m\u00e1s tiempo \u2014 size peque\u00f1o",
+      "timeframe": "3-6 meses",
+      "score": 95,
+      "eu_alternative": {
+        "ticker": "DTLA",
+        "name": "Xtrackers US Treasuries 20yr+ UCITS ETF",
+        "exchange": "Xetra",
+        "available": "DEGIRO/IB"
+      }
+    }
+  ],
+  "macro_plays_commentary": "La entrada en TLT/VGLT con yield 30yr al 5.32% ofrece un punto de entrada atractivo de cara a un posible dato de empleo d\u00e9bil el jueves.",
+  "value_en_entorno": [
+    {
+      "ticker": "ADBE",
+      "score": 98.1,
+      "sector": "Technology",
+      "fcf_yield_pct": 11.59,
+      "grade": "A"
+    },
+    {
+      "ticker": "UBER",
+      "score": 59.2,
+      "sector": "Technology",
+      "fcf_yield_pct": 7.66,
+      "grade": "B"
+    }
+  ],
+  "value_en_entorno_razon": "En un r\u00e9gimen WATCH con d\u00f3lar fuerte y vol-of-vol elevada, el mercado premia FCF robusto y balance s\u00f3lido; ADBE y UBER ofrecen calidad defendible frente a presi\u00f3n de m\u00e1rgenes por divisa.",
+  "evitar": [
+    {
+      "ticker": "BSX",
+      "razon": "Se\u00f1al EXIT de Cerebro, tesis deteriorada."
+    },
+    {
+      "ticker": "CLPBY",
+      "razon": "Se\u00f1al EXIT de Cerebro, salida recomendada."
+    },
+    {
+      "ticker": "CRH",
+      "razon": "Se\u00f1al EXIT de Cerebro, salida recomendada."
+    }
+  ],
+  "agenda_semana": [
+    {
+      "fecha": "2026-12-01",
+      "evento": "CPRT earnings",
+      "impacto": "MEDIO",
+      "accion_sugerida": "Reducir exposici\u00f3n previa si posici\u00f3n abierta"
+    },
+    {
+      "fecha": "2026-12-02",
+      "evento": "DSGX earnings",
+      "impacto": "BAJO",
+      "accion_sugerida": "Vigilar reacci\u00f3n sectorial"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "VEEV y KR earnings",
+      "impacto": "MEDIO",
+      "accion_sugerida": "Evaluar exposici\u00f3n consumo/salud antes de apertura"
+    },
+    {
+      "fecha": "2026-12-04",
+      "evento": "Non-Farm Payrolls",
+      "impacto": "ALTO",
+      "accion_sugerida": "Reducir riesgo direccional, preparar cobertura con oro/TLT"
+    },
+    {
+      "fecha": "2026-12-08",
+      "evento": "SUNB y AZO earnings",
+      "impacto": "MEDIO",
+      "accion_sugerida": "Revisar posiciones antes del evento"
+    }
+  ],
+  "frase_del_dia": "S\u00e9 temeroso cuando otros son codiciosos, y codicioso cuando otros son temerosos \u2014 Warren Buffett.",
+  "mensaje_telegram": "\ud83d\udcca Mercado WATCH, sesgo DEFENSIVO. \ud83e\udd47Oro y defensa fuertes, \ud83d\udcb5DXY en m\u00e1ximos. COMPRAR ADBE (VALUE A) y TLT (yield 5.32%). VENDER BSX/CLPBY/CRH (EXIT). Ojo NFP jueves \ud83d\udd14",
+  "ai_powered": true
+}

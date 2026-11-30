@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27",
+  "generated_at": "2026-11-30",
   "total": 2,
   "strong_buy": 0,
   "buy": 0,
@@ -12,13 +12,13 @@
       "company_name": "First Citizens BancShares, Inc.",
       "region": "US",
       "sector": "Financial Services",
-      "value_score": 86.8,
+      "value_score": 86.7,
       "conviction_grade": "D",
-      "current_price": 2153.88,
-      "analyst_upside_pct": 17.4,
-      "fcf_yield_pct": 6.72,
-      "risk_reward_ratio": 2.17,
-      "days_in_value": 3,
+      "current_price": 2173.5,
+      "analyst_upside_pct": 16.3,
+      "fcf_yield_pct": 6.66,
+      "risk_reward_ratio": 2.04,
+      "days_in_value": 4,
       "streak_days": 1,
       "entry_score": 45,
       "signal": "MONITOR",
@@ -60,28 +60,29 @@
       ],
       "rsi": null,
       "earnings_warning": false,
-      "days_to_earnings": 56
+      "days_to_earnings": 53
     },
     {
       "ticker": "ADBE",
       "company_name": "Adobe Inc.",
       "region": "US",
       "sector": "Technology",
-      "value_score": 98.2,
+      "value_score": 98.1,
       "conviction_grade": "A",
-      "current_price": 232.83,
-      "analyst_upside_pct": 14.6,
-      "fcf_yield_pct": 11.69,
-      "risk_reward_ratio": 1.82,
-      "days_in_value": 2,
+      "current_price": 234.79,
+      "analyst_upside_pct": 13.7,
+      "fcf_yield_pct": 11.59,
+      "risk_reward_ratio": 1.71,
+      "days_in_value": 3,
       "streak_days": 1,
-      "entry_score": 30,
+      "entry_score": 40,
       "signal": "MONITOR",
       "signals_fired": [
         "Value score \u226580",
         "FCF yield \u22655%",
         "Upside en banda dorada [10,30)",
-        "Analyst revision \u2191"
+        "Analyst revision \u2191",
+        "En VALUE \u22653 d\u00edas"
       ],
       "signals_pts": [
         {
@@ -99,6 +100,10 @@
         {
           "name": "Analyst revision \u2191",
           "pts": 5
+        },
+        {
+          "name": "En VALUE \u22653 d\u00edas",
+          "pts": 10
         }
       ],
       "signals_missing": [
@@ -106,12 +111,11 @@
         "Sin se\u00f1al MR oversold",
         "Sin opciones alcistas",
         "Sector no l\u00edder",
-        "R\u00e9gimen no alcista",
-        "Solo 2d en VALUE"
+        "R\u00e9gimen no alcista"
       ],
       "rsi": null,
       "earnings_warning": false,
-      "days_to_earnings": 12
+      "days_to_earnings": 9
     }
   ]
 }

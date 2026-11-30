@@ -1,44 +1,151 @@
 {
-  "date": "2026-11-30",
-  "timestamp": "2026-11-30T08:57:39.757637",
-  "narrative": "Entorno macro: el r\u00e9gimen \u201cWATCH\u201d indica volatilidad moderada y se\u00f1ales mixtas de crecimiento, lo que favorece a los valores con ventajas competitivas sostenibles y m\u00e1rgenes robustos, pilares del enfoque value. Los picks m\u00e1s atractivos son Adobe (ADBE) por su liderazgo en software creativo y flujos recurrentes, con score 98 y upside +13.7\u202f%; Fidelity National Financial (FCNCA) por su modelo de seguros diversificado y generaci\u00f3n de cash",
-  "macro_regime": "WATCH",
-  "picks_count": 8,
-  "top_picks": [
-    {
-      "ticker": "ADBE",
-      "sector": "Technology",
-      "value_score": 98.1,
-      "analyst_upside_pct": 13.7,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "FCNCA",
-      "sector": "Financial Services",
-      "value_score": 86.7,
-      "analyst_upside_pct": 16.3,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "UBER",
-      "sector": "Technology",
-      "value_score": 59.2,
-      "analyst_upside_pct": 47.3,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "BR",
-      "sector": "Technology",
-      "value_score": 54.1,
-      "analyst_upside_pct": 11.6,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "OTIS",
-      "sector": "Industrials",
-      "value_score": 52.4,
-      "analyst_upside_pct": 8.6,
-      "conviction_grade": null
-    }
-  ]
+  "fecha": "2026-11-30",
+  "texto": "**Hoy toca comprar: Adobe y First Citizens.**\n\n<b>Adobe (ADBE)</b> lleva varios trimestres batiendo expectativas y subiendo guidance, pero el mercado la castiga por miedo a que la IA le coma el negocio — nada que ver con sus cuentas. Presenta resultados en 9 días. La app le ve un recorrido del 56,6%, y eso que cotiza un 35,3% por debajo de su máximo del año.\n\n<b>First Citizens (FCNCA)</b> también superó ampliamente expectativas en su último trimestre y aun así cayó a mínimos por puro sentimiento. Potencial del 60,1% según la app, aunque nuestros modelos ven que podría llegar a doblar (103,9%). Está un 10,6% por debajo de su máximo anual.\n\nPara vigilar, las 5 más baratas de las 17 que tenemos en Observar: Uber, Broadridge, Otis, ResMed y Tyler. A Uber le falta historia de PER con la que compararla; a Broadridge, Otis, ResMed y Tyler les falta crecer más en ventas para entrar en Prioridad.\n\n🟡 Claude: $15.99 de $20 (80%) · lo que más gasta: why_cheap_analyzer ($4.02)",
+  "hechos": {
+    "fecha": "2026-11-30",
+    "total_lista": 19,
+    "datos_incompletos": [],
+    "picks_nuevos": [],
+    "picks_que_se_van": [],
+    "comprables": [
+      {
+        "ticker": "ADBE",
+        "empresa": "Adobe Inc.",
+        "score": 98.1,
+        "precio": 234.79,
+        "fcf_yield": 11.59,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Desde mayo de 2026 Adobe ha batido estimaciones de ingresos y BPA trimestre tras trimestre y ha elevado su guidance, pero la acción ha caído por el miedo del mercado a que herramie",
+        "dias_a_resultados": 9.0,
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -2.44,
+        "ventas_ultimo_anio_pct": 10.5,
+        "avisos": "",
+        "potencial_pct": 56.6,
+        "bajo_su_maximo_del_ultimo_anio_pct": -35.3
+      },
+      {
+        "ticker": "FCNCA",
+        "empresa": "First Citizens BancShares, Inc",
+        "score": 86.7,
+        "precio": 2173.5,
+        "fcf_yield": 6.66,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "En el Q3 2026 (23 oct) First Citizens superó ampliamente expectativas de BPA e ingresos, con crecimiento de préstamos y depósitos y guías elevadas, pero la acción cayó a mínimos de",
+        "beneficio_respaldado_por_negocio": null,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -1.0,
+        "ventas_ultimo_anio_pct": 4.5,
+        "avisos": "",
+        "puede_doblar": true,
+        "recorrido_de_nuestros_modelos_pct": 103.9,
+        "potencial_pct": 60.1,
+        "bajo_su_maximo_del_ultimo_anio_pct": -10.6
+      }
+    ],
+    "vigilar": [
+      {
+        "ticker": "UBER",
+        "empresa": "Uber Technologies, Inc.",
+        "score": 59.2,
+        "precio": 66.63,
+        "fcf_yield": 7.66,
+        "por_que_cae": "EVENTO",
+        "por_que_cae_detalle": "Guidance de EPS para 2026 redujo significativamente por debajo de consenso (71.2% miss), cambios en modelo de negocio impactaron ingresos -8pp, y presión en ARPU (-3.6% YoY) por in",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": null,
+        "ventas_ultimo_anio_pct": 18.3,
+        "avisos": "",
+        "potencial_pct": 49.9,
+        "bajo_su_maximo_del_ultimo_anio_pct": -28.2
+      },
+      {
+        "ticker": "BR",
+        "empresa": "Broadridge Financial Solutions",
+        "score": 54.1,
+        "precio": 186.79,
+        "fcf_yield": 6.14,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring reve",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.93,
+        "ventas_ultimo_anio_pct": 8.5,
+        "avisos": "",
+        "potencial_pct": 41.8,
+        "bajo_su_maximo_del_ultimo_anio_pct": -19.9
+      },
+      {
+        "ticker": "OTIS",
+        "empresa": "Otis Worldwide Corporation",
+        "score": 52.4,
+        "precio": 79.5,
+        "fcf_yield": 5.53,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.66,
+        "ventas_ultimo_anio_pct": 1.2,
+        "avisos": "",
+        "potencial_pct": 17.0,
+        "bajo_su_maximo_del_ultimo_anio_pct": -15.9
+      },
+      {
+        "ticker": "RMD",
+        "empresa": "ResMed Inc.",
+        "score": 51.7,
+        "precio": 242.92,
+        "fcf_yield": 4.65,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.78,
+        "ventas_ultimo_anio_pct": 9.9,
+        "avisos": "",
+        "potencial_pct": 32.4,
+        "bajo_su_maximo_del_ultimo_anio_pct": -12.5
+      },
+      {
+        "ticker": "TYL",
+        "empresa": "Tyler Technologies, Inc.",
+        "score": 51.0,
+        "precio": 422.47,
+        "fcf_yield": 4.38,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Miss de ingresos <1% en Q3 2026 (28 oct) y recorte marginal de guidance $10M por timing de deals, con markets reaccionando a valuación cara (PER 52x) a pesar de operativos fuertes ",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.65,
+        "ventas_ultimo_anio_pct": 9.1,
+        "avisos": "",
+        "potencial_pct": 14.6,
+        "bajo_su_maximo_del_ultimo_anio_pct": -10.5
+      }
+    ],
+    "lo_que_les_falta": [
+      {
+        "falta": "historia de PER con que compararla",
+        "tickers": [
+          "UBER"
+        ]
+      },
+      {
+        "falta": "crecer al 10 % en ventas",
+        "tickers": [
+          "BR",
+          "OTIS",
+          "RMD",
+          "TYL"
+        ]
+      }
+    ],
+    "vigilar_total": 17,
+    "tesis_rotas": [],
+    "rotas_son_tuyas": true,
+    "mercado": null
+  }
 }

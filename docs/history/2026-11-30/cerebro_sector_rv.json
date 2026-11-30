@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-11-30",
+  "total": 9,
+  "rerate_sectors": 0,
+  "narrative": "Ser el m\u00e1s barato dentro de un sector s\u00f3lido permite capturar mayor participaci\u00f3n de mercado al ofrecer precios competitivos sin sacrificar calidad",
+  "standouts": [
+    {
+      "ticker": "ALLY",
+      "company_name": "Ally Financial Inc.",
+      "sector": "Financial Services",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 18.73,
+      "fcf_rank": 1,
+      "fcf_rank_of": 4,
+      "value_score": 40.0,
+      "analyst_upside_pct": 22.2,
+      "sector_avg_fcf": 9.88,
+      "peers_in_sector": 4
+    },
+    {
+      "ticker": "ADBE",
+      "company_name": "Adobe Inc.",
+      "sector": "Technology",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 11.59,
+      "fcf_rank": 1,
+      "fcf_rank_of": 8,
+      "value_score": 98.1,
+      "analyst_upside_pct": 13.7,
+      "sector_avg_fcf": 5.62,
+      "peers_in_sector": 8
+    },
+    {
+      "ticker": "PRI",
+      "company_name": "Primerica, Inc.",
+      "sector": "Financial Services",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 10.4,
+      "fcf_rank": 2,
+      "fcf_rank_of": 4,
+      "value_score": 46.9,
+      "analyst_upside_pct": 9.7,
+      "sector_avg_fcf": 9.88,
+      "peers_in_sector": 4
+    },
+    {
+      "ticker": "UBER",
+      "company_name": "Uber Technologies, Inc.",
+      "sector": "Technology",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 7.66,
+      "fcf_rank": 2,
+      "fcf_rank_of": 8,
+      "value_score": 59.2,
+      "analyst_upside_pct": 47.3,
+      "sector_avg_fcf": 5.62,
+      "peers_in_sector": 8
+    },
+    {
+      "ticker": "BR",
+      "company_name": "Broadridge Financial Solutions, Inc.",
+      "sector": "Technology",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 6.14,
+      "fcf_rank": 3,
+      "fcf_rank_of": 8,
+      "value_score": 54.1,
+      "analyst_upside_pct": 11.6,
+      "sector_avg_fcf": 5.62,
+      "peers_in_sector": 8
+    },
+    {
+      "ticker": "NYT",
+      "company_name": "The New York Times Company",
+      "sector": "Communication Services",
+      "label": "BEST_IN_SECTOR",
+      "fcf_yield_pct": 5.19,
+      "fcf_rank": 1,
+      "fcf_rank_of": 3,
+      "value_score": 48.6,
+      "analyst_upside_pct": 6.3,
+      "sector_avg_fcf": 2.52,
+      "peers_in_sector": 3
+    },
+    {
+      "ticker": "SAP",
+      "company_name": "SAP SE",
+      "sector": "Technology",
+      "label": "PRICEY_VS_PEERS",
+      "fcf_yield_pct": 4.07,
+      "fcf_rank": 7,
+      "fcf_rank_of": 8,
+      "value_score": 50.2,
+      "analyst_upside_pct": 33.2,
+      "sector_avg_fcf": 5.62,
+      "peers_in_sector": 8
+    },
+    {
+      "ticker": "BAC",
+      "company_name": "Bank of America Corporation",
+      "sector": "Financial Services",
+      "label": "PRICEY_VS_PEERS",
+      "fcf_yield_pct": 3.73,
+      "fcf_rank": 4,
+      "fcf_rank_of": 4,
+      "value_score": 40.9,
+      "analyst_upside_pct": 27.3,
+      "sector_avg_fcf": 9.88,
+      "peers_in_sector": 4
+    },
+    {
+      "ticker": "MSFT",
+      "company_name": "Microsoft Corporation",
+      "sector": "Technology",
+      "label": "PRICEY_VS_PEERS",
+      "fcf_yield_pct": 1.64,
+      "fcf_rank": 8,
+      "fcf_rank_of": 8,
+      "value_score": 44.5,
+      "analyst_upside_pct": 29.3,
+      "sector_avg_fcf": 5.62,
+      "peers_in_sector": 8
+    }
+  ],
+  "sector_summary": [
+    {
+      "sector": "Technology",
+      "count": 8,
+      "avg_value_score": 57.1,
+      "avg_fcf_yield": 5.62,
+      "rerate_potential": false,
+      "tickers": [
+        "ADBE",
+        "UBER",
+        "BR",
+        "TYL",
+        "SAP"
+      ]
+    },
+    {
+      "sector": "Financial Services",
+      "count": 4,
+      "avg_value_score": 53.6,
+      "avg_fcf_yield": 9.88,
+      "rerate_potential": false,
+      "tickers": [
+        "FCNCA",
+        "PRI",
+        "BAC",
+        "ALLY"
+      ]
+    },
+    {
+      "sector": "Communication Services",
+      "count": 3,
+      "avg_value_score": 45.8,
+      "avg_fcf_yield": 2.52,
+      "rerate_potential": false,
+      "tickers": [
+        "NYT",
+        "META",
+        "GOOG"
+      ]
+    }
+  ]
+}

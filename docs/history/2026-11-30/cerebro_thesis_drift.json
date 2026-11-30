@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-11-30",
+  "baseline_date": "2026-10-13",
+  "days_tracked": 48,
+  "total": 7,
+  "high_count": 0,
+  "narrative": "El ruido temporal se refleja en fluctuaciones puntuales de precios o m\u00e9tricas que se revierten r\u00e1pidamente, mientras que el deterioro estructural implica cambios sostenidos en los fundamentos que alteran",
+  "drifts": [
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "sector": "Technology",
+      "severity": "MEDIUM",
+      "drift_score": 4,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 50.0,
+      "value_score_prev": 45.5,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 17pp (27%\u219210%)",
+        "Deuda/equity subi\u00f3 50% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "BR",
+      "company_name": "Broadridge Financial Solutions, Inc.",
+      "sector": "Technology",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 54.1,
+      "value_score_prev": 65.9,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 17pp (28%\u219212%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "OTIS",
+      "company_name": "Otis Worldwide Corporation",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 52.4,
+      "value_score_prev": 33.1,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 21pp (30%\u21929%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "TYL",
+      "company_name": "Tyler Technologies, Inc.",
+      "sector": "Technology",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 51.0,
+      "value_score_prev": 32.7,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 18pp (24%\u21926%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "ADSK",
+      "company_name": "Autodesk, Inc.",
+      "sector": "Technology",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 49.8,
+      "value_score_prev": 31.8,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 10pp (32%\u219222%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "VRSK",
+      "company_name": "Verisk Analytics, Inc.",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 49.1,
+      "value_score_prev": 32.2,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 14pp (29%\u219215%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "NYT",
+      "company_name": "The New York Times Company",
+      "sector": "Communication Services",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 48,
+      "baseline_date": "2026-10-13",
+      "value_score_now": 48.6,
+      "value_score_prev": 42.1,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 10pp (16%\u21926%)"
+      ],
+      "improvements": []
+    }
+  ]
+}

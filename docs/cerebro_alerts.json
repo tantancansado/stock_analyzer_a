@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-27",
-  "total": 25,
+  "generated_at": "2026-11-30",
+  "total": 22,
   "high_count": 5,
   "alerts": [
     {
       "ticker": "ECL",
       "type": "STREAK",
       "severity": "HIGH",
-      "title": "ECL \u2014 9 d\u00edas en convergencia",
-      "message": "Lleva 9 d\u00edas consecutivos en 3 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
-      "date": "2026-11-27",
+      "title": "ECL \u2014 10 d\u00edas en convergencia",
+      "message": "Lleva 10 d\u00edas consecutivos en 3 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
+      "date": "2026-11-30",
       "data": {
-        "streak_days": 9,
+        "streak_days": 10,
         "strategies": [
           "INSIDERS",
           "OPTIONS",
@@ -25,7 +25,7 @@
       "severity": "HIGH",
       "title": "Insider buying en ETN",
       "message": "14 compras por 2 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 14.0,
         "unique_insiders": 2.0
@@ -37,7 +37,7 @@
       "severity": "HIGH",
       "title": "Insider buying en HEI",
       "message": "32 compras por 2 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 32.0,
         "unique_insiders": 2.0
@@ -47,11 +47,11 @@
       "ticker": "MSCI",
       "type": "STREAK",
       "severity": "HIGH",
-      "title": "MSCI \u2014 10 d\u00edas en convergencia",
-      "message": "Lleva 10 d\u00edas consecutivos en 3 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
-      "date": "2026-11-27",
+      "title": "MSCI \u2014 11 d\u00edas en convergencia",
+      "message": "Lleva 11 d\u00edas consecutivos en 3 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
+      "date": "2026-11-30",
       "data": {
-        "streak_days": 10,
+        "streak_days": 11,
         "strategies": [
           "INSIDERS",
           "OPTIONS",
@@ -63,11 +63,11 @@
       "ticker": "MSFT",
       "type": "STREAK",
       "severity": "HIGH",
-      "title": "MSFT \u2014 8 d\u00edas en convergencia",
-      "message": "Lleva 8 d\u00edas consecutivos en 2 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
-      "date": "2026-11-27",
+      "title": "MSFT \u2014 9 d\u00edas en convergencia",
+      "message": "Lleva 9 d\u00edas consecutivos en 2 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
+      "date": "2026-11-30",
       "data": {
-        "streak_days": 8,
+        "streak_days": 9,
         "strategies": [
           "VALUE",
           "OPTIONS"
@@ -80,7 +80,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en AON",
       "message": "3 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 3.0,
         "unique_insiders": 1.0
@@ -92,7 +92,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en CL",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -104,25 +104,10 @@
       "severity": "MEDIUM",
       "title": "Insider buying en CME",
       "message": "5 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 5.0,
         "unique_insiders": 1.0
-      }
-    },
-    {
-      "ticker": "CME",
-      "type": "NEW_CONVERGENCE",
-      "severity": "MEDIUM",
-      "title": "Nueva convergencia: CME",
-      "message": "Aparece en 2 estrategias: INSIDERS, OPTIONS. Score convergencia: 50.",
-      "date": "2026-11-27",
-      "data": {
-        "strategies": [
-          "INSIDERS",
-          "OPTIONS"
-        ],
-        "convergence_score": 50
       }
     },
     {
@@ -131,7 +116,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en CRH",
       "message": "8 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 8.0,
         "unique_insiders": 1.0
@@ -143,7 +128,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en ECL",
       "message": "3 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 3.0,
         "unique_insiders": 1.0
@@ -155,7 +140,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en FICO",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -167,7 +152,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en MKC",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -179,7 +164,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en MSCI",
       "message": "3 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 3.0,
         "unique_insiders": 1.0
@@ -191,7 +176,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en ORCL",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -203,7 +188,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en PEP",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -215,25 +200,10 @@
       "severity": "MEDIUM",
       "title": "Insider buying en ROL",
       "message": "8 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 8.0,
         "unique_insiders": 1.0
-      }
-    },
-    {
-      "ticker": "ROL",
-      "type": "NEW_CONVERGENCE",
-      "severity": "MEDIUM",
-      "title": "Nueva convergencia: ROL",
-      "message": "Aparece en 2 estrategias: INSIDERS, OPTIONS. Score convergencia: 50.",
-      "date": "2026-11-27",
-      "data": {
-        "strategies": [
-          "INSIDERS",
-          "OPTIONS"
-        ],
-        "convergence_score": 50
       }
     },
     {
@@ -241,10 +211,10 @@
       "type": "INSIDER_BUYING",
       "severity": "MEDIUM",
       "title": "Insider buying en RSG",
-      "message": "25 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "message": "21 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
+      "date": "2026-11-30",
       "data": {
-        "purchase_count": 25.0,
+        "purchase_count": 21.0,
         "unique_insiders": 1.0
       }
     },
@@ -254,7 +224,7 @@
       "severity": "MEDIUM",
       "title": "Insider buying en SUNB",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
@@ -266,25 +236,10 @@
       "severity": "MEDIUM",
       "title": "Insider buying en SYK",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
-      }
-    },
-    {
-      "ticker": "SYK",
-      "type": "NEW_CONVERGENCE",
-      "severity": "MEDIUM",
-      "title": "Nueva convergencia: SYK",
-      "message": "Aparece en 2 estrategias: INSIDERS, OPTIONS. Score convergencia: 50.",
-      "date": "2026-11-27",
-      "data": {
-        "strategies": [
-          "INSIDERS",
-          "OPTIONS"
-        ],
-        "convergence_score": 50
       }
     },
     {
@@ -293,10 +248,25 @@
       "severity": "MEDIUM",
       "title": "Insider buying en TJX",
       "message": "4 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
+      }
+    },
+    {
+      "ticker": "VRSK",
+      "type": "STREAK",
+      "severity": "MEDIUM",
+      "title": "VRSK \u2014 3 d\u00edas en convergencia",
+      "message": "Lleva 3 d\u00edas consecutivos en 2 estrategias. Se\u00f1al persistente de alta convicci\u00f3n.",
+      "date": "2026-11-30",
+      "data": {
+        "streak_days": 3,
+        "strategies": [
+          "VALUE",
+          "OPTIONS"
+        ]
       }
     },
     {
@@ -305,25 +275,10 @@
       "severity": "MEDIUM",
       "title": "Insider buying en VRSN",
       "message": "6 compras por 1 directivos. Se\u00f1al de convicci\u00f3n interna.",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "data": {
         "purchase_count": 6.0,
         "unique_insiders": 1.0
-      }
-    },
-    {
-      "ticker": "VRSN",
-      "type": "NEW_CONVERGENCE",
-      "severity": "MEDIUM",
-      "title": "Nueva convergencia: VRSN",
-      "message": "Aparece en 2 estrategias: INSIDERS, OPTIONS. Score convergencia: 50.",
-      "date": "2026-11-27",
-      "data": {
-        "strategies": [
-          "INSIDERS",
-          "OPTIONS"
-        ],
-        "convergence_score": 50
       }
     }
   ]

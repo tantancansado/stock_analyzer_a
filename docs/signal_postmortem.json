@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-23T08:43:40.832727",
+  "generated_at": "2026-11-30T09:19:01.042715",
   "resumen": {
-    "n": 79,
-    "win_rate": 67.1,
-    "retorno_medio": 4.07,
+    "n": 85,
+    "win_rate": 64.7,
+    "retorno_medio": 3.75,
     "horizonte": "return_90d"
   },
   "cortes": {
@@ -21,30 +21,30 @@
         "retorno_medio": 1.13
       },
       {
-        "grupo": "Healthcare",
-        "n": 6,
-        "win_rate": 66.7,
-        "retorno_medio": 4.32
+        "grupo": "Industrials",
+        "n": 13,
+        "win_rate": 53.8,
+        "retorno_medio": 2.07
       },
       {
-        "grupo": "Industrials",
-        "n": 10,
-        "win_rate": 70.0,
-        "retorno_medio": 4.33
+        "grupo": "Healthcare",
+        "n": 7,
+        "win_rate": 71.4,
+        "retorno_medio": 4.03
       },
       {
         "grupo": "Financial Services",
-        "n": 34,
-        "win_rate": 73.5,
-        "retorno_medio": 6.29
+        "n": 36,
+        "win_rate": 72.2,
+        "retorno_medio": 6.26
       }
     ],
     "regimen_mercado": [
       {
         "grupo": "CONFIRMED_UPTREND",
-        "n": 71,
-        "win_rate": 66.2,
-        "retorno_medio": 3.89
+        "n": 77,
+        "win_rate": 63.6,
+        "retorno_medio": 3.55
       },
       {
         "grupo": "CORRECTION",
@@ -62,9 +62,9 @@
       },
       {
         "grupo": "10-15%",
-        "n": 13,
-        "win_rate": 69.2,
-        "retorno_medio": 3.71
+        "n": 18,
+        "win_rate": 61.1,
+        "retorno_medio": 3.15
       },
       {
         "grupo": "25-30%",
@@ -74,9 +74,9 @@
       },
       {
         "grupo": "15-20%",
-        "n": 19,
-        "win_rate": 78.9,
-        "retorno_medio": 7.44
+        "n": 20,
+        "win_rate": 75.0,
+        "retorno_medio": 6.52
       }
     ],
     "banda_score": [
@@ -94,23 +94,23 @@
       },
       {
         "grupo": "50-60",
-        "n": 39,
-        "win_rate": 76.9,
-        "retorno_medio": 5.17
+        "n": 45,
+        "win_rate": 71.1,
+        "retorno_medio": 4.42
       }
     ],
     "banda_rr": [
       {
         "grupo": "1.5-2",
-        "n": 7,
-        "win_rate": 85.7,
-        "retorno_medio": 3.3
+        "n": 11,
+        "win_rate": 72.7,
+        "retorno_medio": 2.34
       },
       {
         "grupo": "1-1.5",
-        "n": 6,
-        "win_rate": 50.0,
-        "retorno_medio": 4.19
+        "n": 8,
+        "win_rate": 37.5,
+        "retorno_medio": 2.49
       },
       {
         "grupo": ">=3",
@@ -129,48 +129,48 @@
   "analisis": {
     "hipotesis": [
       {
-        "patron": "Financial Services concentra el grueso de la muestra (34/79, ~43%) y tiene el mejor resultado (73.5% WR, 6.29%). El resultado global está muy influenciado por este sector.",
-        "evidencia": "n=34 es la submuestra más grande y de lejos la de mejor desempeño; el resto de sectores (Communication Services n=5, Healthcare n=6, Industrials n=10) tienen n muy bajos para conclusiones sectoriales independientes.",
-        "como_validarlo": "Recalcular el resultado global excluyendo Financial Services para ver cuánto depende el 67%/4.07% de este sector. Revisar si las señales de Financial Services se concentran en una ventana temporal o régimen de mercado específico (posible confusión sector-tiempo-régimen).",
+        "patron": "El sector Financial Services concentra el grueso de la muestra (36/85, 42%) y muestra el mejor desempeño (win 72.2%, retorno 6.26% vs 64.7%/3.75% global).",
+        "evidencia": "n=36 es la subdivisión más grande del corte por sector, por lo que el resultado es estadísticamente más fiable que el resto de sectores, pero al representar casi la mitad de la muestra total, probablemente está arrastrando (o coincidiendo) con los patrones 'buenos' observados en otros cortes (score 50-60, RR 2-3, upside 15-20%/25-30%). No se puede saber si el sector es la causa real o solo un proxy de esas otras variables.",
+        "como_validarlo": "Hacer un análisis cruzado: dentro de Financial Services, ver cómo se distribuyen score, RR y upside. Si casi todas las señales 'buenas' de otros cortes son también Financial Services, el patrón no es independiente, es el mismo subgrupo visto desde ángulos distintos. Repetir el corte sector excluyendo Financial Services para ver si el resto de sectores sigue mostrando los mismos patrones en score/RR/upside.",
         "confianza": "media"
       },
       {
-        "patron": "Communication Services es el único sector con retorno medio negativo (-4.33%) y peor win rate (40%).",
-        "evidencia": "n=5, la muestra más pequeña de todas. Un resultado tan extremo con tan pocas observaciones es altamente sensible a 1-2 señales atípicas.",
-        "como_validarlo": "Inspeccionar individualmente las 5 señales: ¿comparten catalizador común (earnings, regulación) o son outliers aislados? No generalizar hasta tener n>15-20 en este sector.",
+        "patron": "Communication Services (n=5) es el peor sector: win 40%, retorno -4.33%.",
+        "evidencia": "Muestra extremadamente pequeña (n=5). Con solo 5 observaciones, 2-3 señales perdedoras bastan para generar este resultado. No hay base estadística para concluir que el sector en sí sea malo.",
+        "como_validarlo": "Esperar a acumular al menos 20-30 señales en este sector antes de sacar conclusiones. Mientras tanto, revisar caso por caso las 5 señales para ver si comparten algo específico (ej. mismo evento macro, mismo subsector) en vez de generalizar a 'Communication Services' como categoría.",
         "confianza": "baja"
       },
       {
-        "patron": "El régimen CORRECTION muestra mejor desempeño (83.3% WR, 7.11%) que CONFIRMED_UPTREND (66.2%, 3.89%), sugiriendo que la estrategia value podría funcionar mejor en correcciones.",
-        "evidencia": "n=6 para CORRECTION es extremadamente bajo frente a n=71 de UPTREND; la diferencia podría deberse a 4-5 señales particularmente buenas, no a un efecto de régimen real.",
-        "como_validarlo": "Esperar a acumular más señales en régimen CORRECTION (idealmente n>20) antes de tomar esto como patrón robusto. Mientras tanto, documentar qué tickers/sectores componen esas 6 señales.",
+        "patron": "El régimen CORRECTION (n=6) muestra mejor resultado que CONFIRMED_UPTREND (n=77): win 83.3% vs 63.6%, retorno 7.11% vs 3.55%.",
+        "evidencia": "El 90% de la muestra total proviene de un único régimen (uptrend), lo que sugiere que casi todo el histórico se generó en una ventana temporal con condiciones de mercado similares. Los 6 casos de corrección pueden corresponder a un evento puntual (una sola corrección de mercado), no a 'corrección' como fenómeno repetido e independiente.",
+        "como_validarlo": "Verificar si las 6 señales en CORRECTION ocurrieron en fechas consecutivas/cercanas (mismo evento) o están dispersas en el tiempo. Si es un solo evento, el resultado es anecdótico. Se necesita observar la estrategia en al menos 2-3 correcciones distintas y, idealmente, en un régimen bajista (DOWNTREND) que no aparece en los datos.",
         "confianza": "baja"
       },
       {
-        "patron": "La banda de upside 15-20% tiene el mejor desempeño (78.9% WR, 7.44%) pero la banda contigua 20-25% es la peor (57.1%, 1.91%) — relación no monótona.",
-        "evidencia": "Si el upside fuera un predictor limpio, esperaríamos una relación más suave entre bandas. La inversión abrupta entre bandas adyacentes con n moderados (13-30) sugiere ruido o una variable de confusión no observada (ej. sector, score).",
-        "como_validarlo": "Cruzar banda_upside con sector y banda_score simultáneamente para ver si el efecto 15-20% sobrevive al controlar por esas variables, o si es un artefacto de que cierto sector/score se concentra ahí.",
+        "patron": "La relación entre banda de upside y retorno/win rate no es monótona: 15-20% (win 75%, ret 6.52%) y 25-30% (win 70%, ret 4.62%) superan a 20-25% (win 57.1%, ret 1.91%), que a su vez es peor que 10-15% (win 61.1%, ret 3.15%).",
+        "evidencia": "Si el upside esperado fuera un predictor limpio, se esperaría una relación más lineal. La banda 20-25% rompe cualquier tendencia simple, lo que sugiere que el upside por sí solo no explica el resultado, o que hay un factor de confusión (ej. mezcla de sectores distinta en cada banda).",
+        "como_validarlo": "Cruzar banda de upside con sector para ver si la banda 20-25% tiene sobre-representación de sectores débiles (Technology, Communication Services) y las bandas buenas (15-20%, 25-30%) sobre-representación de Financial Services. Esto indicaría que el patrón es espurio, un artefacto de la composición sectorial y no del upside en sí.",
         "confianza": "baja"
       },
       {
-        "patron": "Las señales con score más alto (>=70) tienen el peor win rate (40%) de todos los grupos, mientras que el rango medio-bajo (50-60) tiene el mejor (76.9%).",
-        "evidencia": "Esto es contraintuitivo si el score pretende capturar calidad de la señal. Pero n=5 en >=70 es demasiado pequeño para sacar conclusiones; podría ser causado por 2-3 señales malas.",
-        "como_validarlo": "Aumentar la muestra en banda >=70 antes de concluir nada. Si el patrón persiste con n>20, investigar qué componentes del score difieren entre señales de alto score que fallan y las de score medio que aciertan (sin tocar el scoring, solo medir correlatos: liquidez, sector, concentración de insiders, etc.).",
+        "patron": "Relación inversa entre score y desempeño: la banda >=70 (n=5) tiene el peor win rate (40%), mientras que 50-60 (n=45) tiene el mejor (71.1%), superando a 60-70 (n=35, 60%).",
+        "evidencia": "Es contraintuitivo que un score más alto implique peor resultado. La banda >=70 tiene n=5, demasiado pequeña para ser concluyente. Pero la diferencia entre 50-60 (n=45) y 60-70 (n=35) tiene tamaños de muestra razonables y mantiene el patrón inverso, lo cual merece atención aunque no se pueda confirmar causalidad.",
+        "como_validarlo": "Separar el análisis de la banda >=70 (descartarla por n insuficiente) y centrarse en comparar 50-60 vs 60-70 con un test de proporciones (chi-cuadrado) para ver si la diferencia de 11 puntos de win rate es significativa dado n=45 y n=35. Además, revisar si estas bandas de score coinciden con distribución sectorial distinta (confusión con sector).",
+        "confianza": "media"
+      },
+      {
+        "patron": "La banda RR 1-1.5 (n=8) tiene el peor win rate (37.5%) pero retorno medio similar a 1.5-2 (n=11, 72.7% win); las bandas 2-3 y >=3 (n=28 y n=35) muestran buen desempeño conjunto.",
+        "evidencia": "n=8 y n=11 son muestras pequeñas, vulnerables a 2-3 señales perdedoras que distorsionen el win rate. El patrón 'RR bajo = peor' no es monótono (1-1.5 peor que 1.5-2, pero ambos tienen menos RR que 2-3 y >=3, que sí funcionan bien), lo cual es consistente con la intuición de que mejor RR ayuda, pero con una excepción sin explicar en el extremo más bajo.",
+        "como_validarlo": "Ampliar la muestra en la banda 1-1.5 antes de generalizar. Verificar si las señales de RR bajo se concentran en sectores o periodos específicos. Hacer un test de tendencia (ej. correlación de Spearman entre RR continuo y retorno) en vez de depender de bandas discretas con pocas observaciones.",
         "confianza": "baja"
       },
       {
-        "patron": "La banda de risk/reward 1.5-2 tiene el mejor win rate (85.7%) pero el menor retorno medio relativo (3.3%) de las bandas con buen WR, y 1-1.5 tiene el peor WR (50%) pero buen retorno (4.19%) — patrón no monótono y con n bajos (6-7).",
-        "evidencia": "Con n=6-7 por grupo, estas diferencias son compatibles con variación aleatoria. Las bandas más pobladas (>=3 y 2-3, n=35 y 28) muestran resultados más moderados y consistentes entre sí (68-71% WR), lo que es más creíble como señal real.",
-        "como_validarlo": "Tratar los resultados de bandas 1-1.5 y 1.5-2 como no concluyentes hasta tener n>20 cada una. Enfocar el análisis en las bandas >=3 y 2-3 que sí tienen tamaño muestral razonable.",
-        "confianza": "baja"
-      },
-      {
-        "patron": "Las bandas con mayor tamaño muestral (Financial Services n=34, score 50-60 n=39, score 60-70 n=35, rr>=3 n=35, rr 2-3 n=28, régimen uptrend n=71) muestran resultados más cercanos al promedio global, mientras que las bandas pequeñas muestran los extremos (mejores y peores).",
-        "evidencia": "Esto es consistente con el comportamiento esperado de ruido muestral: a menor n, mayor varianza en win rate y retorno. Es un patrón metodológico, no necesariamente una señal de negocio.",
-        "como_validarlo": "Calcular intervalos de confianza (ej. Wilson o bootstrap) para win rate en cada grupo y mostrar explícitamente el ancho del intervalo según n. Priorizar la interpretación de grupos con n>=20.",
+        "patron": "Posible confusión cruzada entre todos los cortes: dado que Financial Services domina la muestra y probablemente se concentra en ciertas bandas de score/RR/upside, varios de los patrones 'buenos' observados en score, RR y upside podrían ser el mismo efecto sectorial repetido, no variables independientes.",
+        "evidencia": "No hay forma de distinguir esto con los datos agregados proporcionados (solo cortes univariados). Se requiere un análisis multivariado para aislar el efecto de cada variable controlando por las demás.",
+        "como_validarlo": "Construir una tabla cruzada (sector x score x RR x upside) o correr una regresión logística/lineal simple con retorno/win como variable dependiente y sector, score, RR, upside como independientes, para ver qué variable realmente aporta señal una vez controladas las demás.",
         "confianza": "media"
       }
     ],
-    "nota": "Con n=79 señales totales repartidas en 4-5 subgrupos por cada corte, la mayoría de las células individuales tienen entre 5 y 15 observaciones, un tamaño insuficiente para distinguir señal real de ruido estadístico. Los patrones más creíbles son los que aparecen en subgrupos con n>=25-30 (Financial Services, score 50-60, score 60-70, rr>=3, rr 2-3, régimen uptrend); el resto (Communication Services, CORRECTION, bandas de upside y rr pequeñas, score>=70) deben tratarse como hipótesis exploratorias, no como hallazgos. Se recomienda, antes de interpretar cualquier patrón como robusto, (1) calcular intervalos de confianza, (2) revisar solapamiento temporal entre señales de un mismo grupo (autocorrelación), y (3) cruzar variables entre sí para descartar confusión (ej. ¿el efecto 'sector' es en realidad un efecto 'régimen de mercado' porque las señales de Financial Services se concentraron en un periodo concreto?)."
+    "nota": "Con n=85 señales totales y subgrupos que van de 5 a 45, la mayoría de los cortes univariados tienen alto riesgo de ser ruido, especialmente los grupos con n<15 (Communication Services, Healthcare, CORRECTION, score>=70, RR 1-1.5 y 1.5-2). Ningún patrón aquí debe tratarse como confirmado sin (a) ampliar la muestra, (b) controlar por variables cruzadas (sector parece ser un confusor fuerte dado su peso en la muestra), y (c) validar fuera de la ventana temporal actual, que está dominada por un único régimen de mercado (uptrend)."
   }
 }

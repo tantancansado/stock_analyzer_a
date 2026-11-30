@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-11-30",
+  "total": 3,
+  "dropped_count": 0,
+  "narrative": "",
+  "displacements": [
+    {
+      "type": "EXIT_TO_PEER",
+      "exiting_ticker": "ALLY",
+      "sector": "Financial Services",
+      "replacement": "FCNCA",
+      "replacement_score": 86.7,
+      "detail": "Exit ALLY (Financial Services) \u2192 rotar a peer FCNCA (87pts)"
+    },
+    {
+      "type": "SECTOR_TAILWIND",
+      "sector": "Technology",
+      "rotation_score": 100.0,
+      "beneficiaries": [
+        "ADBE",
+        "UBER",
+        "BR"
+      ],
+      "top_ticker": "ADBE",
+      "top_score": 98.1,
+      "detail": "Sector Technology l\u00edder (RS 100) \u2014 ADBE, UBER, BR son los picks VALUE"
+    },
+    {
+      "type": "SECTOR_TAILWIND",
+      "sector": "Healthcare",
+      "rotation_score": 100.0,
+      "beneficiaries": [
+        "RMD"
+      ],
+      "top_ticker": "RMD",
+      "top_score": 51.7,
+      "detail": "Sector Healthcare l\u00edder (RS 100) \u2014 RMD son los picks VALUE"
+    }
+  ]
+}
