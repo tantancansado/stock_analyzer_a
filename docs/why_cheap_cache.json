@@ -198,17 +198,17 @@
  },
  "UBER": {
   "veredicto": "EVENTO",
-  "resumen": "Q3 2024 (31 oct): beat en EPS y revenue pero miss en Gross Bookings ($40.97B vs $41.25B esperados). BPA colapsó -92.3% debido a ganancias no recurrentes por revaluación de inversiones en Q3 2023; sin este efecto, resultados débiles operativamente. Mercado reacciona a crecimiento Gross Bookings más l",
-  "confianza": 70,
+  "resumen": "Guidance de EPS para 2026 redujo significativamente por debajo de consenso (71.2% miss), cambios en modelo de negocio impactaron ingresos -8pp, y presión en ARPU (-3.6% YoY) por inversión en supply driver en mercados internacionales. Reporte 4 noviembre 2026.",
+  "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/1543151/000154315124000008/uberq423earningspressrelea.htm",
-   "https://www.sec.gov/Archives/edgar/data/1543151/000154315124000033/uberq324earningspressrelea.htm",
-   "https://www.sec.gov/Archives/edgar/data/1543151/000154315124000036/Financial_Report.xlsx",
-   "https://www.sec.gov/Archives/edgar/data/1543151/000155278124000039/e24041_ex99-2.htm"
+   "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000019/uberq126earningspressrelea.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000027/uberq226earningspressrelea.htm",
+   "https://finance.yahoo.com/markets/stocks/articles/uber-nyse-uber-q3-2026-144945405.html"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-03",
-  "fecha": "2026-11-16",
+  "fecha": "2026-11-30",
   "criterio": 3
  },
  "DVA": {
@@ -391,17 +391,17 @@
  },
  "RMD": {
   "veredicto": "SENTIMIENTO",
-  "resumen": "Caída por temor a disruption futura de GLP-1 (Lilly) y reingreso de Philips en PAP, más downgrade de Morgan Stanley en septiembre 2024. Fundamentals siguen fuertes: ingresos +11%, BPA +42%, FCF récord.",
-  "confianza": 75,
+  "resumen": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
+  "confianza": 70,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/943819/000119312524113883/d817936dex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/943819/000119312524191487/d805836dex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/943819/000119312524242806/d859390dex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/943819/000119312524014223/d685328dex991.htm"
+   "https://www.sec.gov/Archives/edgar/data/943819/000119312526029326/d80310dex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526197192/d146862dex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526337962/d158732dex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000943819/000094381926000089/rmd-20260930.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-11-13",
+  "fecha": "2026-11-30",
   "criterio": 3
  },
  "ALLY": {
@@ -526,17 +526,17 @@
  },
  "BSX": {
   "veredicto": "DETERIORO",
-  "resumen": "Boston Scientific está perdiendo cuota de mercado en electrofisiología (Farapulse frente a la competencia en ablación por campo pulsado) y su negocio Watchman se ha desacelerado estructuralmente, mientras ha recortado el guidance tres veces en 2026.",
-  "confianza": 75,
+  "resumen": "Boston Scientific ha perdido cuota de mercado en electrofisiología (FARAPULSE) y en WATCHMAN frente a nuevas tecnologías de competidores, y la propia empresa espera que esa erosión continúe hasta el lanzamiento de un nuevo producto en 2028",
+  "confianza": 80,
   "fuentes": [
-   "https://www.webull.com/news/15828181475222528",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-boston-scientific-q3-2026-profit-miss-sends-shares-lower-93CH-4979466",
-   "https://finance.yahoo.com/markets/stocks/articles/boston-scientific-bsx-stock-sinks-051655235.html",
-   "https://www.investing.com/news/company-news/boston-scientific-q3-2026-slides-growth-slows-amid-cyber-disruption-93CH-4979529"
+   "https://www.sec.gov/Archives/edgar/data/0000885725/000088572526000051/q22026earningsrelease.htm",
+   "https://www.investing.com/news/company-news/boston-scientific-q3-2026-slides-growth-slows-amid-cyber-disruption-93CH-4979529",
+   "https://finance.yahoo.com/healthcare/articles/bsx-q3-results-reset-growth-135500158.html",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-boston-scientific-q3-2026-profit-miss-sends-shares-lower-93CH-4979466"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-10",
-  "fecha": "2026-11-16",
+  "fecha": "2026-11-30",
   "criterio": 3
  },
  "BRO": {
@@ -567,33 +567,33 @@
   "fecha": "2026-11-09"
  },
  "GGG": {
-  "veredicto": "DETERIORO",
-  "resumen": "La empresa pierde poder de fijación de precios: aunque logra aumentos de precio, éstos no compensan la erosión de volumen (-4% en ventas Q3 YoY) ni los costos operativos crecientes, reflejado en márgenes operativos en caída sostenida.",
-  "confianza": 78,
+  "veredicto": "CICLICO",
+  "resumen": "Según sus cuentas, operativo -1.7% y BPA -11.7% en Q3 2026. Las ventas crecen 8% con backlog fuerte, pero márgenes se comprimen 180 bps por mezcla desfavorable y presión de costos plana; integración de Valco Melton (completada agosto 2026) y cautela macroeconómica.",
+  "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/42888/000004288824000029/ggg9272024exhibit991q3.htm",
-   "https://www.sec.gov/Archives/edgar/data/42888/000004288824000003/ggg12292023exhibit991q4.htm",
-   "https://www.sec.gov/Archives/edgar/data/42888/000004288824000014/ggg-20240329.htm",
-   "https://www.sec.gov/Archives/edgar/data/42888/000004288824000028/ggg6282024exhibit991q2.htm"
+   "https://www.gurufocus.com/news/9137380/graco-inc-ggg-reports-record-q3-sales-reinforcing-dividend-sustainability",
+   "https://www.gurufocus.com/news/9138395/graco-inc-ggg-q3-2026-earnings-call-highlights-record-q3-sales-of-586-million-backlog-climbs-18",
+   "https://finance.yahoo.com/markets/stocks/articles/graco-inc-ggg-q3-2026-010555152.html",
+   "https://www.benzinga.com/news/26/10/62533647/graco-q3-2026-earnings-call-transcript"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-11-16",
+  "fecha": "2026-11-30",
   "criterio": 3
  },
  "MKC": {
-  "veredicto": "DETERIORO",
-  "resumen": "Presión de márgenes por aranceles chinos, debilidad de volúmenes en China, inflación de costos SG&A no compensada por ahorros de productividad; EPS cae a pesar de ingresos operativos planos.",
+  "veredicto": "EVENTO",
+  "resumen": "Cargos especiales de $0.50/acción en Q3 2026 (impairment en proyecto de Malasia y costos de integración) explican caída de BPA reportado a $0.36. Volumen plano vs crecimiento de precios puro; guidance de volumen 2026 ajustada a plano. Según sus cuentas: ajustado +1% BPA, operativo +22.5%.",
   "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/63754/000006375424000064/mkc-20240831.htm",
-   "https://www.sec.gov/Archives/edgar/data/63754/000006375424000024/mkcreports2023financialres.htm",
-   "https://www.sec.gov/Archives/edgar/data/63754/000006375424000030/mkcreportsstrongfirstqua.htm",
-   "https://www.sec.gov/Archives/edgar/data/63754/000006375424000054/mkcreports2ndquarterperf.htm"
+   "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000274/mkc-20260531.htm",
+   "https://www.sec.gov/Archives/edgar/data/63754/000006375426000192/mkc-20260228.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000326/mkcreportssolidthirdquar.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000270/mkcreportsstrongsecondqu.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-21",
-  "fecha": "2026-11-13",
+  "fecha": "2026-11-30",
   "criterio": 3
  },
  "ESLOY": {
