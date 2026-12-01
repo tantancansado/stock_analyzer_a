@@ -208,11 +208,36 @@ def motivo_fuera_de_value(df):
     return motivo
 
 
-def nota_value(df):
+def estado_de_ayer(docs='docs') -> tuple[set, dict]:
+    """(lo que ayer era PRIORIDAD según `value_estado.csv`, {ticker: veredicto de why_cheap}).
+
+    Se lee antes de que el integrador reescriba el fichero. Sin él, ningún mantener:
+    se entra con la regla de entrada, como antes."""
+    import json
+    from pathlib import Path
+
+    import pandas as pd
+    try:
+        e = pd.read_csv(Path(docs) / 'value_estado.csv')
+        ayer = set(e.loc[e['value_grupo'] == 'PRIORIDAD', 'ticker'].astype(str).str.upper())
+    except (OSError, ValueError, KeyError):
+        ayer = set()
+    try:
+        cache = json.loads((Path(docs) / 'why_cheap_cache.json').read_text())
+    except (OSError, ValueError):
+        cache = {}
+    return ayer, {str(t).upper(): str((v or {}).get('veredicto') or '') for t, v in cache.items()}
+
+
+def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
     """Grupo, lo barata que está, qué le falta y nota de cada fila.
 
     PRIORIDAD: ventas del último año >=10 % y PER a más de 1σ bajo su media, o que
     pueda doblar con el beneficio en su tendencia (`value_dobla`, ver `puede_doblar`).
+    Y la que ayer era PRIORIDAD (`ayer`) se mantiene mientras no tenga motivo de
+    venta (`value_mantiene`): se entra a -1σ y se sale a -0,75σ, en la lista igual
+    que en la cartera. ADSK entró y salió cuatro veces en dos semanas con el PER
+    entre -0,91 y -1,06σ (el usuario, 1-dic-2026: «me preocupa que entren y salgan»).
     El resto de la puerta queda en OBSERVAR y `value_falta` dice por qué. Fuera de la
     puerta, nota 0. Lo que falta no se rellena: sin historia de PER o sin ventas
     anuales no se puede ser PRIORIDAD. El FCF no cuenta donde no es caja libre
@@ -234,6 +259,16 @@ def nota_value(df):
     barata = pd.concat([(-z / PER_Z_TOPE).clip(0, 1), (fcf / FCF_YIELD_TOPE).clip(0, 1)], axis=1).mean(axis=1).fillna(0.0)
     dobla = puede_doblar(df)[0]
     prioridad = ((anual >= CRECIMIENTO_QUE_JUSTIFICA) & (z < PER_BAJO_SU_MEDIA)) | dobla
+    dentro = motivo_fuera_de_value(df) == ''
+    mantiene = pd.Series(False, index=df.index)
+    if ayer and 'ticker' in df.columns:
+        de_ayer = df['ticker'].astype(str).str.upper().isin({str(t).upper() for t in ayer})
+        candidata = de_ayer & dentro & ~prioridad
+        if candidata.any():
+            # Lo mismo que decide la venta, sobre la fila de hoy tal como entra.
+            estado = df.loc[candidata].assign(value_grupo='OBSERVAR', motivo_fuera='')
+            mantiene.loc[candidata] = (motivo_de_venta(estado, veredictos) == '').to_numpy()
+    prioridad = prioridad | mantiene
     base = pd.Series(NOTA_OBSERVAR, index=df.index)
     base[prioridad] = NOTA_PRIORIDAD
 
@@ -274,8 +309,8 @@ def nota_value(df):
                           f'PER a {zeta:+.2f}σ, le falta bajar de {PER_BAJO_SU_MEDIA:+.0f}σ'.replace('.', ','))
         return ' · '.join(partes)
 
-    dentro = motivo_fuera_de_value(df) == ''
     salida['value_grupo'] = pd.Series('OBSERVAR', index=df.index, dtype=object).where(~prioridad, 'PRIORIDAD').where(dentro, '')
+    salida['value_mantiene'] = mantiene
     salida['value_barata'] = barata.round(3)
     salida['value_falta'] = [_falta(a, zeta, pe, h, m, n) if d and not p else ''
                              for a, zeta, pe, h, m, n, d, p in zip(anual, z, per, per_historia, motivo_per,

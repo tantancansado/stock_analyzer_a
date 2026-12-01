@@ -150,6 +150,10 @@ export interface ValueOpportunity {
   value_avisos?: string | null
   // PRIORIDAD por recorrido: DCF y P/E propios le ven +100 % con el beneficio en su tendencia
   value_dobla?: boolean | null
+  /** Ya era Prioridad y no tiene motivo de venta: se mantiene sin cumplir hoy la entrada (value_bands). */
+  value_mantiene?: boolean | null
+  /** Pegas del verificador de fichas a una Prioridad: se publica marcada, no se oculta (1-dic-2026). */
+  en_revision?: string | null
   recorrido_propio_pct?: number | null
   // Peso en cartera (position_sizing.csv), pegado al cargar la lista
   peso_objetivo_pct?: number | null
@@ -580,7 +584,7 @@ export const VALUE_NUMERIC = new Set([
 const VALUE_BOOLEAN = new Set([
   'buyback_active','earnings_warning','earnings_catalyst','trend_template_pass',
   'eps_accelerating','rev_accelerating','rs_line_at_new_high','short_squeeze_potential',
-  'tasa_base_bimodal','fcf_es_caja_libre','value_dobla',
+  'tasa_base_bimodal','fcf_es_caja_libre','value_dobla','value_mantiene',
 ])
 
 export function parseValueRows(text: string): ValueOpportunity[] {

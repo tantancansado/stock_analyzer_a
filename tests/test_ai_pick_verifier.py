@@ -120,3 +120,25 @@ class TestElVacioDeliberado:
         import ai_pick_verifier as v
         for campo in v._VACIO_DELIBERADO:
             assert campo in v.FICHA_FIELDS
+
+
+def test_una_prioridad_bloqueada_se_ensena_en_revision():
+    """ADBE desapareció dos días sueltos por pegas a la ficha. El usuario (1-dic-2026):
+    que se enseñe marcada y se abra incidencia. Lo demás sigue fail-closed."""
+    import pandas as pd
+    from ai_pick_verifier import bloquear_salvo_prioridad
+    df = pd.DataFrame([{'ticker': 'ADBE', 'value_grupo': 'PRIORIDAD'}, {'ticker': 'OBSQ', 'value_grupo': 'OBSERVAR'},
+                       {'ticker': 'OKQ', 'value_grupo': 'PRIORIDAD'}])
+    veredictos = {'ADBE': {'veredicto': 'BLOCK', 'problemas': ['uno', 'dos', 'tres']},
+                  'OBSQ': {'veredicto': 'BLOCK', 'problemas': ['x']}, 'OKQ': {'veredicto': 'OK', 'problemas': []}}
+    out, sacadas, revision = bloquear_salvo_prioridad(df, veredictos)
+    assert list(out['ticker']) == ['ADBE', 'OKQ'] and sacadas == ['OBSQ'] and revision == ['ADBE']
+    assert out.set_index('ticker').loc['ADBE', 'en_revision'] == 'uno · dos'
+    assert out.set_index('ticker').loc['OKQ', 'en_revision'] == ''
+
+
+def test_sin_veredictos_no_se_saca_nada():
+    import pandas as pd
+    from ai_pick_verifier import bloquear_salvo_prioridad
+    out, sacadas, revision = bloquear_salvo_prioridad(pd.DataFrame([{'ticker': 'A', 'value_grupo': 'PRIORIDAD'}]), {})
+    assert len(out) == 1 and sacadas == [] and revision == []

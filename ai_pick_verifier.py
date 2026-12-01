@@ -203,6 +203,32 @@ def verify_picks(rows: list[dict], model: str = CLAUDE_HAIKU,
     return out
 
 
+def motivo_del_bloqueo(verdicts: dict[str, dict], ticker: str) -> str:
+    """Las dos primeras pegas del verificador, en una línea."""
+    return ' · '.join(str(x) for x in (verdicts.get(str(ticker).upper(), {}).get('problemas') or [])[:2])
+
+
+def bloquear_salvo_prioridad(df, verdicts: dict[str, dict]):
+    """(df, sacadas, en_revision): lo que el verificador marca BLOCK sale de la lista,
+    salvo una PRIORIDAD, que se queda con su pega en `en_revision`.
+
+    El usuario (1-dic-2026), tras ver a ADBE desaparecer dos días sueltos por pegas a
+    la ficha, no al dato: que se enseñe marcada y que se abra una incidencia (lo hace
+    revisor_nocturno). Lo demás sigue fail-closed, como se decidió el 25-ago.
+    """
+    df, bloqueadas = apply_verdicts(df, verdicts, block_only=False)
+    df = df.copy()
+    df['en_revision'] = ''
+    if not bloqueadas or df.empty:
+        return df, [], []
+    tickers = df['ticker'].astype(str).str.upper()
+    grupo = df['value_grupo'].astype(str) if 'value_grupo' in df.columns else ''
+    bloqueada = tickers.isin(bloqueadas)
+    revisar = bloqueada & (grupo == 'PRIORIDAD')
+    df.loc[revisar, 'en_revision'] = [motivo_del_bloqueo(verdicts, t) for t in tickers[revisar]]
+    return (df[~(bloqueada & ~revisar)].copy(), sorted(tickers[bloqueada & ~revisar]), sorted(tickers[revisar]))
+
+
 def apply_verdicts(df, verdicts: dict[str, dict], block_only: bool = True):
     """Quita del DataFrame los tickers que la IA marcó BLOCK.
 

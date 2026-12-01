@@ -53,8 +53,8 @@ PUNTOS_MINIMOS = 2.0      # en los crecimientos, además, al menos 2 puntos
 # Lo que se le enseña a Claude de cada fila de la lista.
 CAMPOS_FICHA = (
     'ticker', 'company_name', 'sector', 'industry', 'value_grupo', 'value_falta', 'value_avisos',
-    'value_dobla', 'value_score', 'current_price', 'market_cap', 'per_norm', 'per_mediana_10a',
-    'per_z', 'bpa_sobre_tendencia_pct', 'ventas_anual_pct', 'ventas_anual_anio', 'rev_growth_yoy',
+    'value_dobla', 'value_mantiene', 'en_revision', 'value_score', 'current_price', 'market_cap', 'per_norm',
+    'per_mediana_10a', 'per_meses', 'per_z', 'bpa_sobre_tendencia_pct', 'ventas_anual_pct', 'ventas_anual_anio', 'rev_growth_yoy',
     'eps_growth_yoy', 'upside_triangulated_pct', 'recorrido_propio_pct', 'target_price_pe',
     'target_price_dcf', 'target_price_analyst', 'analyst_upside_pct', 'upside_divergence',
     'fcf_yield_pct', 'dividend_yield_pct', 'negative_roe', 'revision_13s_pct', 'days_to_earnings',
@@ -79,6 +79,11 @@ Reglas de la casa (son correctas; no las discutas):
   >= 10 % y PER más de 1σ bajo su media de hasta 10 años (per_z < -1; per_meses dice cuántos meses, desde
   24), o «puede doblar» con el beneficio en
   su tendencia (value_dobla). El resto de la puerta es OBSERVAR, y value_falta dice qué le falta.
+- La que ayer era PRIORIDAD se queda en PRIORIDAD (value_mantiene = True) mientras no tenga motivo de
+  venta: se entra con el PER a -1σ y se sale a -0,75σ. Una PRIORIDAD con per_z entre -1 y -0,75 y
+  value_mantiene es la regla funcionando, no un hallazgo.
+- en_revision: el verificador de fichas le ha puesto pegas a una PRIORIDAD; se publica marcada y ya
+  tiene su incidencia aparte. No es un hallazgo por sí mismo.
 - Se veta el beneficio de pico (bpa_sobre_tendencia_pct > 50), el ROE negativo, el consenso por debajo
   del precio y el DETERIORO según las noticias (why_cheap).
 - Sin causa de la caída estudiada, una Prioridad se publica en OBSERVAR con value_falta de estudio.
@@ -225,6 +230,25 @@ def grupos_que_van_y_vuelven(anteayer: pd.DataFrame, ayer: pd.DataFrame, hoy: pd
     return hallazgos
 
 
+def prioridades_en_revision(value: pd.DataFrame) -> list[dict]:
+    """Una Prioridad a la que el verificador de fichas le ha puesto pegas.
+
+    Desde el 1-dic-2026 no se oculta (ai_pick_verifier.bloquear_salvo_prioridad): se
+    publica marcada y aquí se abre la incidencia, para ver si lo roto es el dato o la
+    ficha que se le enseña al verificador."""
+    v = _solo_eeuu(value)
+    if v.empty or 'en_revision' not in v:
+        return []
+    marcadas = v['en_revision'].fillna('').astype(str).str.strip()
+    return [{
+        'clave': f'en_revision:{t}', 'ticker': t, 'tipo': 'datos_que_se_contradicen',
+        'titulo': 'el verificador de fichas pone pegas a una Prioridad',
+        'por_que': 'Se publica marcada «en revisión» en vez de ocultarse. Hay que ver si el dato está mal '
+                   '(arreglar la causa) o si al verificador le falta contexto de la ficha (su contrato).',
+        'cita': m[:300], 'donde_mirar': 'docs/value_opportunities.csv (en_revision) y ai_pick_verifier.SYSTEM',
+    } for t, m in marcadas.items() if m]
+
+
 def incoherencias(coherencia: dict) -> list[dict]:
     """Lo que el Coherence Check dio por contradicción (sin los ⏳, que son desfases
     conocidos). Pone el job en rojo, y sin esto el rojo solo lo veía quien abría el
@@ -282,7 +306,7 @@ def hechos(hoy: str, docs: Path = DOCS) -> tuple[dict, list[dict]]:
     value = _csv(docs / 'value_opportunities.csv')
     fund = _csv(docs / 'fundamental_scores.csv')
     anteriores = archivos_anteriores(hoy, docs)
-    deterministas: list[dict] = []
+    deterministas: list[dict] = prioridades_en_revision(value)
     cambios: dict = {}
     if len(anteriores) == 2:
         d0, d1 = anteriores

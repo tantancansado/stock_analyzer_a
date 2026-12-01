@@ -131,7 +131,10 @@ function decidir({
     const dobla = row.value_dobla && row.recorrido_propio_pct != null
       ? `Nuestros modelos le ven +${Math.round(row.recorrido_propio_pct)} % con el beneficio sin inflar: puede doblar.`
       : ''
-    const avisos = row.value_avisos ? ` ${row.value_avisos.charAt(0).toUpperCase()}${row.value_avisos.slice(1)}.` : ''
+    // Pegas del verificador de fichas: se dice el hecho y la fila sigue siendo Prioridad
+    // (el usuario, 1-dic-2026, prefirió verla marcada a que desapareciera días sueltos).
+    const revision = row.en_revision ? ' En revisión: el verificador de datos le ha puesto una pega y se está mirando.' : ''
+    const avisos = `${row.value_avisos ? ` ${row.value_avisos.charAt(0).toUpperCase()}${row.value_avisos.slice(1)}.` : ''}${revision}`
     // En números y sin sigmas cuando se tiene el PER y su historia: «PER a -3,2σ de su
     // media» no se entiende sin saber la regla (12-nov).
     const per = row.per_norm != null && row.per_mediana_10a != null
@@ -146,7 +149,9 @@ function decidir({
       headline: `${porque}${avisos}${avisoGrupo}`,
       detail: `${clasica
         ? 'Barata frente a su propia historia y creciendo: la combinación con ventaja en los dos periodos medidos.'
-        : 'Sin crecer al 10 % ni PER bajo su media, pero lo que podía doblar con el beneficio sano ganó en los dos periodos medidos. Es lo más fino de lo medido: pocas empresas.'}${row.entry_readiness === 'ESPERAR' || row.entry_readiness === 'VIGILAR' ? ' Sigue cayendo: a 12 meses eso no ha restado, pero a corto puede bajar más.' : ''}`,
+        : row.value_mantiene && !row.value_dobla
+          ? 'Ya era Prioridad: entró con el PER más de 1σ bajo su media y se mantiene hasta que tenga motivo de venta (el PER por encima de -0,75σ o las ventas por debajo del 10 %). Aún no lo tiene.'
+          : 'Sin crecer al 10 % ni PER bajo su media, pero lo que podía doblar con el beneficio sano ganó en los dos periodos medidos. Es lo más fino de lo medido: pocas empresas.'}${row.entry_readiness === 'ESPERAR' || row.entry_readiness === 'VIGILAR' ? ' Sigue cayendo: a 12 meses eso no ha restado, pero a corto puede bajar más.' : ''}`,
       badgeClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
       panelClass: 'border-emerald-500/20 bg-emerald-500/5',
     }

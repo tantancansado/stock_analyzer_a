@@ -315,6 +315,8 @@ def gather_facts() -> dict:
             'ventas_ultimo_anio_pct': _f(r.get('ventas_anual_pct')),
             'que_le_falta': r.get('value_falta') or '',
             'avisos': r.get('value_avisos') or '',
+            'en_revision': bool(str(r.get('en_revision') or '').strip()),
+            'se_mantiene': str(r.get('value_mantiene')).strip().lower() == 'true',
             'puede_doblar': str(r.get('value_dobla')).strip().lower() == 'true',
             'recorrido_de_nuestros_modelos_pct': _f(r.get('recorrido_propio_pct')),
         }
@@ -465,8 +467,10 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    resultados en N días ("dias_a_resultados"), sus "avisos", si
    "un_modelo_propio_ve_caida" (uno de nuestros dos modelos le ve caída), y si
    "beneficio_respaldado_por_negocio" es false (el beneficio crece más que el
-   negocio: no lo vendas como calidad). Son datos que debe saber; no cambian el
-   veredicto.
+   negocio: no lo vendas como calidad), si "en_revision" (el verificador de
+   datos le ha puesto una pega y se está mirando) y si "se_mantiene" (ya era
+   Prioridad y sigue sin motivo de venta, aunque hoy no cumpla la entrada).
+   Son datos que debe saber; no cambian el veredicto.
    Su recorrido es "potencial_pct", el mismo que enseña la app: di ese y ningún
    otro, sin rangos ni cuentas. En las que pueden doblar, el que lo dice es
    "recorrido_de_nuestros_modelos_pct".

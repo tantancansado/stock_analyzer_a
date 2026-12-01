@@ -418,3 +418,54 @@ class TestSinEstudioNoHayPrioridad:
         # Sin ese motivo, una PRIORIDAD publicada en OBSERVAR sigue siendo una avería.
         fila['value_falta'] = ''
         assert cc.value_us_incumple_su_regla([fila]) != []
+
+
+class TestSeMantieneHastaQueHayaMotivoDeVenta:
+    """El usuario (1-dic-2026): «me preocupa que entren a Prioridad y salgan a los dos
+    días». ADSK cambió de grupo cuatro veces con el PER entre -0,91 y -1,06σ. Se entra
+    a -1σ y se sale a -0,75σ, en la lista igual que en la venta."""
+
+    def _uno(self, ayer=('X',), veredictos=None, **kw):
+        return nota_value(pd.DataFrame([_fila(**kw)]), set(ayer), veredictos or {}).set_index('ticker').loc['X']
+
+    def test_la_de_ayer_con_el_per_entre_menos_uno_y_menos_075_se_queda(self):
+        r = self._uno(z=-0.91)
+        assert r['value_grupo'] == 'PRIORIDAD' and bool(r['value_mantiene'])
+        assert NOTA_PRIORIDAD <= r['value_score'] and r['value_falta'] == ''
+
+    def test_con_el_per_por_encima_de_menos_075_sale(self):
+        r = self._uno(z=-0.6)
+        assert r['value_grupo'] == 'OBSERVAR' and not r['value_mantiene']
+
+    def test_con_las_ventas_bajo_el_10_sale(self):
+        assert self._uno(z=-0.9, anual=8.0)['value_grupo'] == 'OBSERVAR'
+
+    def test_con_deterioro_sale(self):
+        assert self._uno(z=-0.9, veredictos={'X': 'DETERIORO'})['value_grupo'] == 'OBSERVAR'
+
+    def test_sin_haber_sido_prioridad_no_entra_por_aqui(self):
+        assert self._uno(ayer=(), z=-0.9)['value_grupo'] == 'OBSERVAR'
+
+    def test_fuera_de_la_puerta_no_se_mantiene(self):
+        assert self._uno(z=-0.9, tri=4.0)['value_grupo'] == ''
+
+    def test_la_que_cumple_la_entrada_no_cuenta_como_mantenida(self):
+        r = self._uno(z=-1.5)
+        assert r['value_grupo'] == 'PRIORIDAD' and not r['value_mantiene']
+
+    def test_el_estado_de_ayer_sale_de_value_estado_y_why_cheap(self, tmp_path):
+        import json
+        from value_bands import estado_de_ayer
+        (tmp_path / 'value_estado.csv').write_text('ticker,value_grupo\nadsk,PRIORIDAD\nUBER,OBSERVAR\n')
+        (tmp_path / 'why_cheap_cache.json').write_text(json.dumps({'bsx': {'veredicto': 'DETERIORO'}}))
+        assert estado_de_ayer(tmp_path) == ({'ADSK'}, {'BSX': 'DETERIORO'})
+        assert estado_de_ayer(tmp_path / 'no_hay') == (set(), {})
+
+    def test_coherence_check_la_da_por_buena_solo_sin_motivo_de_venta(self):
+        import coherence_check as cc
+        fila = {'ticker': 'X', 'value_grupo': 'PRIORIDAD', 'value_score': 90.0, 'ventas_anual_pct': 14.0,
+                'rev_growth_yoy': 8.0, 'upside_triangulated_pct': 30.0, 'upside_divergence': '',
+                'analyst_upside_pct': 12.0, 'value_mantiene': 'True'}
+        assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.9}]) == []
+        assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.6}]) != []
+        assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.9, 'why_cheap': 'DETERIORO'}]) != []

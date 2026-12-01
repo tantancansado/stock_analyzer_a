@@ -257,3 +257,17 @@ class TestElRojoDelCoherenceCheck:
         datos, hallazgos = rv.hechos('2026-11-20', docs=tmp_path)
         assert [h['clave'][:11] for h in hallazgos] == ['coherencia:']
         assert datos['datos_que_van_y_vuelven'] == []
+
+
+def test_una_prioridad_en_revision_abre_incidencia():
+    """Desde el 1-dic-2026 la Prioridad con pegas del verificador se publica marcada,
+    y la incidencia la abre el revisor sin IA."""
+    import pandas as pd
+    import revisor_nocturno as rn
+    v = pd.DataFrame([{'ticker': 'ADBE', 'value_grupo': 'PRIORIDAD', 'en_revision': 'el P/E no cuadra'},
+                      {'ticker': 'PAYX', 'value_grupo': 'PRIORIDAD', 'en_revision': ''},
+                      {'ticker': 'SAP.DE', 'value_grupo': 'PRIORIDAD', 'en_revision': 'x'}])
+    h = rn.prioridades_en_revision(v)
+    assert [x['clave'] for x in h] == ['en_revision:ADBE'] and h[0]['cita'] == 'el P/E no cuadra'
+    assert h[0]['tipo'] in rn.TIPOS
+    assert rn.prioridades_en_revision(pd.DataFrame([{'ticker': 'A', 'value_grupo': 'PRIORIDAD'}])) == []

@@ -683,6 +683,21 @@ describe('Value US: el aviso no cambia el grupo', () => {
     expect(aniosDeHistoria(24)).toBe('2 años')
   })
 
+  it('la que se mantiene dice por qué sigue siendo Prioridad', () => {
+    // ADSK, 1-dic-2026: entró y salió cuatro veces con el PER entre -0,91 y -1,06σ.
+    const r = getValueDecision({ row: makeRow({ ...prioridad, per_z: -0.91, value_mantiene: true }) })
+    expect(r.label).toBe('Prioridad')
+    expect(r.detail).toContain('Ya era Prioridad')
+    expect(r.detail).toContain('-0,75σ')
+  })
+
+  it('la que está en revisión lo dice, y sigue siendo Prioridad', () => {
+    const r = getValueDecision({ row: makeRow({ ...prioridad, en_revision: 'el P/E no cuadra' }) })
+    expect(r.label).toBe('Prioridad')
+    expect(r.headline).toContain('En revisión')
+    expect(getValueDecision({ row: makeRow({ ...prioridad }) }).headline).not.toContain('En revisión')
+  })
+
   it('una de Prioridad nunca dice esperar, evitar ni revisar, pase lo que pase', () => {
     // 12-nov: INTU, ADBE y BRO eran Prioridad y su fila decía ESPERA, EXIT y TRAP.
     const contrarias = /esper|evit|revís|trampa|salida|mejor ver/i

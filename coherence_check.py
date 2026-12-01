@@ -144,8 +144,8 @@ def value_us_incumple_su_regla(value: list[dict]) -> list[str]:
         return []      # lista anterior a la nota de grupos
     import pandas as pd
     from value_bands import (CRECIMIENTO_QUE_JUSTIFICA, FALTA_ESTUDIO, NOTA_OBSERVAR, NOTA_PRIORIDAD,
-                             PER_BAJO_SU_MEDIA, PUNTOS_POR_BARATA, motivo_fuera_de_value, puede_doblar,
-                             vetos_value)
+                             PER_BAJO_SU_MEDIA, PUNTOS_POR_BARATA, motivo_de_venta, motivo_fuera_de_value,
+                             puede_doblar, vetos_value)
     df = pd.DataFrame(value)
     malos = []
     motivos, vetos, dobla = motivo_fuera_de_value(df), vetos_value(df), puede_doblar(df)[0]
@@ -158,6 +158,11 @@ def value_us_incumple_su_regla(value: list[dict]) -> list[str]:
             malos.append(f"{t}: publicada con un descarte duro")
         es_prioridad = bool(dobla.iloc[i]) or (ventas is not None and z is not None
                                                and ventas >= CRECIMIENTO_QUE_JUSTIFICA and z < PER_BAJO_SU_MEDIA)
+        # La que ya era PRIORIDAD se mantiene mientras no tenga motivo de venta: se
+        # comprueba con la misma función que la venta, no se da por buena.
+        if not es_prioridad and str(r.get('value_mantiene')).strip().lower() == 'true':
+            fila = df.iloc[[i]].assign(value_grupo='OBSERVAR', motivo_fuera='')
+            es_prioridad = motivo_de_venta(fila, {str(t).upper(): str(r.get('why_cheap') or '')}).iloc[0] == ''
         # Sin estudio de la caída, una PRIORIDAD se publica en OBSERVAR a propósito.
         if es_prioridad and r.get('value_falta') == FALTA_ESTUDIO:
             es_prioridad = False

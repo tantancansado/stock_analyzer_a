@@ -27,9 +27,9 @@ import argparse
 from opportunity_validator import OpportunityValidator
 from bandas_per import aplicar as aplicar_bandas_per
 from value_bands import (NOTA_OBSERVAR, NOTA_PRIORIDAD, UPSIDE_ALTO, VALUE_SCORE_MIN,
-                         estado_value, motivo_fuera_de_value, nota_value, vetos_value)
+                         estado_de_ayer, estado_value, motivo_fuera_de_value, nota_value, vetos_value)
 from data_integrity import fcf_es_caja_libre, filter_dataframe
-from ai_pick_verifier import verify_picks, apply_verdicts
+from ai_pick_verifier import bloquear_salvo_prioridad, motivo_del_bloqueo, verify_picks
 from picks_excluidos import registrar as registrar_excluidos
 # why_cheap_analyzer NO se importa aquí a propósito: vive en enrich_why_cheap.py,
 # que corre después. Importarlo arrastraría su dependencia al paso crítico sin
@@ -1049,7 +1049,12 @@ class SuperScoreIntegrator:
 
         # La historia del PER (TIKR) y las revisiones del consenso, y con eso la nota.
         df = aplicar_bandas_per(df)
-        df = nota_value(df)
+        # Lo que ayer era Prioridad se mantiene hasta que tenga motivo de venta; el
+        # fichero de ayer se lee aquí, antes de que se reescriba al final.
+        _ayer, _veredictos = estado_de_ayer()
+        df = nota_value(df, _ayer, _veredictos)
+        print(f"   🔒 Prioridad que se mantiene sin cumplir hoy la entrada: "
+              f"{df.loc[df['value_mantiene'], 'ticker'].tolist()}")
         _con_z = int(pd.to_numeric(df['per_z'], errors='coerce').notna().sum())
         print(f"   📏 Con bandas de PER: {_con_z}/{len(df)}")
         if _con_z == 0:
@@ -1232,9 +1237,11 @@ class SuperScoreIntegrator:
                                pd.to_numeric(df.get(score_column), errors='coerce')))
             df, informe = filter_dataframe(df, label='value_opportunities')
             verdicts = verify_picks(df.to_dict('records'))
-            df, blocked = apply_verdicts(df, verdicts)
+            df, blocked, en_revision = bloquear_salvo_prioridad(df, verdicts)
             if blocked:
                 print(f"   🚫 Verificador IA saca de la lista: {blocked}")
+            if en_revision:
+                print(f"   🔎 Verificador IA pone pegas a Prioridad (se enseñan en revisión): {en_revision}")
 
             # Antes esto se imprimía y se perdía. El CSV publicado no deja
             # rastro de lo que NO contiene, así que «lo echamos por un dato
@@ -1246,8 +1253,7 @@ class SuperScoreIntegrator:
                 for d in (informe or {}).get('detail', [])
             ]
             fuera += [
-                {'ticker': t, 'paso': 'verificador_ia',
-                 'motivo': ' · '.join(str(x) for x in verdicts.get(t, {}).get('problemas', [])[:2]),
+                {'ticker': t, 'paso': 'verificador_ia', 'motivo': motivo_del_bloqueo(verdicts, t),
                  'score': _scores.get(str(t))}
                 for t in blocked
             ]
