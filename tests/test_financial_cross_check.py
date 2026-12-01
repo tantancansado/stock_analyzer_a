@@ -248,6 +248,33 @@ class TestFlujoYCapexDelMismoPeriodo:
         assert info['fcfPeriodo'] == 'anual'
         assert fcf_fiable(info) == pytest.approx(139.5e9 - 131.8e9), 'no 168,3 menos 131,8'
 
+    def _con_inmovilizado(self, trimestres, anual):
+        """Como `_stock`, con la compra de inmovilizado: trimestres {fecha: (flujo, capex, inmovilizado)}."""
+        st = self._stock({f: (o, c) for f, (o, c, _) in trimestres.items()}, anual)
+        st.quarterly_cashflow.loc['Purchase Of PPE'] = [p for _, _, p in trimestres.values()]
+        return st
+
+    def test_un_capex_que_no_es_inversion_no_cuenta(self):
+        """BSX: los días que Yahoo traía su segundo trimestre de 2026, con 1.865 M de
+        capex y 215 de inmovilizado, la caja libre bajaba de 3.400 a 1.500 M."""
+        from fundamental_scorer import fcf_fiable
+        st = self._con_inmovilizado(
+            {'2026-09-30': (1048e6, -251e6, -180e6), '2026-06-30': (1474e6, -1865e6, -215e6),
+             '2026-03-31': (348e6, -177e6, -177e6), '2025-12-31': (1364e6, -425e6, -351e6)},
+            {'2025-12-31': (4534e6, -1130e6)})
+        info, _ = derive_from_statements(st, {'operatingCashflow': 4234e6, 'marketCap': 65e9})
+        assert info['fcfPeriodo'] == 'anual'
+        assert fcf_fiable(info) == pytest.approx(4534e6 - 1130e6)
+
+    def test_un_capex_algo_mayor_que_el_inmovilizado_es_lo_normal(self):
+        """Software capitalizado y demás: hasta el doble sigue siendo inversión."""
+        from fundamental_scorer import fcf_fiable
+        st = self._con_inmovilizado({f: (1000e6, -260e6, -200e6) for f in
+                                     ('2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31')},
+                                    {'2025-12-31': (3800e6, -900e6)})
+        info, _ = derive_from_statements(st, {'operatingCashflow': 4000e6})
+        assert info['fcfPeriodo'] == 'ttm' and fcf_fiable(info) == pytest.approx(4000e6 - 1040e6)
+
     def test_el_ejercicio_es_el_mismo_para_los_dos_datos(self):
         from fundamental_scorer import fcf_fiable
         st = self._stock({}, {'2025-12-31': (139.5e9, float('nan')), '2024-12-31': (115.9e9, -83.0e9)})

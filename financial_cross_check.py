@@ -150,6 +150,23 @@ def _ttm(df, row_name: str):
         return None
 
 
+# La fila «Capital Expenditure» de Yahoo mete a veces lo que no es invertir en el
+# negocio. BSX, 30-nov-2026: 2.718 M en doce meses con 903 M de compra de
+# inmovilizado; su segundo trimestre de 2026 llevaba unos 1.650 M de otra cosa y,
+# los días que Yahoo lo traía, la caja libre caía de 3.400 a 1.500 M (yield del 5,2
+# al 2,2 %) y volvía al siguiente. En lo normal van de 1 a 1,4 veces.
+CAPEX_SOBRE_INMOVILIZADO_MAX = 2.0
+
+
+def _capex_ttm(qc):
+    """Capex de doce meses, o None si la fila trae algo más que inversión."""
+    capex = _ttm(qc, 'Capital Expenditure')
+    inmovilizado = _ttm(qc, 'Purchase Of PPE')
+    if capex is not None and inmovilizado and abs(capex) > CAPEX_SOBRE_INMOVILIZADO_MAX * abs(inmovilizado):
+        return None
+    return capex
+
+
 def fcf_del_estado_de_flujos(stock):
     """FCF de los últimos doce meses: flujo operativo menos capex.
 
@@ -174,7 +191,7 @@ def fcf_del_estado_de_flujos(stock):
     except Exception:
         return None, None
     ocf = _ttm(qc, 'Operating Cash Flow')
-    capex = _ttm(qc, 'Capital Expenditure')
+    capex = _capex_ttm(qc)
     if ocf is None or capex is None:
         return None, None
     fcf = ocf - abs(capex)
@@ -218,7 +235,7 @@ def flujo_y_capex(stock) -> tuple[float, float, str] | None:
         qc = stock.quarterly_cashflow
     except Exception:
         qc = None
-    ocf, capex = _ttm(qc, 'Operating Cash Flow'), _ttm(qc, 'Capital Expenditure')
+    ocf, capex = _ttm(qc, 'Operating Cash Flow'), _capex_ttm(qc)
     if ocf is not None and capex is not None:
         return ocf, capex, 'ttm'
     try:
