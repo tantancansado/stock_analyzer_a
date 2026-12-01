@@ -69,11 +69,24 @@ class TestSerieBpa:
         un banco de PER 12-15: era el precio de esos años entre un beneficio viejo."""
         bpa = {**{y: 5.0 for y in range(2010, 2015)}, **{y: 10.0 for y in range(2022, 2026)}}
         b = bp.bandas_de_ticker(_td(bpa), _precios(), 12, HOY)
-        assert 'mediana' not in b and 'meses de PER utilizable' in b['motivo']
+        assert b['mediana'] == 10.0 and b['meses'] == 45, 'solo los meses de después del hueco'
+
+    def test_historia_corta_se_compara_con_la_que_hay(self):
+        """UBER: 46 meses salían «sin historia». El usuario (1-dic-2026): «deberíamos
+        compararlo con su PER histórico y ya está»."""
+        precios = _precios()
+        precios[:] = [100.0 if i % 2 else 120.0 for i in range(len(precios))]
+        b = bp.bandas_de_ticker(_td({y: 10.0 for y in range(2022, 2026)}), precios, 12, HOY)
+        r = bp.aplicar(pd.DataFrame([{'ticker': 'UBER', 'current_price': 100.0}]), {'bandas': {'UBER': b}}, {})
+        assert r.at[0, 'per_meses'] == 45 and r.at[0, 'per_norm'] == 10.0 and r.at[0, 'per_z'] < 0
+
+    def test_con_menos_de_dos_años_no_se_compara(self):
+        b = bp.bandas_de_ticker(_td({2024: 10.0, 2025: 10.0}), _precios(), 12, HOY)
+        assert 'mu' not in b and 'meses de PER utilizable' in b['motivo']
 
     def test_sin_historia_el_per_de_hoy_se_sabe(self):
-        """UBER: 45 meses no dan para compararla, pero su PER de hoy sí se conoce."""
-        b = bp.bandas_de_ticker(_td({y: 10.0 for y in range(2022, 2026)}), _precios(), 12, HOY)
+        """Con menos de dos años no hay con qué compararla, pero su PER de hoy sí se conoce."""
+        b = bp.bandas_de_ticker(_td({2024: 10.0, 2025: 10.0}), _precios(), 12, HOY)
         r = bp.aplicar(pd.DataFrame([{'ticker': 'UBER', 'current_price': 270.0}]), {'bandas': {'UBER': b}}, {})
         assert r.at[0, 'per_norm'] == 27.0 and pd.isna(r.at[0, 'per_z']) and 'meses' in r.at[0, 'per_sin_dato_motivo']
 
@@ -147,8 +160,8 @@ class TestBandas:
         assert 'negativo' in bp.bandas_de_ticker(_td(bpa), _precios(), 12, HOY)['motivo']
 
     def test_con_poca_historia_no_hay_bandas(self):
-        b = bp.bandas_de_ticker(_td({y: 5.0 for y in range(2022, 2026)}), _precios(desde='2023-01-31'), 12, HOY)
-        assert 'meses' in b['motivo']
+        b = bp.bandas_de_ticker(_td({y: 5.0 for y in range(2022, 2026)}), _precios(desde='2025-01-31'), 12, HOY)
+        assert 'meses' in b['motivo'], 'menos de dos años de precios'
 
     def test_sin_tikr_no_hay_bandas(self):
         assert 'motivo' in bp.bandas_de_ticker({}, _precios(), 12, HOY)

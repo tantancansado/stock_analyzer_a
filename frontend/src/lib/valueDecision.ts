@@ -33,6 +33,11 @@ const GOOD_GRADES = new Set(['A', 'B', 'EXCELLENT', 'STRONG'])
 // copiada en cinco sitios que no miraba el veredicto, y la segunda ES el
 // veredicto. Mientras no se conoce el veredicto ni el timing no hay nada que
 // contradecir, y se decide con el resto de la regla.
+/** «10 años», o los que tenga si su historia de PER es más corta (value_bands.anios_de_historia). */
+export function aniosDeHistoria(meses?: number | null): string {
+  return meses == null ? '10 años' : `${Math.max(Math.round(meses / 12), 2)} años`
+}
+
 export function hayFrenoDeEntrada(
   row: Pick<ValueOpportunity, 'entry_readiness' | 'upside_divergence'>,
   veredicto?: EntryVerdictKind | null,
@@ -130,7 +135,7 @@ function decidir({
     // En números y sin sigmas cuando se tiene el PER y su historia: «PER a -3,2σ de su
     // media» no se entiende sin saber la regla (12-nov).
     const per = row.per_norm != null && row.per_mediana_10a != null
-      ? `PER ${Math.round(row.per_norm)} frente a ${Math.round(row.per_mediana_10a)} de media en 10 años`
+      ? `PER ${Math.round(row.per_norm)} frente a ${Math.round(row.per_mediana_10a)} de media en ${aniosDeHistoria(row.per_meses)}`
       : `PER a ${z}σ de su media`
     const porque = clasica || !dobla
       ? `${per} y ventas anuales ${row.ventas_anual_pct != null && row.ventas_anual_pct < 0 ? '' : '+'}${ventas} %.${dobla ? ` ${dobla}` : ''}`

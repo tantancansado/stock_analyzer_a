@@ -6,7 +6,7 @@ TIKR no nos da la serie del múltiplo, pero sí el BPA normalizado de cada año
 mirar al futuro: el BPA de un año solo cuenta 60 días después de su cierre.
 
 Se guarda la media y la desviación del logaritmo del PER en sus 10 años
-anteriores, y `aplicar` calcula la desviación con el precio del día. Así, si un
+anteriores (o en los que tenga, desde MESES_MINIMOS; `per_meses` dice cuántos), y `aplicar` calcula la desviación con el precio del día. Así, si un
 día falla la descarga de precios, las bandas de ayer siguen valiendo.
 
 Medido (2005-2025, 124 empresas): la desviación sola predice poco y en 2011-15
@@ -45,7 +45,11 @@ CONSENSO = DOCS / 'tikr_consenso.json'
 
 PER_MIN, PER_MAX = 4.0, 80.0     # fuera de aquí el múltiplo sale de un BPA deprimido
 MESES_HISTORIA = 120
-MESES_MINIMOS = 60
+# Con menos de diez años se compara con los que haya, desde dos: con menos, la media
+# y la desviación no dicen nada. El usuario (1-dic-2026), con UBER, que tenía 46
+# meses y salía «sin historia»: «deberíamos compararlo con su PER histórico y ya
+# está». Medido ese día, no cambiaba el grupo de nadie (UBER +0,28σ, AMZN -0,82σ).
+MESES_MINIMOS = 24
 DIAS_HASTA_CONOCERLO = 60
 # Acciones implícitas (beneficio/BPA) que saltan de un año a otro: la serie cambia
 # de base y lo anterior no es comparable. CTAS 2005 valía 1,11 con 0,37 en 2010.
@@ -247,7 +251,7 @@ def lo_que_esperan(td: dict) -> dict:
     return salida
 
 
-COLUMNAS = ('per_norm', 'per_mediana_10a', 'per_z', 'precio_per_menos_1s', 'precio_per_media',
+COLUMNAS = ('per_norm', 'per_mediana_10a', 'per_meses', 'per_z', 'precio_per_menos_1s', 'precio_per_media',
             'bpa_sobre_tendencia_pct', 'per_sin_dato_motivo', 'ventas_anual_pct', 'ventas_anual_anio',
             'revision_4s_pct', 'revision_13s_pct', 'crecimiento_descontado_pct',
             'crecimiento_descontado_motivo', 'crecimiento_analistas_pct', 'crecimiento_analistas_hasta')
@@ -278,7 +282,7 @@ def aplicar(df: pd.DataFrame, bandas: dict | None = None, consenso: dict | None 
             o['per_sin_dato_motivo'] = 'sin precio'
         else:
             per = float(precio) / b['bpa']
-            o.update(per_norm=round(per, 1), per_mediana_10a=b.get('mediana'),
+            o.update(per_norm=round(per, 1), per_mediana_10a=b.get('mediana'), per_meses=b.get('meses'),
                      per_z=round((math.log(per) - b['mu']) / b['sd'], 2),
                      precio_per_menos_1s=round(b['bpa'] * math.exp(b['mu'] - b['sd']), 2),
                      precio_per_media=round(b['bpa'] * b['mediana'], 2) if b.get('mediana') else None,

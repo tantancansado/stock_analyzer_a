@@ -131,6 +131,8 @@ export interface ValueOpportunity {
   value_falta?: string | null
   per_norm?: number | null
   per_mediana_10a?: number | null
+  /** Meses de historia de PER con que se compara: 120, o menos desde 24 (bandas_per). */
+  per_meses?: number | null
   per_z?: number | null
   precio_per_menos_1s?: number | null
   precio_per_media?: number | null
@@ -546,7 +548,7 @@ export const VALUE_NUMERIC = new Set([
   'ebit_ev_yield','roic_greenblatt','peg_ratio','roe_pct','profit_margin_pct',
   'revenue_growth_pct','pe_forward','pe_trailing','market_cap','payout_ratio_pct',
   'dividend_rate','five_yr_avg_dividend_yield_pct','shares_change_pct','interest_coverage',
-  'value_barata','per_norm','per_mediana_10a','per_z','precio_per_menos_1s','precio_per_media',
+  'value_barata','per_norm','per_mediana_10a','per_meses','per_z','precio_per_menos_1s','precio_per_media',
   'bpa_sobre_tendencia_pct','ventas_anual_pct','ventas_anual_anio','revision_4s_pct','revision_13s_pct','recorrido_propio_pct','peso_objetivo_pct',
   'crecimiento_descontado_pct','crecimiento_analistas_pct','crecimiento_analistas_hasta',
   'analyst_revision_momentum','fundamental_score','earnings_quality_score','growth_acceleration_score',

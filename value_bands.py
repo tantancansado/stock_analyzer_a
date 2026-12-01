@@ -126,7 +126,16 @@ CRECIMIENTO_QUE_JUSTIFICA = 10.0
 #
 # Son 31 empresas y 2024 salió -17: es lo mejor medido, no una garantía. Y son
 # empresas que siguen vivas hoy, lo que favorece a todo lo que ha caído.
-PER_BAJO_SU_MEDIA = -1.0     # σ contra sus 10 años (bandas_per)
+PER_BAJO_SU_MEDIA = -1.0     # σ contra su historia, hasta 10 años (bandas_per)
+
+
+def anios_de_historia(meses) -> str:
+    """«10 años», o los que tenga si tiene menos (UBER, 46 meses: «4 años»)."""
+    try:
+        m = float(meses)
+    except (TypeError, ValueError):
+        return '10 años'
+    return '10 años' if m != m else f'{max(round(m / 12), 2)} años'
 NOTA_PRIORIDAD = 80.0
 NOTA_OBSERVAR = 40.0
 PUNTOS_POR_BARATA = 20.0     # dentro de cada grupo; nunca alcanza al siguiente
@@ -233,6 +242,7 @@ def nota_value(df):
     per = pd.to_numeric(df['per_norm'], errors='coerce') if 'per_norm' in df.columns else nan
     per_historia = pd.to_numeric(df['per_mediana_10a'], errors='coerce') if 'per_mediana_10a' in df.columns else nan
     motivo_per = df['per_sin_dato_motivo'] if 'per_sin_dato_motivo' in df.columns else nan
+    meses_per = df['per_meses'] if 'per_meses' in df.columns else nan
 
     # Los textos se leen sin saber la regla (12-nov: «PER a -0,57σ» o «consenso de BPA»
     # no le dicen nada a quien abre la app). Los leen la web, el briefing y la tesis.
@@ -247,7 +257,7 @@ def nota_value(df):
             partes.append(f'los analistas le han bajado un {abs(r):.0f} % el beneficio esperado en tres meses')
         return ' · '.join(partes)
 
-    def _falta(a, zeta, p, h, motivo_per):
+    def _falta(a, zeta, p, h, motivo_per, meses):
         partes = []
         if a != a:
             partes.append('sin el dato de ventas anuales')
@@ -258,7 +268,8 @@ def nota_value(df):
             partes.append((f'PER {p:.0f} hoy, ' if p == p else '') + 'sin historia de PER con que compararla'
                           + (f' (solo {meses.group(1)} meses)' if meses else ''))
         elif zeta >= PER_BAJO_SU_MEDIA:
-            partes.append(f'PER {p:.0f} frente a {h:.0f} de media en 10 años: aún no está barata frente a su historia'
+            partes.append(f'PER {p:.0f} frente a {h:.0f} de media en {anios_de_historia(meses)}: '
+                          'aún no está barata frente a su historia'
                           if p == p and h == h else
                           f'PER a {zeta:+.2f}σ, le falta bajar de {PER_BAJO_SU_MEDIA:+.0f}σ'.replace('.', ','))
         return ' · '.join(partes)
@@ -266,8 +277,9 @@ def nota_value(df):
     dentro = motivo_fuera_de_value(df) == ''
     salida['value_grupo'] = pd.Series('OBSERVAR', index=df.index, dtype=object).where(~prioridad, 'PRIORIDAD').where(dentro, '')
     salida['value_barata'] = barata.round(3)
-    salida['value_falta'] = [_falta(a, zeta, pe, h, m) if d and not p else ''
-                             for a, zeta, pe, h, m, d, p in zip(anual, z, per, per_historia, motivo_per, dentro, prioridad)]
+    salida['value_falta'] = [_falta(a, zeta, pe, h, m, n) if d and not p else ''
+                             for a, zeta, pe, h, m, n, d, p in zip(anual, z, per, per_historia, motivo_per,
+                                                                   meses_per, dentro, prioridad)]
     salida['value_avisos'] = [_avisos(a, q, r) if d and p else ''
                               for a, q, r, d, p in zip(anual, trimestre, revision, dentro, prioridad)]
     salida['recorrido_propio_pct'] = recorrido_propio(df).round(1)

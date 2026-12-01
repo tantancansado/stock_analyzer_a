@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { esListo, getValueDecision, hayFrenoDeEntrada } from '@/lib/valueDecision'
+import { aniosDeHistoria, esListo, getValueDecision, hayFrenoDeEntrada } from '@/lib/valueDecision'
 
 // The module under test has no external dependencies — no axios or supabase mocks needed.
 vi.mock('axios', () => ({ default: { create: vi.fn(() => ({ get: vi.fn(), post: vi.fn(), interceptors: { request: { use: vi.fn() }, response: { use: vi.fn() } } })) } }))
@@ -672,6 +672,15 @@ describe('Value US: el aviso no cambia el grupo', () => {
     const r = getValueDecision({ row: makeRow({ ...prioridad, per_norm: 14.4, per_mediana_10a: 39.87 }) })
     expect(r.headline).toContain('PER 14 frente a 40 de media en 10 años y ventas anuales +14\u00A0%.')
     expect(r.headline).not.toContain('σ')
+  })
+
+  it('con una historia más corta dice cuántos años, no diez', () => {
+    // UBER, 1-dic-2026: 46 meses de PER. «De media en 10 años» habría sido mentira.
+    const r = getValueDecision({ row: makeRow({ ...prioridad, per_norm: 14.4, per_mediana_10a: 39.87, per_meses: 46 }) })
+    expect(r.headline).toContain('PER 14 frente a 40 de media en 4 años')
+    expect(aniosDeHistoria(120)).toBe('10 años')
+    expect(aniosDeHistoria(null)).toBe('10 años')
+    expect(aniosDeHistoria(24)).toBe('2 años')
   })
 
   it('una de Prioridad nunca dice esperar, evitar ni revisar, pase lo que pase', () => {

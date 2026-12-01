@@ -73,8 +73,16 @@ def test_sin_historia_de_per_no_puede_ser_prioridad_pero_no_se_cae():
 def test_sin_historia_dice_el_per_de_hoy():
     """El usuario, con UBER: «cómo no vamos a tener eso». El PER se sabe; lo que falta es con qué compararlo."""
     f = _fila(z=float('nan'))
-    f.update(per_norm=26.9, per_sin_dato_motivo='solo 45 meses de PER utilizable')
-    assert _nota(f).loc['X', 'value_falta'] == 'PER 27 hoy, sin historia de PER con que compararla (solo 45 meses)'
+    f.update(per_norm=26.9, per_sin_dato_motivo='solo 20 meses de PER utilizable')
+    assert _nota(f).loc['X', 'value_falta'] == 'PER 27 hoy, sin historia de PER con que compararla (solo 20 meses)'
+
+
+def test_con_historia_corta_dice_cuantos_años():
+    """UBER, 46 meses: «de media en 10 años» sería mentira."""
+    f = _fila(z=0.28)
+    f.update(per_norm=27.2, per_mediana_10a=27.4, per_meses=46)
+    assert _nota(f).loc['X', 'value_falta'] == ('PER 27 frente a 27 de media en 4 años: '
+                                                'aún no está barata frente a su historia')
 
 
 def test_sin_ventas_anuales_no_puede_ser_prioridad():

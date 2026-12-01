@@ -276,7 +276,7 @@ class TestLoQueLesFalta:
     les falta va agrupado por el código, no por la IA."""
 
     CONOCIDAS = {'crecer al 10 % en ventas', 'historia de PER con que compararla',
-                 'que su PER baje más frente a su media de 10 años',
+                 'que su PER baje más frente a su historia',
                  'el dato de ventas del último año', 'saber por qué ha caído'}
 
     def test_cada_cosa_con_las_suyas(self, tmp_path):

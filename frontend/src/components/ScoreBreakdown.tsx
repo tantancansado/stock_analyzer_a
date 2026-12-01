@@ -1,5 +1,6 @@
 import type { ValueOpportunity } from '../api/client'
 import { precio } from '../lib/moneda'
+import { aniosDeHistoria } from '../lib/valueDecision'
 
 interface ScoreBreakdownProps {
   row: ValueOpportunity
@@ -55,7 +56,7 @@ const signo = (v: number, d = 0) => `${v > 0 ? '+' : ''}${num(v, d)}`
 function ComoSaleLaNota({ row }: ScoreBreakdownProps) {
   const filas: { etiqueta: string; valor: string; nota?: string }[] = []
   if (row.per_z != null && row.per_norm != null && row.per_mediana_10a != null) {
-    filas.push({ etiqueta: 'PER contra su historia', valor: `${signo(row.per_z, 1)}σ`, nota: `${num(row.per_norm)} frente a ${num(row.per_mediana_10a)} de mediana en 10 años` })
+    filas.push({ etiqueta: 'PER contra su historia', valor: `${signo(row.per_z, 1)}σ`, nota: `${num(row.per_norm)} frente a ${num(row.per_mediana_10a)} de mediana en ${aniosDeHistoria(row.per_meses)}` })
   } else if (row.per_sin_dato_motivo) {
     filas.push({ etiqueta: 'PER contra su historia', valor: 'Sin dato', nota: row.per_sin_dato_motivo })
   }

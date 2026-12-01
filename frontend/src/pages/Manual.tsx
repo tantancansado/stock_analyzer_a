@@ -346,7 +346,7 @@ export default function Manual() {
 
             <p className="font-semibold mb-2">Scores clave</p>
             <ul className="list-disc pl-5 space-y-1.5 text-cuerpo">
-              <li><b>Nota de Value US (0–100):</b> PRIORIDAD (80–100) son las de ventas del último año al 10 % o más y PER a más de 1σ bajo su media de 10 años, la única combinación con ventaja medida. OBSERVAR (40–60) pasan la puerta pero les falta algo, y la ficha dice qué. Dentro de cada grupo ordena lo barata que está. Value Europa y Global siguen con su propia suma.</li>
+              <li><b>Nota de Value US (0–100):</b> PRIORIDAD (80–100) son las de ventas del último año al 10 % o más y PER a más de 1σ bajo su media de 10 años (o de los que tenga, desde dos: UBER gana dinero solo desde 2023), la única combinación con ventaja medida. OBSERVAR (40–60) pasan la puerta pero les falta algo, y la ficha dice qué. Dentro de cada grupo ordena lo barata que está. Value Europa y Global siguen con su propia suma.</li>
               <li><b>Grade A/B/C/D:</b> conviction grade. A = alta convicción (≥3 positivos, ≤1 red flag). D = evitar.</li>
               <li>
                 <b>Upside de analistas — no es «cuanto más, mejor».</b> Por debajo del 10% el margen suele no compensar; entre 10% y 30% es la zona en la que se trabaja; por encima del 30% decide nuestra propia valoración (ver <a href="#filosofia" className="text-primary hover:underline">Filosofía</a>).
@@ -732,7 +732,7 @@ export default function Manual() {
             <p className="font-semibold mb-1 text-cuerpo">Cómo se calcula la nota de Value US:</p>
             <ul className="list-disc pl-5 space-y-0.5 text-cuerpo mb-3">
               <li>Puerta: barata según nuestra valoración (mediana de analistas, DCF y P/E con BPA normalizado de TIKR, al menos +10 %) y ventas que no caen, ni en el trimestre ni en el último año.</li>
-              <li>PRIORIDAD (base 80): ventas del último año ≥10 % y PER a más de 1σ bajo su media de 10 años.</li>
+              <li>PRIORIDAD (base 80): ventas del último año ≥10 % y PER a más de 1σ bajo su media de 10 años, o de los que tenga si tiene entre dos y diez.</li>
               <li>OBSERVAR (base 40): el resto de la puerta.</li>
               <li>Hasta 20 puntos más según lo barata que esté: su PER contra su historia y su FCF yield.</li>
               <li>Insiders, opciones, Cerebro, Piotroski y analistas son datos de la ficha y no puntúan: medidos, no predecían.</li>

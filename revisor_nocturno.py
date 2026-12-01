@@ -76,7 +76,8 @@ números, cambios sin explicación. No opinas sobre si una empresa es buena comp
 
 Reglas de la casa (son correctas; no las discutas):
 - PRIORIDAD = barata según la valoración propia y con ventas sin caer, y además ventas del último año
-  >= 10 % y PER más de 1σ bajo su media de 10 años (per_z < -1), o «puede doblar» con el beneficio en
+  >= 10 % y PER más de 1σ bajo su media de hasta 10 años (per_z < -1; per_meses dice cuántos meses, desde
+  24), o «puede doblar» con el beneficio en
   su tendencia (value_dobla). El resto de la puerta es OBSERVAR, y value_falta dice qué le falta.
 - Se veta el beneficio de pico (bpa_sobre_tendencia_pct > 50), el ROE negativo, el consenso por debajo
   del precio y el DETERIORO según las noticias (why_cheap).
@@ -99,7 +100,7 @@ Reglas de la casa (son correctas; no las discutas):
   publica la empresa, y difieren varios puntos sin error (SAP: +19 % ajustado, +12,2 % contable).
 - fcf_yield_pct es la caja libre de los últimos 12 meses. Que el resumen diga que un trimestre fue
   negativo no lo contradice (GOOG: -9,1 B en el tercero, +19,7 B en doce meses).
-- per_z se mide contra la MEDIA del PER de 10 años (la del logaritmo) y per_mediana_10a es la
+- per_z se mide contra la MEDIA del PER de su historia (la del logaritmo) y per_mediana_10a es la
   mediana: no coinciden. Un PER bajo la mediana puede estar en su media, con z ≈ 0 (ALLY: PER 10,2,
   media 10,16, mediana 10,68).
 - why_cheap tiene cinco valores y solo cinco: SENTIMIENTO (rotación, múltiplos, macro), EVENTO (un

@@ -132,7 +132,7 @@ def lo_que_les_falta(vigilar: list[dict]) -> list[dict]:
             elif 'sin historia de PER' in parte:
                 clave = 'historia de PER con que compararla'
             elif 'frente a su historia' in parte or 'le falta bajar de' in parte:
-                clave = 'que su PER baje más frente a su media de 10 años'
+                clave = 'que su PER baje más frente a su historia'
             elif 'sin el dato de ventas' in parte:
                 clave = 'el dato de ventas del último año'
             elif parte == FALTA_ESTUDIO:
