@@ -1,35 +1,59 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 27,
-      "publicadas": 23,
+      "candidatas": 28,
+      "publicadas": 20,
       "excluidos": [
+        {
+          "ticker": "FICO",
+          "paso": "verificador_ia",
+          "motivo": "pe_sin_ancla_motivo declara que el múltiplo 54x está fuera del rango 8-45, pero per_norm es 16.6 y per_mediana_10a es 42.06. Ninguno de estos es 54x. El motivo contradice los datos mostrados o hay un error en la cifra de múltiplo descartado. · upside_triangulated_pct (24.3%) es un promedio de analyst_upside_pct (15.1%) y target_price_dcf_upside_pct (33.5%), pero sin modelo P/E válido este triangulado no tiene tres puntos. El cálculo es internamente inconsistente con la ausencia de ancla P/E.",
+          "score": 98.6
+        },
+        {
+          "ticker": "ADBE",
+          "paso": "verificador_ia",
+          "motivo": "pe_sin_ancla_motivo menciona un objetivo de 680 sobre precio 226 (+200%), pero no hay target_price_pe_upside_pct publicado. Sin embargo, upside_triangulated_pct (62.4%) existe como promedio de analyst_upside_pct (17.9%) y target_price_dcf_upside_pct (106.9%), lo que da 62.4%. Pero si el P/E fue rechazado por incompatibilidad de BPA, ¿por qué se publicó un triangulado que lo incluye implícitamente? El motivo sugiere invalida el modelo, pero el triangulado actúa como si existiera.",
+          "score": 98.1
+        },
+        {
+          "ticker": "MKC",
+          "paso": "verificador_ia",
+          "motivo": "upside_triangulated_pct (76.3%) es igual a target_price_pe_upside_pct, no al promedio de DCF (80.7%) y P/E (76.3%), que sería 78.5%. Cuando modelos_acuerdo es COHERENTES (dispersión 4.4 pts), el triangulado debe ser el promedio, no uno solo de ellos. · peg_ratio (2.94) es alto para rev_growth_yoy de 17.4%, pero ventas_anual_pct (1.7%) sugiere que ese crecimiento es muy reciente o puntual, no sostenible. Los múltiplos asumen persistencia de crecimiento que los datos anuales desmienten.",
+          "score": 58.3
+        },
         {
           "ticker": "ESLOY",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion: true (descuento grande), pero los datos sugieren una trampa: analyst_upside_pct es 39.9% muy por encima de target_price_dcf_upside_pct (15.7%). Modelos_acuerdo es DISPERSOS (20.3 pts), coherente con esa divergencia. · PEG ratio de 20.39 es extremadamente alto con rev_growth_yoy de solo 7.5%. Esto indica el mercado no cree en el crecimiento o hay error severo de escala. FCF yield de 4.73% tampoco sostiene upside grande.",
-          "score": 51.8
+          "motivo": "upside_requiere_verificacion es TRUE y el analista ve 44.4% upside, pero los modelos propios dicen solo 19.5% (DCF) y 40.4% (P/E). modelos_acuerdo DISPERSOS (20.9 pts), y upside_triangulated_pct (40.4%) es igual al P/E, no promedio. Esto sugiere que el triangulado tomó solo P/E. · El descuento grande del analista (44.4%) frente al P/E (40.4%) podría sostenerse si los ingresos crecen (7.5% está bien), pero piotroski_score es solo 4.0 — muy bajo — y falta per_norm, per_mediana_10a, per_z para validar si el P/E tiene raíz en un múltiplo anómalo o justificado. La ficha no sostiene el descuento con datos de calidad operativa.",
+          "score": 52.2
         },
         {
-          "ticker": "RELX",
+          "ticker": "TYL",
           "paso": "verificador_ia",
-          "motivo": "modelos_acuerdo: DISPERSOS (42.0 pts) pero upside_triangulated_pct es 12.7%, que coincide exactamente con analyst_upside_pct (12.7%) y muy cerca de DCF (11.8%), no del PE (53.8%). Según contrato, cuando modelos están en desacuerdo severo y hay upside_divergence, upside_triangulated debería estar vacío O usar el menor. Aquí usa el DCF/analyst (el menor), coherente, PERO la etiqueta upside_divergence falta (no está en el JSON). · Más grave: rev_growth_yoy de 1.7% con PE upside de 53.8% es irracional sin otro factor. O el PE está calculado sobre un beneficio distinto del que reporta rev_growth (error de divisa/unidad), o hay manipulación de múltiplo. EBIT_EV_yield de 1.02% es sospechosamente bajo para justificar PE upside de 54%. Contradicción severa entre las valoraciones sugiere error de dato o escala oculta. BLOCK: datos irreconciliables.",
-          "score": 50.7
+          "motivo": "pe_sin_ancla_motivo declara que el múltiplo 89x está fuera del rango 8-45, pero per_norm es 36.7, no 89x. El motivo no coincide con el dato publicado. Hay un error de cifra o unidad. · upside_triangulated_pct (16.6%) no es igual a analyst_upside_pct (8.4%) ni a target_price_dcf_upside_pct (24.9%), ni al promedio (16.65%). Es un valor raro que no se explica. Sin modelo P/E válido (descartado), solo hay un modelo propio (DCF), por lo que no hay dos para triangular. El campo no debería existir o debería ser vacío.",
+          "score": 51.2
         },
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion: true (descuento grande), pero análisis del descuento falla: target_price_dcf_upside_pct (123.7%) es enormemente mayor que target_price_pe_upside_pct (5.3%), dispersión de 118.4 pts — máxima en dataset. Upside_triangulated toma analyst (35.1%), pero DCF sugiere +124%. · Modelo DCF ve una oportunidad enorme que el PE rechaza. Falta verificación clara: rev_growth_yoy es 4.6% (modesto), FCF yield es 9.62% (bueno), pero Piotroski es 6.0 y per_norm es 15.3 vs mediana 16.06 (apenas por debajo). Sin detalles de margen o crecimiento esperado, no puedo confirmar si DCF es realista o está usando supuestos de crecimiento futuro que la ficha no soporta. Con dispersión tan extrema y falta de sustancia fundamental clara, el descuento es potencialmente una trampa. BLOCK: análisis insuficiente para justificar descuento de 35% con modelos tan divergentes.",
+          "motivo": "upside_requiere_verificacion es TRUE (descuento >30%), y el descuento del analista es alto (34.5%). modelos_dispersion_pts (114.5) es extrema: DCF 119.0% vs P/E 4.5%. Esto es una contradicción casi total entre modelos. upside_triangulated_pct (34.5%) es igual a analyst_upside_pct, no promedio de los dos propios. Con una dispersión de 114.5 puntos (el P/E dice 'caro', el DCF dice 'baratísimo'), no hay dos modelos coherentes que promediar. · Esta ficha muestra que los modelos no pueden validar el descuento del analista porque se contradicen entre sí a 114 puntos. Publicar 34.5% como triangulado es engañoso — no hay triangulación posible cuando uno de los vértices es el 4% y el otro es el 119%.",
           "score": 50.3
+        },
+        {
+          "ticker": "GOOG",
+          "paso": "verificador_ia",
+          "motivo": "upside_divergence es MEDIA, sugiriendo que el analista (33.3%) y el modelo P/E (10.0%) están en desacuerdo medio, pero no hay campo upside_triangulated_pct. Según el contrato, cuando upside_divergence se publica (y es MEDIA, no EXTREMA), debería no haber upside_triangulated_pct publicado. Sin embargo, la ficha muestra upside_triangulated_pct (21.6%), que es aproximadamente promedio de analyst (33.3%) y P/E (10.0%). Esto viola la lógica: si hay divergencia publicada, no se publica triangulado. · dcf_no_aplicable explica capex al 89%, lo que invalida el DCF. Sin DCF, el analista ve 33.3% pero el P/E ve 10.0% — divergencia de 23 puntos. upside_triangulated_pct (21.6%) intenta resolver esto pero la presencia de upside_divergence MEDIA dice que no hay resolución consensuada. La ficha es contradictoria: o hay divergencia (y no se publica triangulado), o se publica triangulado (y no hay divergencia explícita).",
+          "score": 42.5
         },
         {
           "ticker": "COF",
           "paso": "verificador_ia",
-          "motivo": "upside_divergence: MEDIA pero upside_requiere_verificacion: true (descuento grande). Analyst ve 36.6% upside vs PE de 15.8% — divergencia muy grande, documentada como MEDIA (correcto). · Pero los datos no sostienen el descuento: rev_growth_yoy es 6.4% (modesto), y lo crítico: FCF_yield de 23.6% es extremadamente alto — tercer valor más alto del dataset. Esto sugiere o bien el FCF está en unidad distinta (dividido por 10), o bien el precio está tan deprimido que genera yield artificial. Ventas_anual_pct de 33.6% es alto (sector financiero, posible ingresos netos), pero no conecta con FCF_yield de 23.6% a menos que haya error de escala.",
-          "score": 41.5
+          "motivo": "upside_divergence es MEDIA, pero upside_triangulated_pct (27.0%) se publica de todas formas. Según el contrato, cuando hay divergencia (MEDIA o EXTREMA) publicada, no debería haber triangulado. Esta es una violación de las reglas de coherencia de la ficha. · dcf_no_aplicable explica que Credit Services vive de márgenes de intereses, no comisiones. Sin DCF válido, analyst ve 37.4% pero P/E ve 16.5% — divergencia de 20.9 puntos implícita. upside_triangulated_pct (27.0%) es promedio de ambos (26.95%), pero la presencia de upside_divergence MEDIA desmiente esto: no hay dos modelos independientes que promediar, hay uno que falla (DCF) y uno que arroja resultados contradictorios con el analista.",
+          "score": 41.6
         }
       ]
     }
   },
-  "generated_at": "2026-11-30T08:31:20Z"
+  "generated_at": "2026-12-01T11:40:32Z"
 }
