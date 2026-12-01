@@ -72,6 +72,24 @@ def _grupos(ruta: Path) -> dict[str, str] | None:
     return {r['ticker']: r.get('value_grupo') or '' for r in _rows(ruta) if r.get('ticker')}
 
 
+def grupos_de_la_regla(docs: Path = DOCS) -> dict[str, str] | None:
+    """{ticker: grupo} según la regla, con el veto de las noticias ya aplicado.
+
+    `value_estado.csv` guarda el grupo de antes del veto: BSX y FICO, vetadas por
+    DETERIORO desde octubre, seguían ahí en PRIORIDAD el 1-dic-2026. La venta lo
+    combina con why_cheap (value_bands.motivo_de_venta), y aquí igual: una DETERIORO
+    no se mantiene, así que su salida sí se cuenta."""
+    grupos = _grupos(docs / 'value_estado.csv')
+    if grupos is None:
+        return None
+    try:
+        cache = json.loads((docs / 'why_cheap_cache.json').read_text())
+    except (OSError, ValueError):
+        cache = {}
+    vetadas = {str(t).upper() for t, e in cache.items() if (e or {}).get('veredicto') == 'DETERIORO'}
+    return {t: ('' if t.upper() in vetadas else g) for t, g in grupos.items()}
+
+
 def _grupos_de_la_base(base: set) -> dict[str, str] | None:
     """Los grupos del día que `base_de_comparacion` usó de base: el más reciente,
     hasta tres días atrás, cuya Prioridad es exactamente esa."""
@@ -393,7 +411,7 @@ def gather_facts() -> dict:
             nuevos, se_van = con_su_grupo(sorted(_hoy - _base), sorted(_base - _hoy),
                                           _grupos_de_la_base(_base),
                                           _grupos(DOCS / 'value_opportunities_filtered.csv'),
-                                          _grupos(DOCS / 'value_estado.csv'))
+                                          grupos_de_la_regla())
     except Exception as exc:
         print(f'  [warn] no se pudo comparar con ayer: {exc}')
 

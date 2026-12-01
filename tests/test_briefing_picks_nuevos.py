@@ -90,6 +90,18 @@ class TestDeDondeVienen:
         _, salen = con_su_grupo([], ['ADBEQ', 'FUERQ'], {}, {}, {'ADBEQ': 'PRIORIDAD', 'FUERQ': 'OBSERVAR'})
         assert salen == ['FUERQ (sale también de la lista)']
 
+    def test_una_deterioro_no_la_mantiene_la_regla(self, tmp_path):
+        """value_estado.csv guarda el grupo de antes del veto: BSX y FICO, con DETERIORO,
+        seguían en PRIORIDAD. Su salida es una venta y tiene que contarse."""
+        import json
+        from daily_briefing import con_su_grupo, grupos_de_la_regla
+        (tmp_path / 'value_estado.csv').write_text('ticker,value_grupo\nADBEQ,PRIORIDAD\nBSXQ,PRIORIDAD\n')
+        (tmp_path / 'why_cheap_cache.json').write_text(json.dumps({'BSXQ': {'veredicto': 'DETERIORO'},
+                                                                    'ADBEQ': {'veredicto': 'SENTIMIENTO'}}))
+        regla = grupos_de_la_regla(tmp_path)
+        _, salen = con_su_grupo([], ['ADBEQ', 'BSXQ'], {}, {}, regla)
+        assert salen == ['BSXQ (sale también de la lista)']
+
     def test_los_grupos_salen_del_dia_que_hizo_de_base(self, tmp_path, monkeypatch):
         import datetime as dt
         import daily_briefing as db
