@@ -1,20 +1,20 @@
 {
   "origen": "github-actions",
-  "run_id": "46634521909",
-  "generated_at": "2026-12-01T12:33:05Z",
+  "run_id": "46685571408",
+  "generated_at": "2026-12-01T17:23:03Z",
   "pipeline_date": "2026-12-01",
-  "ok_count": 16,
+  "ok_count": 17,
   "total": 17,
   "modules": {
     "value_us": {
-      "status": "empty",
+      "status": "ok",
       "date": "2026-12-01",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities.csv",
       "columna_requerida": "entry_readiness",
       "columna_poblada": true,
-      "rows": 19,
+      "rows": 27,
       "min_rows": 20
     },
     "value_filtered": {
@@ -25,7 +25,7 @@
       "path": "docs/value_opportunities_filtered.csv",
       "columna_requerida": "entry_readiness, rr_operativo",
       "columna_poblada": true,
-      "rows": 19,
+      "rows": 27,
       "min_rows": 10
     },
     "vcp": {
@@ -151,7 +151,7 @@
       "path": "docs/options_flow.csv",
       "columna_requerida": "flow_score",
       "columna_poblada": true,
-      "rows": 3,
+      "rows": 5,
       "min_rows": 1
     },
     "bounce_broad": {
