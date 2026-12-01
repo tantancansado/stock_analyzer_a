@@ -81,6 +81,9 @@ Qué NO es un problema (contrato de la ficha, respétalo):
   dicen por qué, y entonces `modelos_acuerdo` va vacío: con un solo modelo propio no
   hay dos que comparar. Que ese modelo y el analista difieran mucho es justo lo que
   mide `upside_divergence`, no una avería.
+- `upside_triangulated_pct` es la MEDIANA de las valoraciones que hay (analista, DCF
+  y P/E). Si falta una, es la de las otras dos, es decir, su punto medio: la que
+  falta no está dentro, ni de forma implícita.
 
 Cuando `upside_requiere_verificacion` es verdadero, el analista ve un descuento
 grande (>=30%). Eso NO es motivo de rechazo por sí solo: puede ser la
