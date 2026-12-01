@@ -1,40 +1,40 @@
 {
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-01",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "texto_contradice_datos:GOOG",
-      "ticker": "GOOG",
-      "tipo": "texto_contradice_datos",
-      "titulo": "El resumen dice que el FCF fue negativo pero fcf_yield_pct es positivo",
-      "por_que": "El resumen de why_cheap afirma 'flujo de caja negativo de $9.1B' en Q3 2026, pero la ficha muestra fcf_yield_pct de 0.59 (positivo), lo que no encaja salvo que se aclare que es sobre periodos distintos, cosa que el texto no dice.",
-      "cita": "flujo de caja negativo de $9.1B y guidance de capex sin cambios",
-      "donde_mirar": "ficha GOOG: fcf_yield_pct vs why_cheap_resumen"
+      "clave": "vaiven:BSX:fcf_per_share",
+      "ticker": "BSX",
+      "tipo": "cambio_sin_motivo",
+      "titulo": "fcf_per_share va y vuelve",
+      "por_que": "2026-11-27: 2.35 · 2026-11-30: 1 · 2026-12-01: 2.35. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
+      "cita": "fcf_per_share: 1",
+      "donde_mirar": "el cálculo de ese campo y su fuente"
     },
     {
-      "clave": "texto_contradice_datos:META",
-      "ticker": "META",
-      "tipo": "texto_contradice_datos",
-      "titulo": "El resumen dice FCF negativo pero fcf_yield_pct es positivo",
-      "por_que": "El resumen afirma 'FCF negativo de -$2.1B' en el trimestre, pero la ficha muestra fcf_yield_pct de 1.78 (positivo), sin explicar que se trate de periodos distintos (trimestre vs. anual).",
-      "cita": "cargo legal de $9.9B y FCF negativo de -$2.1B",
-      "donde_mirar": "ficha META: fcf_yield_pct vs why_cheap_resumen"
+      "clave": "lista_incumple_su_regla:FCNCA",
+      "ticker": "FCNCA",
+      "tipo": "lista_incumple_su_regla",
+      "titulo": "FCNCA sale de Prioridad pero no figura en 'fueron_prioridad_y_hoy_no'",
+      "por_que": "El briefing dice explícitamente 'Sale de Prioridad FCNCA, que deja también la lista', lo que implica que ayer estaba en Prioridad y hoy no. Según la regla, todo lo que fue Prioridad y hoy no lo es debe aparecer en 'fueron_prioridad_y_hoy_no' con su motivo de venta, y FCNCA no está en ese registro (solo aparecen FICO, BSX, BRO y PGR).",
+      "cita": "Sale de Prioridad FCNCA, que deja también la lista.",
+      "donde_mirar": "campo fueron_prioridad_y_hoy_no vs briefing_publicado"
     },
     {
-      "clave": "datos_que_se_contradicen:ALLY",
-      "ticker": "ALLY",
-      "tipo": "datos_que_se_contradicen",
-      "titulo": "per_z de 0.0 no cuadra con un PER claramente por debajo de su mediana",
-      "por_que": "per_norm (10.2) está por debajo de per_mediana_10a (10.68), lo que debería dar un per_z negativo como en el resto de fichas con diferencias similares (p. ej. BAC con diff -0.62 da z=-0.13), pero ALLY muestra z=0.0 exactamente, como si estuviera en la media.",
-      "cita": "\"per_norm\": 10.2, \"per_mediana_10a\": 10.68, \"per_z\": 0.0",
-      "donde_mirar": "ficha ALLY: cálculo de per_z"
+      "clave": "texto_contradice_datos:63ff1f485f",
+      "ticker": null,
+      "tipo": "texto_contradice_datos",
+      "titulo": "value_falta llama 'media' a lo que en los datos es la mediana (per_mediana_10a)",
+      "por_que": "Las reglas distinguen explícitamente media (usada en per_z) de mediana (per_mediana_10a), y avisan de que pueden no coincidir (caso ALLY). Sin embargo varios textos de value_falta usan la cifra de per_mediana_10a pero la etiquetan como 'media', lo que puede llevar a conclusiones erróneas sobre si el PER está barato frente a su media.",
+      "cita": "PER 29 frente a 34 de media en 10 años: aún no está barata frente a su historia",
+      "donde_mirar": "campo value_falta de MSFT, comparado con per_mediana_10a: 34.11 (y mismo patrón en NYT, BAC, ALLY, META)"
     }
   ],
   "descartados": [],
   "incidencias_nuevas": [
-    39,
-    40,
-    41
+    42,
+    43,
+    44
   ],
   "avisos": []
 }

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-01",
+  "total": 3,
+  "dropped_count": 1,
+  "narrative": "",
+  "displacements": [
+    {
+      "type": "COMPETITOR_RISE",
+      "dropped_ticker": "ADBE",
+      "sector": "Technology",
+      "prev_score": 98.1,
+      "replacements": [
+        "PAYX",
+        "ADSK",
+        "UBER"
+      ],
+      "top_replacement": "PAYX",
+      "top_replacement_score": 92.2,
+      "detail": "ADBE sali\u00f3 de VALUE (98pts); peers en Technology: PAYX, ADSK"
+    },
+    {
+      "type": "SECTOR_TAILWIND",
+      "sector": "Technology",
+      "rotation_score": 100.0,
+      "beneficiaries": [
+        "PAYX",
+        "ADSK",
+        "UBER"
+      ],
+      "top_ticker": "PAYX",
+      "top_score": 92.2,
+      "detail": "Sector Technology l\u00edder (RS 100) \u2014 PAYX, ADSK, UBER son los picks VALUE"
+    },
+    {
+      "type": "SECTOR_TAILWIND",
+      "sector": "Healthcare",
+      "rotation_score": 100.0,
+      "beneficiaries": [
+        "RMD"
+      ],
+      "top_ticker": "RMD",
+      "top_score": 52.0,
+      "detail": "Sector Healthcare l\u00edder (RS 100) \u2014 RMD son los picks VALUE"
+    }
+  ]
+}

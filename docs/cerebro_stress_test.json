@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-11-30",
-  "total_positions": 86,
+  "generated_at": "2026-12-01",
+  "total_positions": 84,
   "risks": [
     {
       "type": "SECTOR_CONCENTRATION",
       "severity": "HIGH",
-      "message": "78% de se\u00f1ales en Unknown (67/86) \u2014 concentraci\u00f3n elevada",
+      "message": "77% de se\u00f1ales en Unknown (65/84) \u2014 concentraci\u00f3n elevada",
       "detail": {
         "sector": "Unknown",
-        "count": 67,
-        "pct": 78
+        "count": 65,
+        "pct": 77
       }
     },
     {
@@ -17,22 +17,22 @@
       "severity": "LOW",
       "message": "100% en mercado US \u2014 poca diversificaci\u00f3n geogr\u00e1fica",
       "detail": {
-        "us": 86,
+        "us": 84,
         "eu": 0
       }
     }
   ],
-  "narrative": "1. Diversifica la cartera invirtiendo en sectores con menor exposici\u00f3n a \u201cUnknown\u201d, como tecnolog\u00eda, salud o consumo discrecional, y asigna un porcentaje fijo de capital a cada uno para reducir la dependencia de un solo segmento.  \n2. Ampl\u00eda la presencia geogr\u00e1fica comprando activos de mercados emergentes y desarrollados",
+  "narrative": "",
   "sector_breakdown": [
     {
       "sector": "Unknown",
-      "count": 67,
-      "pct": 78
+      "count": 65,
+      "pct": 77
     },
     {
       "sector": "Technology",
-      "count": 8,
-      "pct": 9
+      "count": 7,
+      "pct": 8
     },
     {
       "sector": "Financial Services",
@@ -40,12 +40,12 @@
       "pct": 5
     },
     {
-      "sector": "Communication Services",
-      "count": 3,
-      "pct": 3
+      "sector": "Industrials",
+      "count": 4,
+      "pct": 5
     },
     {
-      "sector": "Industrials",
+      "sector": "Communication Services",
       "count": 2,
       "pct": 2
     },
@@ -61,6 +61,6 @@
     }
   ],
   "region_breakdown": {
-    "US": 86
+    "US": 84
   }
 }

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30",
-  "total_convergences": 6,
-  "triple_or_more": 2,
+  "generated_at": "2026-12-01",
+  "total_convergences": 4,
+  "triple_or_more": 0,
   "convergences": [
     {
       "ticker": "MSCI",
@@ -9,11 +9,30 @@
       "sector": "",
       "strategies": [
         "INSIDERS",
-        "OPTIONS",
         "MOMENTUM"
       ],
-      "strategy_count": 3,
-      "convergence_score": 80,
+      "strategy_count": 2,
+      "convergence_score": 60,
+      "value_score": null,
+      "conviction_grade": "",
+      "analyst_upside_pct": null,
+      "fcf_yield_pct": null,
+      "current_price": null,
+      "streak_days": 12,
+      "earnings_warning": false,
+      "days_to_earnings": null,
+      "analysis": "La convergencia de 12\u202fd\u00edas consecutivos entre la estrategia de insiders (compras de ejecutivos) y la de momentum indica que tanto la informaci\u00f3n interna"
+    },
+    {
+      "ticker": "ECL",
+      "company_name": "",
+      "sector": "",
+      "strategies": [
+        "INSIDERS",
+        "MOMENTUM"
+      ],
+      "strategy_count": 2,
+      "convergence_score": 60,
       "value_score": null,
       "conviction_grade": "",
       "analyst_upside_pct": null,
@@ -22,48 +41,7 @@
       "streak_days": 11,
       "earnings_warning": false,
       "days_to_earnings": null,
-      "analysis": "La coincidencia de se\u00f1ales de insiders, opciones y momentum durante 11\u202fd\u00edas consecutivos sugiere una presi\u00f3n alcista sostenida y un consenso de mercado que refuerza la tendencia, lo que aumenta la probabilidad de que el precio contin\u00fae subiendo. Sin embargo, es prudente vigilar el volumen de transacciones, los niveles de soporte clave"
-    },
-    {
-      "ticker": "ECL",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "OPTIONS",
-        "MOMENTUM"
-      ],
-      "strategy_count": 3,
-      "convergence_score": 80,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 10,
-      "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": "La convergencia de los tres indicadores (INSIDERS, OPTIONS y MOMENTUM) durante 10 d\u00edas consecutivos sugiere que diferentes fuentes de informaci\u00f3n \u2013flujos internos, actividad de opciones y fuerza del precio\u2013 est\u00e1n alineadas, lo que hist\u00f3ricamente aumenta la probabilidad de que el movimiento observado sea sostenido y no un ruido aislado. Sin embargo, es prudente vigilar la volatilidad y el volumen, confirmar que no haya eventos"
-    },
-    {
-      "ticker": "VRSK",
-      "company_name": "Verisk Analytics, Inc.",
-      "sector": "Industrials",
-      "strategies": [
-        "VALUE",
-        "OPTIONS"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 59,
-      "value_score": 49.1,
-      "conviction_grade": "C",
-      "analyst_upside_pct": 15.0,
-      "fcf_yield_pct": 4.21,
-      "current_price": 203.76,
-      "streak_days": 3,
-      "earnings_warning": false,
-      "days_to_earnings": 79.0,
-      "analysis": "Convergencia de 2 estrategias: VALUE, OPTIONS."
+      "analysis": "La coincidencia de las se\u00f1ales de insiders y momentum durante 11 d\u00edas seguidos indica que tanto la informaci\u00f3n interna como el impulso del precio est\u00e1n alineados, lo que"
     },
     {
       "ticker": "MSFT",
@@ -74,55 +52,35 @@
         "OPTIONS"
       ],
       "strategy_count": 2,
-      "convergence_score": 58,
-      "value_score": 44.5,
+      "convergence_score": 59,
+      "value_score": 45.0,
       "conviction_grade": "B",
-      "analyst_upside_pct": 29.3,
-      "fcf_yield_pct": 1.64,
-      "current_price": 492.85,
-      "streak_days": 9,
+      "analyst_upside_pct": 30.6,
+      "fcf_yield_pct": 1.66,
+      "current_price": 487.2,
+      "streak_days": 10,
       "earnings_warning": false,
-      "days_to_earnings": 58.0,
-      "analysis": null
+      "days_to_earnings": 57.0,
+      "analysis": "La convergencia de 10\u202fd\u00edas consecutivos entre la estrategia VALUE (score\u202f45, grado\u202fB) y la de OPTIONS indica que ambos enfoques est\u00e1n alineando sus se\u00f1ales de compra, lo que refuerza la probabilidad de un movimiento alcista y justifica el upside estimado del\u202f30,6\u202f%. Sin embargo, es prudente vigilar la liquidez y la volatilidad impl\u00edcita de las opciones, limitar la exposici\u00f3n a un porcentaje razonable del portafolio y establecer stops o coberturas para protegerse contra posibles retro"
     },
     {
-      "ticker": "SYK",
-      "company_name": "",
-      "sector": "",
+      "ticker": "AON",
+      "company_name": "Aon plc",
+      "sector": "Financial Services",
       "strategies": [
-        "INSIDERS",
-        "OPTIONS"
+        "VALUE",
+        "INSIDERS"
       ],
       "strategy_count": 2,
-      "convergence_score": 50,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 2,
+      "convergence_score": 59,
+      "value_score": 47.0,
+      "conviction_grade": "nan",
+      "analyst_upside_pct": 7.3,
+      "fcf_yield_pct": 4.5,
+      "current_price": 342.36,
+      "streak_days": 1,
       "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": null
-    },
-    {
-      "ticker": "ROL",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "OPTIONS"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 50,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 2,
-      "earnings_warning": false,
-      "days_to_earnings": null,
+      "days_to_earnings": 59.0,
       "analysis": null
     }
   ]

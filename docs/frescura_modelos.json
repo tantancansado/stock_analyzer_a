@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-11-30T09:20:20Z",
+  "generated_at": "2026-12-01T12:33:04Z",
   "modelos": {
     "value": {
       "etiqueta": "oportunidades VALUE",
       "fichero": "value_opportunities.csv",
-      "datos_del": "2026-11-30T08:59:26Z",
+      "datos_del": "2026-12-01T12:14:13Z",
       "desfasado": false,
       "modulos_mas_nuevos": []
     },
     "leaps": {
       "etiqueta": "LEAPS",
       "fichero": "leaps_opportunities.json",
-      "datos_del": "2026-11-27T23:11:45.299528Z",
+      "datos_del": "2026-12-01T05:29:13.700979Z",
       "desfasado": true,
       "modulos_mas_nuevos": [
         {
           "modulo": "fundamental_scorer.py",
-          "cambiado_el": "2026-11-30T08:59:26Z"
+          "cambiado_el": "2026-12-01T12:14:13Z"
         },
         {
           "modulo": "leaps_analyzer.py",
-          "cambiado_el": "2026-11-30T08:59:26Z"
+          "cambiado_el": "2026-12-01T12:14:13Z"
         },
         {
           "modulo": "upside_triangulation.py",
-          "cambiado_el": "2026-11-30T08:59:26Z"
+          "cambiado_el": "2026-12-01T12:14:13Z"
         }
       ]
     },
     "rebotes": {
       "etiqueta": "rebotes",
       "fichero": "bounce_setups_broad.json",
-      "datos_del": "2026-11-30T09:12:16Z",
+      "datos_del": "2026-12-01T12:26:16Z",
       "desfasado": false,
       "modulos_mas_nuevos": []
     },
     "reversion": {
       "etiqueta": "reversión a la media",
       "fichero": "mean_reversion_opportunities.json",
-      "datos_del": "2026-11-30 09:11:15Z",
+      "datos_del": "2026-12-01 12:25:14Z",
       "desfasado": false,
       "modulos_mas_nuevos": []
     },
     "catalizadores": {
       "etiqueta": "calendario de catalizadores",
       "fichero": "catalysts.json",
-      "datos_del": "2026-11-30T09:14:31Z",
+      "datos_del": "2026-12-01T12:28:34Z",
       "desfasado": false,
       "modulos_mas_nuevos": []
     }
