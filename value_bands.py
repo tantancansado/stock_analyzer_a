@@ -209,6 +209,8 @@ def nota_value(df):
     anuales no se puede ser PRIORIDAD. El FCF no cuenta donde no es caja libre
     (bancos, aseguradoras, REIT) ni donde el validador de Owner Earnings no se fía.
     """
+    import re
+
     import pandas as pd
     salida = df.copy()
     nan = pd.Series(float('nan'), index=df.index)
@@ -230,6 +232,7 @@ def nota_value(df):
     revision = pd.to_numeric(df['revision_13s_pct'], errors='coerce') if 'revision_13s_pct' in df.columns else nan
     per = pd.to_numeric(df['per_norm'], errors='coerce') if 'per_norm' in df.columns else nan
     per_historia = pd.to_numeric(df['per_mediana_10a'], errors='coerce') if 'per_mediana_10a' in df.columns else nan
+    motivo_per = df['per_sin_dato_motivo'] if 'per_sin_dato_motivo' in df.columns else nan
 
     # Los textos se leen sin saber la regla (12-nov: «PER a -0,57σ» o «consenso de BPA»
     # no le dicen nada a quien abre la app). Los leen la web, el briefing y la tesis.
@@ -244,14 +247,16 @@ def nota_value(df):
             partes.append(f'los analistas le han bajado un {abs(r):.0f} % el beneficio esperado en tres meses')
         return ' · '.join(partes)
 
-    def _falta(a, zeta, p, h):
+    def _falta(a, zeta, p, h, motivo_per):
         partes = []
         if a != a:
             partes.append('sin el dato de ventas anuales')
         elif a < CRECIMIENTO_QUE_JUSTIFICA:
             partes.append(f'ventas anuales {a:+.1f} %, le falta crecer al {CRECIMIENTO_QUE_JUSTIFICA:.0f} %'.replace('.', ','))
         if zeta != zeta:
-            partes.append('sin historia de PER con que compararla')
+            meses = re.search(r'solo (\d+) meses', str(motivo_per))
+            partes.append((f'PER {p:.0f} hoy, ' if p == p else '') + 'sin historia de PER con que compararla'
+                          + (f' (solo {meses.group(1)} meses)' if meses else ''))
         elif zeta >= PER_BAJO_SU_MEDIA:
             partes.append(f'PER {p:.0f} frente a {h:.0f} de media en 10 años: aún no está barata frente a su historia'
                           if p == p and h == h else
@@ -261,8 +266,8 @@ def nota_value(df):
     dentro = motivo_fuera_de_value(df) == ''
     salida['value_grupo'] = pd.Series('OBSERVAR', index=df.index, dtype=object).where(~prioridad, 'PRIORIDAD').where(dentro, '')
     salida['value_barata'] = barata.round(3)
-    salida['value_falta'] = [_falta(a, zeta, pe, h) if d and not p else ''
-                             for a, zeta, pe, h, d, p in zip(anual, z, per, per_historia, dentro, prioridad)]
+    salida['value_falta'] = [_falta(a, zeta, pe, h, m) if d and not p else ''
+                             for a, zeta, pe, h, m, d, p in zip(anual, z, per, per_historia, motivo_per, dentro, prioridad)]
     salida['value_avisos'] = [_avisos(a, q, r) if d and p else ''
                               for a, q, r, d, p in zip(anual, trimestre, revision, dentro, prioridad)]
     salida['recorrido_propio_pct'] = recorrido_propio(df).round(1)

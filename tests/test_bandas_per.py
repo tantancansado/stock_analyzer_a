@@ -59,6 +59,24 @@ class TestSerieBpa:
         s = bp.serie_bpa(_td(bpa, neto=neto), 12, HOY)
         assert sorted(s) == [2012, 2013]
 
+    def test_un_año_sin_dato_corta_lo_anterior(self):
+        """FCNCA: TIKR no tenía 2015-2020."""
+        bpa = {2013: 17.43, 2014: 13.56, 2021: 50.88, 2022: 77.24, 2023: 175.22}
+        assert sorted(bp.serie_bpa(_td(bpa), 12, HOY)) == [2021, 2022, 2023]
+
+    def test_el_hueco_no_se_rellena_con_el_bpa_de_antes(self):
+        """Con el BPA de 2014 para 2015-2022, FCNCA salía con una mediana de 24,9 para
+        un banco de PER 12-15: era el precio de esos años entre un beneficio viejo."""
+        bpa = {**{y: 5.0 for y in range(2010, 2015)}, **{y: 10.0 for y in range(2022, 2026)}}
+        b = bp.bandas_de_ticker(_td(bpa), _precios(), 12, HOY)
+        assert 'mediana' not in b and 'meses de PER utilizable' in b['motivo']
+
+    def test_sin_historia_el_per_de_hoy_se_sabe(self):
+        """UBER: 45 meses no dan para compararla, pero su PER de hoy sí se conoce."""
+        b = bp.bandas_de_ticker(_td({y: 10.0 for y in range(2022, 2026)}), _precios(), 12, HOY)
+        r = bp.aplicar(pd.DataFrame([{'ticker': 'UBER', 'current_price': 270.0}]), {'bandas': {'UBER': b}}, {})
+        assert r.at[0, 'per_norm'] == 27.0 and pd.isna(r.at[0, 'per_z']) and 'meses' in r.at[0, 'per_sin_dato_motivo']
+
 
 class TestVentasAnuales:
     def _td(self, v):

@@ -64,7 +64,7 @@ def cierre_conocido(anio: int, mes: int) -> pd.Timestamp:
 
 
 def serie_bpa(td: dict, mes: int, hoy: pd.Timestamp) -> dict[int, float]:
-    """BPA normalizado por año, sin lo anterior a una rotura de base.
+    """BPA normalizado por año, sin lo anterior a una rotura de base o a un año sin dato.
 
     Un año ya cerrado pero que TIKR aún lleva en `forward` también cuenta: con
     solo `historico_norm`, MSFT seguía en el BPA de junio de 2025 en noviembre de
@@ -82,7 +82,12 @@ def serie_bpa(td: dict, mes: int, hoy: pd.Timestamp) -> dict[int, float]:
     anios = sorted(bpa)
     inicio = anios[0] if anios else None
     for a, b in zip(anios, anios[1:]):
-        if bpa[a] > 0 and bpa[b] > 0 and (neto.get(a) or 0) > 0 and (neto.get(b) or 0) > 0:
+        if b - a > 1:
+            # Sin un año, los meses siguientes dividirían el precio entre un BPA de
+            # años antes. A FCNCA le faltaban 2015-2020: el precio de 2016-2021 entre
+            # el BPA de 2014 le daba un PER «histórico» de 24,9 y un +104 % que no era.
+            inicio = b
+        elif bpa[a] > 0 and bpa[b] > 0 and (neto.get(a) or 0) > 0 and (neto.get(b) or 0) > 0:
             salto = (neto[b] / bpa[b]) / (neto[a] / bpa[a])
             if not SALTO_ACCIONES[0] < salto < SALTO_ACCIONES[1]:
                 inicio = b
@@ -126,7 +131,10 @@ def bandas_de_ticker(td: dict, cierres: pd.Series, mes: int, hoy: pd.Timestamp) 
     if bpa[actual] <= 0:
         return {'motivo': f'BPA de {actual} negativo'}
     if len(ultimos) < MESES_MINIMOS:
-        return {'motivo': f'solo {len(ultimos)} meses de PER utilizable'}
+        # Sin historia no hay desviación, pero el PER de hoy sí se sabe: UBER salía
+        # en la lista sin ningún PER, y el usuario: «cómo no vamos a tener eso».
+        return {'motivo': f'solo {len(ultimos)} meses de PER utilizable', 'bpa': round(bpa[actual], 4),
+                'bpa_anio': actual}
 
     previos = [bpa[a] for a in sorted(bpa) if a < actual and bpa[a] > 0][-AJUSTE_ANIOS_TENDENCIA:]
     tendencia = None
@@ -264,6 +272,8 @@ def aplicar(df: pd.DataFrame, bandas: dict | None = None, consenso: dict | None 
         o['crecimiento_analistas_hasta'] = b.get('crec_analistas_hasta')
         if 'mu' not in b:
             o['per_sin_dato_motivo'] = b.get('motivo') or 'sin bandas de PER'
+            if (b.get('bpa') or 0) > 0 and precio > 0:
+                o['per_norm'] = round(float(precio) / b['bpa'], 1)
         elif pd.isna(precio) or precio <= 0:
             o['per_sin_dato_motivo'] = 'sin precio'
         else:

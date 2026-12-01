@@ -70,6 +70,13 @@ def test_sin_historia_de_per_no_puede_ser_prioridad_pero_no_se_cae():
     assert 'sin historia de PER' in r.loc['X', 'value_falta']
 
 
+def test_sin_historia_dice_el_per_de_hoy():
+    """El usuario, con UBER: «cómo no vamos a tener eso». El PER se sabe; lo que falta es con qué compararlo."""
+    f = _fila(z=float('nan'))
+    f.update(per_norm=26.9, per_sin_dato_motivo='solo 45 meses de PER utilizable')
+    assert _nota(f).loc['X', 'value_falta'] == 'PER 27 hoy, sin historia de PER con que compararla (solo 45 meses)'
+
+
 def test_sin_ventas_anuales_no_puede_ser_prioridad():
     r = _nota(_fila(anual=float('nan')))
     assert r.loc['X', 'value_grupo'] == 'OBSERVAR' and 'sin el dato de ventas anuales' in r.loc['X', 'value_falta']
