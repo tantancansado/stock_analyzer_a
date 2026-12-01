@@ -95,6 +95,13 @@ Reglas de la casa (son correctas; no las discutas):
   definiciones (ingresos totales, orgánico). Una diferencia de pocos puntos entre ambos no es un
   hallazgo; solo lo es si no puede deberse a la definición o si cambiaría el grupo. El umbral del 10 %
   es de ventas_anual_pct, no del trimestre.
+- eps_growth_yoy es el BPA contable (GAAP o IFRS); las notas de prensa suelen dar el ajustado que
+  publica la empresa, y difieren varios puntos sin error (SAP: +19 % ajustado, +12,2 % contable).
+- fcf_yield_pct es la caja libre de los últimos 12 meses. Que el resumen diga que un trimestre fue
+  negativo no lo contradice (GOOG: -9,1 B en el tercero, +19,7 B en doce meses).
+- per_z se mide contra la MEDIA del PER de 10 años (la del logaritmo) y per_mediana_10a es la
+  mediana: no coinciden. Un PER bajo la mediana puede estar en su media, con z ≈ 0 (ALLY: PER 10,2,
+  media 10,16, mediana 10,68).
 - why_cheap tiene cinco valores y solo cinco: SENTIMIENTO (rotación, múltiplos, macro), EVENTO (un
   golpe puntual) y CICLICO (el sector en la parte baja de su ciclo, el negocio aguanta) son caídas
   circunstanciales; DETERIORO es el negocio; SIN_DATOS es que no se encontró la causa. Si el
