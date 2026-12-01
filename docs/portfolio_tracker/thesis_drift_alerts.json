@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T12:13:45",
+  "generated_at": "2026-12-01T17:02:58",
   "positions_checked": 42,
-  "total": 8,
-  "high_count": 8,
+  "total": 6,
+  "high_count": 6,
   "alerts": [
     {
       "ticker": "COF",
@@ -11,15 +11,6 @@
       "signal_date": "2026-11-09",
       "type": "STOP_BREACHED",
       "reason": "Precio 180.01 por debajo del stop 185.72",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "PEP",
-      "company_name": "PepsiCo, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-09",
-      "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -1% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {
@@ -38,15 +29,6 @@
       "signal_date": "2026-11-09",
       "type": "THESIS_BROKEN",
       "reason": "analyst_upside ahora -4% \u2014 sobrevalorado",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "BRO",
-      "company_name": "Brown & Brown, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-09",
-      "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -1% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {

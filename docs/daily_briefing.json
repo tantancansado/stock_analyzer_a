@@ -1,153 +1,44 @@
 {
-  "fecha": "2026-12-01",
-  "texto": "<b>Hoy tocan comprar dos: Paychex y Autodesk.</b>\n\n<b>PAYX</b> (Paychex) cotiza a 115,3 y la app le ve un 18,5% de recorrido, un 9,9% por debajo de su máximo del año. Cae porque el mercado ha castigado la desaceleración de su segmento Management Solutions pese a que en el último trimestre batió expectativas y elevó guía en PEO e Insurance. Ojo con un aviso: sus ventas se frenan, +5,9% el último trimestre frente al +16,5% del año.\n\n<b>ADSK</b> (Autodesk) está en 241,56, con un 27,4% de recorrido y un 22,7% por debajo de su máximo del año. La caída es de sentimiento: superó ingresos y beneficio y subió guía de BPA, pero el mercado se quedó con el recorte leve de otra parte de la guía.\n\nPara vigilar, las cinco más baratas de las 17 que hay en Observar: Uber, Broadridge, Otis, ResMed y Graco. A Uber le falta historia de PER con la que compararla. A Broadridge, Otis, ResMed y Graco les falta crecer al 10% en ventas.\n\nAutodesk sube a Prioridad (ayer en Observar) y entra Paychex, nueva en la lista. Sale de Prioridad FCNCA, que deja también la lista.",
-  "hechos": {
-    "fecha": "2026-12-01",
-    "total_lista": 19,
-    "datos_incompletos": [],
-    "picks_nuevos": [
-      "ADSK (ayer en Observar)",
-      "PAYX (nueva en la lista)"
-    ],
-    "picks_que_se_van": [
-      "FCNCA (sale también de la lista)"
-    ],
-    "comprables": [
-      {
-        "ticker": "PAYX",
-        "empresa": "Paychex, Inc.",
-        "score": 92.2,
-        "precio": 115.3,
-        "fcf_yield": 4.91,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "En el Q1 FY2027 (publicado el 23 de septiembre de 2026) Paychex batió expectativas de beneficio y elevó la guía de PEO e Insurance a 7-8%, pero el segmento Management Solutions (tr",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.83,
-        "ventas_ultimo_anio_pct": 16.5,
-        "avisos": "sus ventas se frenan: +5,9 % el último trimestre frente a +16,5 % el último año",
-        "potencial_pct": 18.5,
-        "bajo_su_maximo_del_ultimo_anio_pct": -9.9
-      },
-      {
-        "ticker": "ADSK",
-        "empresa": "Autodesk, Inc.",
-        "score": 90.5,
-        "precio": 241.56,
-        "fcf_yield": 5.58,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "En el Q3 fiscal 2027 (publicado el 24 de noviembre de 2026) Autodesk superó expectativas de ingresos y BPA y elevó su guía de BPA para el año, aunque recortó ligeramente la guía de",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.06,
-        "ventas_ultimo_anio_pct": 17.7,
-        "avisos": "",
-        "potencial_pct": 27.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -22.7
-      }
-    ],
-    "vigilar": [
-      {
-        "ticker": "UBER",
-        "empresa": "Uber Technologies, Inc.",
-        "score": 59.4,
-        "precio": 65.84,
-        "fcf_yield": 7.75,
-        "por_que_cae": "EVENTO",
-        "por_que_cae_detalle": "Guidance de EPS para 2026 redujo significativamente por debajo de consenso (71.2% miss), cambios en modelo de negocio impactaron ingresos -8pp, y presión en ARPU (-3.6% YoY) por in",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": null,
-        "ventas_ultimo_anio_pct": 18.3,
-        "avisos": "",
-        "potencial_pct": 51.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -29.0
-      },
-      {
-        "ticker": "BR",
-        "empresa": "Broadridge Financial Solutions",
-        "score": 54.3,
-        "precio": 184.7,
-        "fcf_yield": 6.21,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring reve",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.96,
-        "ventas_ultimo_anio_pct": 8.5,
-        "avisos": "",
-        "potencial_pct": 43.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -20.8
-      },
-      {
-        "ticker": "OTIS",
-        "empresa": "Otis Worldwide Corporation",
-        "score": 52.6,
-        "precio": 78.67,
-        "fcf_yield": 5.59,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.68,
-        "ventas_ultimo_anio_pct": 1.2,
-        "avisos": "",
-        "potencial_pct": 18.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -16.8
-      },
-      {
-        "ticker": "RMD",
-        "empresa": "ResMed Inc.",
-        "score": 52.0,
-        "precio": 239.2,
-        "fcf_yield": 4.72,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.83,
-        "ventas_ultimo_anio_pct": 9.9,
-        "avisos": "",
-        "potencial_pct": 34.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -13.9
-      },
-      {
-        "ticker": "GGG",
-        "empresa": "Graco Inc.",
-        "score": 51.6,
-        "precio": 71.19,
-        "fcf_yield": 5.26,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Según sus cuentas, operativo -1.7% y BPA -11.7% en Q3 2026. Las ventas crecen 8% con backlog fuerte, pero márgenes se comprimen 180 bps por mezcla desfavorable y presión de costos ",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.51,
-        "ventas_ultimo_anio_pct": 5.8,
-        "avisos": "",
-        "potencial_pct": 17.0,
-        "bajo_su_maximo_del_ultimo_anio_pct": -25.6
-      }
-    ],
-    "lo_que_les_falta": [
-      {
-        "falta": "historia de PER con que compararla",
-        "tickers": [
-          "UBER"
-        ]
-      },
-      {
-        "falta": "crecer al 10 % en ventas",
-        "tickers": [
-          "BR",
-          "OTIS",
-          "RMD",
-          "GGG"
-        ]
-      }
-    ],
-    "vigilar_total": 17,
-    "tesis_rotas": [],
-    "rotas_son_tuyas": true,
-    "mercado": null
-  }
+  "date": "2026-12-01",
+  "timestamp": "2026-12-01T17:00:39.011592",
+  "narrative": "",
+  "macro_regime": "WATCH",
+  "picks_count": 8,
+  "top_picks": [
+    {
+      "ticker": "ADBE",
+      "sector": "Technology",
+      "value_score": 98.2,
+      "analyst_upside_pct": 19.3,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "BRO",
+      "sector": "Financial Services",
+      "value_score": 93.2,
+      "analyst_upside_pct": 0.7,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "PAYX",
+      "sector": "Technology",
+      "value_score": 92.5,
+      "analyst_upside_pct": 1.5,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "ADSK",
+      "sector": "Technology",
+      "value_score": 90.3,
+      "analyst_upside_pct": 25.3,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "MKC",
+      "sector": "Consumer Defensive",
+      "value_score": 58.2,
+      "analyst_upside_pct": 11.4,
+      "conviction_grade": null
+    }
+  ]
 }

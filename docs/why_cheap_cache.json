@@ -471,17 +471,17 @@
  },
  "GOOG": {
   "veredicto": "EVENTO",
-  "resumen": "Q3 2026: flujo de caja negativo de $9.1B y guidance de capex sin cambios de $195-205B con expectativa de aumentos significativos en 2027, creando dudas inmediatas sobre retorno de inversión en IA. El shock es sobre incertidumbre de monetización futura, no sobre deterioro presente del negocio.",
+  "resumen": "Q3 2026 (28 oct): Alphabet falló por primera vez en 4 años con EPS -26% pese a revenue +25%, por caída de $20.98B en 'other income' (pérdidas en valuación de acciones SpaceX/Anthropic).",
   "confianza": 78,
   "fuentes": [
-   "https://es.benzinga.com/news/usa/stocks/acciones-alphabet-goog-cae-ia-reestructuracion-google-250626/",
-   "https://ecosistemastartup.com/alphabet-cae-14-que-mirar-antes-de-invertir/",
-   "https://www.marketbeat.com/instant-alerts/price-alphabet-nasdaq-goog-stock-falls-15-after-analyst-downgrade-2026-10-30/",
-   "https://www.marketbeat.com/instant-alerts/price-alphabet-nasdaq-goog-stock-price-down-19-heres-why-2026-11-05/"
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm",
+   "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-03",
-  "fecha": "2026-11-16",
+  "fecha": "2026-12-01",
   "criterio": 3
  },
  "AUTO.L": {
@@ -541,17 +541,17 @@
  },
  "BRO": {
   "veredicto": "CICLICO",
-  "resumen": "En el 3T2026 Brown & Brown reportó ingresos +7.4% y BPA ajustado +1.9%, pero el crecimiento orgánico se frenó a 1.2% y el segmento Specialty Distribution cayó -0.8% (vs guía de +2/+4%) porque aseguradoras del mercado admitido recuperaron negocio del E&S y bajaron las tarifas de catástrofe, mientras ",
-  "confianza": 70,
+  "resumen": "En el 3T2026 (26 oct) el crecimiento orgánico se frenó a 1.2% y el margen EBITDAC ajustado cayó 200 puntos básicos, sobre todo por menor ingreso por inversiones y por el ablandamiento de precios en el mercado de seguros (Specialty Distribution con guidance de caída orgánica del 2-4% en el 4T)…",
+  "confianza": 65,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526432142/bro-ex99_1.htm",
-   "https://www.fool.com/earnings/call-transcripts/2026/10/27/brown-brown-bro-q3-2026-earnings-call-transcript/",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-brown--brown-q3-2026-profit-miss-weighs-on-shares-93CH-4975862",
+   "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526182375/bro-ex99_1.htm",
+   "https://www.gurufocus.com/news/9145324/brown-brown-inc-bro-q3-2026-earnings-call-highlights-revenue-up-74-to-17-billion-as-accession-synergies-accelerate",
    "https://investwithcolby.substack.com/p/brown-and-brown-bro-q3-2026-earnings"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-25",
-  "fecha": "2026-11-12",
+  "fecha": "2026-12-01",
   "criterio": 3
  },
  "PGR": {
@@ -628,32 +628,32 @@
  },
  "COF": {
   "veredicto": "SENTIMIENTO",
-  "resumen": "Caída por temores macroeconómicos (conflicto Irán, IA en empleo), presión política reciente (propuesta de Trump de topes a tasas de tarjetas) y sobrecarga regulatoria. Números fundamentales sólidos: Q3 2026 ajustado $6.69 EPS (+12.6% YoY), crédito mejorando, márgenes expandiendo.",
-  "confianza": 85,
+  "resumen": "Capital One superó estimaciones en Q3 2026 (EPS +10.8% interanual según sus cuentas, beat de 21% vs consenso), con márgenes expandiéndose y morosidad mejorando. La caída de 28.9% desde máximos parece motivada por múltiplos/sentimiento macro sobre bancos, no por deterioro operativo visible.",
+  "confianza": 55,
   "fuentes": [
-   "https://finance.yahoo.com/markets/stocks/articles/capital-one-financial-cof-slipped-144706286.html",
-   "https://finance.yahoo.com/markets/stocks/articles/capital-one-financial-corporation-cof-134504678.html",
-   "https://sg.finance.yahoo.com/news/online-banking-outages-capital-one-030952153.html",
-   "https://es.investing.com/news/insider-trading-news/celia-karam-presidenta-de-banca-minorista-de-capital-one-vende-415643-dolares-en-acciones-93CH-3928823"
+   "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000142/ex992q32026earningsrelease.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000083/ex992q22026earningsrelease.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000039/ex992q12026earningsrelease.htm",
+   "https://www.gurufocus.com/news/9135303/capital-one-financial-corp-cof-q3-2026-earnings-call-highlights-strong-profitability-discover-synergies-ahead-of-schedule-and-improving-card-credit"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-19",
-  "fecha": "2026-11-17",
+  "fecha": "2026-12-01",
   "criterio": 3
  },
  "CRH": {
-  "veredicto": "EVENTO",
-  "resumen": "CRH recortó guidance 2026 (net income -20% vs. anteriors targets) hace 4-6 días debido a inflación de costos, actividad residencial débil y gastos de transformación del Arcosa; márgenes se contrajeron en Q3 2026.",
+  "veredicto": "CICLICO",
+  "resumen": "Mercado residencial débil y presiones inflacionarias severas (diesel +40%, costos de transporte) presionaron márgenes en Q3 2026. Guidance de EBITDA recortada pero los márgenes se mantienen ~24% y la empresa reporta demanda subyacente resiliente.",
   "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/849395/000162828025015342/crh-20250328.htm",
-   "https://www.sec.gov/Archives/edgar/data/849395/000162828025049547/q3resultsannouncement2025.htm",
-   "https://www.gurufocus.com/news/3187636/crh-plc-reports-q3-2025-earnings-eps-of-221-and-revenue-of-111-billion-slightly-missing-estimates",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-crh-q3-2025-earnings-beat-stock-falls-93CH-4339441"
+   "https://www.gurufocus.com/news/9160210/crh-plc-crh-q3-2026-earnings-call-highlights-resilient-revenue-growth-6-billion-buyback-and-velocity-initiative-drive-longterm-margin-ambitions",
+   "https://ca.investing.com/news/company-news/crh-plc-crh-q3-2026-earnings-call-highlights-resilient-revenue-growth-6-billion-buyback--4919335",
+   "https://www.gurufocus.com/news/9150911/crh-plc-reports-q3-2026-earnings-186-eps-misses-estimates-114-billion-revenue-falls-short-of-expectations",
+   "https://quartr.com/companies/crh-plc_10430"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-17",
-  "fecha": "2026-11-17",
+  "fecha": "2026-12-01",
   "criterio": 3
  },
  "PAYX": {
