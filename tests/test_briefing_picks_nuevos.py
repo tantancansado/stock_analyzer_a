@@ -83,6 +83,13 @@ class TestDeDondeVienen:
         from daily_briefing import con_su_grupo
         assert con_su_grupo(['ZZZQ'], [], None, {}) == (['ZZZQ'], [])
 
+    def test_no_sale_la_que_la_regla_sigue_teniendo_en_prioridad(self):
+        """25-nov-2026: el verificador apartó a ADBE un día y el mensaje dijo «Salen de
+        Prioridad ADBE», que es la señal de venta, con la regla teniéndola dentro."""
+        from daily_briefing import con_su_grupo
+        _, salen = con_su_grupo([], ['ADBEQ', 'FUERQ'], {}, {}, {'ADBEQ': 'PRIORIDAD', 'FUERQ': 'OBSERVAR'})
+        assert salen == ['FUERQ (sale también de la lista)']
+
     def test_los_grupos_salen_del_dia_que_hizo_de_base(self, tmp_path, monkeypatch):
         import datetime as dt
         import daily_briefing as db

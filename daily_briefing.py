@@ -85,13 +85,20 @@ def _grupos_de_la_base(base: set) -> dict[str, str] | None:
 
 
 def con_su_grupo(entran: list[str], salen: list[str], ayer: dict | None,
-                 hoy: dict | None) -> tuple[list[str], list[str]]:
+                 hoy: dict | None, regla: dict | None = None) -> tuple[list[str], list[str]]:
     """Las que entran y salen de Prioridad, con dónde estaban o dónde quedan.
 
     El 20-nov-2026 el briefing llamó «nuevas en la lista» a Autodesk y First
     Citizens, que ayer ya estaban en Observar: lo que pasaba en el texto era
     «entran» sin decir de dónde. Sin el grupo de ayer no se dice nada, porque
-    «nueva en la lista» sería inventarlo."""
+    «nueva en la lista» sería inventarlo.
+
+    `regla` es el grupo de hoy según la regla (`value_estado.csv`, el que lee la
+    venta). El 25-nov el verificador de fichas apartó a ADBE un día y el mensaje
+    dijo «Salen de Prioridad ADBE», que para quien la tiene es vender; la regla la
+    seguía teniendo dentro. Lo que la regla mantiene no sale."""
+    if regla:
+        salen = [t for t in salen if regla.get(t) != 'PRIORIDAD']
     def de_donde(t):
         if ayer is None:
             return t
@@ -385,7 +392,8 @@ def gather_facts() -> dict:
             _hoy = _load_value_csv(DOCS / 'value_opportunities_filtered.csv')
             nuevos, se_van = con_su_grupo(sorted(_hoy - _base), sorted(_base - _hoy),
                                           _grupos_de_la_base(_base),
-                                          _grupos(DOCS / 'value_opportunities_filtered.csv'))
+                                          _grupos(DOCS / 'value_opportunities_filtered.csv'),
+                                          _grupos(DOCS / 'value_estado.csv'))
     except Exception as exc:
         print(f'  [warn] no se pudo comparar con ayer: {exc}')
 

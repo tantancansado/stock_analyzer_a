@@ -38,6 +38,10 @@ FICHA_FIELDS = (
     'upside_triangulated_pct', 'upside_divergence',
     'modelos_dispersion_pts', 'modelos_acuerdo',
     'upside_requiere_verificacion',
+    # Por qué falta un modelo propio. Sin esto, el 25-nov-2026 sacó a ADBE por
+    # «DCF +102 % contra analistas +15 %, sin modelos_acuerdo»: el P/E no estaba
+    # porque daba +192 % y el código no lo publica, y eso no se le decía.
+    'pe_sin_ancla_motivo', 'dcf_no_aplicable',
     # Para poder juzgar si un descuento grande es real: si los ingresos
     # crecen, el mercado puede estar castigando un miedo y no un deterioro.
     'revenue_growth_pct', 'rev_growth_yoy', 'ventas_anual_pct',
@@ -73,6 +77,10 @@ Qué NO es un problema (contrato de la ficha, respétalo):
   sistema funcionando, no un dato que falte.
 - Un campo ausente de la ficha es un dato que no se pudo obtener. Señálalo solo
   si su ausencia invalida la recomendación, no por estar ausente.
+- Si falta el objetivo por P/E o el DCF, `pe_sin_ancla_motivo` o `dcf_no_aplicable`
+  dicen por qué, y entonces `modelos_acuerdo` va vacío: con un solo modelo propio no
+  hay dos que comparar. Que ese modelo y el analista difieran mucho es justo lo que
+  mide `upside_divergence`, no una avería.
 
 Cuando `upside_requiere_verificacion` es verdadero, el analista ve un descuento
 grande (>=30%). Eso NO es motivo de rechazo por sí solo: puede ser la
