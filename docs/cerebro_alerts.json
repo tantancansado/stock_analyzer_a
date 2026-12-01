@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-01",
-  "total": 23,
+  "total": 21,
   "high_count": 5,
   "alerts": [
     {
@@ -85,21 +85,6 @@
       }
     },
     {
-      "ticker": "AON",
-      "type": "NEW_CONVERGENCE",
-      "severity": "MEDIUM",
-      "title": "Nueva convergencia: AON",
-      "message": "Aparece en 2 estrategias: VALUE, INSIDERS. Score convergencia: 59.",
-      "date": "2026-12-01",
-      "data": {
-        "strategies": [
-          "VALUE",
-          "INSIDERS"
-        ],
-        "convergence_score": 59
-      }
-    },
-    {
       "ticker": "CL",
       "type": "INSIDER_BUYING",
       "severity": "MEDIUM",
@@ -157,21 +142,6 @@
       "data": {
         "purchase_count": 4.0,
         "unique_insiders": 1.0
-      }
-    },
-    {
-      "ticker": "GGG",
-      "type": "VALUE_CONTRADICTION",
-      "severity": "MEDIUM",
-      "title": "Contradicci\u00f3n IA: GGG en VALUE pero Cerebro dice EXIT",
-      "message": "Score VALUE 52 (Grado ?) \u2014 pero Cerebro detecta candidato a salida (adj -15pts). Raz\u00f3n: Se\u00f1al salida HIGH: Ya no aparece en VALUE \u2014 tesis posiblemente rota.",
-      "date": "2026-12-01",
-      "data": {
-        "value_score": 51.6,
-        "conviction_grade": "",
-        "cerebro_signal": "EXIT",
-        "cerebro_score_adj": -15,
-        "cerebro_reason": "Se\u00f1al salida HIGH: Ya no aparece en VALUE \u2014 tesis posiblemente rota"
       }
     },
     {

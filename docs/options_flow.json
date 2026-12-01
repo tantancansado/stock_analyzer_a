@@ -1,42 +1,120 @@
 {
-  "scan_date": "2026-12-01 12:29:17",
-  "total_flows": 3,
+  "scan_date": "2026-12-01 17:18:39",
+  "total_flows": 5,
   "sentiment_breakdown": {
-    "bullish": 2,
-    "bearish": 0,
-    "neutral": 1
+    "bullish": 3,
+    "bearish": 2,
+    "neutral": 0
   },
-  "total_premium": 8117103.0,
+  "total_premium": 27755374.0,
   "flows": [
     {
-      "ticker": "KO",
-      "company_name": "The Coca-Cola Company",
-      "current_price": 95.94,
-      "expiration_date": "2026-12-04",
-      "days_to_expiration": 2,
-      "unusual_calls": 5,
-      "unusual_puts": 0,
-      "total_unusual": 5,
-      "call_premium": 2118712.0,
-      "put_premium": 0,
-      "total_premium": 2118712.0,
-      "put_call_ratio": 0.0,
-      "sentiment": "BULLISH",
-      "sentiment_emoji": "\ud83d\udfe2",
-      "flow_score": 90,
+      "ticker": "MSFT",
+      "company_name": "Microsoft Corporation",
+      "current_price": 473.3,
+      "expiration_date": "2026-12-02",
+      "days_to_expiration": 0,
+      "unusual_calls": 10,
+      "unusual_puts": 13,
+      "total_unusual": 23,
+      "call_premium": 5026999.0,
+      "put_premium": 21025087.0,
+      "total_premium": 26052086.0,
+      "put_call_ratio": 4.18,
+      "sentiment": "BEARISH",
+      "sentiment_emoji": "\ud83d\udd34",
+      "flow_score": 100,
       "quality": "\ud83d\udd25\ud83d\udd25\ud83d\udd25 WHALE ACTIVITY",
       "top_calls": [
         {
           "type": "CALL",
-          "strike": 94.0,
-          "volume": 4758.0,
-          "oi": 8,
-          "vol_oi_ratio": 594.75,
-          "last_price": 2.5,
-          "premium": 1189500.0,
-          "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
+          "strike": 480.0,
+          "volume": 7645.0,
+          "oi": 190,
+          "vol_oi_ratio": 40.23684210526316,
+          "last_price": 1.76,
+          "premium": 1345520.0,
+          "itm": false,
+          "implied_volatility": 0.30933307861328124
         },
+        {
+          "type": "CALL",
+          "strike": 477.5,
+          "volume": 3630.0,
+          "oi": 25,
+          "vol_oi_ratio": 145.2,
+          "last_price": 2.6,
+          "premium": 943800.0,
+          "itm": false,
+          "implied_volatility": 0.31604687866210934
+        },
+        {
+          "type": "CALL",
+          "strike": 475.0,
+          "volume": 1610.0,
+          "oi": 32,
+          "vol_oi_ratio": 50.3125,
+          "last_price": 3.55,
+          "premium": 571550.0,
+          "itm": false,
+          "implied_volatility": 0.3104317004394531
+        }
+      ],
+      "top_puts": [
+        {
+          "type": "PUT",
+          "strike": 480.0,
+          "volume": 5715.0,
+          "oi": 562,
+          "vol_oi_ratio": 10.169039145907472,
+          "last_price": 8.4,
+          "premium": 4800600.0,
+          "itm": true,
+          "implied_volatility": 0.2919992675781249
+        },
+        {
+          "type": "PUT",
+          "strike": 475.0,
+          "volume": 7325.0,
+          "oi": 723,
+          "vol_oi_ratio": 10.131396957123098,
+          "last_price": 5.25,
+          "premium": 3845625.0,
+          "itm": true,
+          "implied_volatility": 0.31055376953124997
+        },
+        {
+          "type": "PUT",
+          "strike": 477.5,
+          "volume": 5027.0,
+          "oi": 340,
+          "vol_oi_ratio": 14.785294117647059,
+          "last_price": 6.67,
+          "premium": 3353008.9999999995,
+          "itm": true,
+          "implied_volatility": 0.3122627368164062
+        }
+      ],
+      "detected_date": "2026-12-01"
+    },
+    {
+      "ticker": "KO",
+      "company_name": "The Coca-Cola Company",
+      "current_price": 94.53,
+      "expiration_date": "2026-12-04",
+      "days_to_expiration": 2,
+      "unusual_calls": 3,
+      "unusual_puts": 0,
+      "total_unusual": 3,
+      "call_premium": 637102.0,
+      "put_premium": 0,
+      "total_premium": 637102.0,
+      "put_call_ratio": 0.0,
+      "sentiment": "BULLISH",
+      "sentiment_emoji": "\ud83d\udfe2",
+      "flow_score": 70,
+      "quality": "\ud83d\udd25\ud83d\udd25 STRONG FLOW",
+      "top_calls": [
         {
           "type": "CALL",
           "strike": 90.0,
@@ -46,7 +124,7 @@
           "last_price": 6.39,
           "premium": 394902.0,
           "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
+          "implied_volatility": 0.508793974609375
         },
         {
           "type": "CALL",
@@ -57,130 +135,41 @@
           "last_price": 11.35,
           "premium": 213379.99999999997,
           "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
+          "implied_volatility": 1.0712937060546879
+        },
+        {
+          "type": "CALL",
+          "strike": 94.0,
+          "volume": 262.0,
+          "oi": 8,
+          "vol_oi_ratio": 32.75,
+          "last_price": 1.1,
+          "premium": 28820.000000000004,
+          "itm": true,
+          "implied_volatility": 0.26319096191406255
         }
       ],
       "top_puts": [],
       "detected_date": "2026-12-01"
     },
     {
-      "ticker": "MSFT",
-      "company_name": "Microsoft Corporation",
-      "current_price": 487.2,
-      "expiration_date": "2026-12-02",
-      "days_to_expiration": 0,
-      "unusual_calls": 5,
-      "unusual_puts": 3,
-      "total_unusual": 8,
-      "call_premium": 1957009.0,
-      "put_premium": 3057622.0,
-      "total_premium": 5014631.0,
-      "put_call_ratio": 1.56,
-      "sentiment": "NEUTRAL",
-      "sentiment_emoji": "\ud83d\udfe1",
-      "flow_score": 80,
-      "quality": "\ud83d\udd25\ud83d\udd25\ud83d\udd25 WHALE ACTIVITY",
-      "top_calls": [
-        {
-          "type": "CALL",
-          "strike": 450.0,
-          "volume": 168.0,
-          "oi": 18,
-          "vol_oi_ratio": 9.333333333333334,
-          "last_price": 38.17,
-          "premium": 641256.0,
-          "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
-        },
-        {
-          "type": "CALL",
-          "strike": 452.5,
-          "volume": 148.0,
-          "oi": 11,
-          "vol_oi_ratio": 13.454545454545455,
-          "last_price": 35.75,
-          "premium": 529100.0,
-          "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
-        },
-        {
-          "type": "CALL",
-          "strike": 492.5,
-          "volume": 1039.0,
-          "oi": 316,
-          "vol_oi_ratio": 3.287974683544304,
-          "last_price": 3.0,
-          "premium": 311700.0,
-          "itm": false,
-          "implied_volatility": 0.0312596875
-        }
-      ],
-      "top_puts": [
-        {
-          "type": "PUT",
-          "strike": 490.0,
-          "volume": 3042.0,
-          "oi": 714,
-          "vol_oi_ratio": 4.260504201680672,
-          "last_price": 7.4,
-          "premium": 2251080.0,
-          "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
-        },
-        {
-          "type": "PUT",
-          "strike": 485.0,
-          "volume": 1212.0,
-          "oi": 322,
-          "vol_oi_ratio": 3.7639751552795033,
-          "last_price": 4.81,
-          "premium": 582971.9999999999,
-          "itm": false,
-          "implied_volatility": 0.015634843750000002
-        },
-        {
-          "type": "PUT",
-          "strike": 482.5,
-          "volume": 566.0,
-          "oi": 168,
-          "vol_oi_ratio": 3.369047619047619,
-          "last_price": 3.95,
-          "premium": 223570.00000000003,
-          "itm": false,
-          "implied_volatility": 0.0312596875
-        }
-      ],
-      "detected_date": "2026-12-01"
-    },
-    {
       "ticker": "V",
       "company_name": "Visa Inc.",
-      "current_price": 428.75,
+      "current_price": 424.76,
       "expiration_date": "2026-12-04",
       "days_to_expiration": 2,
-      "unusual_calls": 2,
+      "unusual_calls": 1,
       "unusual_puts": 0,
-      "total_unusual": 2,
-      "call_premium": 983760.0,
+      "total_unusual": 1,
+      "call_premium": 323646.0,
       "put_premium": 0,
-      "total_premium": 983760.0,
+      "total_premium": 323646.0,
       "put_call_ratio": 0.0,
       "sentiment": "BULLISH",
       "sentiment_emoji": "\ud83d\udfe2",
       "flow_score": 60,
       "quality": "\ud83d\udd25 NOTABLE FLOW",
       "top_calls": [
-        {
-          "type": "CALL",
-          "strike": 400.0,
-          "volume": 217.0,
-          "oi": 43,
-          "vol_oi_ratio": 5.046511627906977,
-          "last_price": 30.42,
-          "premium": 660114.0,
-          "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
-        },
         {
           "type": "CALL",
           "strike": 397.5,
@@ -190,10 +179,87 @@
           "last_price": 31.73,
           "premium": 323646.0,
           "itm": true,
-          "implied_volatility": 1.0000000000000003e-05
+          "implied_volatility": 0.5239305419921875
         }
       ],
       "top_puts": [],
+      "detected_date": "2026-12-01"
+    },
+    {
+      "ticker": "WMT",
+      "company_name": "Walmart Inc.",
+      "current_price": 127.34,
+      "expiration_date": "2026-12-04",
+      "days_to_expiration": 2,
+      "unusual_calls": 2,
+      "unusual_puts": 0,
+      "total_unusual": 2,
+      "call_premium": 721532.0,
+      "put_premium": 0,
+      "total_premium": 721532.0,
+      "put_call_ratio": 0.0,
+      "sentiment": "BULLISH",
+      "sentiment_emoji": "\ud83d\udfe2",
+      "flow_score": 60,
+      "quality": "\ud83d\udd25 NOTABLE FLOW",
+      "top_calls": [
+        {
+          "type": "CALL",
+          "strike": 128.0,
+          "volume": 3307,
+          "oi": 771,
+          "vol_oi_ratio": 4.2892347600518805,
+          "last_price": 1.16,
+          "premium": 383612.0,
+          "itm": false,
+          "implied_volatility": 0.28076891113281244
+        },
+        {
+          "type": "CALL",
+          "strike": 127.0,
+          "volume": 2048,
+          "oi": 187,
+          "vol_oi_ratio": 10.95187165775401,
+          "last_price": 1.65,
+          "premium": 337920.0,
+          "itm": true,
+          "implied_volatility": 0.28711650390624993
+        }
+      ],
+      "top_puts": [],
+      "detected_date": "2026-12-01"
+    },
+    {
+      "ticker": "CME",
+      "company_name": "CME Group Inc.",
+      "current_price": 317.02,
+      "expiration_date": "2026-12-04",
+      "days_to_expiration": 2,
+      "unusual_calls": 0,
+      "unusual_puts": 1,
+      "total_unusual": 1,
+      "call_premium": 0,
+      "put_premium": 21008.0,
+      "total_premium": 21008.0,
+      "put_call_ratio": 999,
+      "sentiment": "BEARISH",
+      "sentiment_emoji": "\ud83d\udd34",
+      "flow_score": 40,
+      "quality": "MODERATE",
+      "top_calls": [],
+      "top_puts": [
+        {
+          "type": "PUT",
+          "strike": 315.0,
+          "volume": 101.0,
+          "oi": 11,
+          "vol_oi_ratio": 9.181818181818182,
+          "last_price": 2.08,
+          "premium": 21008.0,
+          "itm": false,
+          "implied_volatility": 0.243171630859375
+        }
+      ],
       "detected_date": "2026-12-01"
     }
   ]

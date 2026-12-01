@@ -1,18 +1,18 @@
 {
   "generated_at": "2026-12-01",
-  "total_analyzed": 814,
+  "total_analyzed": 815,
   "poblacion": "VALUE",
-  "baseline_win_rate": 66.2,
-  "baseline_avg_return": 7.01,
+  "baseline_win_rate": 66.3,
+  "baseline_avg_return": 7.0,
   "score_tiers": [],
   "market_regimes": [
     {
       "label": "CONFIRMED_UPTREND",
       "horizonte": "90d",
       "win_rate": 67.0,
-      "avg_return": 7.6,
+      "avg_return": 7.59,
       "avg_return_2": 18.1,
-      "n": 654,
+      "n": 655,
       "vs_baseline_wr": 0.8,
       "vs_baseline_ret": 0.59
     },
@@ -24,7 +24,7 @@
       "avg_return_2": 10.56,
       "n": 160,
       "vs_baseline_wr": -3.1,
-      "vs_baseline_ret": -2.43
+      "vs_baseline_ret": -2.42
     }
   ],
   "sectors": [
@@ -36,7 +36,7 @@
       "avg_return_2": 23.63,
       "n": 386,
       "vs_baseline_wr": 15.6,
-      "vs_baseline_ret": 1.35
+      "vs_baseline_ret": 1.36
     },
     {
       "label": "Healthcare",
@@ -45,7 +45,7 @@
       "avg_return": 11.33,
       "avg_return_2": 18.24,
       "n": 37,
-      "vs_baseline_wr": 6.8,
+      "vs_baseline_wr": 6.7,
       "vs_baseline_ret": 4.33
     },
     {
@@ -65,7 +65,7 @@
       "avg_return": 28.35,
       "avg_return_2": 43.5,
       "n": 53,
-      "vs_baseline_wr": 5.5,
+      "vs_baseline_wr": 5.4,
       "vs_baseline_ret": 21.34
     },
     {
@@ -75,7 +75,7 @@
       "avg_return": 5.86,
       "avg_return_2": -18.21,
       "n": 17,
-      "vs_baseline_wr": -1.5,
+      "vs_baseline_wr": -1.6,
       "vs_baseline_ret": -1.14
     },
     {
@@ -95,7 +95,7 @@
       "avg_return": 1.53,
       "avg_return_2": -16.91,
       "n": 26,
-      "vs_baseline_wr": -16.2,
+      "vs_baseline_wr": -16.3,
       "vs_baseline_ret": -5.47
     },
     {
@@ -106,17 +106,17 @@
       "avg_return_2": 14.31,
       "n": 85,
       "vs_baseline_wr": -18.0,
-      "vs_baseline_ret": -7.45
+      "vs_baseline_ret": -7.44
     },
     {
       "label": "Industrials",
       "horizonte": "90d",
-      "win_rate": 42.1,
-      "avg_return": 2.33,
+      "win_rate": 42.6,
+      "avg_return": 2.35,
       "avg_return_2": 1.47,
-      "n": 140,
-      "vs_baseline_wr": -24.1,
-      "vs_baseline_ret": -4.68
+      "n": 141,
+      "vs_baseline_wr": -23.7,
+      "vs_baseline_ret": -4.66
     },
     {
       "label": "Real Estate",
@@ -143,12 +143,12 @@
     {
       "label": "FCF 2-5%",
       "horizonte": "90d",
-      "win_rate": 49.7,
-      "avg_return": 2.98,
+      "win_rate": 50.0,
+      "avg_return": 2.99,
       "avg_return_2": 0.69,
-      "n": 189,
-      "vs_baseline_wr": -16.5,
-      "vs_baseline_ret": -4.03
+      "n": 190,
+      "vs_baseline_wr": -16.3,
+      "vs_baseline_ret": -4.01
     },
     {
       "label": "FCF<2%",
@@ -157,7 +157,7 @@
       "avg_return": 15.09,
       "avg_return_2": 18.94,
       "n": 82,
-      "vs_baseline_wr": -10.1,
+      "vs_baseline_wr": -10.2,
       "vs_baseline_ret": 8.08
     },
     {
@@ -167,8 +167,8 @@
       "avg_return": 20.83,
       "avg_return_2": 19.44,
       "n": 55,
-      "vs_baseline_wr": -8.0,
-      "vs_baseline_ret": 13.82
+      "vs_baseline_wr": -8.1,
+      "vs_baseline_ret": 13.83
     }
   ],
   "rr_tiers": [
@@ -179,7 +179,7 @@
       "avg_return": 7.21,
       "avg_return_2": 21.04,
       "n": 317,
-      "vs_baseline_wr": -6.9,
+      "vs_baseline_wr": -7.0,
       "vs_baseline_ret": 0.2
     },
     {
@@ -195,32 +195,32 @@
     {
       "label": "R:R<2",
       "horizonte": "90d",
-      "win_rate": 70.4,
-      "avg_return": 6.69,
+      "win_rate": 70.5,
+      "avg_return": 6.68,
       "avg_return_2": 14.07,
-      "n": 253,
-      "vs_baseline_wr": 4.1,
+      "n": 254,
+      "vs_baseline_wr": 4.2,
       "vs_baseline_ret": -0.32
     }
   ],
   "period_stats": {
     "7d": {
-      "win_rate": 38.4,
+      "win_rate": 38.3,
       "avg_return": -1.06,
-      "n": 814
+      "n": 815
     },
     "14d": {
       "win_rate": 42.0,
       "avg_return": -1.26,
-      "n": 814
+      "n": 815
     },
     "30d": {
       "win_rate": 60.2,
       "avg_return": 1.97,
-      "n": 814
+      "n": 815
     }
   },
   "best_combos": [],
   "hay_senal": true,
-  "narrative": "1. Prioriza operaciones en el sector **Financial Services**, donde el win\u2011rate sube a **81.9\u202f%**, muy por encima del promedio del sistema (66.2\u202f%).  \n2. Dentro de cualquier sector, selecciona activos con **FCF\u202f\u2265\u202f5\u202f%**, que mantienen un win\u2011rate de **60.5\u202f%**, superior al de los t\u00edtulos con flujo de caja d\u00e9bil.  \n3. Evita posiciones en sectores que no hayan demostrado una ventaja clara"
+  "narrative": "1. Prioriza operaciones en el sector **Financial Services**, donde el win\u2011rate alcanza el **81.9\u202f%**, significativamente superior al promedio del 66.3\u202f%.  \n2. Filtra los candidatos que presenten **FCF \u2265\u202f5\u202f%**, ya que mantienen un win\u2011rate s\u00f3lido del **60.5\u202f%** y tienden a generar mayor estabilidad de precios.  \n3. Evita activos fuera de este sector o con flujo de caja libre bajo, pues su desempe\u00f1o hist\u00f3rico es inferior y reducen la probabilidad de \u00e9xito.  \n4."
 }

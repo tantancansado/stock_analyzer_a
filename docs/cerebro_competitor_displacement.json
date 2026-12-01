@@ -6,30 +6,30 @@
   "displacements": [
     {
       "type": "COMPETITOR_RISE",
-      "dropped_ticker": "ADBE",
+      "dropped_ticker": "UBER",
       "sector": "Technology",
-      "prev_score": 98.1,
+      "prev_score": 59.4,
       "replacements": [
+        "ADBE",
         "PAYX",
-        "ADSK",
-        "UBER"
+        "ADSK"
       ],
-      "top_replacement": "PAYX",
-      "top_replacement_score": 92.2,
-      "detail": "ADBE sali\u00f3 de VALUE (98pts); peers en Technology: PAYX, ADSK"
+      "top_replacement": "ADBE",
+      "top_replacement_score": 98.2,
+      "detail": "UBER sali\u00f3 de VALUE (59pts); peers en Technology: ADBE, PAYX"
     },
     {
       "type": "SECTOR_TAILWIND",
       "sector": "Technology",
       "rotation_score": 100.0,
       "beneficiaries": [
+        "ADBE",
         "PAYX",
-        "ADSK",
-        "UBER"
+        "ADSK"
       ],
-      "top_ticker": "PAYX",
-      "top_score": 92.2,
-      "detail": "Sector Technology l\u00edder (RS 100) \u2014 PAYX, ADSK, UBER son los picks VALUE"
+      "top_ticker": "ADBE",
+      "top_score": 98.2,
+      "detail": "Sector Technology l\u00edder (RS 100) \u2014 ADBE, PAYX, ADSK son los picks VALUE"
     },
     {
       "type": "SECTOR_TAILWIND",
@@ -39,7 +39,7 @@
         "RMD"
       ],
       "top_ticker": "RMD",
-      "top_score": 52.0,
+      "top_score": 52.1,
       "detail": "Sector Healthcare l\u00edder (RS 100) \u2014 RMD son los picks VALUE"
     }
   ]

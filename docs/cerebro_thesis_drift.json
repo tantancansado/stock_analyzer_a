@@ -1,39 +1,40 @@
 {
   "generated_at": "2026-12-01",
-  "baseline_date": "2026-10-16",
-  "days_tracked": 46,
-  "total": 6,
+  "baseline_date": "2026-10-19",
+  "days_tracked": 43,
+  "total": 5,
   "high_count": 0,
-  "narrative": "El ruido temporal es aquel que surge por fluctuaciones de mercado o eventos puntuales que no alteran la l\u00f3gica fundamental de la empresa, mientras que el deterioro estructural real implica cambios sostenidos en la capacidad operativa, la competitividad o la salud financiera que comprometen el valor intr\u00ednseco a largo plazo. En una tesis VALUE, reconocer la diferencia entre ambos permite separar ajustes de precios de se\u00f1ales de un cambio permanente en la calidad del negocio.",
+  "narrative": "",
   "drifts": [
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "sector": "Technology",
+      "severity": "MEDIUM",
+      "drift_score": 4,
+      "days_tracked": 43,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 50.6,
+      "value_score_prev": 40.6,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 10pp (23%\u219213%)",
+        "Deuda/equity subi\u00f3 50% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    },
     {
       "ticker": "AON",
       "company_name": "Aon plc",
       "sector": "Financial Services",
       "severity": "MEDIUM",
       "drift_score": 4,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
-      "value_score_now": 47.0,
+      "days_tracked": 43,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 47.2,
       "value_score_prev": 32.6,
       "drift_flags": [
-        "Upside analistas cay\u00f3 14pp (21%\u21927%)",
+        "Upside analistas cay\u00f3 14pp (21%\u21928%)",
         "Deuda/equity subi\u00f3 74% (1.6\u21922.8x)"
-      ],
-      "improvements": []
-    },
-    {
-      "ticker": "BR",
-      "company_name": "Broadridge Financial Solutions, Inc.",
-      "sector": "Technology",
-      "severity": "LOW",
-      "drift_score": 2,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
-      "value_score_now": 54.3,
-      "value_score_prev": 53.8,
-      "drift_flags": [
-        "Upside analistas cay\u00f3 10pp (23%\u219213%)"
       ],
       "improvements": []
     },
@@ -43,12 +44,12 @@
       "sector": "Industrials",
       "severity": "LOW",
       "drift_score": 2,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
+      "days_tracked": 43,
+      "baseline_date": "2026-10-19",
       "value_score_now": 52.6,
-      "value_score_prev": 33.7,
+      "value_score_prev": 30.8,
       "drift_flags": [
-        "Upside analistas cay\u00f3 12pp (23%\u219211%)"
+        "Upside analistas cay\u00f3 11pp (21%\u219211%)"
       ],
       "improvements": []
     },
@@ -58,16 +59,14 @@
       "sector": "Industrials",
       "severity": "LOW",
       "drift_score": 2,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
-      "value_score_now": 51.6,
+      "days_tracked": 43,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 51.2,
       "value_score_prev": 34.0,
       "drift_flags": [
         "Deuda/equity subi\u00f3 250% (0.0\u21920.1x)"
       ],
-      "improvements": [
-        "Upside analistas subi\u00f3 6pp"
-      ]
+      "improvements": []
     },
     {
       "ticker": "RELX",
@@ -75,27 +74,12 @@
       "sector": "Industrials",
       "severity": "LOW",
       "drift_score": 2,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
-      "value_score_now": 50.9,
+      "days_tracked": 43,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 50.8,
       "value_score_prev": 32.3,
       "drift_flags": [
         "Upside analistas cay\u00f3 22pp (36%\u219215%)"
-      ],
-      "improvements": []
-    },
-    {
-      "ticker": "JKHY",
-      "company_name": "Jack Henry & Associates, Inc.",
-      "sector": "Technology",
-      "severity": "LOW",
-      "drift_score": 2,
-      "days_tracked": 46,
-      "baseline_date": "2026-10-16",
-      "value_score_now": 50.5,
-      "value_score_prev": 30.1,
-      "drift_flags": [
-        "Deuda/equity subi\u00f3 50% (0.0\u21920.1x)"
       ],
       "improvements": []
     }

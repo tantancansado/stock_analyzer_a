@@ -1,63 +1,63 @@
 {
   "generated_at": "2026-12-01",
   "macro_regime": "WATCH",
-  "composite_score": 3.5,
+  "composite_score": 6.0,
   "sesgo": "DEFENSIVO",
   "confianza": 58,
-  "situacion": "Mercado en vigilancia (WATCH +3.5/30) con d\u00f3lar en m\u00e1ximos percentil 98.9 y se\u00f1ales defensivas (oro, defensa, curva 2s10s) ganando tracci\u00f3n frente a complacencia residual en VIX/SKEW.",
-  "narrativa": "La combinaci\u00f3n de un d\u00f3lar extremadamente fuerte junto con SKEW elevado sugiere que el mercado est\u00e1 pagando cobertura de cola pese a una volatilidad impl\u00edcita a\u00fan moderada, un patr\u00f3n similar al preludio de SVB. Para un inversor VALUE esto implica mantener exposici\u00f3n selectiva en calidad con FCF s\u00f3lido, evitar apalancamiento c\u00edclico y priorizar liquidez ante el NFP del jueves.",
+  "situacion": "Mercado en modo WATCH con rotaci\u00f3n defensiva activa: d\u00f3lar en m\u00e1ximos extremos, oro y defensa liderando mientras el cr\u00e9dito aguanta.",
+  "narrativa": "El d\u00f3lar en percentil 99.6 junto al SKEW elevado sugiere que inversores institucionales est\u00e1n comprando cobertura de cola pese a que el cr\u00e9dito HY/IG no muestra estr\u00e9s. El paralelismo del 71.3% con la crisis SVB a\u00f1ade una capa de cautela adicional, aunque la ausencia de riesgos sist\u00e9micos activos matiza el escenario. Para un inversor VALUE, esto favorece compa\u00f1\u00edas con FCF s\u00f3lido y balance defensivo antes que crecimiento apalancado.",
   "acciones_inmediatas": [
     {
       "prioridad": 1,
-      "accion": "VIGILAR",
-      "instrumento": "DXY",
-      "razon": "D\u00f3lar en percentil 98.9 hist\u00f3ricamente precede episodios de estr\u00e9s en cr\u00e9dito y emergentes.",
-      "catalizador": "Non-Farm Payrolls 2026-12-04",
-      "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "Retroceso del DXY por debajo del percentil 90"
+      "accion": "COMPRAR",
+      "instrumento": "TLT/VGLT",
+      "razon": "Yield del 30yr en 5.41% ofrece entrada hist\u00f3ricamente atractiva en bonos largos con score 95",
+      "catalizador": "Non-Farm Payrolls 2026-12-04 puede confirmar desaceleraci\u00f3n y impulsar duraci\u00f3n",
+      "size_hint": "media (3-4%)",
+      "invalidacion": "Ruptura alcista sostenida de yields por encima de 5.60%"
     },
     {
       "prioridad": 2,
       "accion": "COMPRAR",
-      "instrumento": "TLT",
-      "razon": "Yield 30yr en 5.30% ofrece entrada hist\u00f3rica atractiva en bonos largos con score rule-based 95.",
-      "catalizador": "Dato de empleo d\u00e9bil que confirme pivote de tasas",
+      "instrumento": "ADBE",
+      "razon": "Mejor VALUE pick del d\u00eda con grade A y FCF yield 12.16%, resiliente en entorno WATCH",
+      "catalizador": "Confirmaci\u00f3n de m\u00faltiplos atractivos tras correcci\u00f3n reciente del sector tech",
       "size_hint": "media (3-4%)",
-      "invalidacion": "Yield 30yr rompe por encima de 5.60% con sesgo inflacionario"
+      "invalidacion": "Deterioro de m\u00e1rgenes o gu\u00eda d\u00e9bil en pr\u00f3ximos resultados"
     },
     {
       "prioridad": 3,
       "accion": "VENDER",
-      "instrumento": "BSX",
-      "razon": "Se\u00f1al CEREBRO EXIT activa, deterioro de momentum relativo.",
-      "catalizador": "Confirmaci\u00f3n de ruptura de soporte t\u00e9cnico",
+      "instrumento": "BSX, CLPBY, CRH",
+      "razon": "Se\u00f1al EXIT del modelo Cerebro indica deterioro de tesis en estos nombres",
+      "catalizador": "Se\u00f1al cuantitativa de salida activada hoy",
       "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "Recuperaci\u00f3n por encima de media m\u00f3vil de 50 d\u00edas"
+      "invalidacion": "Recuperaci\u00f3n t\u00e9cnica con volumen que revierta se\u00f1al EXIT"
     },
     {
       "prioridad": 4,
-      "accion": "COMPRAR",
-      "instrumento": "ADSK",
-      "razon": "Score VALUE 90.5 con FCF 5.58% y grado B, encaja en entorno de calidad defensiva.",
-      "catalizador": "Resultados sectoriales estables en tecnolog\u00eda de software",
-      "size_hint": "media (3-4%)",
-      "invalidacion": "Deterioro de m\u00e1rgenes FCF por debajo de 3%"
+      "accion": "VIGILAR",
+      "instrumento": "SKEW Index / VIX",
+      "razon": "Percentil 70.5 en SKEW indica demanda creciente de cobertura de tail risk",
+      "catalizador": "Movimiento brusco en SKEW por encima de percentil 80 activar\u00eda cobertura t\u00e1ctica",
+      "size_hint": "peque\u00f1a (1-2%)",
+      "invalidacion": "Normalizaci\u00f3n del SKEW por debajo de percentil 60"
     },
     {
       "prioridad": 5,
-      "accion": "CUBRIR",
-      "instrumento": "SPY puts OTM",
-      "razon": "SKEW en percentil 70.5 sugiere coste de cobertura razonable ante cola de riesgo.",
-      "catalizador": "NFP 2026-12-04 con sorpresa negativa",
+      "accion": "ESPERAR",
+      "instrumento": "Earnings DSGX/KR/VEEV",
+      "razon": "Resultados inminentes en 1-2 d\u00edas generan ruido de corto plazo sin edge claro",
+      "catalizador": "Publicaci\u00f3n de resultados y reacci\u00f3n del mercado post-earnings",
       "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "SKEW cae por debajo de percentil 50"
+      "invalidacion": "N/A - posici\u00f3n de espera t\u00e1ctica"
     }
   ],
   "macro_plays": [
     {
       "instrument": "TLT/VGLT",
       "direction": "LONG",
-      "thesis": "Yield 30yr en 5.30% \u2014 zona hist\u00f3ricamente atractiva para bonos largos",
+      "thesis": "Yield 30yr en 5.41% \u2014 zona hist\u00f3ricamente atractiva para bonos largos",
       "historical": "2018-19: TLT +18% cuando yields revertieron desde 3.25%",
       "risk": "La Fed puede mantener tipos altos m\u00e1s tiempo \u2014 size peque\u00f1o",
       "timeframe": "3-6 meses",
@@ -70,71 +70,90 @@
       }
     }
   ],
-  "macro_plays_commentary": "La oportunidad en TLT/VGLT con yield 30yr al 5.30% es la play macro m\u00e1s clara del d\u00eda dado su score 95 y contexto de d\u00f3lar fuerte que favorece duraci\u00f3n.",
+  "macro_plays_commentary": "La compra de TLT/VGLT con yields en 5.41% es la jugada macro m\u00e1s clara del d\u00eda, alineada con el tono defensivo general del r\u00e9gimen.",
   "value_en_entorno": [
     {
-      "ticker": "ADSK",
-      "score": 90.5,
+      "ticker": "ADBE",
+      "score": 98.2,
       "sector": "Technology",
-      "fcf_yield_pct": 5.58,
+      "fcf_yield_pct": 12.16,
+      "grade": "A"
+    },
+    {
+      "ticker": "ADSK",
+      "score": 90.3,
+      "sector": "Technology",
+      "fcf_yield_pct": 5.49,
       "grade": "B"
     },
     {
-      "ticker": "UBER",
-      "score": 59.4,
-      "sector": "Technology",
-      "fcf_yield_pct": 7.75,
+      "ticker": "MKC",
+      "score": 58.2,
+      "sector": "Consumer Defensive",
+      "fcf_yield_pct": 7.09,
       "grade": "B"
     }
   ],
-  "value_en_entorno_razon": "ADSK y UBER muestran generaci\u00f3n de FCF s\u00f3lida y grado B en un r\u00e9gimen WATCH donde la calidad y el flujo de caja defienden mejor que el crecimiento especulativo ante un d\u00f3lar fuerte y riesgo de cola elevado.",
+  "value_en_entorno_razon": "ADBE, ADSK y MKC combinan FCF yields s\u00f3lidos con calidad de balance (grades A/B), ideales quando el mercado premia defensa y penaliza apalancamiento en un entorno de d\u00f3lar fuerte y tail risk elevado.",
   "evitar": [
     {
       "ticker": "BSX",
-      "razon": "Se\u00f1al EXIT de CEREBRO, deterioro de tendencia"
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro sugiere deterioro de tesis"
     },
     {
       "ticker": "CLPBY",
-      "razon": "Se\u00f1al EXIT de CEREBRO, exposici\u00f3n cambiaria desfavorable con DXY fuerte"
+      "razon": "Se\u00f1al EXIT activa, posible riesgo cambiario adicional por fortaleza del d\u00f3lar"
     },
     {
       "ticker": "CRH",
-      "razon": "Se\u00f1al EXIT de CEREBRO, sensibilidad c\u00edclica en entorno defensivo"
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro"
     }
   ],
   "agenda_semana": [
     {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-01",
       "evento": "DSGX earnings",
       "impacto": "BAJO",
-      "accion_sugerida": "Monitorear reacci\u00f3n sin posici\u00f3n previa"
+      "accion_sugerida": "Monitorear sin posici\u00f3n previa"
     },
     {
-      "fecha": "2026-12-03",
-      "evento": "VEEV y KR earnings",
+      "fecha": "2026-12-01",
+      "evento": "KR earnings",
+      "impacto": "BAJO",
+      "accion_sugerida": "Evaluar reacci\u00f3n en consumer defensivo"
+    },
+    {
+      "fecha": "2026-12-02",
+      "evento": "VEEV earnings",
       "impacto": "MEDIO",
-      "accion_sugerida": "Evaluar guidance de consumo defensivo (KR) como proxy de resiliencia"
+      "accion_sugerida": "Reducir exposici\u00f3n t\u00e1ctica previa si existe"
     },
     {
       "fecha": "2026-12-04",
       "evento": "Non-Farm Payrolls",
       "impacto": "ALTO",
-      "accion_sugerida": "Reducir tama\u00f1o de posiciones direccionales antes del dato y mantener cobertura activa"
+      "accion_sugerida": "Reducir tama\u00f1o de nuevas posiciones hasta conocer el dato, mantener cobertura en TLT"
     },
     {
-      "fecha": "2026-12-08",
-      "evento": "SUNB y AZO earnings",
+      "fecha": "2026-12-07",
+      "evento": "SUNB earnings",
+      "impacto": "BAJO",
+      "accion_sugerida": "Sin acci\u00f3n previa necesaria"
+    },
+    {
+      "fecha": "2026-12-07",
+      "evento": "AZO earnings",
       "impacto": "MEDIO",
-      "accion_sugerida": "Revisar exposici\u00f3n sectorial retail/auto post-NFP"
+      "accion_sugerida": "Revisar exposici\u00f3n en consumer discretionary"
     },
     {
       "fecha": "2026-12-08",
       "evento": "LULU earnings",
       "impacto": "MEDIO",
-      "accion_sugerida": "Evaluar consumo discrecional como term\u00f3metro de confianza"
+      "accion_sugerida": "Evitar nuevas entradas hasta resultado"
     }
   ],
-  "frase_del_dia": "S\u00e9 temeroso cuando otros son codiciosos, y codicioso cuando otros son temerosos \u2014 Warren Buffett.",
-  "mensaje_telegram": "\ud83d\udcca Mercado WATCH: d\u00f3lar al 99pct + SKEW alto = cautela. \ud83d\udee1\ufe0f Oro/Defensa lideran. \ud83d\udcb0 TLT atractivo (yield 5.30%). \u2705 ADSK/UBER value picks. \u274c Salir BSX/CLPBY/CRH. \ud83d\udcc5 Ojo NFP jueves. #ValueInvesting",
+  "frase_del_dia": "El mercado puede permanecer irracional m\u00e1s tiempo del que t\u00fa puedes permanecer solvente, pero el oro y la calidad siempre encuentran su valor real - inspirado en la cautela de Howard Marks.",
+  "mensaje_telegram": "\ud83d\udee1\ufe0f Modo DEFENSIVO: USD en m\u00e1ximos, oro+defensa liderando, SKEW alto. \ud83d\udcc8 COMPRAR TLT (yield 5.41%) y ADBE (FCF 12%). \ud83d\udeaa SALIR BSX/CLPBY/CRH. \u26a0\ufe0f Ojo NFP 4-dic. An\u00e1logo SVB 71% - cautela.",
   "ai_powered": true
 }

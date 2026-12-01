@@ -10,31 +10,11 @@
       "por_que": "2026-11-27: 2.35 · 2026-11-30: 1 · 2026-12-01: 2.35. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
       "cita": "fcf_per_share: 1",
       "donde_mirar": "el cálculo de ese campo y su fuente"
-    },
-    {
-      "clave": "lista_incumple_su_regla:FCNCA",
-      "ticker": "FCNCA",
-      "tipo": "lista_incumple_su_regla",
-      "titulo": "FCNCA sale de Prioridad pero no figura en 'fueron_prioridad_y_hoy_no'",
-      "por_que": "El briefing dice explícitamente 'Sale de Prioridad FCNCA, que deja también la lista', lo que implica que ayer estaba en Prioridad y hoy no. Según la regla, todo lo que fue Prioridad y hoy no lo es debe aparecer en 'fueron_prioridad_y_hoy_no' con su motivo de venta, y FCNCA no está en ese registro (solo aparecen FICO, BSX, BRO y PGR).",
-      "cita": "Sale de Prioridad FCNCA, que deja también la lista.",
-      "donde_mirar": "campo fueron_prioridad_y_hoy_no vs briefing_publicado"
-    },
-    {
-      "clave": "texto_contradice_datos:63ff1f485f",
-      "ticker": null,
-      "tipo": "texto_contradice_datos",
-      "titulo": "value_falta llama 'media' a lo que en los datos es la mediana (per_mediana_10a)",
-      "por_que": "Las reglas distinguen explícitamente media (usada en per_z) de mediana (per_mediana_10a), y avisan de que pueden no coincidir (caso ALLY). Sin embargo varios textos de value_falta usan la cifra de per_mediana_10a pero la etiquetan como 'media', lo que puede llevar a conclusiones erróneas sobre si el PER está barato frente a su media.",
-      "cita": "PER 29 frente a 34 de media en 10 años: aún no está barata frente a su historia",
-      "donde_mirar": "campo value_falta de MSFT, comparado con per_mediana_10a: 34.11 (y mismo patrón en NYT, BAC, ALLY, META)"
     }
   ],
-  "descartados": [],
-  "incidencias_nuevas": [
-    42,
-    43,
-    44
+  "descartados": [
+    "TYL: El briefing elige mal las \"cinco más baratas\" de Observar: omite TYL e incluye GGG (la cita no está en los datos)"
   ],
+  "incidencias_nuevas": [],
   "avisos": []
 }
