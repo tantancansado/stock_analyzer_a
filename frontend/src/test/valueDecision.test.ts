@@ -670,14 +670,14 @@ describe('Value US: el aviso no cambia el grupo', () => {
 
   it('con el PER y su historia lo dice en números, sin sigmas', () => {
     const r = getValueDecision({ row: makeRow({ ...prioridad, per_norm: 14.4, per_mediana_10a: 39.87 }) })
-    expect(r.headline).toContain('PER 14 frente a 40 de media en 10 años y ventas anuales +14\u00A0%.')
+    expect(r.headline).toContain('PER 14 frente a 40 de mediana en 10 años y ventas anuales +14\u00A0%.')
     expect(r.headline).not.toContain('σ')
   })
 
   it('con una historia más corta dice cuántos años, no diez', () => {
     // UBER, 1-dic-2026: 46 meses de PER. «De media en 10 años» habría sido mentira.
     const r = getValueDecision({ row: makeRow({ ...prioridad, per_norm: 14.4, per_mediana_10a: 39.87, per_meses: 46 }) })
-    expect(r.headline).toContain('PER 14 frente a 40 de media en 4 años')
+    expect(r.headline).toContain('PER 14 frente a 40 de mediana en 4 años')
     expect(aniosDeHistoria(120)).toBe('10 años')
     expect(aniosDeHistoria(null)).toBe('10 años')
     expect(aniosDeHistoria(24)).toBe('2 años')

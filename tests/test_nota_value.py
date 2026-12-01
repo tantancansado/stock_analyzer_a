@@ -78,10 +78,10 @@ def test_sin_historia_dice_el_per_de_hoy():
 
 
 def test_con_historia_corta_dice_cuantos_años():
-    """UBER, 46 meses: «de media en 10 años» sería mentira."""
+    """UBER, 46 meses: «de mediana en 10 años» sería mentira."""
     f = _fila(z=0.28)
     f.update(per_norm=27.2, per_mediana_10a=27.4, per_meses=46)
-    assert _nota(f).loc['X', 'value_falta'] == ('PER 27 frente a 27 de media en 4 años: '
+    assert _nota(f).loc['X', 'value_falta'] == ('PER 27 frente a 27 de mediana en 4 años: '
                                                 'aún no está barata frente a su historia')
 
 
@@ -306,7 +306,7 @@ def test_lo_que_le_falta_no_se_contradice_al_redondear():
 def test_con_el_per_y_su_historia_lo_dice_en_numeros_y_sin_sigmas():
     # 12-nov: «PER a -0,57σ, le falta bajar de -1σ» no se entiende sin saber la regla.
     f = _prioridad_con(per_z=-0.57, per_norm=18.4, per_mediana_10a=22.1)
-    assert f.value_falta == 'PER 18 frente a 22 de media en 10 años: aún no está barata frente a su historia'
+    assert f.value_falta == 'PER 18 frente a 22 de mediana en 10 años: aún no está barata frente a su historia'
 
 
 

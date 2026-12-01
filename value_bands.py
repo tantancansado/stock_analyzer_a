@@ -303,7 +303,7 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
             partes.append((f'PER {p:.0f} hoy, ' if p == p else '') + 'sin historia de PER con que compararla'
                           + (f' (solo {meses.group(1)} meses)' if meses else ''))
         elif zeta >= PER_BAJO_SU_MEDIA:
-            partes.append(f'PER {p:.0f} frente a {h:.0f} de media en {anios_de_historia(meses)}: '
+            partes.append(f'PER {p:.0f} frente a {h:.0f} de mediana en {anios_de_historia(meses)}: '
                           'aún no está barata frente a su historia'
                           if p == p and h == h else
                           f'PER a {zeta:+.2f}σ, le falta bajar de {PER_BAJO_SU_MEDIA:+.0f}σ'.replace('.', ','))

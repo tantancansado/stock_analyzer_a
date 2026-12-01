@@ -263,8 +263,16 @@ class PortfolioTracker:
         if not self.recommendations.empty:
             recent = self.recommendations[self.recommendations['signal_date'] >= cooldown_cutoff]
             cooldown_tickers = set(recent['ticker'].str.upper().str.strip())
+            # Pasar de OBSERVAR a PRIORIDAD es una señal nueva aunque esté en el
+            # enfriamiento: ADSK y FCNCA subieron el 20-nov con una fila de OBSERVAR
+            # de días antes, y sin la de PRIORIDAD ni se medían en su grupo ni
+            # tenían aviso de venta (position_sizer.motivos_de_venta lee esto).
+            prioridad_reciente = (set(recent.loc[recent['value_grupo'] == 'PRIORIDAD', 'ticker']
+                                      .str.upper().str.strip())
+                                  if 'value_grupo' in recent.columns else set())
         else:
             cooldown_tickers = set()
+            prioridad_reciente = set()
         if cooldown_tickers:
             print(f"  Cooldown active for {len(cooldown_tickers)} tickers (signalled in last {COOLDOWN_DAYS}d)")
 
@@ -289,7 +297,8 @@ class PortfolioTracker:
                 # SAP nunca se medían. El enfriamiento de abajo evita repetir señal.
                 for _, row in vdf.iterrows():
                     ticker = str(row['ticker']).upper().strip()
-                    if ticker in cooldown_tickers:
+                    sube = row.get('value_grupo') == 'PRIORIDAD' and ticker not in prioridad_reciente
+                    if ticker in cooldown_tickers and not sube:
                         continue
                     price = row.get('current_price', 0)
                     if not price or pd.isna(price) or float(price) <= 0:
@@ -370,6 +379,8 @@ class PortfolioTracker:
                         ignore_index=True
                     )
                     cooldown_tickers.add(ticker)
+                    if rec['value_grupo'] == 'PRIORIDAD':
+                        prioridad_reciente.add(ticker)
                     signals_recorded += 1
                 print(f"  Recorded {signals_recorded} VALUE signals")
 

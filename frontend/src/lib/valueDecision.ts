@@ -138,7 +138,7 @@ function decidir({
     // En números y sin sigmas cuando se tiene el PER y su historia: «PER a -3,2σ de su
     // media» no se entiende sin saber la regla (12-nov).
     const per = row.per_norm != null && row.per_mediana_10a != null
-      ? `PER ${Math.round(row.per_norm)} frente a ${Math.round(row.per_mediana_10a)} de media en ${aniosDeHistoria(row.per_meses)}`
+      ? `PER ${Math.round(row.per_norm)} frente a ${Math.round(row.per_mediana_10a)} de mediana en ${aniosDeHistoria(row.per_meses)}`
       : `PER a ${z}σ de su media`
     const porque = clasica || !dobla
       ? `${per} y ventas anuales ${row.ventas_anual_pct != null && row.ventas_anual_pct < 0 ? '' : '+'}${ventas} %.${dobla ? ` ${dobla}` : ''}`

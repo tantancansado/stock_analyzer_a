@@ -1532,6 +1532,42 @@ class TestRegistraLoQueSePublica:
         assert fila['ventas_anual_pct'] == 14.0
 
 
+class TestSubirAPrioridadEsSeñalNueva:
+    """ADSK y FCNCA pasaron de OBSERVAR a PRIORIDAD el 20-nov con una fila de OBSERVAR
+    de días antes. El enfriamiento de 21 días las saltó: ni se medían en su grupo ni
+    tenían aviso de venta, que solo conoce lo que el tracker registró en PRIORIDAD."""
+
+    def _registrar(self, monkeypatch, tmp_path, grupo_antes, grupo_hoy):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'docs').mkdir()
+        hoy = pd.Timestamp.now()
+        pd.DataFrame([{'ticker': 'ADSK', 'company_name': 'ADSK', 'current_price': 245.0, 'value_score': 90.0,
+                       'value_grupo': grupo_hoy, 'score_timestamp': hoy.strftime('%Y-%m-%d %H:%M:%S'),
+                       'data_as_of_date': hoy.strftime('%Y-%m-%d')}]).to_csv(
+            tmp_path / 'docs' / 'value_opportunities_filtered.csv', index=False)
+        t = _make_tracker()
+        t.recommendations = pd.concat([t.recommendations, pd.DataFrame([{
+            'ticker': 'ADSK', 'strategy': 'VALUE', 'signal_date': hoy.normalize() - pd.Timedelta(days=7),
+            'signal_price': 240.0, 'value_grupo': grupo_antes, 'status': 'ACTIVE'}])], ignore_index=True)
+        monkeypatch.setattr(t, '_save_recommendations', lambda: None)
+        t.record_signals()
+        return t.recommendations[t.recommendations['ticker'] == 'ADSK']
+
+    def test_de_observar_a_prioridad_se_registra(self, monkeypatch, tmp_path):
+        r = self._registrar(monkeypatch, tmp_path, 'OBSERVAR', 'PRIORIDAD')
+        assert list(r['value_grupo']) == ['OBSERVAR', 'PRIORIDAD']
+        assert r['signal_price'].iloc[-1] == 245.0
+
+    def test_seguir_en_prioridad_no_repite(self, monkeypatch, tmp_path):
+        assert len(self._registrar(monkeypatch, tmp_path, 'PRIORIDAD', 'PRIORIDAD')) == 1
+
+    def test_seguir_en_observar_no_repite(self, monkeypatch, tmp_path):
+        assert len(self._registrar(monkeypatch, tmp_path, 'OBSERVAR', 'OBSERVAR')) == 1
+
+    def test_bajar_a_observar_no_es_señal(self, monkeypatch, tmp_path):
+        assert len(self._registrar(monkeypatch, tmp_path, 'PRIORIDAD', 'OBSERVAR')) == 1
+
+
 class TestSoloValueUS:
     """12-nov-2026, el usuario: «que solo calcule value us». Con los mercados de fuera
     de EE. UU. apagados, Europa ni se recalcula ni cuenta en el titular."""
