@@ -726,10 +726,9 @@ function DailyPlanCard({ data, loading }: { data: DailyPlan | null | undefined; 
             )}
             <div className="flex flex-wrap gap-1.5">
               {data.value_en_entorno.map(v => (
-                <Link
+                <span
                   key={v.ticker}
-                  to={`/search?q=${v.ticker}`}
-                  className="flex items-center gap-1.5 px-2 py-1 rounded border border-border/30 bg-muted/10 hover:bg-muted/20 transition-colors"
+                  className="flex items-center gap-1.5 px-2 py-1 rounded border border-border/30 bg-muted/10 transition-colors"
                 >
                   <span className="font-mono font-bold text-primary text-cuerpo">{v.ticker}</span>
                   {v.grade && (
@@ -738,7 +737,7 @@ function DailyPlanCard({ data, loading }: { data: DailyPlan | null | undefined; 
                     </span>
                   )}
                   <span className="text-mini text-muted-foreground">{v.score}pts</span>
-                </Link>
+                </span>
               ))}
             </div>
           </div>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { Target, Zap } from 'lucide-react'
 import { fetchBounceBroad, fetchBounceCatalystFlags, type BounceBroadSetup } from '../api/client'
 import { useApi } from '../hooks/useApi'
@@ -20,9 +19,9 @@ function Card({ s, i = 0 }: Readonly<{ s: BounceBroadSetup; i?: number }>) {
         <div className="flex items-center gap-2">
           <TickerLogo ticker={s.ticker} size="sm" />
           <div>
-            <Link to={`/search?q=${s.ticker}`} className="font-mono font-bold text-cuerpo text-purple-300 hover:underline">
+            <span className="font-mono font-bold text-cuerpo text-purple-300">
               {s.ticker}
-            </Link>
+            </span>
             <div className="text-micro text-muted-foreground">SP500 ampliado · {s.horizon_days}d</div>
           </div>
         </div>

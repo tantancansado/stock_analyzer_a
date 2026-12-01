@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { Activity, AlertTriangle, Brain, Calendar, Pause, Shield, Target, TrendingDown, TrendingUp } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
@@ -43,12 +42,11 @@ function StrategyCard({ s }: { s: PortfolioStrategy }) {
             <TickerLogo ticker={s.ticker} size="md" className="shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <Link
-                  to={`/search?q=${s.ticker}`}
-                  className="font-mono font-extrabold text-seccion text-primary hover:underline"
+                <span
+                  className="font-mono font-extrabold text-seccion text-primary"
                 >
                   {s.ticker}
-                </Link>
+                </span>
                 <ActionBadge action={s.current_action} />
                 {s._stale_strategy && (
                   <span

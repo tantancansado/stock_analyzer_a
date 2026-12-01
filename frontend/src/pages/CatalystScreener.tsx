@@ -3,7 +3,6 @@ import type { LucideIcon } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { fetchValueOpportunities, type ValueOpportunity } from '../api/client'
 import Loading from '../components/Loading'
-import { useNavigate } from 'react-router-dom'
 import { ValueDecisionBadge } from '../components/ValueDecision'
 import { getValueDecision } from '../lib/valueDecision'
 import { BotonMasDatos, useMasDatos } from '../components/MasDatos'
@@ -181,7 +180,6 @@ function CatalystTag({ c }: { c: Catalyst }) {
 /** Vista sencilla (12-nov-2026): qué empresas de la lista cumplen la combinación, su
  *  grupo de Value y sus catalizadores en una línea. La avanzada añade los números. */
 export default function CatalystScreener() {
-  const navigate = useNavigate()
   const { data: usData, loading } = useApi(() => fetchValueOpportunities(), [])
   const [activeSetup, setActiveSetup] = useState<string>(SETUPS[0].id)
   const [avanzada, alternar] = useMasDatos('catalizadores')
@@ -205,8 +203,6 @@ export default function CatalystScreener() {
     }
     return counts
   }, [allRows])
-
-  const abrir = (t: string) => navigate(`/search?q=${encodeURIComponent(t)}`)
 
   return (
     <div className="space-y-5">
@@ -259,12 +255,10 @@ export default function CatalystScreener() {
             const pot = d.upside_triangulated_pct ?? d.analyst_upside_pct
             const porque = CATALYSTS.filter(c => c.match(d)).map(c => c.llano(d)).join(' · ')
             return (
-              <button
+              <div
                 key={d.ticker}
-                type="button"
                 data-fila-catalizador={d.ticker}
-                onClick={() => abrir(d.ticker)}
-                className="w-full text-left flex items-start gap-3 rounded-xl px-3 py-3 glass border border-border/30 hover:border-border/60 transition-colors"
+                className="w-full text-left flex items-start gap-3 rounded-xl px-3 py-3 glass border border-border/30"
               >
                 <TickerLogo ticker={d.ticker} size="sm" className="mt-0.5 shrink-0" />
                 <span className="min-w-0 flex-1">
@@ -280,7 +274,7 @@ export default function CatalystScreener() {
                     {pot >= 0 ? '+' : ''}{pot.toFixed(0)}%
                   </span>
                 )}
-              </button>
+              </div>
             )
           })}
         </div>
@@ -306,7 +300,7 @@ export default function CatalystScreener() {
               {results.map(d => {
                 const pot = d.upside_triangulated_pct ?? d.analyst_upside_pct
                 return (
-                  <TableRow key={d.ticker} data-fila-catalizador={d.ticker} className="border-border/30 cursor-pointer" onClick={() => abrir(d.ticker)}>
+                  <TableRow key={d.ticker} data-fila-catalizador={d.ticker} className="border-border/30">
                     <TableCell className="font-mono font-bold text-primary text-apoyo">
                       <div className="flex items-center gap-2">
                         <TickerLogo ticker={d.ticker} size="sm" />

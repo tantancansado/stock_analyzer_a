@@ -550,9 +550,9 @@ function AlertsTab({ alerts, showAll, onToggleAll }: {
             <div className="mt-0.5 shrink-0">{alertIcon(alert.type)}</div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <Link to={`/search?q=${alert.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">
+                <span className="font-mono font-bold text-primary text-apoyo">
                   {alert.ticker}
-                </Link>
+                </span>
                 <span className={`text-micro font-bold px-1.5 py-0.5 rounded border ${
                   alert.severity === 'HIGH'
                     ? 'bg-red-500/15 text-red-400 border-red-500/30'
@@ -573,9 +573,6 @@ function AlertsTab({ alerts, showAll, onToggleAll }: {
                 </p>
               )}
             </div>
-            <Link to={`/search?q=${alert.ticker}`} className="shrink-0 text-muted-foreground hover:text-primary mt-0.5 transition-colors" title="Analizar ticker">
-              <ChevronRight size={16} />
-            </Link>
           </div>
         )
       })}
@@ -633,9 +630,9 @@ function EntrySignalCard({ sig }: Readonly<{ sig: EntrySignal }>) {
           <div className="flex-1 min-w-0">
             {/* Header row */}
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <Link to={`/search?q=${sig.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">
+              <span className="font-mono font-bold text-primary text-cuerpo">
                 {sig.ticker}
-              </Link>
+              </span>
               <span className={`text-micro font-bold px-1.5 py-0.5 rounded border ${style.badge}`}>{style.label}</span>
               {sig.conviction_grade && (
                 <Badge variant={sig.conviction_grade === 'A' ? 'green' : sig.conviction_grade === 'B' ? 'blue' : 'yellow'} className="text-micro">
@@ -1085,7 +1082,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {briefingSections.top_entries.map(([ticker, score]) => (
                         <div key={ticker} className="flex items-center gap-2">
                           <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline w-12">{ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-apoyo w-12">{ticker}</span>
                           <div className="flex-1 h-1.5 rounded-full barra-pista overflow-hidden">
                             <div className="h-full rounded-full bg-emerald-500" style={{ width: `${score}%` }} />
                           </div>
@@ -1109,7 +1106,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {briefingSections.smart_money.map(([ticker, nHF, nInsiders]) => (
                         <div key={ticker} className="flex items-center gap-2">
                           <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-apoyo">{ticker}</span>
                           <span className="ml-auto text-micro text-purple-400">
                             {nHF > 0 ? `${nHF} HF` : `${nInsiders ?? 0} insiders`}
                           </span>
@@ -1165,7 +1162,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                         <div key={`exit-${ticker}`} className="rounded-lg border border-red-500/15 bg-red-500/5 px-3 py-2">
                           <div className="flex items-center gap-2 mb-1">
                             <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                            <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-red-400 text-apoyo hover:underline">{ticker}</Link>
+                            <span className="font-mono font-bold text-red-400 text-apoyo">{ticker}</span>
                             {entryScore != null && currentScore != null && (
                               <span className="ml-auto text-micro text-red-400 font-mono">score {Math.round(entryScore)} → {Math.round(currentScore)}</span>
                             )}
@@ -1177,7 +1174,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {briefingSections.traps_warning.map(([ticker, score]) => (
                         <div key={`trap-${ticker}`} className="flex items-center gap-2">
                           <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-amber-400 text-apoyo hover:underline">{ticker}</Link>
+                          <span className="font-mono font-bold text-amber-400 text-apoyo">{ticker}</span>
                           <span className="ml-auto text-micro text-amber-400">trampa {score}/10</span>
                         </div>
                       ))}
@@ -1198,7 +1195,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {briefingSections.top_convergences.map(([ticker, score]) => (
                         <div key={ticker} className="flex items-center gap-2">
                           <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-apoyo">{ticker}</span>
                           <span className="ml-auto text-micro text-cyan-400">conv {score}</span>
                         </div>
                       ))}
@@ -1222,7 +1219,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {portfolioEarnings.map(e => (
                         <div key={e.ticker} className="flex items-center gap-2">
                           <TickerLogo ticker={e.ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${e.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline w-12 shrink-0">{e.ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-apoyo w-12 shrink-0">{e.ticker}</span>
                           <span className="text-micro text-muted-foreground truncate flex-1">{e.company}</span>
                           <span className={`text-micro font-bold tabular-nums shrink-0 ${e.days_to_earnings === 0 ? 'text-red-400' : e.days_to_earnings != null && e.days_to_earnings <= 3 ? 'text-amber-400' : 'text-violet-400'}`}>
                             {e.days_to_earnings === 0 ? 'HOY' : `${e.days_to_earnings}d`}
@@ -1249,7 +1246,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       {briefingSections.high_alerts.map(([ticker, type]) => (
                         <div key={`alert-${ticker}-${type}`} className="flex items-center gap-2">
                           <TickerLogo ticker={ticker} size="xs" className="shrink-0" />
-                          <Link to={`/search?q=${ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-apoyo">{ticker}</span>
                           <span className="ml-auto text-micro text-amber-400">{type}</span>
                         </div>
                       ))}
@@ -1280,7 +1277,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       <TickerLogo ticker={e.ticker} size="sm" className="shrink-0 mt-0.5" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <Link to={`/search?q=${e.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">{e.ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-cuerpo">{e.ticker}</span>
                           <span className="text-micro font-bold px-1 py-0.5 rounded border bg-red-500/15 text-red-400 border-red-500/30">EXIT HIGH</span>
                           {e.current_score != null && <span className="text-micro text-muted-foreground ml-auto">Score {e.entry_score.toFixed(0)} → {e.current_score.toFixed(0)}</span>}
                         </div>
@@ -1293,7 +1290,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       <TickerLogo ticker={t.ticker} size="sm" className="shrink-0 mt-0.5" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <Link to={`/search?q=${t.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">{t.ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-cuerpo">{t.ticker}</span>
                           <span className="text-micro font-bold px-1 py-0.5 rounded border bg-amber-500/15 text-amber-400 border-amber-500/30">TRAMPA HIGH</span>
                           <span className="text-micro text-amber-400 ml-auto">{t.trap_score}/10</span>
                         </div>
@@ -1306,7 +1303,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       <TickerLogo ticker={d.ticker} size="sm" className="shrink-0 mt-0.5" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <Link to={`/search?q=${d.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">{d.ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-cuerpo">{d.ticker}</span>
                           <span className="text-micro font-bold px-1 py-0.5 rounded border bg-orange-500/15 text-orange-400 border-orange-500/25">DETERIORO</span>
                         </div>
                       </div>
@@ -1324,7 +1321,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                       <TickerLogo ticker={e.ticker} size="sm" className="shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <Link to={`/search?q=${e.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">{e.ticker}</Link>
+                          <span className="font-mono font-bold text-primary text-cuerpo">{e.ticker}</span>
                           <span className="text-micro text-muted-foreground truncate">{e.company}</span>
                         </div>
                         {e.implied_move_pct != null && <div className="text-micro text-muted-foreground">Movimiento implícito: ±{e.implied_move_pct.toFixed(1)}%</div>}
@@ -1359,7 +1356,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                         <TickerLogo ticker={pos.ticker} size="sm" className="shrink-0" />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <Link to={`/search?q=${pos.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">{pos.ticker}</Link>
+                            <span className="font-mono font-bold text-primary text-cuerpo">{pos.ticker}</span>
                             {hasExit  && <span className="text-micro font-bold px-1 py-0 rounded border bg-red-500/15 text-red-400 border-red-500/25">EXIT</span>}
                             {hasTrap  && <span className="text-micro font-bold px-1 py-0 rounded border bg-amber-500/15 text-amber-400 border-amber-500/25">TRAMPA</span>}
                             {hasEarnings && <span className="text-micro font-bold px-1 py-0 rounded border bg-violet-500/15 text-violet-400 border-violet-500/25">EARN</span>}
@@ -1485,9 +1482,9 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                         <div className="flex items-center gap-2">
                           <TickerLogo ticker={d.ticker} size="sm" />
                           <div>
-                            <Link to={`/search?q=${d.ticker}`} className="font-mono font-bold text-foreground hover:text-primary transition-colors">
+                            <span className="font-mono font-bold text-foreground transition-colors">
                               {d.ticker}
-                            </Link>
+                            </span>
                             {d.company_name && (
                               <div className="text-micro text-muted-foreground truncate max-w-[120px]">{d.company_name}</div>
                             )}
@@ -1598,9 +1595,9 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                     <TickerLogo ticker={sig.ticker} size="sm" className="mt-0.5 shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <Link to={`/search?q=${sig.ticker}`} className="font-mono font-bold text-primary text-cuerpo hover:underline">
+                        <span className="font-mono font-bold text-primary text-cuerpo">
                           {sig.ticker}
-                        </Link>
+                        </span>
                         {sig.strategy_count >= 3 && (
                           <span className="text-micro font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">TRIPLE</span>
                         )}
@@ -1704,7 +1701,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                   <TickerLogo ticker={e.ticker} size="sm" className="shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-0.5 flex-wrap">
-                      <Link to={`/search?q=${e.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{e.ticker}</Link>
+                      <span className="font-mono font-bold text-primary text-apoyo">{e.ticker}</span>
                       <span className={`text-micro font-bold px-1 py-0.5 rounded border ${e.severity === 'HIGH' ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/30'}`}>{e.severity}</span>
                       {owned && <span className="text-micro font-bold px-1.5 py-0.5 rounded border bg-violet-500/20 text-violet-300 border-violet-500/40">EN CARTERA</span>}
                       {(e as any).ai_validation && (
@@ -1745,7 +1742,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                 <div key={t.ticker} className={`p-3 rounded-xl border ${owned ? 'border-amber-500/40 bg-amber-500/8 ring-1 ring-amber-500/20' : t.severity === 'HIGH' ? 'border-red-500/25 bg-red-500/5' : 'border-amber-500/20 bg-amber-500/5'}`}>
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <TickerLogo ticker={t.ticker} size="sm" className="shrink-0" />
-                    <Link to={`/search?q=${t.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{t.ticker}</Link>
+                    <span className="font-mono font-bold text-primary text-apoyo">{t.ticker}</span>
                     <span className="text-micro text-muted-foreground">{t.company_name}</span>
                     {owned && <span className="text-micro font-bold px-1.5 py-0.5 rounded border bg-violet-500/20 text-violet-300 border-violet-500/40">EN CARTERA</span>}
                     <span className="ml-auto text-micro text-amber-400">trampa {t.trap_score}/10</span>
@@ -1774,7 +1771,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                   <TickerLogo ticker={s.ticker} size="sm" className="shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <Link to={`/search?q=${s.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{s.ticker}</Link>
+                      <span className="font-mono font-bold text-primary text-apoyo">{s.ticker}</span>
                       {s.in_value && <span className="text-micro bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-1 py-0 rounded font-bold">VALUE</span>}
                     </div>
                     <div className="text-micro text-muted-foreground">{s.n_hedge_funds} HF · {s.n_insiders} insiders · conv {s.convergence_score}</div>
@@ -1803,7 +1800,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                   <div className="text-micro text-muted-foreground mb-1">{c.ticker_count} empresas · {c.total_purchases} compras · score {c.cluster_score}</div>
                   <div className="flex flex-wrap gap-1">
                     {c.tickers.slice(0, 6).map(t => (
-                      <Link key={t} to={`/search?q=${t}`} className="text-micro font-mono text-primary hover:underline bg-muted/15 border border-border/20 px-1 py-0.5 rounded">{t}</Link>
+                      <span key={t} className="text-micro font-mono text-primary bg-muted/15 border border-border/20 px-1 py-0.5 rounded">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -1829,7 +1826,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                     <TickerLogo ticker={d.ticker} size="sm" className="shrink-0 mt-0.5" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <Link to={`/search?q=${d.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{d.ticker}</Link>
+                        <span className="font-mono font-bold text-primary text-apoyo">{d.ticker}</span>
                         <span className={`text-micro font-bold px-1 py-0.5 rounded border ${ratingBadge}`}>{d.rating}</span>
                         <span className="text-micro text-emerald-400 ml-1">yield {d.div_yield.toFixed(1)}%</span>
                         {d.payout_ratio != null && <span className="text-micro text-muted-foreground">payout {d.payout_ratio.toFixed(0)}%</span>}
@@ -1861,7 +1858,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                     <TickerLogo ticker={c.ticker} size="sm" className="shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <Link to={`/search?q=${c.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{c.ticker}</Link>
+                        <span className="font-mono font-bold text-primary text-apoyo">{c.ticker}</span>
                         <span className={`flex items-center gap-0.5 text-micro font-semibold ${trendColor}`}>{trendIcon} {c.trend.replace('_', ' ')}</span>
                       </div>
                       <div className="text-micro text-muted-foreground">
@@ -1933,7 +1930,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                 <div key={s.ticker} className={`p-3 rounded-xl border ${s.severity === 'HIGH' ? 'border-cyan-500/30 bg-cyan-500/5' : 'border-border/30 bg-muted/5'}`}>
                   <div className="flex items-center gap-2 mb-1">
                     <TickerLogo ticker={s.ticker} size="sm" className="shrink-0" />
-                    <Link to={`/search?q=${s.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{s.ticker}</Link>
+                    <span className="font-mono font-bold text-primary text-apoyo">{s.ticker}</span>
                     <span className={`text-micro font-bold px-1 py-0.5 rounded border ${s.severity === 'HIGH' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' : 'bg-muted/20 text-muted-foreground border-border/30'}`}>{s.severity}</span>
                     <span className="text-micro text-muted-foreground ml-auto">squeeze {s.squeeze_score}/10</span>
                   </div>
@@ -1966,7 +1963,7 @@ export default function Cerebro({ embedded = false }: { embedded?: boolean } = {
                 <div key={d.ticker} className={`p-3 rounded-xl border ${d.severity === 'HIGH' ? 'border-orange-500/25 bg-orange-500/5' : 'border-amber-500/15 bg-amber-500/5'}`}>
                   <div className="flex items-center gap-2 mb-1">
                     <TickerLogo ticker={d.ticker} size="sm" className="shrink-0" />
-                    <Link to={`/search?q=${d.ticker}`} className="font-mono font-bold text-primary text-apoyo hover:underline">{d.ticker}</Link>
+                    <span className="font-mono font-bold text-primary text-apoyo">{d.ticker}</span>
                     <span className="text-micro text-muted-foreground">{d.company_name}</span>
                     <span className={`text-micro font-bold px-1 py-0.5 rounded border ml-auto ${d.severity === 'HIGH' ? 'bg-orange-500/20 text-orange-400 border-orange-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/25'}`}>{d.severity}</span>
                     <span className="text-micro text-muted-foreground">decay {d.decay_score}/10</span>
