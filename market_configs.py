@@ -8,6 +8,55 @@ Definiciones de mercados internacionales para expansión futura
 SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 NASDAQ100_URL = "https://en.wikipedia.org/wiki/Nasdaq-100"
 
+# Wikipedia bloquea desde servidores tanto el navegador fingido como la identidad
+# por defecto de Python: el integrador recibía un 403 cada día y no leía el S&P 500
+# (solo lo decía el log), y el 30-nov-2026 un 429 al escáner VCP puso el cálculo
+# en rojo. Su norma pide un agente que diga qué programa es.
+SP500_AGENTE = 'stock-analyzer-pipeline/1.0 (daily batch, one request per run) python-requests'
+SP500_GUARDADA = 'data/sp500_constituents.json'
+SP500_MAX_DIAS = 45     # la lista cambia unas 20 veces al año: mes y medio aún vale
+SP500_MIN_FILAS = 450   # menos es que la tabla de Wikipedia ha cambiado de forma
+
+
+def sp500_tickers(guardada: str = SP500_GUARDADA, hoy=None) -> list[str]:
+    """Los tickers del S&P 500 con guion (BRK-B). De Wikipedia; si falla, la última
+    lista buena guardada, diciendo de qué día es, si no pasa de SP500_MAX_DIAS. Si
+    tampoco, [] y el que llama decide."""
+    import json
+    from datetime import date
+    from io import StringIO
+    from pathlib import Path
+
+    import pandas as pd
+    import requests
+
+    hoy = hoy or date.today()
+    ruta = Path(guardada)
+    try:
+        r = requests.get(SP500_URL, headers={'User-Agent': SP500_AGENTE}, timeout=20)
+        r.raise_for_status()
+        simbolos = pd.read_html(StringIO(r.text))[0]['Symbol']
+        tickers = sorted({s.strip().replace('.', '-') for s in simbolos if isinstance(s, str) and s.strip()})
+        if len(tickers) < SP500_MIN_FILAS:
+            raise ValueError(f'solo {len(tickers)} filas: la tabla ha cambiado')
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps({'fecha': hoy.isoformat(), 'tickers': tickers}, indent=0))
+        print(f'✅ S&P 500: {len(tickers)} tickers de Wikipedia')
+        return tickers
+    except Exception as e:
+        print(f'⚠️  S&P 500 de Wikipedia: {e}')
+    try:
+        d = json.loads(ruta.read_text())
+        dias = (hoy - date.fromisoformat(d['fecha'])).days
+    except Exception:
+        print('   y no hay lista guardada: hoy sin S&P 500')
+        return []
+    if dias > SP500_MAX_DIAS:
+        print(f'   y la guardada es de hace {dias} días: no se usa')
+        return []
+    print(f'   uso la lista guardada del {d["fecha"]} ({len(d["tickers"])} tickers)')
+    return d['tickers']
+
 # ═══════════════════════════════════════════════════════════════
 # EUROPEAN MARKETS
 # ═══════════════════════════════════════════════════════════════

@@ -1281,19 +1281,9 @@ class SuperScoreIntegrator:
         return csv_path, json_path
 
     def _get_sp500_tickers(self) -> list:
-        """Obtiene la lista completa de tickers del S&P 500 desde Wikipedia"""
-        try:
-            sp500_url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
-            tables = pd.read_html(sp500_url)
-            df = tables[0]
-            tickers = df['Symbol'].tolist()
-            # Normalize: replace dots with dashes (e.g. BRK.B → BRK-B)
-            tickers = [t.replace('.', '-') for t in tickers]
-            print(f"✅ S&P 500: {len(tickers)} tickers obtenidos de Wikipedia")
-            return tickers
-        except Exception as e:
-            print(f"⚠️  No se pudo obtener S&P 500 de Wikipedia: {e}")
-            return []
+        """Los tickers del S&P 500 (ver market_configs.sp500_tickers)."""
+        from market_configs import sp500_tickers
+        return sp500_tickers()
 
     def export_ticker_data_cache(self, df: pd.DataFrame, include_all_sp500: bool = True):
         """
