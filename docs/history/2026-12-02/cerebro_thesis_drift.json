@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-02",
+  "baseline_date": "2026-10-19",
+  "days_tracked": 44,
+  "total": 4,
+  "high_count": 0,
+  "narrative": "",
+  "drifts": [
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "sector": "Technology",
+      "severity": "MEDIUM",
+      "drift_score": 4,
+      "days_tracked": 44,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 50.1,
+      "value_score_prev": 40.6,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 13pp (23%\u219211%)",
+        "Deuda/equity subi\u00f3 50% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "AON",
+      "company_name": "Aon plc",
+      "sector": "Financial Services",
+      "severity": "MEDIUM",
+      "drift_score": 4,
+      "days_tracked": 44,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 47.4,
+      "value_score_prev": 32.6,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 13pp (21%\u21928%)",
+        "Deuda/equity subi\u00f3 74% (1.6\u21922.8x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "OTIS",
+      "company_name": "Otis Worldwide Corporation",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 44,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 52.5,
+      "value_score_prev": 30.8,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 10pp (21%\u219211%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 44,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 51.2,
+      "value_score_prev": 34.0,
+      "drift_flags": [
+        "Deuda/equity subi\u00f3 250% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    }
+  ]
+}

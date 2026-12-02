@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01",
-  "total": 25,
+  "generated_at": "2026-12-02",
+  "total": 30,
   "high_count": 8,
   "narrative": "",
   "exits": [
@@ -14,13 +14,13 @@
         "Ya no aparece en VALUE \u2014 tesis posiblemente rota",
         "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
       ],
-      "fundamental_score": 47.5,
+      "fundamental_score": 52.7,
       "ai_validation": {
         "verdict": "FALSE_POSITIVE",
         "confidence": 68,
-        "summary": "Boston Scientific hist\u00f3ricamente ha mostrado crecimiento s\u00f3lido y consistente en ventas y earnings (Watchman, electrofisiolog\u00eda, dispositivos cardiovasculares), sin se\u00f1ales p\u00fablicas de deterioro fundamental grave. La salida de VALUE probablemente se debe a revalorizaci\u00f3n del precio (rally) que redujo el upside, no a un deterioro del negocio.",
-        "key_finding": "BSX ha mantenido guidance s\u00f3lido y crecimiento en segmentos clave (cardiolog\u00eda estructural, electrofisiolog\u00eda) sin misses significativos conocidos hasta el corte de entrenamiento; la falta de insider buying es com\u00fan en empresas large-cap estables y no es indicador fuerte de deterioro.",
-        "summary_note": "Boston Scientific hist\u00f3ricamente ha mostrado crecimiento s\u00f3lido y consistente en ventas y earnings (Watchman, electrofisiolog\u00eda, dispositivos cardiovasculares), sin se\u00f1ales p\u00fablicas de deterioro fundamental grave. La salida de VALUE probablemente se debe a revalorizaci\u00f3n del precio (rally) que redujo el upside, no a un deterioro del negocio."
+        "summary": "Boston Scientific ha mostrado crecimiento s\u00f3lido y consistente en ingresos y ganancias, con pipeline fuerte (Watchman, Farapulse) y sin se\u00f1ales de deterioro fundamental reciente. La salida de VALUE probablemente se debe a que el precio subi\u00f3 reduciendo el margen de seguridad, no a un deterioro del negocio.",
+        "key_finding": "BSX ha reportado crecimiento de doble d\u00edgito en ventas impulsado por Watchman y Farapulse, con guidance elevado en trimestres recientes, no reducido.",
+        "summary_note": "Boston Scientific ha mostrado crecimiento s\u00f3lido y consistente en ingresos y ganancias, con pipeline fuerte (Watchman, Farapulse) y sin se\u00f1ales de deterioro fundamental reciente. La salida de VALUE probablemente se debe a que el precio subi\u00f3 reduciendo el margen de seguridad, no a un deterioro del negocio."
       }
     },
     {
@@ -32,14 +32,32 @@
       "reasons": [
         "Ya no aparece en VALUE \u2014 tesis posiblemente rota",
         "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida",
-        "IA: falso positivo con 72% confianza \u2014 Progressive es una aseguradora de auto con fundamentales hist\u00f3ricamente s\u00f3lidos (crecimiento de p\u00f3lizas, combined ratio disciplinado); la salida de la lista VALUE probablemente refleja una revalorizaci\u00f3n del precio tras fuerte rally, no deterioro del negocio. La falta de insider buying es normal en empresas grandes y estables, no necesariamente se\u00f1al de alarma."
+        "IA: falso positivo con 72% confianza \u2014 PGR (Progressive) ha mostrado crecimiento s\u00f3lido en primas y rentabilidad t\u00e9cnica (combined ratio favorable), por lo que su salida de la lista VALUE probablemente refleja una revalorizaci\u00f3n del precio (rally) m\u00e1s que un deterioro del negocio. La falta de insider buying es normal en aseguradoras grandes y maduras, no necesariamente se\u00f1al de alarma."
       ],
-      "fundamental_score": 57.5,
+      "fundamental_score": 56.8,
       "ai_validation": {
         "verdict": "FALSE_POSITIVE",
         "confidence": 72,
-        "summary": "Progressive es una aseguradora de auto con fundamentales hist\u00f3ricamente s\u00f3lidos (crecimiento de p\u00f3lizas, combined ratio disciplinado); la salida de la lista VALUE probablemente refleja una revalorizaci\u00f3n del precio tras fuerte rally, no deterioro del negocio. La falta de insider buying es normal en empresas grandes y estables, no necesariamente se\u00f1al de alarma.",
-        "key_finding": "PGR ha mostrado crecimiento sostenido de primas y buen combined ratio en los \u00faltimos trimestres, sin reportes de guidance cuts ni eventos negativos materiales conocidos hasta el corte de entrenamiento."
+        "summary": "PGR (Progressive) ha mostrado crecimiento s\u00f3lido en primas y rentabilidad t\u00e9cnica (combined ratio favorable), por lo que su salida de la lista VALUE probablemente refleja una revalorizaci\u00f3n del precio (rally) m\u00e1s que un deterioro del negocio. La falta de insider buying es normal en aseguradoras grandes y maduras, no necesariamente se\u00f1al de alarma.",
+        "key_finding": "Progressive mantuvo crecimiento de primas y un combined ratio saludable en los \u00faltimos trimestres conocidos, sin se\u00f1ales de deterioro fundamental significativo."
+      }
+    },
+    {
+      "ticker": "UBER",
+      "severity": "HIGH",
+      "entry_score": 59.4,
+      "current_score": null,
+      "signal_date": "2026-12-01",
+      "reasons": [
+        "Ya no aparece en VALUE \u2014 tesis posiblemente rota"
+      ],
+      "fundamental_score": 50.7,
+      "ai_validation": {
+        "verdict": "FALSE_POSITIVE",
+        "confidence": 68,
+        "summary": "Uber ha mostrado crecimiento s\u00f3lido en ingresos, EBITDA ajustado y flujo de caja libre en trimestres recientes, sin se\u00f1ales de deterioro fundamental grave. La salida de la lista VALUE probablemente se debe a la apreciaci\u00f3n del precio de la acci\u00f3n que redujo el margen de upside, no a un deterioro del negocio.",
+        "key_finding": "Uber ha reportado crecimiento continuo en reservas brutas, rentabilidad operativa positiva y generaci\u00f3n de FCF robusta, lo que sugiere que la tesis fundamental sigue intacta pese a salir de la categor\u00eda VALUE.",
+        "summary_note": "Uber ha mostrado crecimiento s\u00f3lido en ingresos, EBITDA ajustado y flujo de caja libre en trimestres recientes, sin se\u00f1ales de deterioro fundamental grave. La salida de la lista VALUE probablemente se debe a la apreciaci\u00f3n del precio de la acci\u00f3n que redujo el margen de upside, no a un deterioro del negocio."
       }
     },
     {
@@ -55,9 +73,9 @@
       "ai_validation": {
         "verdict": "UNCERTAIN",
         "confidence": 35,
-        "summary": "6383.T (Daifuku) es una empresa s\u00f3lida en sistemas de manejo de materiales; no tengo evidencia de deterioro fundamental reciente hasta mi corte de entrenamiento. La se\u00f1al parece basada en salida de un filtro de valoraci\u00f3n (VALUE), lo que sugiere posible revalorizaci\u00f3n del precio m\u00e1s que ruptura real de tesis.",
-        "key_finding": "No se identifican eventos negativos importantes recientes conocidos (profit warnings, esc\u00e1ndalos, cambios dr\u00e1sticos de management) para Daifuku; la salida de la lista VALUE probablemente refleja un cambio en m\u00faltiplos de valoraci\u00f3n.",
-        "summary_note": "6383.T (Daifuku) es una empresa s\u00f3lida en sistemas de manejo de materiales; no tengo evidencia de deterioro fundamental reciente hasta mi corte de entrenamiento. La se\u00f1al parece basada en salida de un filtro de valoraci\u00f3n (VALUE), lo que sugiere posible revalorizaci\u00f3n del precio m\u00e1s que ruptura real de tesis."
+        "summary": "6383.T (Daifuku Co.) es una empresa s\u00f3lida en automatizaci\u00f3n e intralog\u00edstica sin se\u00f1ales claras de deterioro fundamental conocidas hasta mi corte de entrenamiento. La salida de la lista VALUE probablemente se deba a una subida de precio que redujo el margen de infravaloraci\u00f3n, no necesariamente a un problema del negocio.",
+        "key_finding": "No tengo evidencia de deterioro fundamental reciente (earnings miss, recorte de guidance, esc\u00e1ndalo); la se\u00f1al parece m\u00e1s ligada a valoraci\u00f3n que a fundamentales, pero no puedo confirmarlo sin datos actualizados de precio y resultados.",
+        "summary_note": "6383.T (Daifuku Co.) es una empresa s\u00f3lida en automatizaci\u00f3n e intralog\u00edstica sin se\u00f1ales claras de deterioro fundamental conocidas hasta mi corte de entrenamiento. La salida de la lista VALUE probablemente se deba a una subida de precio que redujo el margen de infravaloraci\u00f3n, no necesariamente a un problema del negocio."
       }
     },
     {
@@ -72,10 +90,10 @@
       "fundamental_score": 58.3,
       "ai_validation": {
         "verdict": "FALSE_POSITIVE",
-        "confidence": 65,
-        "summary": "PEP es una empresa defensiva con fundamentos s\u00f3lidos (marca fuerte, flujo de caja estable, dividendo consistente); la desaparici\u00f3n de la lista VALUE probablemente refleja una valoraci\u00f3n m\u00e1s alta (m\u00faltiplo P/E elevado) tras apreciaci\u00f3n de precio, no deterioro real del negocio. El score fundamental de 58.3 es mediocre pero no indica colapso.",
-        "key_finding": "PepsiCo mantiene crecimiento de ingresos moderado y aumentos de dividendo consistentes (racha de 'Dividend King'), sin se\u00f1ales claras de deterioro operativo mayor hasta el corte de conocimiento.",
-        "summary_note": "PEP es una empresa defensiva con fundamentos s\u00f3lidos (marca fuerte, flujo de caja estable, dividendo consistente); la desaparici\u00f3n de la lista VALUE probablemente refleja una valoraci\u00f3n m\u00e1s alta (m\u00faltiplo P/E elevado) tras apreciaci\u00f3n de precio, no deterioro real del negocio. El score fundamental de 58.3 es mediocre pero no indica colapso."
+        "confidence": 68,
+        "summary": "PepsiCo es una empresa defensiva y estable; su salida de la lista VALUE probablemente se debe a que el precio subi\u00f3 reduciendo el margen de revalorizaci\u00f3n, no a un deterioro fundamental real. Persisten vientos en contra moderados (vol\u00famenes d\u00e9biles en snacks/bebidas, presi\u00f3n de costos), pero no hay se\u00f1ales de ruptura de tesis grave.",
+        "key_finding": "PepsiCo mantiene crecimiento de ingresos de un d\u00edgito bajo y aumentos de dividendo consistentes (Dividend King), con debilidad en vol\u00famenes pero sin deterioro estructural ni recortes dr\u00e1sticos de guidance.",
+        "summary_note": "PepsiCo es una empresa defensiva y estable; su salida de la lista VALUE probablemente se debe a que el precio subi\u00f3 reduciendo el margen de revalorizaci\u00f3n, no a un deterioro fundamental real. Persisten vientos en contra moderados (vol\u00famenes d\u00e9biles en snacks/bebidas, presi\u00f3n de costos), pero no hay se\u00f1ales de ruptura de tesis grave."
       }
     },
     {
@@ -89,29 +107,11 @@
       ],
       "fundamental_score": 53.0,
       "ai_validation": {
-        "verdict": "UNCERTAIN",
-        "confidence": 45,
-        "summary": "ESLOY (Esselunga/similar ADR de baja cobertura) no presenta eventos fundamentales claros y p\u00fablicos que indiquen deterioro reciente del negocio; la se\u00f1al parece basada en un criterio de valoraci\u00f3n (salida de la lista VALUE) m\u00e1s que en datos operativos negativos. Sin m\u00e1s informaci\u00f3n espec\u00edfica reciente, no se puede confirmar si es un verdadero deterioro o solo una correcci\u00f3n de precio/valoraci\u00f3n.",
-        "key_finding": "No hay evidencia p\u00fablica s\u00f3lida de deterioro fundamental reciente; la se\u00f1al de salida parece derivar de un cambio en m\u00e9tricas de valoraci\u00f3n (posible subida de precio o cambio en criterios del screener) m\u00e1s que de un evento corporativo negativo.",
-        "summary_note": "ESLOY (Esselunga/similar ADR de baja cobertura) no presenta eventos fundamentales claros y p\u00fablicos que indiquen deterioro reciente del negocio; la se\u00f1al parece basada en un criterio de valoraci\u00f3n (salida de la lista VALUE) m\u00e1s que en datos operativos negativos. Sin m\u00e1s informaci\u00f3n espec\u00edfica reciente, no se puede confirmar si es un verdadero deterioro o solo una correcci\u00f3n de precio/valoraci\u00f3n."
-      }
-    },
-    {
-      "ticker": "MLM",
-      "severity": "HIGH",
-      "entry_score": 44.1,
-      "current_score": null,
-      "signal_date": "2026-11-09",
-      "reasons": [
-        "Ya no aparece en VALUE \u2014 tesis posiblemente rota"
-      ],
-      "fundamental_score": 59.3,
-      "ai_validation": {
         "verdict": "FALSE_POSITIVE",
         "confidence": 65,
-        "summary": "MLM (Martin Marietta Materials) es una empresa de materiales de construcci\u00f3n con fundamentales s\u00f3lidos hist\u00f3ricamente; la salida de la lista VALUE probablemente se debe a una apreciaci\u00f3n de precio que redujo el margen de upside, no a un deterioro real del negocio. El score fundamental de 59.3/100 es mediocre pero no indica alarma grave.",
-        "key_finding": "Martin Marietta se ha beneficiado de fuerte demanda de infraestructura (IIJA) y poder de fijaci\u00f3n de precios en agregados, sin se\u00f1ales claras de deterioro operativo reciente hasta donde se conoce; la se\u00f1al parece ser un efecto de valoraci\u00f3n (precio subi\u00f3) m\u00e1s que de fundamentales rotos.",
-        "summary_note": "MLM (Martin Marietta Materials) es una empresa de materiales de construcci\u00f3n con fundamentales s\u00f3lidos hist\u00f3ricamente; la salida de la lista VALUE probablemente se debe a una apreciaci\u00f3n de precio que redujo el margen de upside, no a un deterioro real del negocio. El score fundamental de 59.3/100 es mediocre pero no indica alarma grave."
+        "summary": "EssilorLuxottica es un l\u00edder global en \u00f3ptica con marcas fuertes (Ray-Ban, Oakley) y crecimiento s\u00f3lido; su salida de la lista VALUE probablemente se debe a la apreciaci\u00f3n del precio que redujo el margen de valor, no a un deterioro del negocio.",
+        "key_finding": "La compa\u00f1\u00eda ha mantenido crecimiento estable en ingresos y m\u00e1rgenes tras la integraci\u00f3n de GrandVision, sin se\u00f1ales de deterioro fundamental reciente conocidas.",
+        "summary_note": "EssilorLuxottica es un l\u00edder global en \u00f3ptica con marcas fuertes (Ray-Ban, Oakley) y crecimiento s\u00f3lido; su salida de la lista VALUE probablemente se debe a la apreciaci\u00f3n del precio que redujo el margen de valor, no a un deterioro del negocio."
       }
     },
     {
@@ -122,14 +122,14 @@
       "signal_date": "2026-10-21",
       "reasons": [
         "Ya no aparece en VALUE \u2014 tesis posiblemente rota",
-        "IA: falso positivo con 72% confianza \u2014 Stryker es una empresa fundamentalmente s\u00f3lida con crecimiento consistente en ingresos y m\u00e1rgenes saludables en el sector de dispositivos m\u00e9dicos. La se\u00f1al de salida probablemente refleja que el precio subi\u00f3 m\u00e1s r\u00e1pido que el valor intr\u00ednseco calculado, no un deterioro real del negocio."
+        "IA: falso positivo con 72% confianza \u2014 Stryker (SYK) es una empresa de dispositivos m\u00e9dicos con fundamentales s\u00f3lidos y crecimiento consistente en ingresos y m\u00e1rgenes; no hay evidencia de deterioro fundamental reciente. La se\u00f1al probablemente refleja que el precio subi\u00f3 reduciendo el upside de valoraci\u00f3n (saliendo del criterio VALUE), no un problema real del negocio."
       ],
       "fundamental_score": 55.6,
       "ai_validation": {
         "verdict": "FALSE_POSITIVE",
         "confidence": 72,
-        "summary": "Stryker es una empresa fundamentalmente s\u00f3lida con crecimiento consistente en ingresos y m\u00e1rgenes saludables en el sector de dispositivos m\u00e9dicos. La se\u00f1al de salida probablemente refleja que el precio subi\u00f3 m\u00e1s r\u00e1pido que el valor intr\u00ednseco calculado, no un deterioro real del negocio.",
-        "key_finding": "Stryker ha mantenido hist\u00f3ricamente crecimiento de doble d\u00edgito en ventas y expansi\u00f3n de margen, sin se\u00f1ales de deterioro operativo significativo; la desaparici\u00f3n de VALUE suele deberse a m\u00faltiplos de valoraci\u00f3n elevados tras apreciaci\u00f3n del precio, no a mal desempe\u00f1o."
+        "summary": "Stryker (SYK) es una empresa de dispositivos m\u00e9dicos con fundamentales s\u00f3lidos y crecimiento consistente en ingresos y m\u00e1rgenes; no hay evidencia de deterioro fundamental reciente. La se\u00f1al probablemente refleja que el precio subi\u00f3 reduciendo el upside de valoraci\u00f3n (saliendo del criterio VALUE), no un problema real del negocio.",
+        "key_finding": "Stryker ha mantenido crecimiento de ingresos de un d\u00edgito alto a bajo doble d\u00edgito y expansi\u00f3n de m\u00e1rgenes, sin guidance cuts ni eventos negativos materiales reportados; la salida del screen VALUE es consistente con revalorizaci\u00f3n del m\u00faltiplo (acci\u00f3n cara) m\u00e1s que con rotura de tesis."
       }
     },
     {
@@ -145,9 +145,9 @@
       "ai_validation": {
         "verdict": "FALSE_POSITIVE",
         "confidence": 65,
-        "summary": "CLP Holdings es una utility estable de Hong Kong sin eventos negativos significativos recientes conocidos; la salida de la lista VALUE probablemente se debe a una subida de precio que redujo el margen de valoraci\u00f3n, no a un deterioro del negocio.",
-        "key_finding": "No hay evidencia de deterioro fundamental (earnings misses, recortes de gu\u00eda o esc\u00e1ndalos) en CLP Holdings hasta donde se conoce; es una utility regulada con flujos de caja estables.",
-        "summary_note": "CLP Holdings es una utility estable de Hong Kong sin eventos negativos significativos recientes conocidos; la salida de la lista VALUE probablemente se debe a una subida de precio que redujo el margen de valoraci\u00f3n, no a un deterioro del negocio."
+        "summary": "CLP Holdings es una utility de Hong Kong/China con flujos de caja estables y regulados; no hay evidencia de deterioro fundamental reciente conocido. La salida de la lista VALUE probablemente se debe a una subida de precio que redujo el margen de infravaloraci\u00f3n, no a un problema operativo.",
+        "key_finding": "CLP Holdings opera bajo esquemas regulatorios de retorno garantizado en Hong Kong, lo que hist\u00f3ricamente da estabilidad a sus ingresos; no se identifican guidance cuts ni eventos negativos mayores recientes en la informaci\u00f3n disponible hasta el corte de entrenamiento.",
+        "summary_note": "CLP Holdings es una utility de Hong Kong/China con flujos de caja estables y regulados; no hay evidencia de deterioro fundamental reciente conocido. La salida de la lista VALUE probablemente se debe a una subida de precio que redujo el margen de infravaloraci\u00f3n, no a un problema operativo."
       }
     },
     {
@@ -160,7 +160,19 @@
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)",
         "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
       ],
-      "fundamental_score": 75.2
+      "fundamental_score": 74.7
+    },
+    {
+      "ticker": "ADBE",
+      "severity": "MEDIUM",
+      "entry_score": 98.1,
+      "current_score": 98.2,
+      "signal_date": "2026-11-12",
+      "reasons": [
+        "Earnings en 6d \u2014 alta incertidumbre, considera reducir",
+        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
+      ],
+      "fundamental_score": 63.7
     },
     {
       "ticker": "FICO",
@@ -172,6 +184,30 @@
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
       "fundamental_score": 60.0
+    },
+    {
+      "ticker": "BRO",
+      "severity": "MEDIUM",
+      "entry_score": 94.8,
+      "current_score": null,
+      "signal_date": "2026-11-09",
+      "reasons": [
+        "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)",
+        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
+      ],
+      "fundamental_score": 70.0
+    },
+    {
+      "ticker": "FCNCA",
+      "severity": "MEDIUM",
+      "entry_score": 86.8,
+      "current_score": null,
+      "signal_date": "2026-11-20",
+      "reasons": [
+        "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)",
+        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
+      ],
+      "fundamental_score": 62.3
     },
     {
       "ticker": "WTKWY",
@@ -207,6 +243,28 @@
       "fundamental_score": 67.5
     },
     {
+      "ticker": "RELX",
+      "severity": "MEDIUM",
+      "entry_score": 51.3,
+      "current_score": null,
+      "signal_date": "2026-11-09",
+      "reasons": [
+        "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
+      ],
+      "fundamental_score": 63.0
+    },
+    {
+      "ticker": "SAP",
+      "severity": "MEDIUM",
+      "entry_score": 49.4,
+      "current_score": null,
+      "signal_date": "2026-11-10",
+      "reasons": [
+        "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
+      ],
+      "fundamental_score": 76.5
+    },
+    {
       "ticker": "DSGX",
       "severity": "MEDIUM",
       "entry_score": 46.9,
@@ -215,7 +273,7 @@
       "reasons": [
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
-      "fundamental_score": 80.5
+      "fundamental_score": 82.1
     },
     {
       "ticker": "ICE",
@@ -229,15 +287,26 @@
       "fundamental_score": 81.8
     },
     {
-      "ticker": "FCNCA",
+      "ticker": "MSFT",
       "severity": "MEDIUM",
-      "entry_score": 46.1,
+      "entry_score": 45.0,
+      "current_score": null,
+      "signal_date": "2026-12-01",
+      "reasons": [
+        "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
+      ],
+      "fundamental_score": 77.2
+    },
+    {
+      "ticker": "MLM",
+      "severity": "MEDIUM",
+      "entry_score": 44.1,
       "current_score": null,
       "signal_date": "2026-11-09",
       "reasons": [
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
-      "fundamental_score": 62.8
+      "fundamental_score": 60.1
     },
     {
       "ticker": "NDAQ",
@@ -259,7 +328,7 @@
       "reasons": [
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
-      "fundamental_score": 81.6
+      "fundamental_score": 82.8
     },
     {
       "ticker": "MCO",
@@ -281,7 +350,7 @@
       "reasons": [
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
-      "fundamental_score": 70.9
+      "fundamental_score": 74.0
     },
     {
       "ticker": "THC",
@@ -303,40 +372,29 @@
       "reasons": [
         "Ya no est\u00e1 en lista VALUE \u2014 upside reducido (fundamentales siguen s\u00f3lidos)"
       ],
-      "fundamental_score": 71.2
-    },
-    {
-      "ticker": "ADBE",
-      "severity": "LOW",
-      "entry_score": 98.1,
-      "current_score": 98.2,
-      "signal_date": "2026-11-12",
-      "reasons": [
-        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
-      ],
-      "fundamental_score": 63.7
-    },
-    {
-      "ticker": "BRO",
-      "severity": "LOW",
-      "entry_score": 94.8,
-      "current_score": 93.2,
-      "signal_date": "2026-11-09",
-      "reasons": [
-        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
-      ],
-      "fundamental_score": 69.2
+      "fundamental_score": 70.5
     },
     {
       "ticker": "PAYX",
       "severity": "LOW",
       "entry_score": 92.6,
-      "current_score": 92.5,
+      "current_score": 92.1,
       "signal_date": "2026-11-18",
       "reasons": [
         "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
       ],
-      "fundamental_score": 73.7
+      "fundamental_score": 75.3
+    },
+    {
+      "ticker": "ADSK",
+      "severity": "LOW",
+      "entry_score": 90.3,
+      "current_score": 90.2,
+      "signal_date": "2026-11-20",
+      "reasons": [
+        "Sin insider buying activo \u2014 se\u00f1al de convicci\u00f3n perdida"
+      ],
+      "fundamental_score": 73.8
     }
   ]
 }

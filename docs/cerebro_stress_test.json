@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-01",
-  "total_positions": 84,
+  "generated_at": "2026-12-02",
+  "total_positions": 83,
   "risks": [
     {
       "type": "SECTOR_CONCENTRATION",
       "severity": "HIGH",
-      "message": "68% de se\u00f1ales en Unknown (57/84) \u2014 concentraci\u00f3n elevada",
+      "message": "72% de se\u00f1ales en Unknown (60/83) \u2014 concentraci\u00f3n elevada",
       "detail": {
         "sector": "Unknown",
-        "count": 57,
-        "pct": 68
+        "count": 60,
+        "pct": 72
       }
     },
     {
@@ -17,7 +17,7 @@
       "severity": "LOW",
       "message": "100% en mercado US \u2014 poca diversificaci\u00f3n geogr\u00e1fica",
       "detail": {
-        "us": 84,
+        "us": 83,
         "eu": 0
       }
     }
@@ -26,23 +26,23 @@
   "sector_breakdown": [
     {
       "sector": "Unknown",
-      "count": 57,
-      "pct": 68
+      "count": 60,
+      "pct": 72
     },
     {
       "sector": "Technology",
-      "count": 9,
-      "pct": 11
+      "count": 7,
+      "pct": 8
     },
     {
       "sector": "Financial Services",
-      "count": 6,
-      "pct": 7
+      "count": 5,
+      "pct": 6
     },
     {
       "sector": "Industrials",
-      "count": 5,
-      "pct": 6
+      "count": 4,
+      "pct": 5
     },
     {
       "sector": "Communication Services",
@@ -50,22 +50,22 @@
       "pct": 4
     },
     {
-      "sector": "Consumer Defensive",
-      "count": 1,
-      "pct": 1
-    },
-    {
       "sector": "Basic Materials",
       "count": 1,
       "pct": 1
     },
     {
-      "sector": "Healthcare",
+      "sector": "Consumer Defensive",
+      "count": 1,
+      "pct": 1
+    },
+    {
+      "sector": "Consumer Cyclical",
       "count": 1,
       "pct": 1
     }
   ],
   "region_breakdown": {
-    "US": 84
+    "US": 83
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "total_convergences": 7,
   "triple_or_more": 0,
   "convergences": [
@@ -13,15 +13,15 @@
       ],
       "strategy_count": 2,
       "convergence_score": 61,
-      "value_score": 58.2,
+      "value_score": 58.4,
       "conviction_grade": "B",
-      "analyst_upside_pct": 11.4,
-      "fcf_yield_pct": 7.09,
-      "current_price": 48.56,
-      "streak_days": 1,
+      "analyst_upside_pct": 12.6,
+      "fcf_yield_pct": 7.16,
+      "current_price": 48.06,
+      "streak_days": 2,
       "earnings_warning": false,
-      "days_to_earnings": 50.0,
-      "analysis": "La convergencia entre la estrategia **VALUE** (puntaje 58.2, grado B) y la de **INSIDERS** sugiere que tanto los indicadores de valoraci\u00f3n como la actividad de los insiders apuntan a un potencial upside del\u202f11.4\u202f% con un flujo de caja libre s\u00f3lido (7.09\u202f%). Esta coincidencia refuerza la confianza en que la acci\u00f3n"
+      "days_to_earnings": 49.0,
+      "analysis": "La coincid"
     },
     {
       "ticker": "MSCI",
@@ -38,10 +38,10 @@
       "analyst_upside_pct": null,
       "fcf_yield_pct": null,
       "current_price": null,
-      "streak_days": 12,
+      "streak_days": 13,
       "earnings_warning": false,
       "days_to_earnings": null,
-      "analysis": "La coincidencia de se\u00f1ales de insiders y momentum durante 12\u202fd\u00edas seg"
+      "analysis": "La coincid"
     },
     {
       "ticker": "ECL",
@@ -58,27 +58,27 @@
       "analyst_upside_pct": null,
       "fcf_yield_pct": null,
       "current_price": null,
-      "streak_days": 11,
+      "streak_days": 12,
       "earnings_warning": false,
       "days_to_earnings": null,
-      "analysis": "La convergencia de la estrategia INSIDERS con MOMENTUM durante 11 d\u00edas consecutivos indica que tanto la actividad de los insiders como el impulso del precio est\u00e1n alineados, lo que suele preceder a movimientos de precios m\u00e1s pronunciados y puede reforzar la validez de la se\u00f1al. Sin embargo, es importante vigilar el volumen y la volatilidad, confirmar que no haya noticias adversas o cambios regulatorios y establecer stops adecuados, ya que la coincidencia de se\u00f1ales tambi\u00e9n puede amplificar p\u00e9rdidas si el impulso se revierte r\u00e1pidamente."
+      "analysis": "Convergencia de 2 estrategias: INSIDERS, MOMENTUM."
     },
     {
-      "ticker": "MSFT",
-      "company_name": "Microsoft Corporation",
-      "sector": "Technology",
+      "ticker": "AON",
+      "company_name": "Aon plc",
+      "sector": "Financial Services",
       "strategies": [
         "VALUE",
-        "OPTIONS"
+        "INSIDERS"
       ],
       "strategy_count": 2,
       "convergence_score": 59,
-      "value_score": 45.7,
-      "conviction_grade": "A",
-      "analyst_upside_pct": 33.1,
-      "fcf_yield_pct": 1.69,
-      "current_price": 478.033,
-      "streak_days": 10,
+      "value_score": 47.4,
+      "conviction_grade": "nan",
+      "analyst_upside_pct": 8.0,
+      "fcf_yield_pct": 4.53,
+      "current_price": 340.03,
+      "streak_days": 2,
       "earnings_warning": false,
       "days_to_earnings": 57.0,
       "analysis": null
@@ -93,38 +93,38 @@
       ],
       "strategy_count": 2,
       "convergence_score": 59,
-      "value_score": 46.3,
+      "value_score": 47.6,
       "conviction_grade": "C",
-      "analyst_upside_pct": 25.2,
-      "fcf_yield_pct": 3.96,
-      "current_price": 96.45,
-      "streak_days": 1,
+      "analyst_upside_pct": 28.7,
+      "fcf_yield_pct": 4.07,
+      "current_price": 93.86,
+      "streak_days": 2,
       "earnings_warning": false,
-      "days_to_earnings": 77.0,
+      "days_to_earnings": 76.0,
       "analysis": null
     },
     {
-      "ticker": "AON",
-      "company_name": "Aon plc",
-      "sector": "Financial Services",
+      "ticker": "VRSN",
+      "company_name": "",
+      "sector": "",
       "strategies": [
-        "VALUE",
-        "INSIDERS"
+        "INSIDERS",
+        "OPTIONS"
       ],
       "strategy_count": 2,
-      "convergence_score": 59,
-      "value_score": 47.2,
-      "conviction_grade": "nan",
-      "analyst_upside_pct": 7.6,
-      "fcf_yield_pct": 4.51,
-      "current_price": 341.44,
+      "convergence_score": 50,
+      "value_score": null,
+      "conviction_grade": "",
+      "analyst_upside_pct": null,
+      "fcf_yield_pct": null,
+      "current_price": null,
       "streak_days": 1,
       "earnings_warning": false,
-      "days_to_earnings": 58.0,
+      "days_to_earnings": null,
       "analysis": null
     },
     {
-      "ticker": "CME",
+      "ticker": "FICO",
       "company_name": "",
       "sector": "",
       "strategies": [

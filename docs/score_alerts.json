@@ -1,81 +1,21 @@
 {
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "alerts": [
     {
-      "type": "SCORE_UP",
-      "ticker": "ADSK",
-      "company_name": "Autodesk, Inc.",
-      "sector": "Technology",
-      "score_today": 90.3,
-      "score_prev": 49.8,
-      "delta": 40.5,
-      "grade": "PRIORIDAD"
-    },
-    {
-      "type": "SCORE_UP",
-      "ticker": "AMZN",
-      "company_name": "Amazon.com, Inc.",
-      "sector": "Consumer Cyclical",
-      "score_today": 45.2,
-      "score_prev": 40.0,
-      "delta": 5.2,
-      "grade": "OBSERVAR"
-    },
-    {
-      "type": "NEW_ENTRY",
+      "type": "EXITED",
       "ticker": "BRO",
       "company_name": "Brown & Brown, Inc.",
       "sector": "Financial Services",
-      "score_today": 93.2,
-      "score_prev": null,
-      "delta": null,
-      "grade": "PRIORIDAD"
-    },
-    {
-      "type": "NEW_ENTRY",
-      "ticker": "PAYX",
-      "company_name": "Paychex, Inc.",
-      "sector": "Technology",
-      "score_today": 92.5,
-      "score_prev": null,
-      "delta": null,
-      "grade": "PRIORIDAD"
-    },
-    {
-      "type": "NEW_ENTRY",
-      "ticker": "MKC",
-      "company_name": "McCormick & Company, Incorporated",
-      "sector": "Consumer Defensive",
-      "score_today": 58.2,
-      "score_prev": null,
-      "delta": null,
-      "grade": "OBSERVAR"
-    },
-    {
-      "type": "SCORE_DOWN",
-      "ticker": "UBER",
-      "company_name": "Uber Technologies, Inc.",
-      "sector": "Technology",
-      "score_today": 49.7,
-      "score_prev": 59.2,
-      "delta": -9.5,
-      "grade": "OBSERVAR"
-    },
-    {
-      "type": "EXITED",
-      "ticker": "FCNCA",
-      "company_name": "First Citizens BancShares, Inc.",
-      "sector": "Financial Services",
       "score_today": null,
-      "score_prev": 86.7,
+      "score_prev": 93.2,
       "delta": null,
       "grade": "PRIORIDAD"
     }
   ],
   "counts": {
-    "new_entries": 3,
+    "new_entries": 0,
     "exited": 1,
-    "score_up": 2,
-    "score_down": 1
+    "score_up": 0,
+    "score_down": 0
   }
 }
