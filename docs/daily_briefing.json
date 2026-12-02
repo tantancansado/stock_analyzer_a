@@ -1,202 +1,44 @@
 {
-  "fecha": "2026-12-01",
-  "texto": "Hoy tienes cuatro compras claras: <b>ADBE</b>, <b>BRO</b>, <b>PAYX</b> y <b>ADSK</b>.\n\n<b>ADBE</b> — Adobe cae por el miedo del mercado a que la IA le coma el negocio, pese a batir estimaciones y subir guidance trimestre tras trimestre. Resultados en 8 días. Potencial del 64%, y nuestros modelos le ven recorrido para doblar (109%). Está un 38% por debajo de su máximo anual.\n\n<b>BRO</b> — Brown & Brown cae porque su crecimiento orgánico y margen se frenaron el último trimestre. Aviso: sus ventas se están desacelerando. Potencial del 32%, un 9% bajo su máximo anual.\n\n<b>PAYX</b> — Paychex bate beneficio y sube guía en su negocio principal, pero el segmento Management Solutions se enfría. Aviso: sus ventas se están desacelerando. Potencial del 19%, un 11% bajo su máximo anual.\n\n<b>ADSK</b> — Autodesk cae por sentimiento: superó expectativas pero recortó algo la guía. Potencial del 25%, un 22% bajo su máximo anual.\n\nPara vigilar, las cinco más baratas de las 23 en Observar: a <b>MKC</b>, <b>BR</b>, <b>OTIS</b>, <b>RMD</b> y <b>GGG</b> les falta crecer al 10% en ventas para entrar en Prioridad.\n\nMovimientos de hoy: <b>ADSK</b> sube a Prioridad (ayer en Observar); entran nuevas <b>BRO</b> y <b>PAYX</b>. Sale <b>FCNCA</b> de Prioridad, que deja también la lista.",
-  "hechos": {
-    "fecha": "2026-12-01",
-    "total_lista": 27,
-    "datos_incompletos": [],
-    "picks_nuevos": [
-      "ADSK (ayer en Observar)",
-      "BRO (nueva en la lista)",
-      "PAYX (nueva en la lista)"
-    ],
-    "picks_que_se_van": [
-      "FCNCA (sale también de la lista)"
-    ],
-    "comprables": [
-      {
-        "ticker": "ADBE",
-        "empresa": "Adobe Inc.",
-        "score": 98.2,
-        "precio": 223.805,
-        "fcf_yield": 12.16,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Desde mayo de 2026 Adobe ha batido estimaciones de ingresos y BPA trimestre tras trimestre y ha elevado su guidance, pero la acción ha caído por el miedo del mercado a que herramie",
-        "dias_a_resultados": 8.0,
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -2.46,
-        "ventas_ultimo_anio_pct": 10.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "puede_doblar": true,
-        "recorrido_de_nuestros_modelos_pct": 109.3,
-        "potencial_pct": 64.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -38.3
-      },
-      {
-        "ticker": "BRO",
-        "empresa": "Brown & Brown, Inc.",
-        "score": 93.2,
-        "precio": 75.5,
-        "fcf_yield": 5.94,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "En el 3T2026 (26 oct) el crecimiento orgánico se frenó a 1.2% y el margen EBITDAC ajustado cayó 200 puntos básicos, sobre todo por menor ingreso por inversiones y por el ablandamie",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.98,
-        "ventas_ultimo_anio_pct": 22.5,
-        "avisos": "sus ventas se frenan: +9,7 % el último trimestre frente a +22,5 % el último año",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 31.9,
-        "bajo_su_maximo_del_ultimo_anio_pct": -8.6
-      },
-      {
-        "ticker": "PAYX",
-        "empresa": "Paychex, Inc.",
-        "score": 92.5,
-        "precio": 114.445,
-        "fcf_yield": 4.95,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "En el Q1 FY2027 (publicado el 23 de septiembre de 2026) Paychex batió expectativas de beneficio y elevó la guía de PEO e Insurance a 7-8%, pero el segmento Management Solutions (tr",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.88,
-        "ventas_ultimo_anio_pct": 16.5,
-        "avisos": "sus ventas se frenan: +5,9 % el último trimestre frente a +16,5 % el último año",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 19.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -10.6
-      },
-      {
-        "ticker": "ADSK",
-        "empresa": "Autodesk, Inc.",
-        "score": 90.3,
-        "precio": 245.525,
-        "fcf_yield": 5.49,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "En el Q3 fiscal 2027 (publicado el 24 de noviembre de 2026) Autodesk superó expectativas de ingresos y BPA y elevó su guía de BPA para el año, aunque recortó ligeramente la guía de",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.02,
-        "ventas_ultimo_anio_pct": 17.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 25.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.5
-      }
-    ],
-    "vigilar": [
-      {
-        "ticker": "MKC",
-        "empresa": "McCormick & Company, Incorpora",
-        "score": 58.2,
-        "precio": 48.56,
-        "fcf_yield": 7.09,
-        "por_que_cae": "EVENTO",
-        "por_que_cae_detalle": "Cargos especiales de $0.50/acción en Q3 2026 (impairment en proyecto de Malasia y costos de integración) explican caída de BPA reportado a $0.36. Volumen plano vs crecimiento de pr",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.79,
-        "ventas_ultimo_anio_pct": 1.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 74.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -32.9
-      },
-      {
-        "ticker": "BR",
-        "empresa": "Broadridge Financial Solutions",
-        "score": 54.6,
-        "precio": 182.815,
-        "fcf_yield": 6.27,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring reve",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.02,
-        "ventas_ultimo_anio_pct": 8.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 44.9,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.6
-      },
-      {
-        "ticker": "OTIS",
-        "empresa": "Otis Worldwide Corporation",
-        "score": 52.6,
-        "precio": 78.665,
-        "fcf_yield": 5.59,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.68,
-        "ventas_ultimo_anio_pct": 1.2,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 18.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -16.8
-      },
-      {
-        "ticker": "RMD",
-        "empresa": "ResMed Inc.",
-        "score": 52.1,
-        "precio": 237.67,
-        "fcf_yield": 4.75,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.86,
-        "ventas_ultimo_anio_pct": 9.9,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 35.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -14.4
-      },
-      {
-        "ticker": "GGG",
-        "empresa": "Graco Inc.",
-        "score": 51.2,
-        "precio": 72.2,
-        "fcf_yield": 5.18,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Según sus cuentas, operativo -1.7% y BPA -11.7% en Q3 2026. Las ventas crecen 8% con backlog fuerte, pero márgenes se comprimen 180 bps por mezcla desfavorable y presión de costos ",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.42,
-        "ventas_ultimo_anio_pct": 5.8,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 15.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -24.5
-      }
-    ],
-    "lo_que_les_falta": [
-      {
-        "falta": "crecer al 10 % en ventas",
-        "tickers": [
-          "MKC",
-          "BR",
-          "OTIS",
-          "RMD",
-          "GGG"
-        ]
-      }
-    ],
-    "vigilar_total": 23,
-    "tesis_rotas": [],
-    "rotas_son_tuyas": true,
-    "mercado": null
-  }
+  "date": "2026-12-02",
+  "timestamp": "2026-12-02T22:25:29.531820",
+  "narrative": "",
+  "macro_regime": "WATCH",
+  "picks_count": 8,
+  "top_picks": [
+    {
+      "ticker": "ADBE",
+      "sector": "Technology",
+      "value_score": 98.2,
+      "analyst_upside_pct": 19.2,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "PAYX",
+      "sector": "Technology",
+      "value_score": 92.1,
+      "analyst_upside_pct": 0.1,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "ADSK",
+      "sector": "Technology",
+      "value_score": 90.2,
+      "analyst_upside_pct": 24.6,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "MKC",
+      "sector": "Consumer Defensive",
+      "value_score": 58.4,
+      "analyst_upside_pct": 12.6,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "BR",
+      "sector": "Technology",
+      "value_score": 54.7,
+      "analyst_upside_pct": 14.4,
+      "conviction_grade": null
+    }
+  ]
 }

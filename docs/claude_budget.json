@@ -1,24 +1,24 @@
 {
   "mes": "2026-12",
-  "gastado_usd": 1.655835,
-  "llamadas": 98,
-  "busquedas": 30,
+  "gastado_usd": 1.79355,
+  "llamadas": 102,
+  "busquedas": 32,
   "mes_anterior": {
     "mes": "2026-11",
     "gastado_usd": 16.116965
   },
   "por_script": {
     "ai_pick_verifier": {
-      "usd": 0.058063,
-      "llamadas": 2
+      "usd": 0.083273,
+      "llamadas": 3
     },
     "why_cheap_analyzer": {
-      "usd": 0.341144,
-      "llamadas": 5
+      "usd": 0.442012,
+      "llamadas": 6
     },
     "ai_quality_filter": {
-      "usd": 0.088479,
-      "llamadas": 11
+      "usd": 0.100116,
+      "llamadas": 13
     },
     "thesis_generator": {
       "usd": 0.335762,
@@ -45,8 +45,8 @@
       "llamadas": 2
     }
   },
-  "techo_mes": 1.655835,
-  "ultima_llamada": "2026-12-01T17:23:02.220985+00:00",
+  "techo_mes": 1.79355,
+  "ultima_llamada": "2026-12-02T22:01:51.166705+00:00",
   "llamadas_lote": 10,
   "ahorro_lote_usd": 0.128746
 }
