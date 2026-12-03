@@ -1,0 +1,196 @@
+"""La regla de Value US hacia atrás: qué habría comprado cada mes desde 2021 y con cuánto
+habría vendido (docs/simulacion_value.json, la segunda parte de la página de Resultados).
+
+Cada mes, con lo que se sabía entonces: el BPA y las ventas ya publicados
+(`bandas_per.cierre_conocido`) y los precios hasta el mes anterior. Prioridad igual
+que hoy (ventas del último año >= 10 % y PER a más de 1σ bajo su historia, o que
+pueda doblar con el beneficio en su tendencia; dentro de la puerta y sin beneficio de
+pico), y se vende con `value_bands.motivo_de_venta`: PER por encima de -0,75σ, ventas
+bajo el 10 %, fuera de la puerta o pico.
+
+Lo que NO puede reconstruir, y la página lo dice: el universo es el de hoy (empresas
+que siguen vivas), no hay analistas ni estudio de noticias (no hay historia), y la
+puerta usa nuestro P/E y un DCF como múltiplo de la caja libre (21,8x, el del scorer).
+Auditoría del 3-dic-2026: el PER contra su historia y las ventas cuadran con producción
+(correlación 0,997 y 99 %).
+"""
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from bandas_per import _mes_fiscal, bandas_de_ticker, cierre_conocido, ventas_anuales
+from value_bands import (BENEFICIO_DE_PICO, CRECIMIENTO_QUE_JUSTIFICA, PER_BAJO_SU_MEDIA, PER_DE_SALIDA,
+                         RECORRIDO_DE_DOBLAR, UPSIDE_MIN)
+
+DOCS = Path('docs')
+SALIDA = DOCS / 'simulacion_value.json'
+DESDE = '2021-01-01'            # TIKR trae las ventas desde 2019: el primer año con crecimiento conocido
+MULTIPLO_FCF = 21.8             # fundamental_scorer: el DCF es un múltiplo de la caja libre
+CORDURA = 200.0                 # upside_triangulation.MODEL_UPSIDE_SANE_MAX
+CORTE_PERIODOS = '2024-01-01'
+
+
+def _metrica(td: dict, k: str) -> dict[int, float]:
+    m = ((td.get('financials_history') or {}).get('metrics') or {}).get(k) or {}
+    return {int(y): float(v) for y, v in m.items() if v is not None}
+
+
+def fila_del_mes(td: dict, cierres: pd.Series, mes_fiscal: int, hoy: pd.Timestamp, financiero: bool) -> dict | None:
+    """Lo que la regla veía de una empresa el día `hoy` (primero de mes)."""
+    ant = hoy - pd.DateOffset(months=1)
+    if ant not in cierres.index or pd.isna(cierres.get(ant)):
+        return None
+    precio = float(cierres[ant])
+    b = bandas_de_ticker(td, cierres, mes_fiscal, hoy)
+    f = {'mes': hoy, 'ventas': ventas_anuales(td, mes_fiscal, hoy).get('ventas_anual_pct'),
+         'tend': b.get('tendencia_pct'), 'z': np.nan, 'pe_up': np.nan, 'dcf_up': np.nan}
+    if 'mu' in b:
+        f['z'] = (math.log(precio / b['bpa']) - b['mu']) / b['sd']
+        f['pe_up'] = (b['mediana'] * b['bpa'] / precio - 1) * 100
+    cfo, capex, acciones = _metrica(td, 'cash_from_operations'), _metrica(td, 'capex'), _metrica(td, 'shares_diluted')
+    conocidos = [y for y in sorted(set(cfo) & set(capex) & set(acciones)) if cierre_conocido(y, mes_fiscal) <= hoy]
+    if conocidos and not financiero and acciones[conocidos[-1]]:
+        y = conocidos[-1]
+        f['dcf_up'] = (MULTIPLO_FCF * (cfo[y] + capex[y]) / acciones[y] / precio - 1) * 100
+    return f
+
+
+def clasificar(panel: pd.DataFrame) -> pd.DataFrame:
+    """Añade puerta, entra (cumple la entrada) y prio (en Prioridad, con la histéresis de hoy)."""
+    p = panel.sort_values(['ticker', 'mes']).reset_index(drop=True).copy()
+    # Un modelo que delira se descarta y queda el otro, como en producción: el scorer no
+    # publica el objetivo por P/E de ADBE (+204 %) y su recorrido sale solo del DCF.
+    pe, dcf = p['pe_up'].where(p['pe_up'].abs() <= CORDURA), p['dcf_up'].where(p['dcf_up'].abs() <= CORDURA)
+    contradicen = pe.notna() & dcf.notna() & (np.sign(pe) != np.sign(dcf))
+    p['recorrido'] = pd.concat([pe, dcf], axis=1).median(axis=1).where(~contradicen)
+    p['pico'] = p['tend'] > BENEFICIO_DE_PICO
+    p['puerta'] = (p['ventas'] >= 0) & (p['recorrido'] >= UPSIDE_MIN) & ~p['pico']
+    dobla = p['puerta'] & (p['recorrido'] >= RECORRIDO_DE_DOBLAR) & p['tend'].notna()
+    p['entra'] = p['puerta'] & (((p['ventas'] >= CRECIMIENTO_QUE_JUSTIFICA) & (p['z'] < PER_BAJO_SU_MEDIA)) | dobla)
+    se_queda = p['puerta'] & (p['z'] < PER_DE_SALIDA) & (p['ventas'] >= CRECIMIENTO_QUE_JUSTIFICA)
+    prio = []
+    for _, g in p.groupby('ticker', sort=False):
+        dentro = False
+        for i in g.index:
+            dentro = bool(p.at[i, 'entra'] or (dentro and se_queda[i]))
+            prio.append(dentro)
+    p['prio'] = prio
+    return p
+
+
+def motivo(r) -> str:
+    if r is None:
+        return 'sin datos ese mes'
+    if r['pico']:
+        return 'el beneficio pasó a ser de pico'
+    if not r['puerta']:
+        return 'salió de la puerta (dejó de estar barata o de crecer)'
+    if r['z'] >= PER_DE_SALIDA:
+        return 'su PER ya no estaba barato contra su historia'
+    if r['ventas'] < CRECIMIENTO_QUE_JUSTIFICA:
+        return 'las ventas bajaron del 10 %'
+    return 'otro'
+
+
+def operaciones(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series) -> list[dict]:
+    """Cada paso por Prioridad: compra al cierre del mes anterior a entrar, vende al cierre
+    del último mes dentro (la decisión es a primero de mes, con el cierre de antes)."""
+    ops = []
+    for t, g in p.groupby('ticker', sort=False):
+        g = g.reset_index(drop=True)
+        precios = ajustado.get(t)
+        if precios is None:
+            continue
+        ini = None
+        for i, r in g.iterrows():
+            if r['prio'] and ini is None:
+                ini = r['mes']
+            sigue = i + 1 < len(g) and g.at[i + 1, 'prio']
+            if ini is None or not r['prio'] or sigue:
+                continue
+            abierta = i + 1 >= len(g)
+            # La abierta vale lo del último cierre, que es el precio con que se decidió este mes.
+            compra = ini - pd.DateOffset(months=1)
+            venta = r['mes'] - pd.DateOffset(months=1) if abierta else r['mes']
+            if compra not in precios.index or venta not in precios.index or compra not in sp500.index or venta not in sp500.index:
+                ini = None
+                continue
+            res = (precios[venta] / precios[compra] - 1) * 100
+            spy = (sp500[venta] / sp500[compra] - 1) * 100
+            ops.append({'ticker': t, 'entra': ini.strftime('%Y-%m'), 'sale': None if abierta else venta.strftime('%Y-%m'),
+                        'meses': (venta.year - ini.year) * 12 + venta.month - ini.month + 1,
+                        'resultado_pct': round(float(res), 2), 'sp500_pct': round(float(spy), 2),
+                        'motivo': None if abierta else motivo(g.loc[i + 1]), 'abierta': abierta})
+            ini = None
+    return sorted(ops, key=lambda o: (o['entra'], o['ticker']))
+
+
+def resumen(ops: list[dict]) -> dict:
+    def tramo(sel):
+        x = [o['resultado_pct'] - o['sp500_pct'] for o in sel]
+        if not x:
+            return None
+        return {'operaciones': len(x), 'le_ganan_al_sp500': sum(v > 0 for v in x),
+                'ganadoras': sum(o['resultado_pct'] > 0 for o in sel),
+                'frente_al_sp500_mediana': round(float(np.median(x)), 1),
+                'frente_al_sp500_media': round(float(np.mean(x)), 1),
+                'resultado_mediana': round(float(np.median([o['resultado_pct'] for o in sel])), 1),
+                'meses_mediana': float(np.median([o['meses'] for o in sel]))}
+    cerradas = [o for o in ops if not o['abierta']]
+    # Las abiertas no caben en «con cuánto se cerró», pero dejarlas fuera escondería
+    # pérdidas (ADBE -37 % desde agosto de 2025): van aparte, con su resultado de hoy.
+    abiertas = [o for o in ops if o['abierta'] and o['meses'] > 0]
+    corte = CORTE_PERIODOS[:7]
+    return {'todas': tramo(cerradas), '2021-23': tramo([o for o in cerradas if o['entra'] < corte]),
+            '2024-26': tramo([o for o in cerradas if o['entra'] >= corte]), 'abiertas': tramo(abiertas)}
+
+
+def main() -> None:
+    import yfinance as yf
+    datos = json.loads((DOCS / 'tikr_earnings_data.json').read_text()).get('data') or {}
+    fund = pd.read_csv(DOCS / 'fundamental_scores.csv', low_memory=False).drop_duplicates('ticker').set_index('ticker')
+    uni = [t for t in fund.index if '.' not in str(t) and t in datos
+           and fund.at[t, 'price_currency'] == fund.at[t, 'financial_currency']]
+    crudo = yf.download(uni + ['SPY'], start='2009-01-01', interval='1mo', auto_adjust=False, group_by='ticker',
+                        threads=True, progress=False)
+    if crudo is None or crudo.empty:
+        print('  ⚠️ Sin precios: no se reescribe la simulación')
+        return
+    crudo.index = pd.to_datetime(crudo.index).tz_localize(None)
+    hoy = pd.Timestamp.now().normalize().replace(day=1)
+    meses = pd.date_range(DESDE, hoy, freq='MS')
+    filas, ajustado = [], {}
+    for t in uni:
+        try:
+            cierres, aj = crudo[t]['Close'], crudo[t]['Adj Close']
+        except KeyError:
+            continue
+        if cierres.dropna().empty:
+            continue
+        # El mes en curso aún no ha cerrado: su barra no es un cierre mensual.
+        cierres, aj = cierres[cierres.index < hoy], aj[aj.index < hoy]
+        ajustado[t] = aj.dropna()
+        financiero = str(fund.at[t, 'sector']) == 'Financial Services'
+        mes_fiscal = _mes_fiscal(fund.at[t, 'mes_cierre_fiscal'])
+        for m in meses:
+            f = fila_del_mes(datos[t], cierres, mes_fiscal, m, financiero)
+            if f:
+                filas.append({'ticker': t, **f})
+    if not filas:
+        print('  ⚠️ Simulación vacía: no se reescribe')
+        return
+    spy = crudo['SPY']['Adj Close'].dropna()
+    ops = operaciones(clasificar(pd.DataFrame(filas)), ajustado, spy[spy.index < hoy])
+    SALIDA.write_text(json.dumps({'generado': pd.Timestamp.now().strftime('%Y-%m-%d'), 'desde': DESDE[:7],
+                                  'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops)},
+                                 ensure_ascii=False, indent=1, allow_nan=False))
+    r = resumen(ops)['todas'] or {}
+    print(f"  {len(ops)} operaciones · {r.get('le_ganan_al_sp500')} de {r.get('operaciones')} cerradas le ganan al S&P "
+          f"· mediana {r.get('frente_al_sp500_mediana')} puntos")
+
+
+if __name__ == '__main__':
+    main()

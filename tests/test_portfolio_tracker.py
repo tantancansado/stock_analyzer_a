@@ -1599,3 +1599,77 @@ class TestSoloValueUS:
         s = _make_tracker(self._filas()).generate_summary()
         assert s['overall']['90d']['count'] == 24
         assert 'eu_value_strategy' in s
+
+
+class TestIdeasDePrioridad:
+    """Página de Resultados (3-dic-2026): cada idea de Prioridad con su entrada y su salida.
+    Se cierra cuando la regla dice vender, no con stop ni al objetivo del analista
+    (a INTU le había puesto «STOP» y a BRO, PGR y PAYX «TARGET»)."""
+
+    def _docs(self, tmp_path, per_z=-0.5, precio=110.0):
+        docs = tmp_path / 'docs'
+        (docs / 'portfolio_tracker').mkdir(parents=True)
+        pd.DataFrame([{'ticker': 'AAA', 'strategy': 'VALUE', 'signal_date': '2026-11-09', 'signal_price': 100.0,
+                       'value_grupo': 'PRIORIDAD', 'status': 'ACTIVE', 'company_name': 'Aaa Inc.'}]).to_csv(
+            docs / 'portfolio_tracker' / 'recommendations.csv', index=False)
+        pd.DataFrame([{'ticker': 'AAA', 'value_grupo': 'OBSERVAR', 'motivo_fuera': '', 'per_z': per_z,
+                       'ventas_anual_pct': 14.0, 'analyst_upside_pct': 12.0}]).to_csv(docs / 'value_estado.csv', index=False)
+        pd.DataFrame([{'ticker': 'AAA', 'current_price': precio}]).to_csv(docs / 'fundamental_scores.csv', index=False)
+        t = _make_tracker(pd.read_csv(docs / 'portfolio_tracker' / 'recommendations.csv', parse_dates=['signal_date']))
+        return docs, t
+
+    def test_se_cierra_cuando_la_regla_dice_vender(self, tmp_path):
+        docs, t = self._docs(tmp_path)
+        assert t.cerrar_prioridades(docs, hoy=pd.Timestamp('2026-11-20')) == 1
+        f = t.recommendations.iloc[0]
+        assert f['exit_reason'] == 'VENTA_REGLA' and f['exit_price'] == 110.0 and f['exit_date'] == '2026-11-20'
+        assert f['exit_day'] == 11 and f['exit_pnl_pct'] == 10.0
+        assert 'PER ya no está barato' in f['exit_motivo']
+
+    def test_sin_motivo_sigue_abierta(self, tmp_path):
+        docs, t = self._docs(tmp_path, per_z=-0.9)
+        assert t.cerrar_prioridades(docs) == 0 and pd.isna(t.recommendations.iloc[0].get('exit_reason'))
+
+    def test_sin_precio_no_se_cierra(self, tmp_path):
+        docs, t = self._docs(tmp_path, precio=float('nan'))
+        assert t.cerrar_prioridades(docs) == 0
+
+    def test_vendida_y_otra_vez_en_prioridad_es_idea_nueva(self, monkeypatch, tmp_path):
+        """BRO: entró el 9-nov, se vendió el 26 y volvió a Prioridad el 1-dic."""
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'docs').mkdir()
+        hoy = pd.Timestamp.now()
+        pd.DataFrame([{'ticker': 'BRO', 'company_name': 'BRO', 'current_price': 75.5, 'value_score': 90.0,
+                       'value_grupo': 'PRIORIDAD', 'score_timestamp': hoy.strftime('%Y-%m-%d %H:%M:%S'),
+                       'data_as_of_date': hoy.strftime('%Y-%m-%d')}]).to_csv(
+            tmp_path / 'docs' / 'value_opportunities_filtered.csv', index=False)
+        t = _make_tracker()
+        t.recommendations = pd.concat([t.recommendations, pd.DataFrame([{
+            'ticker': 'BRO', 'strategy': 'VALUE', 'signal_date': hoy.normalize() - pd.Timedelta(days=10),
+            'signal_price': 72.0, 'value_grupo': 'PRIORIDAD', 'status': 'ACTIVE', 'exit_reason': 'VENTA_REGLA'}])],
+            ignore_index=True)
+        monkeypatch.setattr(t, '_save_recommendations', lambda: None)
+        t.record_signals()
+        assert len(t.recommendations[t.recommendations['ticker'] == 'BRO']) == 2
+
+    def test_historial_con_cerradas_y_abiertas(self, monkeypatch, tmp_path):
+        import portfolio_tracker as pt
+        docs, t = self._docs(tmp_path)
+        t.cerrar_prioridades(docs, hoy=pd.Timestamp('2026-11-20'))
+        t.recommendations = pd.concat([t.recommendations, pd.DataFrame([{
+            'ticker': 'BBB', 'strategy': 'VALUE', 'signal_date': pd.Timestamp('2026-11-18'), 'signal_price': 50.0,
+            'value_grupo': 'PRIORIDAD', 'company_name': 'Bbb'}])], ignore_index=True)
+        pd.DataFrame([{'ticker': 'AAA', 'current_price': 110.0}, {'ticker': 'BBB', 'current_price': 45.0}]).to_csv(
+            docs / 'fundamental_scores.csv', index=False)
+        dias = pd.date_range('2026-11-02', '2026-12-03', freq='B')
+        spy = pd.DataFrame({'Close': np.linspace(100, 110, len(dias))}, index=dias)
+        monkeypatch.setattr(pt, '_historial', lambda *a, **k: spy)
+        h = t.historial_ideas(docs, hoy=pd.Timestamp('2026-12-03'))
+        a, b = h['ideas']
+        assert (a['ticker'], a['abierta'], a['resultado_pct'], a['salida'], a['dias']) == ('AAA', False, 10.0, '2026-11-20', 11)
+        assert (b['ticker'], b['abierta'], b['resultado_pct'], b['salida']) == ('BBB', True, -10.0, None)
+        assert a['sp500_pct'] is not None and 0 < a['sp500_pct'] < 10
+        assert h['resumen'] == {'ideas': 2, 'cerradas': 1, 'abiertas': 1, 'ganadoras': 1, 'le_ganan_al_sp500': 1,
+                                'resultado_medio_pct': 10.0, 'sp500_medio_pct': a['sp500_pct']}
+        import json
+        json.dumps(h, allow_nan=False)

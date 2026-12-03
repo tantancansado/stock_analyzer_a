@@ -1789,7 +1789,11 @@ tr[class*="cursor-pointer"]:hover td:first-child {
 }
 
 /* ── Score bar — glowing fill edge ──────────────────────────── */
-.dark .glass [style*="width"] {
+/* Solo barras de puntuación: recharts también pone el ancho en línea a su
+   contenedor y cada gráfico dentro de una tarjeta salía enmarcado en un
+   recuadro cian (visto en Resultados, 3-dic-2026). Las barras que ya llevan
+   color con significado (verde/rojo) lo piden fuera con data-sin-brillo. */
+.dark .glass [style*="width"]:not(.recharts-responsive-container):not(.recharts-responsive-container *):not([data-sin-brillo]) {
   box-shadow: 1px 0 8px hsl(194 100% 55% / 0.75), 0 0 5px hsl(194 100% 55% / 0.45);
 }
 

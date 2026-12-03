@@ -37,6 +37,7 @@ const MyPortfolio      = lazy(() => import('./pages/MyPortfolio'))
 const Backtest         = lazy(() => import('./pages/Backtest'))
 const Datos            = lazy(() => import('./pages/Datos'))
 const PositionSizing   = lazy(() => import('./pages/PositionSizing'))
+const Resultados       = lazy(() => import('./pages/Resultados'))
 const Macro            = lazy(() => import('./pages/Macro'))
 const Calendar         = lazy(() => import('./pages/Calendar'))
 const DividendTraps    = lazy(() => import('./pages/DividendTraps'))
@@ -315,6 +316,7 @@ export default function App() {
                   <Route path="/calibration"   element={<Calibration />} />
                   <Route path="/backtest"       element={<Backtest />} />
                   <Route path="/position-sizing" element={<PositionSizing />} />
+                  <Route path="/resultados"     element={<Resultados />} />
                   <Route path="/macro-radar"       element={<Macro />} />
                   <Route path="/macro-countries"  element={<Navigate to="/macro-radar?tab=countries" replace />} />
                   <Route path="/macro-stress"     element={<Navigate to="/macro-radar?tab=stress" replace />} />

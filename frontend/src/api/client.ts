@@ -487,6 +487,73 @@ export async function fetchPesosValue(): Promise<PesoIdea[]> {
     }))
 }
 
+/** Una idea de Prioridad del registro (portfolio_tracker.historial_ideas): entra al
+ *  publicarse en Prioridad y se cierra cuando la regla dice vender. */
+export interface IdeaReal {
+  ticker: string
+  empresa: string
+  entrada: string
+  precio_entrada: number | null
+  salida: string | null
+  precio_salida: number | null
+  motivo_salida: string | null
+  abierta: boolean
+  dias: number
+  resultado_pct: number | null
+  sp500_pct: number | null
+  puede_doblar: boolean
+}
+
+export interface HistorialIdeas {
+  generado: string
+  ideas: IdeaReal[]
+  resumen: {
+    ideas: number; cerradas: number; abiertas: number; ganadoras: number; le_ganan_al_sp500: number
+    resultado_medio_pct: number | null; sp500_medio_pct: number | null
+  }
+}
+
+/** Un paso por Prioridad de la regla de hoy aplicada hacia atrás (simulacion_value.py). */
+export interface OperacionSimulada {
+  ticker: string
+  entra: string
+  sale: string | null
+  meses: number
+  resultado_pct: number
+  sp500_pct: number
+  motivo: string | null
+  abierta: boolean
+}
+
+export interface TramoSimulacion {
+  operaciones: number; le_ganan_al_sp500: number; ganadoras: number
+  frente_al_sp500_mediana: number; frente_al_sp500_media: number
+  resultado_mediana: number; meses_mediana: number
+}
+
+export interface SimulacionValue {
+  generado: string
+  desde: string
+  empresas: number
+  operaciones: OperacionSimulada[]
+  resumen: { todas: TramoSimulacion | null; '2021-23': TramoSimulacion | null; '2024-26': TramoSimulacion | null; abiertas: TramoSimulacion | null }
+}
+
+/** Los dos ficheros de la página de Resultados. El que aún no existe llega como null:
+ *  la página dice qué falta en vez de fallar entera. */
+export async function fetchResultados(): Promise<{ reales: HistorialIdeas | null; simulacion: SimulacionValue | null }> {
+  const leer = async <T,>(fichero: string): Promise<T | null> => {
+    const res = await fetch(`${STATIC_DATA_BASE}/${fichero}`, { cache: 'no-store' })
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`No se pudo leer ${fichero}: ${res.status}`)
+    return res.json() as Promise<T>
+  }
+  const [reales, simulacion] = await Promise.all([
+    leer<HistorialIdeas>('historial_ideas.json'), leer<SimulacionValue>('simulacion_value.json'),
+  ])
+  return { reales, simulacion }
+}
+
 /**
  * Fetcher unificado para endpoints con dualidad estático/API.
  *

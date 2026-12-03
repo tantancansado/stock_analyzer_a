@@ -410,6 +410,12 @@ jobs:
       - name: Portfolio Tracker (record signals + update performance) [CRITICAL]
         run: python3 portfolio_tracker.py --all --backfill-alpha
 
+      # La regla de Value US hacia atrás desde 2021 (página de Resultados). Sin
+      # Claude ni Groq: TIKR y precios mensuales, unos 20 segundos.
+      - name: Simulación de Value US (Resultados)
+        continue-on-error: true
+        run: python3 simulacion_value.py
+
       - name: Thesis Drift Monitor (alerta tesis rotas en posiciones abiertas)
         continue-on-error: true
         env:

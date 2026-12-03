@@ -190,7 +190,7 @@ class PortfolioTracker:
             'price_7d', 'price_14d', 'price_30d', 'price_90d', 'price_180d', 'price_365d',
             'win_7d', 'win_14d', 'win_30d', 'win_90d', 'win_180d', 'win_365d',
             'max_drawdown_30d', 'status',
-            'stop_loss', 'target_price', 'exit_price', 'exit_day', 'exit_reason',
+            'stop_loss', 'target_price', 'exit_price', 'exit_day', 'exit_reason', 'exit_date', 'exit_motivo',
             'benchmark_return_7d', 'benchmark_return_14d', 'benchmark_return_30d',
             'benchmark_return_90d', 'benchmark_return_180d', 'benchmark_return_365d',
             'alpha_7d', 'alpha_14d', 'alpha_30d', 'alpha_90d', 'alpha_180d', 'alpha_365d',
@@ -263,16 +263,13 @@ class PortfolioTracker:
         if not self.recommendations.empty:
             recent = self.recommendations[self.recommendations['signal_date'] >= cooldown_cutoff]
             cooldown_tickers = set(recent['ticker'].str.upper().str.strip())
-            # Pasar de OBSERVAR a PRIORIDAD es una señal nueva aunque esté en el
-            # enfriamiento: ADSK y FCNCA subieron el 20-nov con una fila de OBSERVAR
-            # de días antes, y sin la de PRIORIDAD ni se medían en su grupo ni
-            # tenían aviso de venta (position_sizer.motivos_de_venta lee esto).
-            prioridad_reciente = (set(recent.loc[recent['value_grupo'] == 'PRIORIDAD', 'ticker']
-                                      .str.upper().str.strip())
-                                  if 'value_grupo' in recent.columns else set())
         else:
             cooldown_tickers = set()
-            prioridad_reciente = set()
+        # Pasar a PRIORIDAD es una idea nueva aunque esté en el enfriamiento (ADSK y
+        # FCNCA subieron el 20-nov con una fila de OBSERVAR de días antes), salvo que
+        # ya tenga una idea de Prioridad abierta. Una vez vendida (cerrar_prioridades),
+        # volver a entrar es otra idea: BRO entró el 9-nov, se vendió el 26 y volvió el 1-dic.
+        prioridad_abierta = set(self._prioridades_abiertas()['ticker'].str.upper().str.strip())
         if cooldown_tickers:
             print(f"  Cooldown active for {len(cooldown_tickers)} tickers (signalled in last {COOLDOWN_DAYS}d)")
 
@@ -297,7 +294,7 @@ class PortfolioTracker:
                 # SAP nunca se medían. El enfriamiento de abajo evita repetir señal.
                 for _, row in vdf.iterrows():
                     ticker = str(row['ticker']).upper().strip()
-                    sube = row.get('value_grupo') == 'PRIORIDAD' and ticker not in prioridad_reciente
+                    sube = row.get('value_grupo') == 'PRIORIDAD' and ticker not in prioridad_abierta
                     if ticker in cooldown_tickers and not sube:
                         continue
                     price = row.get('current_price', 0)
@@ -380,7 +377,7 @@ class PortfolioTracker:
                     )
                     cooldown_tickers.add(ticker)
                     if rec['value_grupo'] == 'PRIORIDAD':
-                        prioridad_reciente.add(ticker)
+                        prioridad_abierta.add(ticker)
                     signals_recorded += 1
                 print(f"  Recorded {signals_recorded} VALUE signals")
 
@@ -568,6 +565,111 @@ class PortfolioTracker:
         print(f"  Total new signals recorded: {total}")
         self._save_recommendations()
 
+    def _prioridades_abiertas(self) -> pd.DataFrame:
+        r = self.recommendations
+        if r.empty or 'value_grupo' not in r.columns:
+            return r.iloc[0:0]
+        abierta = r['exit_reason'].isna() if 'exit_reason' in r.columns else pd.Series(True, index=r.index)
+        return r[(r['strategy'] == 'VALUE') & (r['value_grupo'] == 'PRIORIDAD') & abierta]
+
+    def cerrar_prioridades(self, docs: Path = Path('docs'), hoy: pd.Timestamp | None = None) -> int:
+        """Cierra la idea de Prioridad abierta cuando la regla dice vender.
+
+        El motivo es el de `position_sizer.motivos_de_venta` (value_bands.motivo_de_venta),
+        el mismo que avisa en Mi cartera; el precio, el del cálculo de hoy. Sin precio no
+        se cierra: un cierre a un precio inventado ensucia el historial para siempre.
+        """
+        from position_sizer import motivos_de_venta
+        hoy = (hoy or pd.Timestamp.now()).normalize()
+        motivos = {t: m for t, m in motivos_de_venta(docs).items() if m}
+        abiertas = self._prioridades_abiertas()
+        if not motivos or abiertas.empty:
+            return 0
+        try:
+            fund = pd.read_csv(docs / 'fundamental_scores.csv', usecols=['ticker', 'current_price'])
+            precios = dict(zip(fund['ticker'].astype(str).str.upper(), pd.to_numeric(fund['current_price'], errors='coerce')))
+        except (OSError, ValueError):
+            return 0
+        for c in ('exit_date', 'exit_motivo', 'exit_reason'):
+            if c not in self.recommendations.columns:
+                self.recommendations[c] = None
+            self.recommendations[c] = self.recommendations[c].astype(object)
+        for c in ('exit_price', 'exit_day', 'exit_pnl_pct'):
+            if c not in self.recommendations.columns:
+                self.recommendations[c] = np.nan
+        cerradas = 0
+        for idx, r in abiertas.iterrows():
+            t = str(r['ticker']).upper().strip()
+            precio = precios.get(t)
+            if t not in motivos or precio is None or not precio > 0:
+                continue
+            entrada = float(r['signal_price'])
+            self.recommendations.at[idx, 'exit_price'] = round(float(precio), 2)
+            self.recommendations.at[idx, 'exit_date'] = hoy.strftime('%Y-%m-%d')
+            self.recommendations.at[idx, 'exit_day'] = (hoy - pd.Timestamp(r['signal_date']).normalize()).days
+            self.recommendations.at[idx, 'exit_reason'] = 'VENTA_REGLA'
+            self.recommendations.at[idx, 'exit_motivo'] = motivos[t]
+            self.recommendations.at[idx, 'exit_pnl_pct'] = round((float(precio) / entrada - 1) * 100, 2)
+            print(f"  Vendida {t}: {motivos[t]} ({(float(precio) / entrada - 1) * 100:+.1f} %)")
+            cerradas += 1
+        return cerradas
+
+    def historial_ideas(self, docs: Path = Path('docs'), hoy: pd.Timestamp | None = None) -> dict:
+        """Cada idea de Prioridad con su entrada, su salida (o el precio de hoy) y el S&P
+        en esos mismos días. Lo pinta la página de Resultados (docs/historial_ideas.json)."""
+        hoy = (hoy or pd.Timestamp.now()).normalize()
+        r = self.recommendations
+        if r.empty or 'value_grupo' not in r.columns:
+            return {}
+        ideas = r[(r['strategy'] == 'VALUE') & (r['value_grupo'] == 'PRIORIDAD')].copy()
+        if ideas.empty:
+            return {}
+        try:
+            fund = pd.read_csv(docs / 'fundamental_scores.csv', usecols=['ticker', 'current_price'])
+            actual = dict(zip(fund['ticker'].astype(str).str.upper(), pd.to_numeric(fund['current_price'], errors='coerce')))
+        except (OSError, ValueError):
+            actual = {}
+        inicio = pd.Timestamp(ideas['signal_date'].min()).normalize() - timedelta(days=7)
+        spy = _historial('SPY', inicio.strftime('%Y-%m-%d'), (hoy + timedelta(days=1)).strftime('%Y-%m-%d'))
+        spy = spy['Close'] if not spy.empty else pd.Series(dtype=float)
+
+        def spy_en(fecha: pd.Timestamp):
+            antes = spy[spy.index.normalize() <= fecha]
+            return float(antes.iloc[-1]) if not antes.empty else None
+
+        def _num(v):
+            v = pd.to_numeric(v, errors='coerce')
+            return None if pd.isna(v) else float(v)
+
+        lista = []
+        for _, f in ideas.sort_values('signal_date').iterrows():
+            t = str(f['ticker']).upper().strip()
+            entrada = pd.Timestamp(f['signal_date']).normalize()
+            p0 = _num(f.get('signal_price'))
+            abierta = pd.isna(f.get('exit_reason')) or f.get('exit_reason') != 'VENTA_REGLA'
+            salida = None if abierta else pd.Timestamp(f.get('exit_date')).normalize()
+            p1 = _num(actual.get(t)) if abierta else _num(f.get('exit_price'))
+            s0, s1 = spy_en(entrada), spy_en(salida or hoy)
+            lista.append({
+                'ticker': t, 'empresa': str(f.get('company_name') or t),
+                'entrada': entrada.strftime('%Y-%m-%d'), 'precio_entrada': p0,
+                'salida': salida.strftime('%Y-%m-%d') if salida is not None else None,
+                'precio_salida': p1, 'motivo_salida': None if abierta else str(f.get('exit_motivo') or ''),
+                'abierta': bool(abierta), 'dias': int(((salida or hoy) - entrada).days),
+                'resultado_pct': round((p1 / p0 - 1) * 100, 2) if p0 and p1 else None,
+                'sp500_pct': round((s1 / s0 - 1) * 100, 2) if s0 and s1 else None,
+                'puede_doblar': str(f.get('value_dobla')).strip().lower() == 'true',
+            })
+        cerradas = [i for i in lista if not i['abierta'] and i['resultado_pct'] is not None]
+        def media(c):
+            v = [i[c] for i in cerradas if i[c] is not None]
+            return round(sum(v) / len(v), 2) if v else None
+        return {'generado': hoy.strftime('%Y-%m-%d'), 'ideas': lista, 'resumen': {
+            'ideas': len(lista), 'cerradas': len(cerradas), 'abiertas': sum(i['abierta'] for i in lista),
+            'ganadoras': sum(i['resultado_pct'] > 0 for i in cerradas),
+            'le_ganan_al_sp500': sum(i['sp500_pct'] is not None and i['resultado_pct'] > i['sp500_pct'] for i in cerradas),
+            'resultado_medio_pct': media('resultado_pct'), 'sp500_medio_pct': media('sp500_pct')}}
+
     def update_performance(self):
         """Check actual returns for past recommendations"""
         if self.recommendations.empty:
@@ -697,7 +799,11 @@ class PortfolioTracker:
                     # Simulate stop/target exit (daily check for active signals)
                     stop = rec.get('stop_loss')
                     target = rec.get('target_price')
-                    if (pd.isna(rec.get('exit_reason')) and
+                    # Lo registrado con grupo (Value US desde el 7-nov-2026) no tiene stop
+                    # ni se vende al objetivo del analista: una idea de Prioridad se cierra
+                    # cuando la regla dice vender (cerrar_prioridades); OBSERVAR no es compra.
+                    # Esto le ponía «STOP» a INTU y «TARGET» a BRO, PGR y PAYX.
+                    if (pd.isna(rec.get('exit_reason')) and pd.isna(rec.get('value_grupo')) and
                             stop and target and not pd.isna(stop) and not pd.isna(target)):
                         stop_f = float(stop)
                         target_f = float(target)
@@ -1680,6 +1786,8 @@ def main():
         print("\n1. RECORDING TODAY'S SIGNALS")
         print("-" * 40)
         tracker.record_signals()
+        if tracker.cerrar_prioridades():
+            tracker._save_recommendations()
 
     if args.update or args.all:
         print("\n2. UPDATING PERFORMANCE")
@@ -1696,6 +1804,9 @@ def main():
         print("\n3. GENERATING REPORT")
         print("-" * 40)
         summary = tracker.generate_summary()
+        historial = tracker.historial_ideas()
+        if historial:
+            Path('docs/historial_ideas.json').write_text(json.dumps(historial, ensure_ascii=False, indent=1, allow_nan=False))
         tracker.print_report(summary)
 
     print("\nDone!")

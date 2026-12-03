@@ -27,6 +27,7 @@ const RUTAS: Record<string, () => Promise<unknown>> = {
   '/backtest':        () => import('../pages/Backtest'),
   '/datos':           () => import('../pages/Datos'),
   '/position-sizing': () => import('../pages/PositionSizing'),
+  '/resultados':      () => import('../pages/Resultados'),
   '/macro-radar':     () => import('../pages/Macro'),
   '/earnings':        () => import('../pages/Calendar'),
   '/dividend-traps':  () => import('../pages/DividendTraps'),
