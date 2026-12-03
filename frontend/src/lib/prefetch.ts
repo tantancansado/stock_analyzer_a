@@ -16,6 +16,7 @@
 // para que Vite lo reconozca y reutilice el chunk ya generado — con una ruta
 // construida en tiempo de ejecución crearía un módulo aparte.
 const RUTAS: Record<string, () => Promise<unknown>> = {
+  '/hoy':             () => import('../pages/Hoy'),
   '/dashboard':       () => import('../pages/Dashboard'),
   '/value':           () => import('../pages/Value'),
   '/entry-setups':   () => import('../pages/EnPausa'),

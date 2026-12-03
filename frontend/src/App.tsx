@@ -31,6 +31,7 @@ const Value            = lazy(() => import('./pages/Value'))
 const Insiders         = lazy(() => import('./pages/Insiders'))
 // LEAPS, rebotes, entry setups y opciones: en pausa desde el 3-dic-2026 (pages/EnPausa.tsx).
 const EnPausa          = lazy(() => import('./pages/EnPausa'))
+const Hoy              = lazy(() => import('./pages/Hoy'))
 const Sectors          = lazy(() => import('./pages/Sectors'))
 const MyPortfolio      = lazy(() => import('./pages/MyPortfolio'))
 const Backtest         = lazy(() => import('./pages/Backtest'))
@@ -298,7 +299,8 @@ export default function App() {
 
                 {/* All other routes require authentication */}
                 <Route element={<ProtectedRoute />}>
-                  <Route path="/"               element={<Navigate to="/dashboard" replace />} />
+                  <Route path="/"               element={<Navigate to="/hoy" replace />} />
+                  <Route path="/hoy"            element={<Hoy />} />
                   <Route path="/dashboard"      element={<Dashboard />} />
                   <Route path="/value"          element={<Value />} />
                   <Route path="/value-eu"       element={<Navigate to="/value?region=eu" replace />} />

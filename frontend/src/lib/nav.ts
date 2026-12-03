@@ -13,7 +13,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
   {
     name: 'Hoy',
     items: [
-      { path: '/dashboard',      icon: LayoutDashboard, label: 'Centro de mando', color: '#6366f1', logo: 'llama-charts.png',        keywords: ['inicio', 'home', 'resumen', 'dashboard', 'centro de mando', 'cerebro', 'ia', 'agente', 'proactivo', 'convergencia', 'entrada'] },
+      { path: '/hoy',            icon: LayoutDashboard, label: 'Qué hacer hoy',  color: 'var(--primary)', logo: 'llama-charts.png', keywords: ['hoy', 'inicio', 'home', 'comprar', 'vender', 'mantener', 'portada', 'qué hago'] },
       { path: '/my-portfolio',   icon: Wallet,          label: 'Mi cartera',     color: 'var(--success)', logo: 'llama-safe.png',          keywords: ['mis posiciones', 'personal', 'posiciones', 'mi cartera'] },
       { path: '/resultados',       icon: BarChart2,      label: 'Resultados',     color: 'var(--success)', keywords: ['resultados', 'rendimiento', 'ideas', 'historial', 'cerradas', 'ganancias', 'seguimiento', 'tracker', 'portfolio', 'simulación'] },
       { path: '/signal-stats',     icon: Activity,      label: 'Estadísticas',      color: '#06b6d4', keywords: ['estadisticas', 'señales', 'semana', 'mes', 'quarter', 'historico', 'rendimiento'], adminOnly: true },
