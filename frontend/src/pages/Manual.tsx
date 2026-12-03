@@ -318,7 +318,7 @@ export default function Manual() {
               <li><b>Upside analista negativo = descarte.</b> Si todos los analistas que siguen la empresa piensan que está sobrevalorada, no la compramos.</li>
               <li><b>El objetivo del analista es un dato, no una sentencia.</b> Calculamos nuestro propio precio objetivo (DCF y múltiplo de beneficio). Si los analistas ven más de un 30% de subida, cuenta igual que cualquier otra cuando nuestra valoración lo respalda; si nuestros modelos lo niegan, se penaliza, porque ahí sí puede haber algo que el precio ya descuenta.</li>
               <li><b>Dato faltante ≠ dato bueno.</b> Cuando un score por defecto es 50 (información no disponible), el sistema <u>no puntúa</u> — prefiere no recomendar a inventarse números.</li>
-              <li><b>Lo que fue Prioridad se vende cuando deja de serlo</b>: cuando su PER ya no está barato contra su historia (sale por encima de −0,75σ, con un margen para no vender y recomprar por un vaivén), las ventas dejan de crecer al 10 %, sale de la puerta o las noticias dicen deterioro. Medido en 2020-26, gana lo mismo que esperar al objetivo pero mucho más constante: le gana al S&P en casi 9 de cada 10 periodos de un año, en vez de en 7 y medio.</li>
+              <li><b>Lo que fue Prioridad se vende cuando deja de serlo</b>: cuando su PER ya no está barato contra su historia (sale por encima de −0,75σ, con un margen para no vender y recomprar por un vaivén), las ventas dejan de crecer al 10 %, los analistas la ven por debajo del precio, sale de la puerta o las noticias dicen deterioro. Medido en 2020-26, gana lo mismo que esperar al objetivo pero mucho más constante: le gana al S&P en casi 9 de cada 10 periodos de un año, en vez de en 7 y medio.</li>
               <li><b>Lo demás se vende a precio objetivo, nunca a un % fijo de ganancia ni a un nivel técnico.</b> El objetivo se calcula (múltiplo × BPA limpio, DCF, consenso), y una empresa excepcional aguanta hasta el objetivo completo mientras una mediocre no.</li>
             </ul>
             <p className="text-cuerpo text-muted-foreground">
@@ -346,7 +346,7 @@ export default function Manual() {
 
             <p className="font-semibold mb-2">Scores clave</p>
             <ul className="list-disc pl-5 space-y-1.5 text-cuerpo">
-              <li><b>Nota de Value US (0–100):</b> PRIORIDAD (80–100) son las de ventas del último año al 10 % o más y PER a más de 1σ bajo su media de 10 años (o de los que tenga, desde dos: UBER gana dinero solo desde 2023), la única combinación con ventaja medida. OBSERVAR (40–60) pasan la puerta pero les falta algo, y la ficha dice qué. Dentro de cada grupo ordena lo barata que está. Value Europa y Global siguen con su propia suma.</li>
+              <li><b>Nota de Value US (0–100):</b> PRIORIDAD (80–100) son las de ventas del último año al 10 % o más y PER a más de 1σ bajo su media de 10 años (o de los que tenga, desde dos: UBER gana dinero solo desde 2023), la única combinación con ventaja medida. Para entrar, además, el objetivo de los analistas tiene que estar al menos un 5 % por encima del precio: como se vende cuando queda por debajo, entrar con él pegado era comprar para vender a los pocos días (BRO, diciembre de 2026). OBSERVAR (40–60) pasan la puerta pero les falta algo, y la ficha dice qué. Dentro de cada grupo ordena lo barata que está. Value Europa y Global siguen con su propia suma.</li>
               <li><b>Grade A/B/C/D:</b> conviction grade. A = alta convicción (≥3 positivos, ≤1 red flag). D = evitar.</li>
               <li>
                 <b>Upside de analistas — no es «cuanto más, mejor».</b> Por debajo del 10% el margen suele no compensar; entre 10% y 30% es la zona en la que se trabaja; por encima del 30% decide nuestra propia valoración (ver <a href="#filosofia" className="text-primary hover:underline">Filosofía</a>).
@@ -732,7 +732,7 @@ export default function Manual() {
             <p className="font-semibold mb-1 text-cuerpo">Cómo se calcula la nota de Value US:</p>
             <ul className="list-disc pl-5 space-y-0.5 text-cuerpo mb-3">
               <li>Puerta: barata según nuestra valoración (mediana de analistas, DCF y P/E con BPA normalizado de TIKR, al menos +10 %) y ventas que no caen, ni en el trimestre ni en el último año.</li>
-              <li>PRIORIDAD (base 80): ventas del último año ≥10 % y PER a más de 1σ bajo su media de 10 años, o de los que tenga si tiene entre dos y diez.</li>
+              <li>PRIORIDAD (base 80): ventas del último año ≥10 % y PER a más de 1σ bajo su media de 10 años, o de los que tenga si tiene entre dos y diez. Para entrar, el objetivo de los analistas al menos un 5 % sobre el precio; para quedarse, que no baje de él.</li>
               <li>OBSERVAR (base 40): el resto de la puerta.</li>
               <li>Hasta 20 puntos más según lo barata que esté: su PER contra su historia y su FCF yield.</li>
               <li>Insiders, opciones, Cerebro, Piotroski y analistas son datos de la ficha y no puntúan: medidos, no predecían.</li>

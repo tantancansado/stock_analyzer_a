@@ -143,9 +143,9 @@ def value_us_incumple_su_regla(value: list[dict]) -> list[str]:
     if not value or 'value_grupo' not in value[0]:
         return []      # lista anterior a la nota de grupos
     import pandas as pd
-    from value_bands import (CRECIMIENTO_QUE_JUSTIFICA, FALTA_ESTUDIO, NOTA_OBSERVAR, NOTA_PRIORIDAD,
-                             PER_BAJO_SU_MEDIA, PUNTOS_POR_BARATA, motivo_de_venta, motivo_fuera_de_value,
-                             puede_doblar, vetos_value)
+    from value_bands import (CRECIMIENTO_QUE_JUSTIFICA, FALTA_ESTUDIO, MARGEN_ANALISTAS_PARA_ENTRAR, NOTA_OBSERVAR,
+                             NOTA_PRIORIDAD, PER_BAJO_SU_MEDIA, PUNTOS_POR_BARATA, motivo_de_venta,
+                             motivo_fuera_de_value, puede_doblar, vetos_value)
     df = pd.DataFrame(value)
     malos = []
     motivos, vetos, dobla = motivo_fuera_de_value(df), vetos_value(df), puede_doblar(df)[0]
@@ -156,8 +156,10 @@ def value_us_incumple_su_regla(value: list[dict]) -> list[str]:
             malos.append(f"{t}: publicada sin pasar la puerta ({motivos.iloc[i]})")
         if vetos.iloc[i]:
             malos.append(f"{t}: publicada con un descarte duro")
-        es_prioridad = bool(dobla.iloc[i]) or (ventas is not None and z is not None
-                                               and ventas >= CRECIMIENTO_QUE_JUSTIFICA and z < PER_BAJO_SU_MEDIA)
+        analistas = _f(r.get('analyst_upside_pct'))
+        es_prioridad = ((bool(dobla.iloc[i]) or (ventas is not None and z is not None
+                                                 and ventas >= CRECIMIENTO_QUE_JUSTIFICA and z < PER_BAJO_SU_MEDIA))
+                        and not (analistas is not None and analistas < MARGEN_ANALISTAS_PARA_ENTRAR))
         # La que ya era PRIORIDAD se mantiene mientras no tenga motivo de venta: se
         # comprueba con la misma función que la venta, no se da por buena.
         if not es_prioridad and str(r.get('value_mantiene')).strip().lower() == 'true':

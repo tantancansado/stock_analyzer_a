@@ -883,7 +883,7 @@ class ThesisGenerator:
 EMPRESA: {_fmt(row.get('company_name'))}
 SECTOR: {_fmt(row.get('sector_name'))}
 PRECIO ACTUAL: {_fmt(row.get('current_price'), prefix='$')}
-GRUPO VALUE: {_fmt(row.get('value_grupo'))} (PRIORIDAD: ventas del último año >=10% y PER a más de 1σ bajo su media de hasta 10 años, o que nuestros modelos le vean +100% con el beneficio en su tendencia; es lo que tiene ventaja medida. OBSERVAR: barata según nuestra valoración, pero le falta eso)
+GRUPO VALUE: {_fmt(row.get('value_grupo'))} (PRIORIDAD: ventas del último año >=10% y PER a más de 1σ bajo su media de hasta 10 años, o que nuestros modelos le vean +100% con el beneficio en su tendencia; es lo que tiene ventaja medida. Para entrar, además, el objetivo de los analistas al menos un 5% sobre el precio. OBSERVAR: barata según nuestra valoración, pero le falta eso)
 PUEDE DOBLAR: {'sí: DCF y P/E propios (sin el consenso) le ven ' + _fmt(row.get('recorrido_propio_pct'), '%') + ' con el BPA a ' + _fmt(row.get('bpa_sobre_tendencia_pct'), '%') + ' de su tendencia de seis años, así que no es beneficio de pico' if row.get('value_dobla') else 'no'}
 PER CONTRA SU HISTORIA: {_fmt(row.get('per_z'), 'σ')} (PER {_fmt(row.get('per_norm'))} frente a mediana de {anios_de_historia(row.get('per_meses'))} {_fmt(row.get('per_mediana_10a'))}) · VENTAS ÚLTIMO AÑO: {_fmt(row.get('ventas_anual_pct'), '%')} · LE FALTA: {_fmt(row.get('value_falta'))} · AVISOS: {_fmt(row.get('value_avisos'))}
 NUESTRA VALORACIÓN (mediana de consenso, DCF y P/E): {_fmt(row.get('upside_triangulated_pct'), '%')} · CONSENSO DE BPA EN 13 SEMANAS: {_fmt(row.get('revision_13s_pct'), '%')} (un recorte fuerte es un riesgo que hay que nombrar)

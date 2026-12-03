@@ -277,7 +277,8 @@ class TestLoQueLesFalta:
 
     CONOCIDAS = {'crecer al 10 % en ventas', 'historia de PER con que compararla',
                  'que su PER baje más frente a su historia',
-                 'el dato de ventas del último año', 'saber por qué ha caído'}
+                 'el dato de ventas del último año', 'saber por qué ha caído',
+                 'que los analistas le vean al menos un 5 % hasta su objetivo'}
 
     def test_cada_cosa_con_las_suyas(self, tmp_path):
         from value_bands import FALTA_ESTUDIO
@@ -307,12 +308,14 @@ class TestLoQueLesFalta:
                     'fcf_yield_pct': 4.0, 'upside_triangulated_pct': 25.0, 'upside_divergence': '', **extra}
 
         r = nota_value(pd.DataFrame([fila('A', 7.0, -2.0), fila('B', 14.0, -0.6), fila('C', 3.0, float('nan')),
-                                     fila('D', 14.0, -0.6, per_norm=18.4, per_mediana_10a=22.1)]))
+                                     fila('D', 14.0, -0.6, per_norm=18.4, per_mediana_10a=22.1),
+                                     fila('E', 22.5, -2.0, analyst_upside_pct=0.7)]))
         vigilar = [{'ticker': t, 'que_le_falta': f} for t, f in zip(r['ticker'], r['value_falta']) if f]
-        assert len(vigilar) == 4
+        assert len(vigilar) == 5
         grupos = {g['falta']: g['tickers'] for g in db.lo_que_les_falta(vigilar)}
         assert set(grupos) <= self.CONOCIDAS, set(grupos) - self.CONOCIDAS
         assert grupos['historia de PER con que compararla'] == ['C']
+        assert grupos['que los analistas le vean al menos un 5 % hasta su objetivo'] == ['E']
 
     def test_lo_que_no_se_reconoce_va_tal_cual(self):
         assert db.lo_que_les_falta([{'ticker': 'RARQ', 'que_le_falta': 'algo nuevo'}]) == [

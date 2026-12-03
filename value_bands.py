@@ -238,6 +238,8 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
     venta (`value_mantiene`): se entra a -1σ y se sale a -0,75σ, en la lista igual
     que en la cartera. ADSK entró y salió cuatro veces en dos semanas con el PER
     entre -0,91 y -1,06σ (el usuario, 1-dic-2026: «me preocupa que entren y salgan»).
+    Por lo mismo, para entrar el objetivo de los analistas tiene que estar un 5 % sobre
+    el precio (`MARGEN_ANALISTAS_PARA_ENTRAR`), y se vende solo cuando queda por debajo.
     El resto de la puerta queda en OBSERVAR y `value_falta` dice por qué. Fuera de la
     puerta, nota 0. Lo que falta no se rellena: sin historia de PER o sin ventas
     anuales no se puede ser PRIORIDAD. El FCF no cuenta donde no es caja libre
@@ -258,7 +260,9 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
 
     barata = pd.concat([(-z / PER_Z_TOPE).clip(0, 1), (fcf / FCF_YIELD_TOPE).clip(0, 1)], axis=1).mean(axis=1).fillna(0.0)
     dobla = puede_doblar(df)[0]
-    prioridad = ((anual >= CRECIMIENTO_QUE_JUSTIFICA) & (z < PER_BAJO_SU_MEDIA)) | dobla
+    analistas = pd.to_numeric(df['analyst_upside_pct'], errors='coerce') if 'analyst_upside_pct' in df.columns else nan
+    prioridad = ((((anual >= CRECIMIENTO_QUE_JUSTIFICA) & (z < PER_BAJO_SU_MEDIA)) | dobla)
+                 & ~(analistas < MARGEN_ANALISTAS_PARA_ENTRAR))
     dentro = motivo_fuera_de_value(df) == ''
     mantiene = pd.Series(False, index=df.index)
     if ayer and 'ticker' in df.columns:
@@ -292,7 +296,7 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
             partes.append(f'los analistas le han bajado un {abs(r):.0f} % el beneficio esperado en tres meses')
         return ' · '.join(partes)
 
-    def _falta(a, zeta, p, h, motivo_per, meses):
+    def _falta(a, zeta, p, h, motivo_per, meses, analista):
         partes = []
         if a != a:
             partes.append('sin el dato de ventas anuales')
@@ -307,14 +311,17 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
                           'aún no está barata frente a su historia'
                           if p == p and h == h else
                           f'PER a {zeta:+.2f}σ, le falta bajar de {PER_BAJO_SU_MEDIA:+.0f}σ'.replace('.', ','))
+        if analista < MARGEN_ANALISTAS_PARA_ENTRAR:
+            partes.append(f'los analistas solo le ven un {analista:+.1f} % hasta su objetivo: para entrar en '
+                          f'Prioridad hace falta un {MARGEN_ANALISTAS_PARA_ENTRAR:.0f} %'.replace('.', ','))
         return ' · '.join(partes)
 
     salida['value_grupo'] = pd.Series('OBSERVAR', index=df.index, dtype=object).where(~prioridad, 'PRIORIDAD').where(dentro, '')
     salida['value_mantiene'] = mantiene
     salida['value_barata'] = barata.round(3)
-    salida['value_falta'] = [_falta(a, zeta, pe, h, m, n) if d and not p else ''
-                             for a, zeta, pe, h, m, n, d, p in zip(anual, z, per, per_historia, motivo_per,
-                                                                   meses_per, dentro, prioridad)]
+    salida['value_falta'] = [_falta(a, zeta, pe, h, m, n, an) if d and not p else ''
+                             for a, zeta, pe, h, m, n, an, d, p in zip(anual, z, per, per_historia, motivo_per,
+                                                                       meses_per, analistas, dentro, prioridad)]
     salida['value_avisos'] = [_avisos(a, q, r) if d and p else ''
                               for a, q, r, d, p in zip(anual, trimestre, revision, dentro, prioridad)]
     salida['recorrido_propio_pct'] = recorrido_propio(df).round(1)
@@ -457,6 +464,13 @@ def vetos_value(df):
 # ventas anuales cambian una vez al año y no necesitan margen.
 # «No lo sé» no vende: sin valoración, sin ventas o sin historia de PER se mantiene.
 PER_DE_SALIDA = -0.75
+# Lo mismo con los analistas (3-dic-2026, decisión del usuario): con el objetivo por
+# debajo del precio se vende, así que para ENTRAR se pide un 5 % de margen. Desde el
+# 9-nov, todo lo que entró con menos salió pronto (PAYX en 7 días, BRO en 17 y luego
+# en 1, con +0,7 %); lo que entró con más no salió nunca por esto. No está medido si
+# gana más o menos dinero: no hay objetivos de analistas antes de abril de 2026. Sin
+# analistas no hay nada de lo que quedarse pegado y no se pide.
+MARGEN_ANALISTAS_PARA_ENTRAR = 5.0
 _DATO_QUE_FALTA = ('sin valoración propia', 'sin dato de ventas')
 # Con el DCF inverso, para poder medirlo en todo el universo cuando haya historia.
 ESTADO_COLUMNAS = ('ticker', 'value_grupo', 'motivo_fuera', 'per_z', 'ventas_anual_pct',

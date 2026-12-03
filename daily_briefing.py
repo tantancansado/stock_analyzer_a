@@ -141,7 +141,7 @@ def lo_que_les_falta(vigilar: list[dict]) -> list[dict]:
     24-nov-2026, «a la mayoría les falta acelerar ventas hasta el 10 %; a UBER y
     WTKWY además les falta historial de PER», con UBER creciendo un 18,3 %. Lo que
     no se reconoce va tal cual, sin agrupar."""
-    from value_bands import CRECIMIENTO_QUE_JUSTIFICA, FALTA_ESTUDIO
+    from value_bands import CRECIMIENTO_QUE_JUSTIFICA, FALTA_ESTUDIO, MARGEN_ANALISTAS_PARA_ENTRAR
     grupos: dict[str, list[str]] = {}
     for f in vigilar:
         for parte in filter(None, (p.strip() for p in (f.get('que_le_falta') or '').split(' · '))):
@@ -153,6 +153,9 @@ def lo_que_les_falta(vigilar: list[dict]) -> list[dict]:
                 clave = 'que su PER baje más frente a su historia'
             elif 'sin el dato de ventas' in parte:
                 clave = 'el dato de ventas del último año'
+            elif 'hasta su objetivo' in parte:
+                clave = (f'que los analistas le vean al menos un {MARGEN_ANALISTAS_PARA_ENTRAR:.0f} % '
+                         f'hasta su objetivo')
             elif parte == FALTA_ESTUDIO:
                 clave = 'saber por qué ha caído'
             else:

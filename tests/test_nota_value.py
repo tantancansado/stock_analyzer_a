@@ -469,3 +469,52 @@ class TestSeMantieneHastaQueHayaMotivoDeVenta:
         assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.9}]) == []
         assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.6}]) != []
         assert cc.value_us_incumple_su_regla([{**fila, 'per_z': -0.9, 'why_cheap': 'DETERIORO'}]) != []
+
+
+class TestMargenConLosAnalistasParaEntrar:
+    """3-dic-2026, decisión del usuario. Con el objetivo de los analistas bajo el precio
+    se vende, así que entrar con él pegado era comprar para vender: BRO entró el 1-dic
+    con +0,7 % y salió el 2-dic; PAYX entró con +0,4 % y salió a los 7 días. Para
+    entrar se pide un 5 %; para salir, que baje de 0, como con el PER (-1σ y -0,75σ)."""
+
+    def _uno(self, ayer=(), **kw):
+        return nota_value(pd.DataFrame([_fila(**kw)]), set(ayer), {}).set_index('ticker').loc['X']
+
+    def test_bro_el_1_dic_no_habria_entrado(self):
+        r = self._uno(anual=22.5, z=-1.98, analyst_upside_pct=0.7)
+        assert r['value_grupo'] == 'OBSERVAR'
+        assert r['value_falta'] == ('los analistas solo le ven un +0,7 % hasta su objetivo: '
+                                    'para entrar en Prioridad hace falta un 5 %')
+
+    @pytest.mark.parametrize('margen,grupo', [(4.99, 'OBSERVAR'), (5.0, 'PRIORIDAD')])
+    def test_el_corte_esta_en_cinco(self, margen, grupo):
+        assert self._uno(analyst_upside_pct=margen)['value_grupo'] == grupo
+
+    def test_sin_analistas_no_se_pide(self):
+        assert self._uno()['value_grupo'] == 'PRIORIDAD'
+
+    def test_la_que_ya_era_prioridad_se_queda_mientras_no_baje_de_cero(self):
+        """PAYX el 3-dic: Prioridad desde el 1-dic y el objetivo un 0,1 % sobre el precio."""
+        r = self._uno(ayer=('X',), anual=16.5, z=-1.8, analyst_upside_pct=0.1)
+        assert r['value_grupo'] == 'PRIORIDAD' and bool(r['value_mantiene']) and r['value_falta'] == ''
+
+    def test_bajo_cero_sale_aunque_ya_fuera_prioridad(self):
+        r = self._uno(ayer=('X',), analyst_upside_pct=-0.8)
+        assert r['value_grupo'] != 'PRIORIDAD' and not r['value_mantiene']
+
+    def test_tambien_vale_para_las_que_pueden_doblar(self):
+        from value_bands import puede_doblar
+        fila = _fila(anual=3.0, z=-0.5, tri=120.0, target_price_dcf_upside_pct=130.0,
+                     target_price_pe_upside_pct=110.0, bpa_sobre_tendencia_pct=5.0)
+        assert bool(puede_doblar(pd.DataFrame([fila]))[0].iloc[0])
+        assert self._uno(**{**fila, 'analyst_upside_pct': 2.0})['value_grupo'] == 'OBSERVAR'
+        assert self._uno(**{**fila, 'analyst_upside_pct': 30.0})['value_grupo'] == 'PRIORIDAD'
+
+    def test_coherence_check_pide_el_margen_para_entrar_y_no_para_quedarse(self):
+        import coherence_check as cc
+        fila = {'ticker': 'X', 'value_grupo': 'PRIORIDAD', 'value_score': 90.0, 'ventas_anual_pct': 16.5,
+                'per_z': -1.8, 'rev_growth_yoy': 6.0, 'upside_triangulated_pct': 18.0, 'upside_divergence': '',
+                'analyst_upside_pct': 0.7}
+        assert cc.value_us_incumple_su_regla([fila]) != []
+        assert cc.value_us_incumple_su_regla([{**fila, 'value_grupo': 'OBSERVAR', 'value_score': 55.0}]) == []
+        assert cc.value_us_incumple_su_regla([{**fila, 'value_mantiene': 'True'}]) == []
