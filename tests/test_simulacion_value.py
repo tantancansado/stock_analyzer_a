@@ -132,3 +132,39 @@ def test_aviso_solo_el_dia_que_cambia_de_lado():
     assert cambio_de_ventaja(_r(7.0, 8.4), _r(6.0, 8.4)) is None            # sigue por detrás: no se repite
     assert 'vuelve a ir por delante' in cambio_de_ventaja(_r(6.0, 8.4), _r(9.0, 8.4))
     assert cambio_de_ventaja(None, _r(1.0, 8.4)) is None                     # sin el de ayer no hay cambio
+
+
+def test_universo_y_tras_impuestos():
+    """El universo es la media de todas por igual; tras impuestos, la ganancia de una idea
+    vendida paga el 21 % en diciembre (aproximado) y el S&P comprado no paga nada."""
+    from simulacion_value import TIPO_IMPUESTO, cartera
+    idx = pd.date_range('2023-01-01', periods=14, freq='MS')
+    plano = [100 * (1.0866 if i % 2 else 1.0) for i in range(13)]       # volatilidad ~30 %
+    sube = pd.Series(plano + [plano[-1] * 1.5], index=idx)
+    otra = pd.Series([100.0] * 14, index=idx)
+    sp = pd.Series([100.0] * 14, index=idx)
+    # Entra en dic-2023 (compra al cierre de nov), sube un 50 % y sale en ene-2024: tributa en dic-2024.
+    p = pd.DataFrame([{'ticker': 'X', 'mes': idx[-2], 'prio': True, 'z': -2.0},
+                      {'ticker': 'X', 'mes': idx[-1], 'prio': True, 'z': -2.0}])
+    serie = cartera(p, {'X': sube, 'Y': otra}, sp, {})
+    ultimo = serie[-1]
+    # Dos meses: cada uno, la media de X e Y (que no se mueve).
+    esperado = 100 * (1 + (sube.iloc[-2] / sube.iloc[-3] - 1) / 2) * (1 + (sube.iloc[-1] / sube.iloc[-2] - 1) / 2)
+    assert ultimo['universo'] == round(esperado, 2)
+    assert ultimo['app_neto'] == ultimo['app']                           # aún no vendida: no paga
+    assert TIPO_IMPUESTO == 0.21
+
+
+def test_la_venta_con_ganancia_paga_en_diciembre():
+    from simulacion_value import cartera
+    idx = pd.date_range('2023-10-01', periods=15, freq='MS')            # oct-2023 … dic-2024
+    base = [100 * (1.0866 if i % 2 else 1.0) for i in range(12)]
+    x = pd.Series(base + [base[-1] * 1.3, base[-1] * 1.3, base[-1] * 1.3], index=idx)
+    sp = pd.Series(100.0, index=idx)
+    # En Prioridad en oct-2024 (sube un 30 %) y fuera desde nov-2024: se vende al cierre de oct.
+    meses = [idx[-3], idx[-2], idx[-1]]
+    p = pd.DataFrame([{'ticker': 'X', 'mes': m, 'prio': m == idx[-3], 'z': -2.0} for m in meses])
+    serie = cartera(p, {'X': x}, sp, {})
+    assert serie[-1]['mes'] == '2024-12' and serie[-1]['app_neto'] < serie[-1]['app']
+    ganancia = serie[-1]['app'] - 100
+    assert abs((serie[-1]['app'] - serie[-1]['app_neto']) - 0.21 * ganancia) < 0.05

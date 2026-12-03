@@ -531,11 +531,15 @@ export interface TramoSimulacion {
   resultado_mediana: number; meses_mediana: number
 }
 
-export interface PuntoCartera { mes: string; app: number; sp500: number; invertido: number; ideas: number }
+export interface PuntoCartera { mes: string; app: number; sp500: number; universo?: number; app_neto?: number; invertido: number; ideas: number }
 
 export interface TramoCartera {
   app: { total_pct: number; anual_pct: number; peor_caida_pct: number }
   sp500: { total_pct: number; anual_pct: number; peor_caida_pct: number }
+  /** Todas las empresas del universo por igual: el mismo sesgo de supervivencia que la app. */
+  universo?: { total_pct: number; anual_pct: number; peor_caida_pct: number }
+  /** La app tras el impuesto aproximado sobre lo ganado al vender cada idea. */
+  app_neto?: { total_pct: number; anual_pct: number; peor_caida_pct: number }
   meses: number
 }
 

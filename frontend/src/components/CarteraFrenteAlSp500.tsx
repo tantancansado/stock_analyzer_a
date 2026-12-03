@@ -58,6 +58,13 @@ export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compact
         { etiqueta: 'Peor caída', valor: pct(t.app.peor_caida_pct), sub: `el S&P, ${pct(t.sp500.peor_caida_pct)}` },
       ]} />
 
+      {(t.universo || t.app_neto) && (
+        <CifrasClave cifras={[
+          ...(t.app_neto ? [{ etiqueta: 'Siguiendo la app, tras impuestos', valor: pct(t.app_neto.anual_pct), sub: 'aprox.: 21 % sobre lo ganado al vender; el S&P sin vender no paga' }] : []),
+          ...(t.universo ? [{ etiqueta: 'Todas las del universo por igual', valor: pct(t.universo.anual_pct), sub: 'el mismo sesgo de supervivencia: la diferencia con la app es lo que añade la regla' }] : []),
+        ]} />
+      )}
+
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-mini text-muted-foreground mb-1" aria-hidden>
         <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_APP }} />Siguiendo la app</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_SP }} />Solo el S&P</span>
@@ -85,19 +92,21 @@ export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compact
             <CifrasClave cifras={(['2021-23', '2024-26', 'ultimos_12_meses'] as const).flatMap(k => {
               const r = resumen[k]
               if (!r) return []
-              return [{ etiqueta: k === 'ultimos_12_meses' ? 'Últimos 12 meses' : k, valor: pct(r.app.anual_pct), sub: `al año · el S&P, ${pct(r.sp500.anual_pct)}` }]
+              const neto = r.app_neto ? ` · tras impuestos, ${pct(r.app_neto.anual_pct)}` : ''
+              return [{ etiqueta: k === 'ultimos_12_meses' ? 'Últimos 12 meses' : k, valor: pct(r.app.anual_pct), sub: `al año · el S&P, ${pct(r.sp500.anual_pct)}${neto}` }]
             })} />
           </div>
           <p className="text-mini text-muted-foreground leading-relaxed">
             De media iba en ideas el {resumen.invertido_medio_pct.toLocaleString('es-ES')}&nbsp;% del dinero y {resumen.meses_sin_ideas} meses
-            no hubo ninguna. Límites: son las {empresas} empresas del universo de hoy, que han sobrevivido, y eso favorece a la app; no
-            cuenta comisiones ni impuestos; rebalancea cada mes; y no ve analistas ni noticias.
+            no hubo ninguna. Límites: son las {empresas} empresas del universo de hoy, que han sobrevivido (por eso se compara también
+            con todas ellas por igual); el impuesto es una aproximación al 21 % y no cuenta lo que tributa vender parte del S&P para
+            comprar cada idea; rebalancea cada mes; y no ve analistas ni noticias.
           </p>
         </>
       )}
       {compacta && (
         <p className="text-mini text-muted-foreground leading-relaxed">
-          Es una simulación con las empresas de hoy (las que han sobrevivido), sin comisiones ni impuestos: favorece a la app.
+          Es una simulación con las empresas de hoy, que han sobrevivido: por eso se compara también con todas ellas por igual.
         </p>
       )}
     </figure>

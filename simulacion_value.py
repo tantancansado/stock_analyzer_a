@@ -129,6 +129,7 @@ def operaciones(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Serie
 
 
 MAX_POR_TEMA = 2               # position_sizer: dos ideas como mucho del mismo sector de actividad
+TIPO_IMPUESTO = 0.21           # aproximado: tramo del ahorro de 6.000 a 50.000 € en España
 
 
 def _vol_anual(precios: pd.Series, hasta: pd.Timestamp) -> float | None:
@@ -142,10 +143,16 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
     Prioridad (position_sizer.peso_completo con su volatilidad, dos como mucho por tema,
     las más baratas contra su historia) y el resto en el S&P. Rebalanceo mensual.
 
-    Devuelve [{mes, app, sp500, invertido}] con los dos índices desde 100: «¿me compensa
-    usar la app frente a comprar el S&P?», que es la pregunta de verdad."""
-    from position_sizer import POSICION_COMPLETA, peso_completo
-    serie, app, spy = [], 100.0, 100.0
+    Devuelve [{mes, app, sp500, universo, app_neto, invertido, ideas}], índices desde 100:
+    «¿me compensa usar la app frente a comprar el S&P?», que es la pregunta de verdad.
+    `universo` es comprar todas las empresas por igual: arrastra el mismo sesgo de
+    supervivencia, así que la distancia entre la app y él es lo que añade la regla.
+    `app_neto` descuenta, de forma aproximada, el impuesto del 21 % sobre lo ganado al
+    vender cada idea (con pérdidas compensadas); el S&P comprado no tributa hasta venderse."""
+    from position_sizer import peso_completo
+    serie, app, spy, universo, neto = [], 100.0, 100.0, 100.0, 100.0
+    posiciones: dict[str, list[float]] = {}          # ticker → [coste, valor], en la cartera bruta
+    realizado, arrastre = 0.0, 0.0
     en_prioridad = p[p['prio']]
     for mes in sorted(p['mes'].unique()):
         mes = pd.Timestamp(mes)
@@ -169,11 +176,32 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
                 por_tema[tema] = por_tema.get(tema, 0) + 1
         total = sum(pesos.values())
         escala = 100.0 / total if total > 100 else 1.0
+        # Lo que deja de estar se vendió al cierre de antes: esa ganancia tributa este año.
+        for t in [t for t in posiciones if t not in pesos]:
+            coste, valor = posiciones.pop(t)
+            realizado += valor - coste
+        for t, w in pesos.items():
+            posiciones.setdefault(t, [w * escala / 100 * app] * 2)
         r_spy = sp500[fin] / sp500[compra] - 1
-        r_app = sum(w * escala / 100 * (ajustado[t][fin] / ajustado[t][compra] - 1) for t, w in pesos.items())
+        r_ideas = {t: ajustado[t][fin] / ajustado[t][compra] - 1 for t in pesos}
+        r_app = sum(w * escala / 100 * r_ideas[t] for t, w in pesos.items())
         r_app += (1 - total * escala / 100) * r_spy
-        app, spy = app * (1 + r_app), spy * (1 + r_spy)
+        for t in pesos:
+            posiciones[t][1] *= 1 + r_ideas[t]
+        todas = [ajustado[t][fin] / ajustado[t][compra] - 1 for t in ajustado
+                 if compra in ajustado[t].index and fin in ajustado[t].index]
+        universo *= 1 + (float(np.mean(todas)) if todas else r_spy)
+        app, spy, neto = app * (1 + r_app), spy * (1 + r_spy), neto * (1 + r_app)
+        if fin.month == 12:
+            base = realizado - arrastre
+            if base > 0:
+                neto -= TIPO_IMPUESTO * base * neto / app
+                arrastre = 0.0
+            else:
+                arrastre = -base
+            realizado = 0.0
         serie.append({'mes': fin.strftime('%Y-%m'), 'app': round(app, 2), 'sp500': round(spy, 2),
+                      'universo': round(universo, 2), 'app_neto': round(neto, 2),
                       'invertido': round(total * escala, 1), 'ideas': len(pesos)})
     return serie
 
@@ -183,7 +211,8 @@ def resumen_cartera(serie: list[dict]) -> dict | None:
     if len(serie) < 2:
         return None
     df = pd.DataFrame(serie)
-    for c in ('app', 'sp500'):
+    columnas = [c for c in ('app', 'sp500', 'universo', 'app_neto') if c in df.columns]
+    for c in columnas:
         df[f'r_{c}'] = df[c].pct_change().fillna(df[c].iloc[0] / 100 - 1)
 
     def tramo(sel: pd.DataFrame) -> dict | None:
@@ -191,7 +220,7 @@ def resumen_cartera(serie: list[dict]) -> dict | None:
             return None
         anios = len(sel) / 12
         out = {}
-        for c in ('app', 'sp500'):
+        for c in columnas:
             idx = (1 + sel[f'r_{c}']).cumprod()
             out[c] = {'total_pct': round(float(idx.iloc[-1] - 1) * 100, 1),
                       'anual_pct': round(float(idx.iloc[-1] ** (1 / anios) - 1) * 100, 1),
