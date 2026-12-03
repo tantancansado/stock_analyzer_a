@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { History, LineChart as IconoSimulacion, Clock } from 'lucide-react'
 import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
-import { fetchResultados, type IdeaReal, type OperacionSimulada, type TramoSimulacion } from '../api/client'
+import { fetchResultados, type IdeaReal, type OperacionSimulada, type TramoSimulacion, type SimulacionValue } from '../api/client'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
 import EmptyState from '../components/EmptyState'
 import SignalBadge from '../components/SignalBadge'
 import CifrasClave from '../components/CifrasClave'
+import CarteraFrenteAlSp500 from '../components/CarteraFrenteAlSp500'
 import { BotonMasDatos, useMasDatos } from '../components/MasDatos'
 import PageHeader from '@/components/PageHeader'
 import PageShell from '@/components/PageShell'
@@ -189,12 +190,8 @@ const cifraTramo = (nombre: string, t: TramoSimulacion | null) => ({
   sub: t ? `le ganan al S&P · mediana ${pct(t.frente_al_sp500_mediana, 'puntos')}` : 'sin operaciones',
 })
 
-function Simulacion({ operaciones, resumen, empresas, avanzada }: {
-  readonly operaciones: OperacionSimulada[]
-  readonly resumen: { todas: TramoSimulacion | null; '2021-23': TramoSimulacion | null; '2024-26': TramoSimulacion | null; abiertas: TramoSimulacion | null }
-  readonly empresas: number
-  readonly avanzada: boolean
-}) {
+function Simulacion({ sim, avanzada }: { readonly sim: SimulacionValue; readonly avanzada: boolean }) {
+  const { operaciones, resumen, empresas } = sim
   const cerradas = operaciones.filter(o => !o.abierta)
   const abiertas = operaciones.filter(o => o.abierta && o.meses > 0).sort((a, b) => a.resultado_pct - b.resultado_pct)
   const t = resumen.todas
@@ -205,6 +202,10 @@ function Simulacion({ operaciones, resumen, empresas, avanzada }: {
         Así habría ido la regla de hoy si hubiera existido desde 2021: cada mes, con lo que se sabía entonces, qué
         habría entrado en Prioridad y con cuánto se habría vendido. Es una simulación, no dinero real.
       </p>
+      {sim.cartera && sim.resumen_cartera && (
+        <CarteraFrenteAlSp500 serie={sim.cartera} resumen={sim.resumen_cartera} empresas={empresas} />
+      )}
+      <h2 className="etiqueta-seccion mb-2">Cada operación por separado</h2>
       <CifrasClave cifras={[
         { etiqueta: 'Operaciones cerradas', valor: t?.operaciones ?? 0, sub: `de ${empresas} empresas` },
         { etiqueta: 'Le ganan al S&P', valor: t ? `${Math.round(t.le_ganan_al_sp500 / t.operaciones * 100)}` : '—', unidad: '%', sub: t ? `${t.le_ganan_al_sp500} de ${t.operaciones}` : undefined },
@@ -299,7 +300,7 @@ export default function Resultados() {
         : <div className="glass rounded-2xl"><EmptyState icon={<History size={32} strokeWidth={1.5} />} title="Aún no hay ideas registradas" subtitle="El historial se escribe con el cálculo diario" /></div>)}
 
       {pestana === 'simulacion' && (simulacion && simulacion.operaciones.length > 0
-        ? <Simulacion operaciones={simulacion.operaciones} resumen={simulacion.resumen} empresas={simulacion.empresas} avanzada={avanzada} />
+        ? <Simulacion sim={simulacion} avanzada={avanzada} />
         : <div className="glass rounded-2xl"><EmptyState icon={<IconoSimulacion size={32} strokeWidth={1.5} />} title="La simulación aún no se ha calculado" subtitle="Sale con el próximo cálculo diario" /></div>)}
     </>
   )

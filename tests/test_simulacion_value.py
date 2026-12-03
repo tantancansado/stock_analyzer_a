@@ -72,3 +72,49 @@ def test_resumen_separa_periodos_y_abiertas():
     assert r['2021-23']['frente_al_sp500_mediana'] == 6.0 and r['2024-26']['frente_al_sp500_mediana'] == -8.0
     assert r['abiertas']['operaciones'] == 1 and r['abiertas']['resultado_mediana'] == -36.7
     assert resumen([])['todas'] is None
+
+
+def test_la_cartera_pone_el_peso_de_la_app_y_el_resto_en_el_sp500():
+    """Una idea al 10 % (volatilidad del 30 %) que sube un 10 % en un mes en que el S&P
+    sube un 2 %: la cartera gana 0,1 × 10 + 0,9 × 2 = 2,8 %."""
+    from simulacion_value import cartera
+    idx = pd.date_range('2023-01-01', periods=15, freq='MS')
+    # Volatilidad mensual de 8,66 % → 30 % al año, el peso completo exacto.
+    alterna = [100 * (1.0866 if i % 2 else 1 / 1.0866) ** (i % 2) for i in range(14)]
+    precios = pd.Series(alterna + [alterna[-1] * 1.10], index=idx)
+    sp = pd.Series([100.0] * 14 + [102.0], index=idx)
+    p = pd.DataFrame([{'ticker': 'X', 'mes': idx[-1], 'prio': True, 'z': -2.0}])
+    serie = cartera(p, {'X': precios}, sp, {'X': 'Software'})
+    assert serie[-1]['ideas'] == 1 and 9 <= serie[-1]['invertido'] <= 10
+    assert abs(serie[-1]['app'] - (100 * (1 + serie[-1]['invertido'] / 100 * 0.10 + (1 - serie[-1]['invertido'] / 100) * 0.02))) < 0.05
+    assert serie[-1]['sp500'] == 102.0
+
+
+def test_sin_ideas_el_mes_va_entero_al_sp500():
+    from simulacion_value import cartera
+    idx = pd.date_range('2024-01-01', periods=3, freq='MS')
+    sp = pd.Series([100.0, 105.0, 110.25], index=idx)
+    p = pd.DataFrame([{'ticker': 'X', 'mes': m, 'prio': False, 'z': 0.0} for m in idx[1:]])
+    serie = cartera(p, {}, sp, {})
+    assert [s['app'] for s in serie] == [s['sp500'] for s in serie] == [105.0, 110.25]
+
+
+def test_como_mucho_dos_por_tema():
+    from simulacion_value import cartera
+    idx = pd.date_range('2023-01-01', periods=14, freq='MS')
+    precios = pd.Series([100 * (1.05 if i % 2 else 1.0) for i in range(14)], index=idx)
+    sp = pd.Series(100.0, index=idx)
+    p = pd.DataFrame([{'ticker': t, 'mes': idx[-1], 'prio': True, 'z': z} for t, z in (('A', -3), ('B', -2), ('C', -1))])
+    serie = cartera(p, {t: precios for t in 'ABC'}, sp, {t: 'Software' for t in 'ABC'})
+    assert serie[-1]['ideas'] == 2
+
+
+def test_resumen_de_cartera():
+    from simulacion_value import resumen_cartera
+    serie = [{'mes': f'2023-{m:02d}', 'app': 100 * 1.02 ** m, 'sp500': 100 * 1.01 ** m, 'invertido': 50.0, 'ideas': 3}
+             for m in range(1, 13)]
+    r = resumen_cartera(serie)
+    assert r['todo']['app']['total_pct'] == round((1.02 ** 12 - 1) * 100, 1)
+    assert r['todo']['sp500']['anual_pct'] == round((1.01 ** 12 - 1) * 100, 1)
+    assert r['ultimos_12_meses'] is not None and r['meses_sin_ideas'] == 0
+    assert resumen_cartera([]) is None

@@ -531,10 +531,26 @@ export interface TramoSimulacion {
   resultado_mediana: number; meses_mediana: number
 }
 
+export interface PuntoCartera { mes: string; app: number; sp500: number; invertido: number; ideas: number }
+
+export interface TramoCartera {
+  app: { total_pct: number; anual_pct: number; peor_caida_pct: number }
+  sp500: { total_pct: number; anual_pct: number; peor_caida_pct: number }
+  meses: number
+}
+
+export interface ResumenCartera {
+  todo: TramoCartera | null; '2021-23': TramoCartera | null; '2024-26': TramoCartera | null
+  ultimos_12_meses: TramoCartera | null; invertido_medio_pct: number; meses_sin_ideas: number
+}
+
 export interface SimulacionValue {
   generado: string
   desde: string
   empresas: number
+  /** La cartera entera siguiendo la app (pesos de la app, el resto en el S&P), desde 100. */
+  cartera?: PuntoCartera[]
+  resumen_cartera?: ResumenCartera | null
   operaciones: OperacionSimulada[]
   resumen: { todas: TramoSimulacion | null; '2021-23': TramoSimulacion | null; '2024-26': TramoSimulacion | null; abiertas: TramoSimulacion | null }
 }

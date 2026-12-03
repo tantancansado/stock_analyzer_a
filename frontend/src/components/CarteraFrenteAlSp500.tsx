@@ -1,0 +1,105 @@
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
+import type { PuntoCartera, ResumenCartera } from '../api/client'
+import CifrasClave from './CifrasClave'
+
+/**
+ * «¿Me compensa usar la app frente a comprar el S&P?» (3-dic-2026). La cartera entera
+ * siguiendo la app —el peso de la app para cada idea de Prioridad, el resto en el S&P,
+ * vendiendo cuando la regla lo dice— contra tenerlo todo en el S&P, las dos desde 100.
+ * Es una simulación (simulacion_value.py) y la tarjeta lo dice con sus límites.
+ */
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const COLOR_APP = 'var(--primary)'
+const COLOR_SP = 'var(--muted-foreground)'
+
+const pct = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('es-ES', { maximumFractionDigits: 1 })} %`
+const mes = (ym: string) => { const [a, m] = ym.split('-').map(Number); return `${MESES[m - 1]} ${a}` }
+
+function TooltipCartera({ active, payload }: { active?: boolean; payload?: { payload: PuntoCartera }[] }) {
+  if (!active || !payload?.length) return null
+  const p = payload[0].payload
+  return (
+    <div className="rounded-md border border-border/50 bg-card px-3 py-2 text-mini shadow-sm tabular-nums">
+      <div className="text-muted-foreground mb-0.5">{mes(p.mes)}</div>
+      <div className="text-foreground">Siguiendo la app: {pct(p.app - 100)}</div>
+      <div className="text-foreground">Solo el S&P: {pct(p.sp500 - 100)}</div>
+      <div className="text-muted-foreground">{p.ideas} {p.ideas === 1 ? 'idea' : 'ideas'} · {p.invertido.toLocaleString('es-ES')}&nbsp;% en ellas</div>
+    </div>
+  )
+}
+
+export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compacta = false }: {
+  readonly serie: PuntoCartera[]
+  readonly resumen: ResumenCartera
+  readonly empresas: number
+  /** En la portada: sin los periodos ni la letra pequeña larga. */
+  readonly compacta?: boolean
+}) {
+  const t = resumen.todo
+  if (!t || serie.length < 2) return null
+  const ticks: string[] = []
+  for (const p of serie) if (p.mes.endsWith('-01') || p === serie[0]) ticks.push(p.mes)
+  const ultimo = serie[serie.length - 1]
+  const desde = mes(serie[0].mes)
+
+  return (
+    <figure className="glass rounded-2xl p-4 mb-5">
+      <figcaption className="mb-3">
+        <span className="text-cuerpo font-semibold text-foreground">Siguiendo la app frente a comprar solo el S&P</span>
+        <span className="block text-mini text-muted-foreground">
+          Simulación desde {desde}: el peso de la app en cada idea de Prioridad, el resto en el S&P y vendiendo cuando la regla lo dice.
+        </span>
+      </figcaption>
+
+      <CifrasClave cifras={[
+        { etiqueta: 'Siguiendo la app', valor: pct(t.app.anual_pct), sub: `al año · ${pct(t.app.total_pct)} en total`, tono: t.app.anual_pct >= t.sp500.anual_pct ? 'favor' : 'alarma' },
+        { etiqueta: 'Solo el S&P', valor: pct(t.sp500.anual_pct), sub: `al año · ${pct(t.sp500.total_pct)} en total` },
+        { etiqueta: 'Peor caída', valor: pct(t.app.peor_caida_pct), sub: `el S&P, ${pct(t.sp500.peor_caida_pct)}` },
+      ]} />
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-mini text-muted-foreground mb-1" aria-hidden>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_APP }} />Siguiendo la app</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_SP }} />Solo el S&P</span>
+      </div>
+      <ResponsiveContainer width="100%" height={compacta ? 170 : 220}>
+        <LineChart data={serie} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <XAxis dataKey="mes" ticks={ticks} tickFormatter={(v: string) => v.slice(0, 4)} interval={0}
+                 tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} axisLine={false} tickLine={false} />
+          <YAxis width={36} domain={[(min: number) => Math.floor(min / 20) * 20, (max: number) => Math.ceil(max / 20) * 20]}
+                 tickCount={5} allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} axisLine={false} tickLine={false} />
+          <ReferenceLine y={100} stroke="var(--border)" />
+          <Tooltip content={<TooltipCartera />} cursor={{ stroke: 'var(--border)' }} />
+          <Line type="monotone" dataKey="sp500" stroke={COLOR_SP} strokeWidth={2} dot={false} isAnimationActive={false} />
+          <Line type="monotone" dataKey="app" stroke={COLOR_APP} strokeWidth={2} dot={false} isAnimationActive={false} />
+        </LineChart>
+      </ResponsiveContainer>
+      <p className="text-mini text-muted-foreground mt-1">
+        100 € invertidos en {desde} serían hoy {ultimo.app.toLocaleString('es-ES', { maximumFractionDigits: 0 })}&nbsp;€ siguiendo la app
+        y {ultimo.sp500.toLocaleString('es-ES', { maximumFractionDigits: 0 })}&nbsp;€ solo con el S&P.
+      </p>
+
+      {!compacta && (
+        <>
+          <div className="mt-4">
+            <CifrasClave cifras={(['2021-23', '2024-26', 'ultimos_12_meses'] as const).flatMap(k => {
+              const r = resumen[k]
+              if (!r) return []
+              return [{ etiqueta: k === 'ultimos_12_meses' ? 'Últimos 12 meses' : k, valor: pct(r.app.anual_pct), sub: `al año · el S&P, ${pct(r.sp500.anual_pct)}` }]
+            })} />
+          </div>
+          <p className="text-mini text-muted-foreground leading-relaxed">
+            De media iba en ideas el {resumen.invertido_medio_pct.toLocaleString('es-ES')}&nbsp;% del dinero y {resumen.meses_sin_ideas} meses
+            no hubo ninguna. Límites: son las {empresas} empresas del universo de hoy, que han sobrevivido, y eso favorece a la app; no
+            cuenta comisiones ni impuestos; rebalancea cada mes; y no ve analistas ni noticias.
+          </p>
+        </>
+      )}
+      {compacta && (
+        <p className="text-mini text-muted-foreground leading-relaxed">
+          Es una simulación con las empresas de hoy (las que han sobrevivido), sin comisiones ni impuestos: favorece a la app.
+        </p>
+      )}
+    </figure>
+  )
+}

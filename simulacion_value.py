@@ -128,6 +128,83 @@ def operaciones(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Serie
     return sorted(ops, key=lambda o: (o['entra'], o['ticker']))
 
 
+MAX_POR_TEMA = 2               # position_sizer: dos ideas como mucho del mismo sector de actividad
+
+
+def _vol_anual(precios: pd.Series, hasta: pd.Timestamp) -> float | None:
+    """Volatilidad anual (%) de los 12 meses anteriores, con cierres mensuales."""
+    r = precios[precios.index <= hasta].pct_change().dropna().iloc[-12:]
+    return float(r.std(ddof=1) * math.sqrt(12) * 100) if len(r) >= 6 else None
+
+
+def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, temas: dict[str, str]) -> list[dict]:
+    """La cartera entera siguiendo la app: cada mes, el peso de la app para cada idea en
+    Prioridad (position_sizer.peso_completo con su volatilidad, dos como mucho por tema,
+    las más baratas contra su historia) y el resto en el S&P. Rebalanceo mensual.
+
+    Devuelve [{mes, app, sp500, invertido}] con los dos índices desde 100: «¿me compensa
+    usar la app frente a comprar el S&P?», que es la pregunta de verdad."""
+    from position_sizer import POSICION_COMPLETA, peso_completo
+    serie, app, spy = [], 100.0, 100.0
+    en_prioridad = p[p['prio']]
+    for mes in sorted(p['mes'].unique()):
+        mes = pd.Timestamp(mes)
+        g = en_prioridad[en_prioridad['mes'] == mes]     # sin ideas, el mes entero va al S&P
+        compra, fin = mes - pd.DateOffset(months=1), mes
+        if compra not in sp500.index or fin not in sp500.index:
+            continue
+        pesos: dict[str, float] = {}
+        por_tema: dict[str, int] = {}
+        for _, r in g.sort_values('z').iterrows():
+            t = r['ticker']
+            precios = ajustado.get(t)
+            if precios is None or compra not in precios.index or fin not in precios.index:
+                continue
+            tema = temas.get(t) or t
+            if por_tema.get(tema, 0) >= MAX_POR_TEMA:
+                continue
+            w = peso_completo(_vol_anual(precios, compra))
+            if w:
+                pesos[t] = w
+                por_tema[tema] = por_tema.get(tema, 0) + 1
+        total = sum(pesos.values())
+        escala = 100.0 / total if total > 100 else 1.0
+        r_spy = sp500[fin] / sp500[compra] - 1
+        r_app = sum(w * escala / 100 * (ajustado[t][fin] / ajustado[t][compra] - 1) for t, w in pesos.items())
+        r_app += (1 - total * escala / 100) * r_spy
+        app, spy = app * (1 + r_app), spy * (1 + r_spy)
+        serie.append({'mes': fin.strftime('%Y-%m'), 'app': round(app, 2), 'sp500': round(spy, 2),
+                      'invertido': round(total * escala, 1), 'ideas': len(pesos)})
+    return serie
+
+
+def resumen_cartera(serie: list[dict]) -> dict | None:
+    """Lo ganado por la cartera de la app y por el S&P, entero y por periodos."""
+    if len(serie) < 2:
+        return None
+    df = pd.DataFrame(serie)
+    for c in ('app', 'sp500'):
+        df[f'r_{c}'] = df[c].pct_change().fillna(df[c].iloc[0] / 100 - 1)
+
+    def tramo(sel: pd.DataFrame) -> dict | None:
+        if sel.empty:
+            return None
+        anios = len(sel) / 12
+        out = {}
+        for c in ('app', 'sp500'):
+            idx = (1 + sel[f'r_{c}']).cumprod()
+            out[c] = {'total_pct': round(float(idx.iloc[-1] - 1) * 100, 1),
+                      'anual_pct': round(float(idx.iloc[-1] ** (1 / anios) - 1) * 100, 1),
+                      'peor_caida_pct': round(float((idx / idx.cummax() - 1).min()) * 100, 1)}
+        return {**out, 'meses': len(sel)}
+    corte = CORTE_PERIODOS[:7]
+    ult = df.iloc[-12:]
+    return {'todo': tramo(df), '2021-23': tramo(df[df['mes'] < corte]), '2024-26': tramo(df[df['mes'] >= corte]),
+            'ultimos_12_meses': tramo(ult) if len(df) >= 12 else None,
+            'invertido_medio_pct': round(float(df['invertido'].mean()), 1),
+            'meses_sin_ideas': int((df['ideas'] == 0).sum())}
+
+
 def resumen(ops: list[dict]) -> dict:
     def tramo(sel):
         x = [o['resultado_pct'] - o['sp500_pct'] for o in sel]
@@ -183,9 +260,14 @@ def main() -> None:
         print('  ⚠️ Simulación vacía: no se reescribe')
         return
     spy = crudo['SPY']['Adj Close'].dropna()
-    ops = operaciones(clasificar(pd.DataFrame(filas)), ajustado, spy[spy.index < hoy])
+    spy = spy[spy.index < hoy]
+    clasif = clasificar(pd.DataFrame(filas))
+    ops = operaciones(clasif, ajustado, spy)
+    temas = {t: str(fund.at[t, 'industry']) for t in ajustado if 'industry' in fund.columns and pd.notna(fund.at[t, 'industry'])}
+    serie = cartera(clasif, ajustado, spy, temas)
     SALIDA.write_text(json.dumps({'generado': pd.Timestamp.now().strftime('%Y-%m-%d'), 'desde': DESDE[:7],
-                                  'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops)},
+                                  'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops),
+                                  'cartera': serie, 'resumen_cartera': resumen_cartera(serie)},
                                  ensure_ascii=False, indent=1, allow_nan=False))
     r = resumen(ops)['todas'] or {}
     print(f"  {len(ops)} operaciones · {r.get('le_ganan_al_sp500')} de {r.get('operaciones')} cerradas le ganan al S&P "
