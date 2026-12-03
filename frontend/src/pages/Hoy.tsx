@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
-import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight } from 'lucide-react'
+import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check } from 'lucide-react'
 import { fetchValueOpportunities, fetchPesosValue, fetchResultados, type ValueOpportunity, type PesoIdea, type IdeaReal } from '../api/client'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
 import CarteraFrenteAlSp500 from '../components/CarteraFrenteAlSp500'
 import PageHeader from '@/components/PageHeader'
 import PageShell from '@/components/PageShell'
+import SignalBadge, { type TonoSenal } from '../components/SignalBadge'
+import { usePersonalPortfolio } from '../context/PersonalPortfolioContext'
 import { getValueDecision } from '@/lib/valueDecision'
 
 /**
@@ -38,8 +40,10 @@ function Bloque({ icono: Icono, titulo, vacio, children }: {
   )
 }
 
-function Fila({ ticker, titulo, texto, cifra, sub }: {
+function Fila({ ticker, titulo, texto, cifra, sub, laTienes }: {
   readonly ticker: string; readonly titulo?: string; readonly texto: string; readonly cifra?: string; readonly sub?: string
+  /** Tus posiciones (Supabase): con ellas, «si la tienes» pasa a decir que la tienes. */
+  readonly laTienes?: TonoSenal | false
 }) {
   return (
     <li>
@@ -55,6 +59,7 @@ function Fila({ ticker, titulo, texto, cifra, sub }: {
           </div>
           <p className="text-apoyo text-foreground/90 mt-0.5 leading-relaxed">{texto}</p>
           {sub && <p className="text-mini text-muted-foreground mt-0.5">{sub}</p>}
+          {laTienes && <div className="mt-1.5"><SignalBadge icon={Check} texto="La tienes" tono={laTienes} tamano="micro" /></div>}
         </div>
       </Link>
     </li>
@@ -62,6 +67,7 @@ function Fila({ ticker, titulo, texto, cifra, sub }: {
 }
 
 export default function Hoy() {
+  const { isOwned } = usePersonalPortfolio()
   const lista = useApi(() => fetchValueOpportunities().then(r => ({ data: r.data.data })), [])
   const pesos = useApi(() => fetchPesosValue().then(d => ({ data: d })).catch(() => ({ data: [] as PesoIdea[] })), [])
   const resultados = useApi(() => fetchResultados().then(d => ({ data: d })).catch(() => ({ data: { reales: null, simulacion: null } })), [])
@@ -104,7 +110,8 @@ export default function Hoy() {
             <Fila key={r.ticker} ticker={r.ticker} titulo={r.company_name ?? undefined}
                   texto={getValueDecision({ row: r }).headline}
                   cifra={p?.peso_objetivo_pct != null ? `${fmtPct(p.peso_objetivo_pct, false)} de la cartera` : undefined}
-                  sub={pot != null ? `Nuestro potencial: ${fmtPct(pot)}` : undefined} />
+                  sub={pot != null ? `Nuestro potencial: ${fmtPct(pot)}` : undefined}
+                  laTienes={isOwned(r.ticker) && 'info'} />
           )
         })}
       </Bloque>
@@ -115,7 +122,8 @@ export default function Hoy() {
           <Fila key={`${i.ticker}-${i.entrada}`} ticker={i.ticker} titulo={i.empresa}
                 texto={`Toca vender: ${i.motivo_salida ?? 'la regla dice vender'}.`}
                 cifra={i.resultado_pct != null ? fmtPct(i.resultado_pct) : undefined}
-                sub={`Desde que saltó la idea, el ${new Date(i.entrada).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`} />
+                sub={`Desde que saltó la idea, el ${new Date(i.entrada).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`}
+                laTienes={isOwned(i.ticker) && 'alarma'} />
         ))}
       </Bloque>
 
@@ -123,12 +131,14 @@ export default function Hoy() {
         <Bloque icono={Hand} titulo="Mantener, si la tienes">
           {sinDineroNuevo.map(r => (
             <Fila key={r.ticker} ticker={r.ticker} titulo={r.company_name ?? undefined}
-                  texto={`Sigue en Prioridad, sin dinero nuevo: ${minuscula(peso.get(r.ticker)?.peso_motivo || 'no tiene peso calculado.')}`} />
+                  texto={`Sigue en Prioridad, sin dinero nuevo: ${minuscula(peso.get(r.ticker)?.peso_motivo || 'no tiene peso calculado.')}`}
+                  laTienes={isOwned(r.ticker) && 'info'} />
           ))}
           {abiertasFuera.map(i => (
             <Fila key={`${i.ticker}-${i.entrada}`} ticker={i.ticker} titulo={i.empresa}
                   texto="Ya no está en Prioridad, pero no tiene motivo de venta: la regla dice mantener."
-                  cifra={i.resultado_pct != null ? fmtPct(i.resultado_pct) : undefined} sub="Desde que saltó la idea" />
+                  cifra={i.resultado_pct != null ? fmtPct(i.resultado_pct) : undefined} sub="Desde que saltó la idea"
+                  laTienes={isOwned(i.ticker) && 'info'} />
           ))}
         </Bloque>
       )}
