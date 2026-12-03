@@ -414,6 +414,11 @@ jobs:
       # Claude ni Groq: TIKR y precios mensuales, unos 20 segundos.
       - name: Simulación de Value US (Resultados)
         continue-on-error: true
+        env:
+          # Un Telegram el día que la cartera de la app pasa a ir por detrás del S&P
+          # en 12 meses, o vuelve a ir por delante (simulacion_value.cambio_de_ventaja).
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 simulacion_value.py
 
       - name: Thesis Drift Monitor (alerta tesis rotas en posiciones abiertas)

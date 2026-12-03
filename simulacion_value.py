@@ -205,6 +205,26 @@ def resumen_cartera(serie: list[dict]) -> dict | None:
             'meses_sin_ideas': int((df['ideas'] == 0).sum())}
 
 
+def cambio_de_ventaja(antes: dict | None, ahora: dict | None) -> str | None:
+    """El aviso del día en que la cartera de la app pasa a ir por detrás del S&P en los
+    últimos 12 meses, o vuelve a ir por delante. Solo el día del cambio: mientras dure
+    no se repite (podría durar meses y el canal acabaría ignorándose)."""
+    def diferencia(r):
+        u = (r or {}).get('ultimos_12_meses')
+        return None if not u else u['app']['total_pct'] - u['sp500']['total_pct']
+    a, h = diferencia(antes), diferencia(ahora)
+    if a is None or h is None or (a >= 0) == (h >= 0):
+        return None
+    u = ahora['ultimos_12_meses']
+    cifras = (f"siguiendo la app, {u['app']['total_pct']:+.1f} %; solo el S&P, {u['sp500']['total_pct']:+.1f} %"
+              .replace('.', ','))
+    if h < 0:
+        return (f"⚠️ <b>Value US va por detrás del S&P en los últimos 12 meses</b>: {cifras}. "
+                "Es una simulación de la cartera entera con la regla de hoy. No es una orden: la regla se "
+                "mide a años, y esto es para que lo sepas.")
+    return f"✅ <b>Value US vuelve a ir por delante del S&P en los últimos 12 meses</b>: {cifras}."
+
+
 def resumen(ops: list[dict]) -> dict:
     def tramo(sel):
         x = [o['resultado_pct'] - o['sp500_pct'] for o in sel]
@@ -261,6 +281,10 @@ def main() -> None:
         return
     spy = crudo['SPY']['Adj Close'].dropna()
     spy = spy[spy.index < hoy]
+    try:
+        antes = json.loads(SALIDA.read_text()).get('resumen_cartera')
+    except (OSError, ValueError):
+        antes = None
     clasif = clasificar(pd.DataFrame(filas))
     ops = operaciones(clasif, ajustado, spy)
     temas = {t: str(fund.at[t, 'industry']) for t in ajustado if 'industry' in fund.columns and pd.notna(fund.at[t, 'industry'])}
@@ -269,6 +293,11 @@ def main() -> None:
                                   'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops),
                                   'cartera': serie, 'resumen_cartera': resumen_cartera(serie)},
                                  ensure_ascii=False, indent=1, allow_nan=False))
+    aviso = cambio_de_ventaja(antes, resumen_cartera(serie))
+    if aviso:
+        from data_freshness_watchdog import send_telegram
+        print(f'  {aviso}')
+        send_telegram(aviso)
     r = resumen(ops)['todas'] or {}
     print(f"  {len(ops)} operaciones · {r.get('le_ganan_al_sp500')} de {r.get('operaciones')} cerradas le ganan al S&P "
           f"· mediana {r.get('frente_al_sp500_mediana')} puntos")

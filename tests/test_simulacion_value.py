@@ -118,3 +118,17 @@ def test_resumen_de_cartera():
     assert r['todo']['sp500']['anual_pct'] == round((1.01 ** 12 - 1) * 100, 1)
     assert r['ultimos_12_meses'] is not None and r['meses_sin_ideas'] == 0
     assert resumen_cartera([]) is None
+
+
+def _r(app, sp):
+    return {'ultimos_12_meses': {'app': {'total_pct': app}, 'sp500': {'total_pct': sp}}}
+
+
+def test_aviso_solo_el_dia_que_cambia_de_lado():
+    from simulacion_value import cambio_de_ventaja
+    assert cambio_de_ventaja(_r(14.3, 8.4), _r(12.0, 8.4)) is None          # sigue por delante
+    aviso = cambio_de_ventaja(_r(9.0, 8.4), _r(7.0, 8.4))
+    assert aviso and 'por detrás' in aviso and '+7,0 %' in aviso and '+8,4 %' in aviso
+    assert cambio_de_ventaja(_r(7.0, 8.4), _r(6.0, 8.4)) is None            # sigue por detrás: no se repite
+    assert 'vuelve a ir por delante' in cambio_de_ventaja(_r(6.0, 8.4), _r(9.0, 8.4))
+    assert cambio_de_ventaja(None, _r(1.0, 8.4)) is None                     # sin el de ayer no hay cambio
