@@ -147,6 +147,11 @@ FCF_YIELD_TOPE = 8.0
 # recortes mayores aún no hay retorno medido. Es poco para vetar y demasiado para callarlo:
 # en noviembre las «ventas del último año» son un ejercicio cerrado hace diez meses.
 FRENAZO_PUNTOS = 10.0
+# Deuda neta por encima de 2 veces el EBITDA (3-dic-2026): dentro de PRIORIDAD salió peor
+# en las dos auditorías (noviembre: >=4x, -21 y -9; diciembre: >2x, -14,9 y -4,2 a 12 meses
+# contra el universo), pero la arrastran pocas empresas (CHTR, BRO). Se dice; no veta.
+# En bancos y aseguradoras la deuda es el negocio: no se avisa.
+DEUDA_ALTA = 2.0
 RECORTE_CONSENSO = -5.0
 
 # Rango en que el múltiplo histórico propio sirve de ancla para el «P/E justo». Por
@@ -285,7 +290,7 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
 
     # Los textos se leen sin saber la regla (12-nov: «PER a -0,57σ» o «consenso de BPA»
     # no le dicen nada a quien abre la app). Los leen la web, el briefing y la tesis.
-    def _avisos(a, q, r):
+    def _avisos(a, q, r, d, financiera):
         partes = []
         if a == a and q == q and q < a - FRENAZO_PUNTOS:
             # Con los dos números: «último trimestre +10 %» a secas se leyó como que el
@@ -294,6 +299,8 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
                           f'el último año'.replace('.', ','))
         if r == r and r <= RECORTE_CONSENSO:
             partes.append(f'los analistas le han bajado un {abs(r):.0f} % el beneficio esperado en tres meses')
+        if d == d and d > DEUDA_ALTA and not financiera:
+            partes.append(f'deuda alta: debe {d:.1f} veces su EBITDA de un año'.replace('.', ','))
         return ' · '.join(partes)
 
     def _falta(a, zeta, p, h, motivo_per, meses, analista):
@@ -322,8 +329,10 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
     salida['value_falta'] = [_falta(a, zeta, pe, h, m, n, an) if d and not p else ''
                              for a, zeta, pe, h, m, n, an, d, p in zip(anual, z, per, per_historia, motivo_per,
                                                                        meses_per, analistas, dentro, prioridad)]
-    salida['value_avisos'] = [_avisos(a, q, r) if d and p else ''
-                              for a, q, r, d, p in zip(anual, trimestre, revision, dentro, prioridad)]
+    deuda = pd.to_numeric(df['deuda_neta_ebitda'], errors='coerce') if 'deuda_neta_ebitda' in df.columns else nan
+    financiera = (df['sector'].astype(str) == 'Financial Services') if 'sector' in df.columns else pd.Series(False, index=df.index)
+    salida['value_avisos'] = [_avisos(a, q, r, dn, fi) if d and p else ''
+                              for a, q, r, dn, fi, d, p in zip(anual, trimestre, revision, deuda, financiera, dentro, prioridad)]
     salida['recorrido_propio_pct'] = recorrido_propio(df).round(1)
     salida['value_dobla'] = dobla & dentro
     salida['value_score'] = (base + PUNTOS_POR_BARATA * barata).round(1).where(dentro, 0.0)

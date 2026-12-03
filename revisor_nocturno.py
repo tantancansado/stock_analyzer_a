@@ -85,6 +85,10 @@ Reglas de la casa (son correctas; no las discutas):
 - Para ENTRAR en PRIORIDAD el objetivo de los analistas tiene que estar al menos un 5 % sobre el precio
   (analyst_upside_pct >= 5); para quedarse basta con que no baje de 0. Una PRIORIDAD con value_mantiene y
   el consenso entre 0 y 5 % es la regla; una OBSERVAR a la que solo le falta eso, también.
+- Peso en cartera: dos como mucho por ciclo de precios y dos como mucho por tipo de negocio (industry).
+  Una PRIORIDAD sin peso por eso es la regla, no un hallazgo.
+- value_avisos dice frenazo de ventas, recorte del consenso y deuda alta (deuda neta > 2 veces el EBITDA,
+  salvo financieras). Se dicen; no cambian grupo ni nota.
 - en_revision: el verificador de fichas le ha puesto pegas a una PRIORIDAD; se publica marcada y ya
   tiene su incidencia aparte. No es un hallazgo por sí mismo.
 - Se veta el beneficio de pico (bpa_sobre_tendencia_pct > 50), el ROE negativo, el consenso por debajo

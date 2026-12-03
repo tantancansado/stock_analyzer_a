@@ -41,8 +41,8 @@ export default function PositionSizing() {
       <p className="text-cuerpo text-muted-foreground leading-relaxed mb-5 max-w-3xl">
         Cada idea en Prioridad vale una posición completa, el 10 % de la cartera, porque medido no
         se puede saber cuál de dos Prioridades ganará más. Lo que sí se ajusta es el riesgo: la que
-        se mueve el doble que la media pesa la mitad, y de las que se mueven igual (el mismo ciclo)
-        entran dos como mucho, las más baratas. Observar no recibe dinero nuevo.
+        se mueve el doble que la media pesa la mitad; de las que se mueven igual (el mismo ciclo)
+        entran dos como mucho, las más baratas, y del mismo tipo de negocio, otras dos. Observar no recibe dinero nuevo.
       </p>
 
       {prioridad.length === 0 ? (
@@ -58,7 +58,7 @@ export default function PositionSizing() {
           <CifrasClave cifras={[
             { etiqueta: 'Ideas con peso', valor: conPeso.length, sub: 'en Prioridad' },
             { etiqueta: 'Entre todas', valor: total.toLocaleString('es-ES', { maximumFractionDigits: 1 }), unidad: '%', sub: 'de la cartera' },
-            { etiqueta: 'Fuera por ciclo', valor: porCiclo.length, sub: 'ya hay dos que se mueven igual' },
+            { etiqueta: 'Fuera por ciclo o tema', valor: porCiclo.length, sub: 'ya hay dos que se mueven igual o del mismo negocio' },
           ]} />
 
           <ul className="glass rounded-2xl divide-y divide-border/30">

@@ -57,6 +57,10 @@ VOL_REFERENCIA = 30.0        # % anual; mediana del universo, 31 el 8-nov-2026
 PESO_MINIMO = 1.0            # por debajo no merece la pena una posición
 CORRELACION_CICLO = 0.7
 MAX_POR_CICLO = 2
+# Dos como mucho del mismo tipo de negocio (sector de actividad de Yahoo), 3-dic-2026: en
+# 2024-26 la Prioridad se llenó de software y corredores de seguros y cayeron juntos
+# (-30 y -17 contra el universo). No da rentabilidad: evita una sola apuesta.
+MAX_POR_TEMA = 2
 SESIONES_MINIMAS = 120       # medio año: con menos, la volatilidad no se conoce
 
 
@@ -121,6 +125,7 @@ def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame) -> p
     prioridad = df.loc[df['value_grupo'].astype(str) == 'PRIORIDAD', 'ticker'].tolist()
     grupo = ciclos(corr, prioridad)
     ocupados: dict[tuple[str, ...], list[str]] = {}
+    por_tema: dict[str, list[str]] = {}
     filas = []
     for _, r in df.iterrows():
         t, g = r['ticker'], str(r.get('value_grupo') or '')
@@ -139,11 +144,18 @@ def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame) -> p
             if otros:
                 fila['ciclo'] = ' '.join(miembros)
             delante = ocupados.setdefault(miembros, [])
+            tema = str(r.get('industry') or '').strip()
+            mismos = por_tema.setdefault(tema, []) if tema and tema.lower() != 'nan' else []
             if len(delante) >= MAX_POR_CICLO:
                 fila['peso_motivo'] = (f'Se mueve igual que {_lista(delante)}, que están más baratas: '
                                        f'como mucho {MAX_POR_CICLO} del mismo ciclo.')
+            elif len(mismos) >= MAX_POR_TEMA:
+                fila['peso_motivo'] = (f'Ya hay {MAX_POR_TEMA} del mismo tipo de negocio ({tema}), {_lista(mismos)}, '
+                                       f'con mejor nota: como mucho {MAX_POR_TEMA} por tema para no hacer una sola apuesta.')
             else:
                 delante.append(t)
+                if tema and tema.lower() != 'nan':
+                    mismos.append(t)
                 fila['peso_objetivo_pct'] = completo
                 partes = [f'Posición completa ({POSICION_COMPLETA:.0f} %)' if completo >= POSICION_COMPLETA
                           else f'Se mueve un {v:.0f} % al año, más que la media ({VOL_REFERENCIA:.0f} %): '

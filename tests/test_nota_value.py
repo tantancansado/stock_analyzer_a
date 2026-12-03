@@ -518,3 +518,32 @@ class TestMargenConLosAnalistasParaEntrar:
         assert cc.value_us_incumple_su_regla([fila]) != []
         assert cc.value_us_incumple_su_regla([{**fila, 'value_grupo': 'OBSERVAR', 'value_score': 55.0}]) == []
         assert cc.value_us_incumple_su_regla([{**fila, 'value_mantiene': 'True'}]) == []
+
+
+class TestAvisoDeDeuda:
+    """3-dic-2026: deuda neta por encima de 2 veces el EBITDA salió peor dentro de Prioridad
+    en las dos auditorías, sin estar probado. Se dice como aviso; no cambia grupo ni nota."""
+
+    def _uno(self, **kw):
+        return _nota(_fila(**kw)).loc['X']
+
+    def test_con_mas_de_dos_veces_avisa_y_no_cambia_nada(self):
+        con, sin = self._uno(deuda_neta_ebitda=3.3, sector='Technology'), self._uno(deuda_neta_ebitda=1.0, sector='Technology')
+        assert con['value_avisos'] == 'deuda alta: debe 3,3 veces su EBITDA de un año'
+        assert sin['value_avisos'] == ''
+        assert con['value_grupo'] == sin['value_grupo'] == 'PRIORIDAD' and con['value_score'] == sin['value_score']
+
+    def test_en_bancos_y_aseguradoras_no_se_avisa(self):
+        assert self._uno(deuda_neta_ebitda=5.0, sector='Financial Services')['value_avisos'] == ''
+
+    def test_sin_el_dato_no_se_avisa(self):
+        assert self._uno()['value_avisos'] == ''
+
+
+def test_deuda_del_ultimo_anio_publicado():
+    from bandas_per import deuda_neta_ebitda
+    td = {'financials_history': {'metrics': {'net_debt_ebitda': {'2024': 1.5, '2025': 3.25}}}}
+    # El ejercicio 2025 (cierre en diciembre) se conoce a finales de febrero de 2026.
+    assert deuda_neta_ebitda(td, 12, pd.Timestamp('2026-01-15')) == {'deuda_neta_ebitda': 1.5}
+    assert deuda_neta_ebitda(td, 12, pd.Timestamp('2026-06-01')) == {'deuda_neta_ebitda': 3.25}
+    assert deuda_neta_ebitda({}, 12, pd.Timestamp('2026-06-01')) == {}

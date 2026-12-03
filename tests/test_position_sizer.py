@@ -121,3 +121,18 @@ def test_tres_del_mismo_ciclo_dicen_cuales_sobran():
     vol, corr = ps.riesgo(_precios({'AMAT': 64.0, 'LRCX': 64.0, 'KLAC': 64.0}, parecidas=('AMAT', 'LRCX', 'KLAC')))
     avisos = ps.aviso_de_ciclos({'AMAT': 4.0, 'LRCX': 4.0, 'KLAC': 4.0}, corr, vol)
     assert 'Quédate con las 2 más baratas' in avisos[0]
+
+
+def test_como_mucho_dos_por_tema():
+    """3-dic-2026: ADBE, PAYX y ADSK, las tres «Software - Application». Entran las dos
+    de mejor nota; la tercera se queda sin dinero nuevo y la fila dice por qué."""
+    import pandas as pd
+    from position_sizer import pesos_de_ideas
+    lista = pd.DataFrame([{'ticker': t, 'value_grupo': 'PRIORIDAD', 'value_score': n, 'industry': 'Software - Application'}
+                          for t, n in (('ADBE', 98.2), ('PAYX', 92.5), ('ADSK', 90.3))])
+    vol = pd.Series({'ADBE': 30.0, 'PAYX': 30.0, 'ADSK': 30.0})
+    corr = pd.DataFrame(0.1, index=vol.index, columns=vol.index)
+    r = pesos_de_ideas(lista, vol, corr).set_index('ticker')
+    assert r.loc['ADBE', 'peso_objetivo_pct'] > 0 and r.loc['PAYX', 'peso_objetivo_pct'] > 0
+    assert r.loc['ADSK', 'peso_objetivo_pct'] == 0
+    assert 'mismo tipo de negocio (Software - Application), ADBE y PAYX' in r.loc['ADSK', 'peso_motivo']

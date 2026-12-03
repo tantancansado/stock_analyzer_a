@@ -112,6 +112,15 @@ def ventas_anuales(td: dict, mes: int, hoy: pd.Timestamp) -> dict:
     return {'ventas_anual_pct': round((serie[anios[-1]] / serie[anios[-2]] - 1) * 100, 1), 'ventas_anual_anio': anios[-1]}
 
 
+def deuda_neta_ebitda(td: dict, mes: int, hoy: pd.Timestamp) -> dict:
+    """Deuda neta entre EBITDA del último año ya publicado (TIKR). {} sin el dato.
+
+    Es un cociente de la misma empresa: vale aunque cotice en otra divisa."""
+    m = ((td.get('financials_history') or {}).get('metrics') or {}).get('net_debt_ebitda') or {}
+    anios = [int(y) for y, v in m.items() if v is not None and cierre_conocido(int(y), mes) <= hoy]
+    return {'deuda_neta_ebitda': round(float(m[str(max(anios))]), 2)} if anios else {}
+
+
 def bandas_de_ticker(td: dict, cierres: pd.Series, mes: int, hoy: pd.Timestamp) -> dict:
     """{bpa, bpa_anio, mu, sd, mediana, meses, tendencia_pct}, o {motivo} si no se puede."""
     bpa = serie_bpa(td, mes, hoy)
@@ -254,7 +263,8 @@ def lo_que_esperan(td: dict) -> dict:
 COLUMNAS = ('per_norm', 'per_mediana_10a', 'per_meses', 'per_z', 'precio_per_menos_1s', 'precio_per_media',
             'bpa_sobre_tendencia_pct', 'per_sin_dato_motivo', 'ventas_anual_pct', 'ventas_anual_anio',
             'revision_4s_pct', 'revision_13s_pct', 'crecimiento_descontado_pct',
-            'crecimiento_descontado_motivo', 'crecimiento_analistas_pct', 'crecimiento_analistas_hasta')
+            'crecimiento_descontado_motivo', 'crecimiento_analistas_pct', 'crecimiento_analistas_hasta',
+            'deuda_neta_ebitda')
 
 
 def aplicar(df: pd.DataFrame, bandas: dict | None = None, consenso: dict | None = None) -> pd.DataFrame:
@@ -273,6 +283,7 @@ def aplicar(df: pd.DataFrame, bandas: dict | None = None, consenso: dict | None 
         o['crecimiento_descontado_pct'], o['crecimiento_descontado_motivo'] = crecimiento_descontado(
             precio, b.get('bpa_ntm'), r.get('coste_capital_pct'))
         o['crecimiento_analistas_pct'] = b.get('crec_analistas_pct')
+        o['deuda_neta_ebitda'] = b.get('deuda_neta_ebitda')
         o['crecimiento_analistas_hasta'] = b.get('crec_analistas_hasta')
         if 'mu' not in b:
             o['per_sin_dato_motivo'] = b.get('motivo') or 'sin bandas de PER'
@@ -357,7 +368,7 @@ def _calcular(datos: dict, fund: pd.DataFrame, hoy: pd.Timestamp) -> dict | None
             salida[t] = {'motivo': 'fuera de TIKR'}
             continue
         mes = _mes_fiscal(fund.at[t, 'mes_cierre_fiscal']) if 'mes_cierre_fiscal' in fund.columns else 12
-        salida[t] = ventas_anuales(datos[t], mes, hoy)
+        salida[t] = {**ventas_anuales(datos[t], mes, hoy), **deuda_neta_ebitda(datos[t], mes, hoy)}
         if fund.at[t, 'price_currency'] == fund.at[t, 'financial_currency']:
             aptos.append(t)
             salida[t].update(lo_que_esperan(datos[t]))
