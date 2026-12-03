@@ -1447,6 +1447,45 @@ function PesoEnCartera({ positions, ciclos }: Readonly<{ positions: PositionResu
 }
 
 /** De lo que se pagó a nuestro objetivo, y dónde está hoy. El usuario vende al llegar. */
+/** Noviembre y diciembre (3-dic-2026): las pérdidas sin realizar que compensarían lo ganado al
+ *  vender este año. Los impuestos se comían unos 2,5 puntos al año de la regla (simulacion_value),
+ *  y esto es dinero real que se calcula. No es una orden: vender una que la regla mantiene es
+ *  decisión tuya. En España, si recompras el mismo valor en los dos meses anteriores o
+ *  posteriores, la pérdida no se puede aplicar hasta que vendas esa recompra. */
+const TIPO_AHORRO = 0.21
+export function PerdidasQueCompensan({ positions, hoy = new Date() }: Readonly<{ positions: PositionResult[]; hoy?: Date }>) {
+  if (hoy.getMonth() < 10) return null
+  const filas = positions
+    .filter(p => p.avg_price > 0 && p.current_price > 0 && p.current_price < p.avg_price && p.shares > 0)
+    .map(p => ({ p, perdida: (p.avg_price - p.current_price) * p.shares * ((p.asset_type ?? 'stock') === 'option' ? 100 : 1) }))
+    .sort((a, b) => b.perdida - a.perdida)
+  if (filas.length === 0) return null
+  const porDivisa = new Map<string, number>()
+  for (const { p, perdida } of filas) porDivisa.set(p.currency || 'USD', (porDivisa.get(p.currency || 'USD') ?? 0) + perdida)
+  const total = [...porDivisa.entries()].map(([d, v]) => precio(v, null, d, 0)).join(' + ')
+  const ahorro = [...porDivisa.entries()].map(([d, v]) => precio(v * TIPO_AHORRO, null, d, 0)).join(' + ')
+  return (
+    <div className="pt-3 border-t border-border/30">
+      <div className="etiqueta-seccion mb-1">Antes de fin de año: pérdidas que compensan</div>
+      <p className="text-micro text-muted-foreground mb-2 leading-relaxed">
+        Si este año has vendido con ganancias, vender estas pérdidas las compensaría: {total} en pérdidas, hasta {ahorro} menos
+        de impuestos al 21 %. Si recompras el mismo valor en los dos meses anteriores o posteriores, la pérdida no cuenta todavía.
+        Vender una que la regla mantiene es decisión tuya.
+      </p>
+      <ul className="space-y-1">
+        {filas.map(({ p, perdida }) => (
+          <li key={p.ticker} className="flex items-baseline justify-between gap-3 text-mini">
+            <span className="font-mono font-semibold text-foreground">{p.ticker}</span>
+            <span className="text-muted-foreground tabular-nums">
+              −{precio(perdida, p.ticker, p.currency, 0)} ({(((p.current_price / p.avg_price) - 1) * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 })}&nbsp;%)
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function CaminoAlObjetivo({ positions }: Readonly<{ positions: PositionResult[] }>) {
   const filas = positions
     .filter(p => (p.asset_type ?? 'stock') === 'stock' && p.objetivo_propio != null && p.avg_price > 0 && p.current_price > 0)
@@ -1867,6 +1906,7 @@ export default function PersonalPortfolio() {
 
           <PesoEnCartera positions={result.positions} ciclos={result.peso_cartera?.ciclos ?? []} />
           <CaminoAlObjetivo positions={result.positions} />
+          <PerdidasQueCompensan positions={result.positions} />
 
           {/* Analyst revisions — target price changes over time */}
           {(() => {
