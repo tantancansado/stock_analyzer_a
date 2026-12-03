@@ -28,10 +28,9 @@ import AvisoDatos from './components/AvisoDatos'
 
 const Dashboard        = lazy(() => import('./pages/Dashboard'))
 const Value            = lazy(() => import('./pages/Value'))
-const EntrySetups      = lazy(() => import('./pages/EntrySetups'))
 const Insiders         = lazy(() => import('./pages/Insiders'))
-const OptionsFlow      = lazy(() => import('./pages/OptionsFlow'))
-const Leaps            = lazy(() => import('./pages/Leaps'))
+// LEAPS, rebotes, entry setups y opciones: en pausa desde el 3-dic-2026 (pages/EnPausa.tsx).
+const EnPausa          = lazy(() => import('./pages/EnPausa'))
 const Sectors          = lazy(() => import('./pages/Sectors'))
 const MyPortfolio      = lazy(() => import('./pages/MyPortfolio'))
 const Backtest         = lazy(() => import('./pages/Backtest'))
@@ -42,7 +41,6 @@ const Macro            = lazy(() => import('./pages/Macro'))
 const Calendar         = lazy(() => import('./pages/Calendar'))
 const DividendTraps    = lazy(() => import('./pages/DividendTraps'))
 const Comparador       = lazy(() => import('./pages/Comparador'))
-const BounceTrader     = lazy(() => import('./pages/BounceTrader'))
 const Calibration      = lazy(() => import('./pages/Calibration'))
 const OwnerEarnings    = lazy(() => import('./pages/OwnerEarnings'))
 const Manual           = lazy(() => import('./pages/Manual'))
@@ -305,11 +303,11 @@ export default function App() {
                   <Route path="/value"          element={<Value />} />
                   <Route path="/value-eu"       element={<Navigate to="/value?region=eu" replace />} />
                   <Route path="/value-global"   element={<Navigate to="/value?region=global" replace />} />
-                  <Route path="/entry-setups"   element={<EntrySetups />} />
+                  <Route path="/entry-setups"   element={<EnPausa />} />
                   <Route path="/momentum"       element={<Navigate to="/entry-setups?tab=momentum" replace />} />
                   <Route path="/insiders"       element={<Insiders />} />
-                  <Route path="/options"        element={<OptionsFlow />} />
-                  <Route path="/leaps"          element={<Leaps />} />
+                  <Route path="/options"        element={<EnPausa />} />
+                  <Route path="/leaps"          element={<EnPausa />} />
                   <Route path="/mean-reversion" element={<Navigate to="/entry-setups?tab=mean-reversion" replace />} />
                   <Route path="/sectors"        element={<Sectors />} />
                   <Route path="/portfolio"      element={<Navigate to="/my-portfolio?tab=signals" replace />} />
@@ -327,7 +325,7 @@ export default function App() {
                   <Route path="/compare"        element={<Comparador />} />
                   {/* Cerebro se unificó dentro del Dashboard como pestaña */}
                   <Route path="/cerebro"        element={<Navigate to="/dashboard?tab=cerebro" replace />} />
-                  <Route path="/bounce"         element={<BounceTrader />} />
+                  <Route path="/bounce"         element={<EnPausa />} />
                   <Route path="/bonds"          element={<Bonds />} />
                   <Route path="/owner-earnings" element={<OwnerEarnings />} />
                   <Route path="/datos"           element={<Datos />} />

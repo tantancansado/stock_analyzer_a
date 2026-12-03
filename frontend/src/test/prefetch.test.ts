@@ -36,6 +36,6 @@ describe('prefetch de rutas', () => {
     // Con una ruta armada en tiempo de ejecución crearía un módulo aparte y
     // el prefetch descargaría el doble en vez de adelantar trabajo.
     expect(prefetchSource).not.toMatch(/import\(\s*[`'"][^`'"]*\$\{/)
-    expect(prefetchSource).toMatch(/import\('\.\.\/pages\/Leaps'\)/)
+    expect(prefetchSource).toMatch(/import\('\.\.\/pages\/Resultados'\)/)
   })
 })

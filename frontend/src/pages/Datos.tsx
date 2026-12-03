@@ -28,9 +28,7 @@ const CSV_CATALOG = [
   {
     group: 'Señales',
     items: [
-      { key: 'mean-reversion', label: 'Mean Reversion', desc: 'Oversold bounces y pullbacks detectados', file: 'mean_reversion_opportunities.csv' },
       { key: 'momentum', label: 'Momentum / VCP', desc: 'Setups VCP y Minervini detectados', file: 'momentum_opportunities.csv' },
-      { key: 'options-flow', label: 'Options Flow', desc: 'Actividad de opciones inusual y whale', file: 'options_flow.csv' },
     ],
   },
   {

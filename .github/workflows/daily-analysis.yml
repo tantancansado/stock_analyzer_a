@@ -138,10 +138,11 @@ jobs:
           pip install -r requirements.txt
 
       - name: VCP Scanner (S&P 500 — universo ampliado de patrones técnicos)
+        if: env.MODULOS_DE_TRADER == 'on'
         run: python3 vcp_scanner_usa.py --sp500 --parallel
 
       - name: Commit VCP outputs
-        if: always()
+        if: always() && env.MODULOS_DE_TRADER == 'on'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "GitHub Actions Bot"
@@ -650,6 +651,7 @@ jobs:
         run: python3 earnings_thesis_generator.py
 
       - name: Mean Reversion
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         run: |
           python3 mean_reversion_detector.py || echo "Mean reversion detector failed"
@@ -661,18 +663,21 @@ jobs:
       # hoy (RSI ya no en sobreventa) pero siguen dentro de su ventana 1-3 días
       # o de la posición del usuario — ver docs/mean_reversion_recent.json.
       - name: Mean Reversion — Recent Positions Status
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         run: python3 mean_reversion_recent.py
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Bounce Scanner (Universo Ampliado — SP500 minus curated)
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         run: python3 bounce_scanner_broad.py
 
       # ANTHROPIC_API_KEY: comprueba con Claude si la sobreventa viene de un
       # catalizador negativo grave antes de avisar (bounce_catalyst_check)
       - name: Bounce Alerts (Telegram si hay setup — es raro, ~1/semana)
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -684,6 +689,7 @@ jobs:
       # aparte, como los rebotes: un setup de semanas pierde valor si espera al
       # briefing. Solo consulta a Claude por lo que ya pasó los filtros gratis.
       - name: Rebote tras resultados (Telegram si hay — solo en temporada)
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -700,6 +706,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Con los módulos de trader en pausa, el vigía de rebotes se queda apagado.
+          if [ "$MODULOS_DE_TRADER" != "on" ]; then
+            gh workflow disable vigia-resultados.yml --repo ${{ github.repository }} || true
+            exit 0
+          fi
           python3 rebote_tras_resultados.py --hay-resultados && estado=0 || estado=$?
           case $estado in
             0) gh workflow enable vigia-resultados.yml --repo ${{ github.repository }} ;;
@@ -760,6 +771,7 @@ jobs:
         run: python3 strategy_alerts.py
 
       - name: Options Flow Detector
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         run: python3 options_flow_detector.py
 
@@ -768,6 +780,7 @@ jobs:
       # para la señal "Flow alcista" (fetchUnusualFlow); llevaba ~35 días
       # congelado. Distinto de options_flow_detector.py (options_flow.csv).
       - name: Unusual Options Flow Scanner
+        if: env.MODULOS_DE_TRADER == 'on'
         continue-on-error: true
         run: python3 unusual_flow_scanner.py
 
@@ -1191,6 +1204,12 @@ jobs:
               'mean_reversion': 'motivo_vacio',
               'bounce_broad':   'motivo_vacio',
           }
+          # Lo mismo que con Europa para los módulos de trader en pausa (MODULOS_DE_TRADER):
+          # sin fichero no es «missing», es que no se calcula.
+          if os.environ.get('MODULOS_DE_TRADER', 'off') != 'on':
+              for _apagado in ('vcp', 'mean_reversion', 'options_flow', 'bounce_broad'):
+                  for _tabla in (MODULES, COLUMNA_REQUERIDA, CLAVE_REQUERIDA, VACIO_EXPLICADO):
+                      _tabla.pop(_apagado, None)
 
           def _motivo_del_vacio(path, clave):
               if not clave or not path.endswith('.json'):
@@ -1527,3 +1546,9 @@ env:
   # Sus datos de entonces están en data/apagado_fuera_de_eeuu/; los escáneres los
   # vuelven a calcular en la primera ejecución.
   MERCADOS_FUERA_DE_EEUU: 'off'
+  # Módulos de trader en pausa desde el 3-dic-2026: medidos, no ganaban (rebotes: 31 % de
+  # aciertos y -1,5 % de mediana; opciones inusuales: eco de la caída) o no son su forma de
+  # invertir (VCP y momentum). Las LEAPS nuevas se pausan en leaps-scan.yml (NUEVAS_LEAPS).
+  # Para encenderlos: 'on' aquí y las rutas en frontend/src/App.tsx. Sus ficheros de
+  # entonces están en data/pausado_modulos_trader/.
+  MODULOS_DE_TRADER: 'off'

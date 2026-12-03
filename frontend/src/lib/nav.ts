@@ -1,12 +1,17 @@
-import { TrendingUp, Users, Activity, PieChart, FlaskConical, LayoutDashboard, Database, Ruler, Radar, CalendarDays, AlertTriangle, DollarSign, Wallet, Crosshair, Calculator, Shuffle, BookOpen, Landmark, BarChart2, Wheat, Rocket } from 'lucide-react'
+import { Users, Activity, PieChart, LayoutDashboard, Database, Ruler, Radar, CalendarDays, DollarSign, Wallet, Calculator, Shuffle, BookOpen, Landmark, BarChart2, Wheat } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type NavLinkItem = { path: string; icon: LucideIcon; label: string; color: string; logo?: string; keywords?: string[]; adminOnly?: boolean }
 export type NavCategory = { name: string; items: NavLinkItem[] }
 
+// Reordenado el 3-dic-2026 alrededor de lo que tiene ventaja medida: qué hacer hoy, tu
+// cartera y si funciona. Lo que no gana (LEAPS, rebotes, entry setups, opciones) está en
+// pausa (pages/EnPausa.tsx); lo demás es consulta, sin veredictos. Corrupción institucional,
+// Dividendos en riesgo y Backtest salen del menú (sin medir o de reglas anteriores); sus
+// rutas siguen funcionando.
 export const NAV_CATEGORIES: NavCategory[] = [
   {
-    name: 'Portfolio',
+    name: 'Hoy',
     items: [
       { path: '/dashboard',      icon: LayoutDashboard, label: 'Centro de mando', color: '#6366f1', logo: 'llama-charts.png',        keywords: ['inicio', 'home', 'resumen', 'dashboard', 'centro de mando', 'cerebro', 'ia', 'agente', 'proactivo', 'convergencia', 'entrada'] },
       { path: '/my-portfolio',   icon: Wallet,          label: 'Mi cartera',     color: 'var(--success)', logo: 'llama-safe.png',          keywords: ['mis posiciones', 'personal', 'posiciones', 'mi cartera'] },
@@ -15,36 +20,28 @@ export const NAV_CATEGORIES: NavCategory[] = [
     ]
   },
   {
-    name: 'Discovery',
+    name: 'Ideas',
     items: [
       { path: '/value',          icon: DollarSign,      label: 'Value',          color: 'var(--success)', logo: 'llama-glasses-arrow.png', keywords: ['value', 'fundamental', 'us', 'eu', 'europa', 'global', 'acciones'] },
-      { path: '/entry-setups',    icon: TrendingUp,    label: 'Entry setups',    color: 'var(--warn)', keywords: ['momentum', 'vcp', 'mean reversion', 'rebote', 'oversold', 'tendencia'] },
-      { path: '/bounce',         icon: Crosshair,       label: 'Rebotes técnicos', color: 'var(--warn)', logo: 'llama-shield.png',      keywords: ['bounce', 'rebote', 'corto plazo', 'oversold', 'rsi extremo'] },
-      { path: '/options',         icon: Activity,      label: 'Opciones inusuales',    color: '#ec4899', keywords: ['options', 'opciones', 'flujo', 'institucional'] },
-      { path: '/leaps',           icon: Rocket,        label: 'LEAPS',           color: 'var(--special)', keywords: ['leaps', 'opciones largas', 'deep itm', 'call', 'apalancamiento', 'sustituto acciones', '2028'] },
-      { path: '/sectors',         icon: PieChart,      label: 'Sectores',        color: '#6366f1', keywords: ['sector', 'rotacion', 'sectorial'] },
-      { path: '/insiders',       icon: Users,           label: 'Directivos comprando',       color: '#8b5cf6', logo: 'llama-bags.png',          keywords: ['insiders', 'directivos', 'compras'] },
+      { path: '/position-sizing', icon: Ruler,         label: 'Peso en cartera', color: 'var(--warn)', keywords: ['position', 'tamaño', 'sizing', 'peso', 'cuánto'] },
     ]
   },
   {
-    name: 'Market Pulse',
+    name: 'Consulta',
     items: [
       { path: '/macro-radar',    icon: Radar,           label: 'Macro',          color: '#e11d48', logo: 'llama-network.png',       keywords: ['macro', 'radar', 'economía', 'países', 'pib', 'global', 'country'] },
+      { path: '/earnings',        icon: CalendarDays,  label: 'Calendario',      color: 'var(--warn)', keywords: ['earnings', 'resultados', 'calendario', 'catalyst', 'catalizador', 'fda', 'pdufa'] },
+      { path: '/sectors',         icon: PieChart,      label: 'Sectores',        color: '#6366f1', keywords: ['sector', 'rotacion', 'sectorial'] },
+      { path: '/insiders',       icon: Users,           label: 'Directivos comprando',       color: '#8b5cf6', logo: 'llama-bags.png',          keywords: ['insiders', 'directivos', 'compras'] },
+      { path: '/owner-earnings', icon: Calculator,      label: 'Valoración',     color: '#06b6d4', logo: 'llama-plant.png',         keywords: ['owner earnings', 'valoracion', 'compra', 'buffett', 'fcf', 'precio objetivo', 'dcf'] },
+      { path: '/compare',         icon: Shuffle,       label: 'Comparar',        color: '#0ea5e9', keywords: ['comparar', 'comparador', 'compare'] },
       { path: '/bonds',          icon: Landmark,        label: 'Bonos',          color: '#06b6d4',                                 keywords: ['bonos', 'renta fija', 'yield', 'treasury', 'etf', 'corporativo', 'tlt', 'ief'] },
       { path: '/commodities',    icon: Wheat,           label: 'Materias primas', color: 'var(--warn)',                                keywords: ['materias primas', 'commodities', 'oro', 'plata', 'petroleo', 'trigo', 'cobre', 'cafe', 'cacao', 'gas'] },
-      { path: '/earnings',        icon: CalendarDays,  label: 'Calendario',      color: 'var(--warn)', keywords: ['earnings', 'resultados', 'calendario', 'catalyst', 'catalizador', 'fda', 'pdufa'] },
-      { path: '/dividend-traps',  icon: AlertTriangle, label: 'Dividendos en riesgo',  color: 'var(--danger)', keywords: ['dividendo', 'trampa', 'yield trap'] },
-      { path: '/compare',         icon: Shuffle,       label: 'Comparar',        color: '#0ea5e9', keywords: ['comparar', 'comparador', 'compare'] },
-      { path: '/corrupcion',    icon: AlertTriangle, label: 'Corrupción inst.', color: 'var(--danger)', keywords: ['corrupcion', 'contrato', 'gobierno', 'señal', 'politica', 'congreso'] },
     ]
   },
   {
-    name: 'Tools',
+    name: 'Herramientas',
     items: [
-
-      { path: '/owner-earnings', icon: Calculator,      label: 'Valoración',     color: '#06b6d4', logo: 'llama-plant.png',         keywords: ['owner earnings', 'valoracion', 'compra', 'buffett', 'fcf', 'precio objetivo', 'dcf'] },
-      { path: '/position-sizing', icon: Ruler,         label: 'Peso en cartera', color: 'var(--warn)', keywords: ['position', 'tamaño', 'sizing', 'peso', 'cuánto'] },
-      { path: '/backtest',        icon: FlaskConical,  label: 'Backtest',        color: '#6366f1', keywords: ['backtest', 'historico', 'simulacion'] },
       { path: '/datos',           icon: Database,      label: 'Exportar datos',  color: '#64748b', keywords: ['datos', 'historial', 'csv', 'descarga', 'exportar'] },
       { path: '/manual',          icon: BookOpen,      label: 'Manual',          color: 'var(--muted-foreground)', keywords: ['manual', 'ayuda', 'help', 'guia', 'documentacion', 'como funciona'] },
       { path: '/admin/usage',     icon: Users,         label: 'Admin',           color: '#e11d48', keywords: ['admin', 'usuarios', 'uso'], adminOnly: true },

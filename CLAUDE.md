@@ -11,6 +11,8 @@ Sistema dual VALUE + MOMENTUM:
 
 **Europa y Global, apagados (8-nov-2026)**: el usuario compra casi solo en EE. UU. («ya que las ignoro, ahorramos tiempo y dinero»). No se borra el código: dos interruptores, `MERCADOS_FUERA_DE_EEUU` en `daily-analysis.yml` y `EUROPA_Y_GLOBAL` en `frontend/src/lib/mercados.ts`. Sus datos de entonces están en `data/apagado_fuera_de_eeuu/`; al encender, los escáneres los recalculan. Lo que lee esos ficheros ya comprueba que existen: no volver a dejar ficheros congelados en `docs/` como sustituto de apagar. Medido antes de apagarlo, EU_VALUE no tenía ventaja (16 % de aciertos, -6,6 contra VGK en 738 señales). Tokio, el 9-nov, con `curated_tickers.BOLSAS_APAGADAS`: Hoya, Obic y Daifuku siguen en su tier, pero no se puntúan
 
+**Módulos de trader, en pausa (3-dic-2026)**, con el mismo patrón que Europa: interruptor `MODULOS_DE_TRADER` en `daily-analysis.yml` (VCP, reversión a la media, rebotes, vigía de resultados, flujo de opciones) y `NUEVAS_LEAPS` en `leaps-scan.yml` (el monitor de las LEAPS que ya tiene el usuario sigue). Medidos, no ganaban (LEAPS: 27 % de aciertos y -17 % de media a 90 días; rebotes: 31 % y -1,5 %; opciones: eco) o no son su forma de invertir. Sus ficheros de entonces, en `data/pausado_modulos_trader/`; las rutas enseñan `pages/EnPausa.tsx`. El menú quedó en Hoy, Ideas, Consulta y Herramientas. Para encender: 'on' y las rutas en `App.tsx`
+
 Orden del pipeline (GitHub Actions):
 ```
 sector_rotation → bandas_per → super_score_integrator → ai_quality_filter

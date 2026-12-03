@@ -12,6 +12,12 @@ concurrency:
   group: leaps-scan
   cancel-in-progress: false
 
+# Ideas de LEAPS nuevas, en pausa desde el 3-dic-2026: de 44 contratos con 90 días, el 27 %
+# ganaba y perdían un 17 % de media. El monitor de las posiciones LEAPS que ya tienes sigue
+# corriendo: si se pausara, te quedarías sin aviso de vencimientos o de tesis rota.
+env:
+  NUEVAS_LEAPS: 'off'
+
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -30,6 +36,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run LEAPS Analyzer (mercado abierto)
+        if: env.NUEVAS_LEAPS == 'on'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 leaps_analyzer.py
