@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check } from 'lucide-react'
+import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check, Scale } from 'lucide-react'
 import { fetchValueOpportunities, fetchPesosValue, fetchResultados, type ValueOpportunity, type PesoIdea, type IdeaReal } from '../api/client'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
@@ -142,6 +142,12 @@ export default function Hoy() {
           ))}
         </Bloque>
       )}
+
+      <Link to="/position-sizing" className="glass rounded-2xl px-4 py-3 mb-3 flex items-center gap-3 hover:bg-muted/20 transition-colors">
+        <Scale size={16} className="text-muted-foreground shrink-0" />
+        <span className="flex-1 text-apoyo text-foreground">Lo que no está en ideas: 80 % en un fondo del S&P 500 y 20 % en oro</span>
+        <ChevronRight size={16} className="text-muted-foreground" />
+      </Link>
 
       <Link to="/my-portfolio" className="glass rounded-2xl px-4 py-3 mb-5 flex items-center gap-3 hover:bg-muted/20 transition-colors">
         <Wallet size={16} className="text-muted-foreground shrink-0" />

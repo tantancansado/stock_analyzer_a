@@ -44,6 +44,11 @@ export default function PositionSizing() {
         se mueve el doble que la media pesa la mitad; de las que se mueven igual (el mismo ciclo)
         entran dos como mucho, las más baratas, y del mismo tipo de negocio, otras dos. Observar no recibe dinero nuevo.
       </p>
+      <p className="text-cuerpo text-muted-foreground leading-relaxed mb-5 max-w-3xl">
+        <b className="text-foreground">El resto, la base: 80 % en un fondo del S&P 500 y 20 % en oro.</b> No es una apuesta: medido
+        desde 2005, el oro no ha costado rentabilidad (10,8 % al año frente a 10,7 %) y ha recortado la peor caída de -51 % a -41 %.
+        El riesgo geopolítico no sirve para moverlo: tras meses de riesgo alto, el oro unas décadas hizo lo mismo y otras peor.
+      </p>
 
       {prioridad.length === 0 ? (
         <div className="glass rounded-2xl">

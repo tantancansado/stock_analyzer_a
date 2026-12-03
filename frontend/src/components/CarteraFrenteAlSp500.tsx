@@ -48,7 +48,7 @@ export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compact
       <figcaption className="mb-3">
         <span className="text-cuerpo font-semibold text-foreground">Siguiendo la app frente a comprar solo el S&P</span>
         <span className="block text-mini text-muted-foreground">
-          Simulación desde {desde}: el peso de la app en cada idea de Prioridad, el resto en el S&P y vendiendo cuando la regla lo dice.
+          Simulación desde {desde}: el peso de la app en cada idea de Prioridad, el resto en la base (80 % S&P y 20 % oro) y vendiendo cuando la regla lo dice.
         </span>
       </figcaption>
 

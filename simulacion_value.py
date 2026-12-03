@@ -138,7 +138,8 @@ def _vol_anual(precios: pd.Series, hasta: pd.Timestamp) -> float | None:
     return float(r.std(ddof=1) * math.sqrt(12) * 100) if len(r) >= 6 else None
 
 
-def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, temas: dict[str, str]) -> list[dict]:
+def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, temas: dict[str, str],
+            oro: pd.Series | None = None) -> list[dict]:
     """La cartera entera siguiendo la app: cada mes, el peso de la app para cada idea en
     Prioridad (position_sizer.peso_completo con su volatilidad, dos como mucho por tema,
     las más baratas contra su historia) y el resto en el S&P. Rebalanceo mensual.
@@ -183,9 +184,14 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
         for t, w in pesos.items():
             posiciones.setdefault(t, [w * escala / 100 * app] * 2)
         r_spy = sp500[fin] / sp500[compra] - 1
+        # La base (lo que no está en ideas): 80 % S&P y 20 % oro desde el 3-dic-2026
+        # (position_sizer.BASE). Sin precio del oro ese mes, toda al S&P.
+        r_oro = (oro[fin] / oro[compra] - 1) if oro is not None and compra in oro.index and fin in oro.index else None
+        from position_sizer import BASE_ORO_PCT
+        r_base = r_spy if r_oro is None else (1 - BASE_ORO_PCT / 100) * r_spy + BASE_ORO_PCT / 100 * r_oro
         r_ideas = {t: ajustado[t][fin] / ajustado[t][compra] - 1 for t in pesos}
         r_app = sum(w * escala / 100 * r_ideas[t] for t, w in pesos.items())
-        r_app += (1 - total * escala / 100) * r_spy
+        r_app += (1 - total * escala / 100) * r_base
         for t in pesos:
             posiciones[t][1] *= 1 + r_ideas[t]
         todas = [ajustado[t][fin] / ajustado[t][compra] - 1 for t in ajustado
@@ -280,7 +286,7 @@ def main() -> None:
     fund = pd.read_csv(DOCS / 'fundamental_scores.csv', low_memory=False).drop_duplicates('ticker').set_index('ticker')
     uni = [t for t in fund.index if '.' not in str(t) and t in datos
            and fund.at[t, 'price_currency'] == fund.at[t, 'financial_currency']]
-    crudo = yf.download(uni + ['SPY'], start='2009-01-01', interval='1mo', auto_adjust=False, group_by='ticker',
+    crudo = yf.download(uni + ['SPY', 'GLD'], start='2009-01-01', interval='1mo', auto_adjust=False, group_by='ticker',
                         threads=True, progress=False)
     if crudo is None or crudo.empty:
         print('  ⚠️ Sin precios: no se reescribe la simulación')
@@ -317,7 +323,8 @@ def main() -> None:
     clasif = clasificar(pd.DataFrame(filas))
     ops = operaciones(clasif, ajustado, spy)
     temas = {t: str(fund.at[t, 'industry']) for t in ajustado if 'industry' in fund.columns and pd.notna(fund.at[t, 'industry'])}
-    serie = cartera(clasif, ajustado, spy, temas)
+    oro = crudo['GLD']['Adj Close'].dropna()
+    serie = cartera(clasif, ajustado, spy, temas, oro[oro.index < hoy])
     SALIDA.write_text(json.dumps({'generado': pd.Timestamp.now().strftime('%Y-%m-%d'), 'desde': DESDE[:7],
                                   'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops),
                                   'cartera': serie, 'resumen_cartera': resumen_cartera(serie)},

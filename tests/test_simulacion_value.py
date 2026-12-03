@@ -168,3 +168,15 @@ def test_la_venta_con_ganancia_paga_en_diciembre():
     assert serie[-1]['mes'] == '2024-12' and serie[-1]['app_neto'] < serie[-1]['app']
     ganancia = serie[-1]['app'] - 100
     assert abs((serie[-1]['app'] - serie[-1]['app_neto']) - 0.21 * ganancia) < 0.05
+
+
+def test_la_base_lleva_un_20_por_ciento_de_oro():
+    """Sin ideas, el mes entero va a la base: 80 % S&P y 20 % oro (position_sizer.BASE_ORO_PCT)."""
+    from position_sizer import BASE_ORO_PCT
+    from simulacion_value import cartera
+    idx = pd.date_range('2024-01-01', periods=2, freq='MS')
+    sp, oro = pd.Series([100.0, 110.0], index=idx), pd.Series([100.0, 120.0], index=idx)
+    p = pd.DataFrame([{'ticker': 'X', 'mes': idx[1], 'prio': False, 'z': 0.0}])
+    serie = cartera(p, {}, sp, {}, oro)
+    assert BASE_ORO_PCT == 20.0
+    assert serie[0]['app'] == round(100 * (1 + 0.8 * 0.10 + 0.2 * 0.20), 2) and serie[0]['sp500'] == 110.0

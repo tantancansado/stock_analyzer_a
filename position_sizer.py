@@ -61,6 +61,13 @@ MAX_POR_CICLO = 2
 # 2024-26 la Prioridad se llenó de software y corredores de seguros y cayeron juntos
 # (-30 y -17 contra el universo). No da rentabilidad: evita una sola apuesta.
 MAX_POR_TEMA = 2
+# La base de la cartera, lo que no está en ideas (3-dic-2026, aprobado por el usuario): 80 % en
+# un fondo del S&P 500 y 20 % en oro. No es una predicción: medido, el oro no ha costado
+# rentabilidad y ha recortado la peor caída (base sola 2005-26: 10,8 % al año y -40,5 % frente a
+# 10,7 % y -50,8 %; con las ideas de la app 2021-26: 18,8 % y -19,8 % frente a 18,3 % y -21,8 %).
+# El riesgo geopolítico NO sirve para mover ese 20 %: tras meses de riesgo alto el oro hizo lo
+# mismo que el resto en 2000-09 y peor en 2010-19; solo 2020-26 sale mejor.
+BASE_ORO_PCT = 20.0
 SESIONES_MINIMAS = 120       # medio año: con menos, la volatilidad no se conoce
 
 
