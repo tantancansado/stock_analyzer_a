@@ -94,7 +94,7 @@ const stratVariant = (s?: unknown): 'blue' | 'green' | 'gray' =>
   s === 'VALUE' || s === 'EU_VALUE' ? 'blue' : s === 'MOMENTUM' ? 'green' : 'gray'
 
 const stratLabel = (s?: unknown): string =>
-  s === 'EU_VALUE' ? 'EU' : s === 'VALUE' ? 'US' : s === 'MOMENTUM' ? 'MOM' : String(s ?? '')
+  s === 'EU_VALUE' ? 'Value EU' : s === 'VALUE' ? 'Value' : s === 'MOMENTUM' ? 'MOM' : String(s ?? '')
 
 type SortKey = keyof SignalRow
 type SortDir = 'asc' | 'desc'
@@ -167,6 +167,17 @@ export default function Portfolio() {
   // usaba antes: ese JSON viejo ya no se genera y rotular 14d invitaba a leer
   // corto plazo donde no lo hay.
   const horizonteLabel = (pf.performers_horizon as string | undefined) ?? '90d'
+  // El retorno a N días se cuenta desde el día de la idea y solo existe cuando
+  // ya han pasado: la cabecera lo dice y cada fila enseña la fecha de la idea.
+  const cabeceraRetorno = `A ${horizonteLabel.replace(/d$/, '')} días de la idea`
+  const retornoConSigno = (v: unknown) => {
+    const n = Number(v ?? 0)
+    return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00A0%`
+  }
+  const fechaIdea = (v: unknown) => {
+    const d = new Date(String(v ?? ''))
+    return Number.isNaN(d.getTime()) ? '' : `idea del ${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`
+  }
   const calibHorizonte = calibData?.horizon ?? '90d'
   const fmtPct = mkFmtPct(calibHorizonte)
 
@@ -333,7 +344,7 @@ export default function Portfolio() {
         {pf.top_performers && pf.top_performers.length > 0 && (
           <Card className="glass">
             <div className="px-5 py-3 border-b border-border/50 flex items-center gap-2">
-              <h3 className="text-cuerpo font-semibold text-emerald-400">Top Performers</h3>
+              <h3 className="text-cuerpo font-semibold text-foreground">Mejores</h3>
               <Badge variant="green" className="text-micro">{pf.top_performers.length}</Badge>
             </div>
             <Table>
@@ -341,7 +352,7 @@ export default function Portfolio() {
                 <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead>Ticker</TableHead>
                   <TableHead>Empresa</TableHead>
-                  <TableHead>Return {horizonteLabel}</TableHead>
+                  <TableHead>{cabeceraRetorno}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -358,8 +369,9 @@ export default function Portfolio() {
                     </TableCell>
                     <TableCell className="text-muted-foreground text-mini">
                       {typeof p.company_name === 'string' ? p.company_name : typeof p.ticker === 'string' ? p.ticker : ''}
+                      <span className="block">{fechaIdea(p.signal_date)}</span>
                     </TableCell>
-                    <TableCell><span className="text-emerald-400 font-semibold">+{Number(p.return_pct ?? 0).toFixed(2)}%</span></TableCell>
+                    <TableCell><span className={`font-semibold tabular-nums ${Number(p.return_pct ?? 0) >= 0 ? 'text-success' : 'text-danger'}`}>{retornoConSigno(p.return_pct)}</span></TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -370,7 +382,7 @@ export default function Portfolio() {
         {pf.worst_performers && pf.worst_performers.length > 0 && (
           <Card className="glass">
             <div className="px-5 py-3 border-b border-border/50 flex items-center gap-2">
-              <h3 className="text-cuerpo font-semibold text-red-400">Worst Performers</h3>
+              <h3 className="text-cuerpo font-semibold text-foreground">Peores</h3>
               <Badge variant="red" className="text-micro">{pf.worst_performers.length}</Badge>
             </div>
             <Table>
@@ -378,7 +390,7 @@ export default function Portfolio() {
                 <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead>Ticker</TableHead>
                   <TableHead>Empresa</TableHead>
-                  <TableHead>Return {horizonteLabel}</TableHead>
+                  <TableHead>{cabeceraRetorno}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -395,8 +407,9 @@ export default function Portfolio() {
                     </TableCell>
                     <TableCell className="text-muted-foreground text-mini">
                       {typeof p.company_name === 'string' ? p.company_name : typeof p.ticker === 'string' ? p.ticker : ''}
+                      <span className="block">{fechaIdea(p.signal_date)}</span>
                     </TableCell>
-                    <TableCell><span className="text-red-400 font-semibold">{Number(p.return_pct ?? 0).toFixed(2)}%</span></TableCell>
+                    <TableCell><span className={`font-semibold tabular-nums ${Number(p.return_pct ?? 0) >= 0 ? 'text-success' : 'text-danger'}`}>{retornoConSigno(p.return_pct)}</span></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

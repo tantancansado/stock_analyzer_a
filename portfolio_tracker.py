@@ -1160,10 +1160,15 @@ class PortfolioTracker:
                 bot_by_ticker = valid_ret.loc[valid_ret.groupby('ticker')[horizonte].idxmin()]
                 # `return_pct` normaliza el nombre: la pantalla no debe tener
                 # que saber a qué horizonte se ordenó para leer el número.
+                # Las mejores, solo las que ganan; las peores, solo las que pierden. Con
+                # pocas negativas, «las cinco más bajas» metía a AUTO.L con +4,43 % entre
+                # las peores, pintada en rojo (3-dic-2026).
+                ganan = top_by_ticker[top_by_ticker[horizonte] > 0]
+                pierden = bot_by_ticker[bot_by_ticker[horizonte] < 0]
                 top5 = [{**r, 'return_pct': r.pop(horizonte)}
-                        for r in top_by_ticker.sort_values(horizonte, ascending=False).head(5)[perf_cols].to_dict('records')]
+                        for r in ganan.sort_values(horizonte, ascending=False).head(5)[perf_cols].to_dict('records')]
                 bottom5 = [{**r, 'return_pct': r.pop(horizonte)}
-                           for r in bot_by_ticker.sort_values(horizonte).head(5)[perf_cols].to_dict('records')]
+                           for r in pierden.sort_values(horizonte).head(5)[perf_cols].to_dict('records')]
 
         # Recent active signals — VALUE core only
         active_df = value_core[value_core['status'] == 'ACTIVE'].sort_values('signal_date', ascending=False)

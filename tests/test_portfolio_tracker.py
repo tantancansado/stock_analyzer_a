@@ -877,6 +877,15 @@ class TestEdgeCases:
         assert 'A' not in tickers
         assert 'B' in tickers
 
+    def test_las_peores_solo_pierden_y_las_mejores_solo_ganan(self, tmp_path):
+        """Con pocas negativas, «las cinco más bajas» metía a AUTO.L con +4,43 % entre las
+        peores (3-dic-2026). Cada lista solo lleva las de su signo."""
+        recs = [_make_rec(ticker=t, strategy='VALUE', return_14d=r, win_14d=r > 0)
+                for t, r in (('A', 30.0), ('B', 4.43), ('C', -20.0), ('D', -1.7))]
+        summary = _make_tracker(_make_df(*recs)).generate_summary()
+        assert [x['ticker'] for x in summary['worst_performers']] == ['C', 'D']
+        assert [x['ticker'] for x in summary['top_performers']] == ['A', 'B']
+
     def test_summary_handles_single_record(self, tmp_path):
         recs = [_make_rec(ticker='A', strategy='VALUE', return_90d=5.0, win_90d=True)]
         tracker = _make_tracker(_make_df(*recs))

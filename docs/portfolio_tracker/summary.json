@@ -1,8 +1,8 @@
 {
-  "total_signals": 151,
+  "total_signals": 153,
   "unique_tickers": 85,
   "date_range": "2026-04-08 to 2026-12-02",
-  "active_signals": 58,
+  "active_signals": 60,
   "completed_signals": 93,
   "overall": {
     "90d": {
@@ -164,7 +164,7 @@
     }
   },
   "value_strategy": {
-    "count": 151,
+    "count": 153,
     "90d": {
       "count": 75,
       "win_rate": 68.0,
@@ -274,7 +274,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 104,
+    "edad_max_dias": 105,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -405,15 +405,6 @@
       "signal_price": 197.3,
       "return_180d": -1.14,
       "return_pct": -1.14
-    },
-    {
-      "ticker": "AUTO.L",
-      "company_name": "AUTOTRADER GROUP PLC ORD 1P",
-      "strategy": "VALUE",
-      "signal_date": "2026-04-28 00:00:00",
-      "signal_price": 505.6,
-      "return_180d": 4.43,
-      "return_pct": 4.43
     }
   ],
   "performers_horizon": "180d",
@@ -426,7 +417,7 @@
       "signal_price": 288.49,
       "sector": "Communication Services",
       "value_score": 42.7,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-09"
     },
     {
@@ -437,7 +428,7 @@
       "signal_price": 93.86,
       "sector": "Basic Materials",
       "value_score": 47.6,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-09"
     },
     {
@@ -448,7 +439,7 @@
       "signal_price": 420.85,
       "sector": "Technology",
       "value_score": 50.9,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-09"
     },
     {
@@ -459,7 +450,7 @@
       "signal_price": 3257.36,
       "sector": "Technology",
       "value_score": 53.6,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-09"
     },
     {
@@ -470,8 +461,19 @@
       "signal_price": 48.06,
       "sector": "Consumer Defensive",
       "value_score": 58.4,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-09"
+    },
+    {
+      "ticker": "BRO",
+      "company_name": "Brown & Brown, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 75.5,
+      "sector": "Financial Services",
+      "value_score": 93.2,
+      "days_active": 2,
+      "first_result_date": "2026-12-08"
     },
     {
       "ticker": "NYT",
@@ -481,7 +483,7 @@
       "signal_price": 71.65,
       "sector": "Communication Services",
       "value_score": 48.7,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-08"
     },
     {
@@ -492,40 +494,7 @@
       "signal_price": 65.84,
       "sector": "Technology",
       "value_score": 59.4,
-      "days_active": 1,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "GGG",
-      "company_name": "Graco Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 71.19,
-      "sector": "Industrials",
-      "value_score": 51.6,
-      "days_active": 1,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "RELX",
-      "company_name": "RELX PLC",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 40.03,
-      "sector": "Industrials",
-      "value_score": 50.9,
-      "days_active": 1,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "JKHY",
-      "company_name": "Jack Henry & Associates, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 177.83,
-      "sector": "Technology",
-      "value_score": 50.5,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-08"
     },
     {
@@ -536,7 +505,40 @@
       "signal_price": 184.7,
       "sector": "Technology",
       "value_score": 54.3,
-      "days_active": 1,
+      "days_active": 2,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 71.19,
+      "sector": "Industrials",
+      "value_score": 51.6,
+      "days_active": 2,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 177.83,
+      "sector": "Technology",
+      "value_score": 50.5,
+      "days_active": 2,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "RELX",
+      "company_name": "RELX PLC",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 40.03,
+      "sector": "Industrials",
+      "value_score": 50.9,
+      "days_active": 2,
       "first_result_date": "2026-12-08"
     },
     {
@@ -547,7 +549,7 @@
       "signal_price": 342.36,
       "sector": "Financial Services",
       "value_score": 47.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-08"
     },
     {
@@ -558,7 +560,18 @@
       "signal_price": 487.2,
       "sector": "Technology",
       "value_score": 45.0,
-      "days_active": 1,
+      "days_active": 2,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "PAYX",
+      "company_name": "Paychex, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 115.3,
+      "sector": "Technology",
+      "value_score": 92.2,
+      "days_active": 2,
       "first_result_date": "2026-12-08"
     },
     {
@@ -569,7 +582,7 @@
       "signal_price": 243.44,
       "sector": "Healthcare",
       "value_score": 51.7,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-02"
     },
     {
@@ -580,7 +593,7 @@
       "signal_price": 243.45,
       "sector": "Technology",
       "value_score": 90.3,
-      "days_active": 12,
+      "days_active": 13,
       "first_result_date": "2026-11-27"
     },
     {
@@ -591,7 +604,7 @@
       "signal_price": 2154.3,
       "sector": "Financial Services",
       "value_score": 86.8,
-      "days_active": 12,
+      "days_active": 13,
       "first_result_date": "2026-11-27"
     },
     {
@@ -602,19 +615,8 @@
       "signal_price": 75.95,
       "sector": "Industrials",
       "value_score": 53.7,
-      "days_active": 12,
-      "first_result_date": "2026-11-27"
-    },
-    {
-      "ticker": "WCN",
-      "company_name": "Waste Connections, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-19",
-      "signal_price": 182.0,
-      "sector": "Industrials",
-      "value_score": 45.0,
       "days_active": 13,
-      "first_result_date": "2026-11-26"
+      "first_result_date": "2026-11-27"
     },
     {
       "ticker": "SGSOY",
@@ -624,19 +626,8 @@
       "signal_price": 12.04,
       "sector": "Industrials",
       "value_score": 52.0,
-      "days_active": 13,
-      "first_result_date": "2026-11-26"
-    },
-    {
-      "ticker": "PAYX",
-      "company_name": "Paychex, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-18",
-      "signal_price": 114.1,
-      "sector": "Technology",
-      "value_score": 92.6,
       "days_active": 14,
-      "first_result_date": "2026-11-25"
+      "first_result_date": "2026-11-26"
     }
   ],
   "avg_max_drawdown": -2.74,
@@ -739,5 +730,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-02T22:26:46.865527"
+  "generated_at": "2026-12-03T11:33:36.981598"
 }
