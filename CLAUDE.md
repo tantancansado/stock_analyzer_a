@@ -17,6 +17,8 @@ sector_rotation → bandas_per → super_score_integrator → ai_quality_filter
 → entry_exit → thesis_generator → super_dashboard_generator → portfolio_tracker → ticker_data_cache
 ```
 
+**Cálculo diario: cuatro avisos y un `turno` (3-dic-2026)**: GitHub arrancaba el de las 00:17 UTC con 15-21 h de retraso o no lo arrancaba. Hay tres avisos de repuesto (03:41, 07:23 y 11:53 UTC, todos antes de que abra Wall Street) y el trabajo `turno` deja calcular solo al primero tras cada cierre (21:00 UTC): hecho = core-scoring con éxito; tras dos fallidos no reintenta solo. `concurrency` impide dos a la vez. A mano corre siempre: no hace falta lanzarlo salvo para aplicar un arreglo el mismo día. Una ejecución saltada sale en verde y dura segundos
+
 **Revisor nocturno (`revisor_nocturno.py`, 11-nov-2026)**: tras el briefing lee lo publicado (lista de Value US, cambios desde ayer, ventas de lo que fue Prioridad, briefing) y abre una incidencia de GitHub con la etiqueta `revisor` por lo que no cuadra: datos que van y vuelven (sin IA) y lo que Claude ve al leerlo, con la cita literal del dato o se descarta. No toca la lista ni manda Telegram. El usuario no quiere intervenir: **al empezar una sesión en este repo, mirar `gh issue list --label revisor` y arreglar lo que haya** sin esperar a que pregunte. Lo que no sea un problema se cierra como «not planned» y no vuelve a abrirse; lo cerrado como arreglado sí, si reaparece. Lee solo `docs/` (repo público): su paso no tiene las claves de Supabase. Desde el 20-nov abre también una por cada control del Coherence Check que falle (los ⏳ no): el rojo del job solo lo veía quien abría el correo
 
 ## Reglas críticas de código

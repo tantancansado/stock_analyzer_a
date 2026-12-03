@@ -1,0 +1,89 @@
+"""El trabajo `turno` de daily-analysis.yml: una ejecución por cierre de Wall Street.
+
+GitHub arrancó el cálculo de las 00:17 con 15 y 21 horas de retraso (1 y 2-dic-2026)
+y algunos días no lo arranca. Hay avisos de repuesto, y `turno` decide cuál calcula:
+el primero tras el cierre; los demás se saltan. Se ejecuta el script de verdad con un
+`gh` simulado (y el corte de fecha fijo: macOS no tiene el `date` de GNU).
+"""
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+WORKFLOW = RAIZ / '.github' / 'workflows' / 'daily-analysis.yml'
+
+
+def _workflow():
+    return yaml.safe_load(WORKFLOW.read_text())
+
+
+def _decide(tmp_path, ejecuciones: dict[str, str], evento='schedule', falla_la_lista=False):
+    """`ejecuciones`: {id: conclusión de su core-scoring} desde el último cierre."""
+    script = _workflow()['jobs']['turno']['steps'][0]['run']
+    script = 'desde=2026-12-02T21:00:00Z\n' + '\n'.join(
+        linea for linea in script.split('\n') if not linea.startswith(('corte=', '[ "$(date', 'desde=')))
+    gh = tmp_path / 'gh'
+    lista = 'exit 1' if falla_la_lista else 'printf %s "$IDS"'
+    gh.write_text('#!/bin/bash\n'
+                  'if [ "$2" = "list" ]; then ' + lista + '; fi\n'
+                  'if [ "$2" = "view" ]; then v="CORE_$3"; printf %s "${!v}"; fi\n')
+    gh.chmod(0o755)
+    salida = tmp_path / 'salida'
+    env = {**os.environ, 'PATH': f'{tmp_path}:{os.environ["PATH"]}', 'EVENTO': evento,
+           'GITHUB_OUTPUT': str(salida), 'GITHUB_REPOSITORY': 'x/y', 'GITHUB_RUN_ID': '999',
+           'IDS': '\n'.join(ejecuciones), **{f'CORE_{i}': c for i, c in ejecuciones.items()}}
+    subprocess.run(['bash', '-c', script], check=True, env=env, capture_output=True)
+    return salida.read_text().strip()
+
+
+def test_sin_calculo_desde_el_cierre_calcula(tmp_path):
+    assert _decide(tmp_path, {}) == 'correr=true'
+
+
+def test_con_un_calculo_bien_se_salta(tmp_path):
+    """Mira el core-scoring, no la ejecución entera: el 30-nov falló solo el VCP."""
+    assert _decide(tmp_path, {'1': 'success'}) == 'correr=false'
+
+
+def test_las_que_se_saltaron_no_cuentan(tmp_path):
+    assert _decide(tmp_path, {'1': 'skipped', '2': ''}) == 'correr=true'
+
+
+def test_tras_un_fallo_reintenta_una_vez(tmp_path):
+    assert _decide(tmp_path, {'1': 'failure'}) == 'correr=true'
+
+
+def test_tras_dos_fallos_no_reintenta_solo(tmp_path):
+    """Cada intento gasta Claude: dos fallos seguidos piden mirar los logs."""
+    assert _decide(tmp_path, {'1': 'failure', '2': 'timed_out'}) == 'correr=false'
+
+
+def test_a_mano_corre_siempre(tmp_path):
+    assert _decide(tmp_path, {'1': 'success'}, evento='workflow_dispatch') == 'correr=true'
+
+
+def test_si_no_puede_leer_el_historial_calcula(tmp_path):
+    """Mejor un cálculo de más que un día sin datos."""
+    assert _decide(tmp_path, {}, falla_la_lista=True) == 'correr=true'
+
+
+def test_todo_el_calculo_depende_del_turno():
+    jobs = _workflow()['jobs']
+    for nombre in ('vcp-scan', 'core-scoring', 'scanners', 'deploy'):
+        needs = jobs[nombre]['needs']
+        assert 'turno' in ([needs] if isinstance(needs, str) else needs), nombre
+        assert "needs.turno.outputs.correr == 'true'" in jobs[nombre]['if'], nombre
+
+
+def test_nunca_dos_a_la_vez():
+    assert _workflow()['concurrency'] == {'group': 'daily-analysis', 'cancel-in-progress': False}
+
+
+@pytest.mark.parametrize('cron', ['17 0 * * 1-5', '41 3 * * 1-5', '23 7 * * 1-5', '53 11 * * 1-5'])
+def test_los_avisos_son_antes_de_que_abra_wall_street(cron):
+    """Todos leen el mismo cierre: el mercado abre a las 13:30-14:30 UTC."""
+    assert {'cron': cron} in _workflow()[True]['schedule']
+    assert int(cron.split()[1]) < 13
