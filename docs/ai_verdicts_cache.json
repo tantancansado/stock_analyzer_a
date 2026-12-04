@@ -227,23 +227,11 @@
   "ok": true,
   "ticker": "AON"
  },
- "ASML.AS|Technology|13|6|0|11|3|10|-5|148|156|33": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:26.394864+00:00",
-  "ok": true,
-  "ticker": "ASML.AS"
- },
  "ASML.AS|Technology|13|6|0|11|4|11|-5|147|156|33": {
   "aviso": "BUG DE DATOS en current_price: 1337.60 publicado vs 1385.00 real (3.4% de desv\u00edo)",
   "fecha": "2026-11-05T07:27:11.365026+00:00",
   "ok": false,
   "ticker": "ASML.AS"
- },
- "AZN.L|Healthcare|4|3|1|1|2|3|-3|195|198|22": {
-  "aviso": "Groq dudaba de current_price, pero la fuente lo confirma (13760.00 publicado vs 13860.00 real (0.7% de desv\u00edo))",
-  "fecha": "2026-11-04T06:47:25.491880+00:00",
-  "ok": true,
-  "ticker": "AZN.L"
  },
  "BAC|Financial Services|2|5|n/d|0|3|4|-5|80|84|22": {
   "aviso": "",
@@ -773,12 +761,6 @@
   "ok": true,
   "ticker": "LIFCO-B.ST"
  },
- "MC.PA|Consumer Cyclical|3|2|1|-1|7|4|-8|122|127|27": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:29.399994+00:00",
-  "ok": true,
-  "ticker": "MC.PA"
- },
  "META|Communication Services|6|6|0|5|1|5|-4|132|138|58": {
   "aviso": "",
   "fecha": "2026-12-01T16:34:55.263743+00:00",
@@ -953,12 +935,6 @@
   "ok": true,
   "ticker": "NESTE.HE"
  },
- "NESTE.HE|Energy|5|2|0|9|11|5|-5|67|73|19": {
-  "aviso": "BUG DE DATOS en current_price: 27.54 publicado vs 28.41 real (3.1% de desv\u00edo)",
-  "fecha": "2026-11-04T06:47:27.881110+00:00",
-  "ok": false,
-  "ticker": "NESTE.HE"
- },
  "NOVO-B.CO|Healthcare|11|7|1|0|3|0|-7|115|116|24": {
   "aviso": "",
   "fecha": "2026-11-05T07:27:23.149119+00:00",
@@ -1079,12 +1055,6 @@
   "ok": true,
   "ticker": "PRI"
  },
- "RACE.MI|Consumer Cyclical|9|4|1|1|2|0|-1|121|122|18": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:26.869841+00:00",
-  "ok": true,
-  "ticker": "RACE.MI"
- },
  "RACE.MI|Consumer Cyclical|n/d|4|1|1|2|0|0|121|122|18": {
   "aviso": "",
   "fecha": "2026-11-05T07:28:08.612204+00:00",
@@ -1145,21 +1115,9 @@
   "ok": true,
   "ticker": "SAF.PA"
  },
- "SAF.PA|Industrials|5|2|0|2|4|5|-5|115|120|22": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:26.034745+00:00",
-  "ok": true,
-  "ticker": "SAF.PA"
- },
  "SAP.DE|Technology|3|4|0|2|3|2|-1|109|112|27": {
   "aviso": "",
   "fecha": "2026-11-09T06:54:22.274070+00:00",
-  "ok": true,
-  "ticker": "SAP.DE"
- },
- "SAP.DE|Technology|3|4|0|2|3|3|-3|109|112|27": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:28.778955+00:00",
   "ok": true,
   "ticker": "SAP.DE"
  },
@@ -1217,12 +1175,6 @@
   "ok": true,
   "ticker": "STMN.SW"
  },
- "STMN.SW|Healthcare|3|2|0|0|1|2|-2|94|97|19": {
-  "aviso": "",
-  "fecha": "2026-11-04T06:47:27.226028+00:00",
-  "ok": true,
-  "ticker": "STMN.SW"
- },
  "SU.PA|Industrials|3|2|1|1|4|7|-6|111|118|23": {
   "aviso": "",
   "fecha": "2026-11-05T07:28:08.234849+00:00",
@@ -1252,6 +1204,12 @@
   "fecha": "2026-11-23T07:54:59.602050+00:00",
   "ok": true,
   "ticker": "TYL"
+ },
+ "UBER|Technology|2|1|1|1|7|10|-6|85|94|46": {
+  "aviso": "",
+  "fecha": "2026-12-04T07:54:14.367634+00:00",
+  "ok": true,
+  "ticker": "UBER"
  },
  "UBER|Technology|2|1|1|1|7|10|-7|85|94|46": {
   "aviso": "",

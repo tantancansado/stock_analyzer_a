@@ -1,47 +1,23 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 38,
-      "publicadas": 32,
+      "candidatas": 36,
+      "publicadas": 34,
       "excluidos": [
         {
           "ticker": "CPRT",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (correcto, 38.1% descuento). Pero la ficha DESMIENTE la oportunidad: rev_growth_yoy (2.4%) y ventas_anual_pct (0.4%) son ambos anémicos, crecimiento prácticamente nulo. Modelos_dispersion_pts (106.8%) es extrema: DCF dice +2.7%, P/E dice +109.5%, analista dice +38.1%. Los modelos no convergen. Con crecimiento muerto (0.4%) y modelos que no se ponen de acuerdo, un descuento grande es una trampa, no una oportunidad. La ficha lo sostiene al marcar upside_requiere_verificacion=true, pero es insostenible.",
+          "motivo": "upside_requiere_verificacion es true (descuento grande de 38.1%), pero los indicadores fundamentales la desmientan: rev_growth_yoy es 2.4% y ventas_anual_pct es 0.4%. El crecimiento ha colapsado casi a cero. PEG ratio de 2.39 es alto para ese crecimiento: el mercado paga caro por una compañía que casi no crece. El descuento que ve el analista (38.1%) choca con un negocio que ha perdido momentum y tendencia técnica débil (ma_filter_pass false). Esto no es oportunidad, es una trampa: los modelos DCF (2.7%) y P/E (109.5%) también están dispersos. El descuento es defensivo, no atractivo. · Modelos_dispersion_pts de 106.8 es la mayor dispersión en la cartera, indicando que no hay consenso en valor.",
           "score": 55.3
         },
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (36.5% descuento, correcto). modelos_acuerdo es 'DISPERSOS' con modelos_dispersion_pts (116.3%) extrema: analista (36.5%), DCF (122.4%), P/E (6.1%). Los modelos no convergen en absoluto. upside_triangulated_pct (36.5%) es simplemente el analista, no una mediana. Con dispersión tan extrema (116.3 puntos), la ficha es incoherente: DCF ve +122% pero P/E solo +6%. Uno de los dos modelos está fundamentalmente equivocado. Per_z (-0.14) está en la media, per_norm (15.1) cercano a mediana (16.03), lo que sugiere que P/E está más correcto. Entonces DCF está sobrevalorado. La recomendación no es confiable con esta incoherencia.",
+          "motivo": "upside_requiere_verificacion es true (analista ve 36.5% de descuento), pero modelos_dispersion_pts es 120.0, la mayor dispersión en la cartera. DCF ve 126.1% de upside (duplicación del precio) mientras que P/E ve 6.1% (casi nada). Esta es una contradicción patológica: no hay forma de que ambos modelos sean correctos. upside_triangulated_pct (36.5%) toma el valor del analista, descartando ambos modelos. Esto sugiere que ni DCF ni P/E convergen, invalidando la recomendación. Con rev_growth_yoy de 4.6%, ventas_anual_pct de 6.1% y fcf_yield_pct de 9.72% (muy alto), existe posible error de dato o problema no visible. El descuento que ve el analista (36.5%) NO está respaldado por los modelos propios: esto es una trampa, no una oportunidad. · FCF yield de 9.72% es extremadamente alto (solo DVA en la cartera lo supera o se aproxima). Con tan poco crecimiento (4.6%), este rendimiento solo es sostenible si es un return of capital (dividendo o buyback), no return on capital. Riesgo de que sea un cash trap.",
           "score": 50.5
-        },
-        {
-          "ticker": "ESLOY",
-          "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (44.9% descuento, correcto). Sin embargo, la ficha DESMIENTE la oportunidad: falta target_price_dcf_upside_pct en la descripción del protocolo aunque aparece (30.6%). Más importante: crecimiento de ingresos es bajo (7.5% rev_growth_yoy = 7.5% ventas_anual_pct), PEG ratio es 1.67 (crecimiento/valor no muy atractivo), y analista ve 44.9% upside vs DCF 30.6%. Los modelos divergen sin convergencia clara. Fundamental score bajo (52.5%) y Piotroski bajo (4) refuerzan que el descuento grande es una trampa por calidad, no oportunidad.",
-          "score": 52.2
-        },
-        {
-          "ticker": "MKC",
-          "paso": "verificador_ia",
-          "motivo": "Contradicción interna: rev_growth_yoy (17.4%) pero ventas_anual_pct (1.7%). Si las ventas crecen solo 1.7% año a año, rev_growth_yoy no puede ser 17.4%. Estos campos miden conceptos equivalentes y no cuadran. Uno de los dos es erróneo de unidad/escala o fuente. · upside_requiere_verificacion es false a pesar de que upside_triangulated_pct (75.5%) es un descuento muy alto (>>30%). Con crecimiento de ingresos solo 1.7% (no 17.4%), el alto upside no se sostiene por fundamentales.",
-          "score": 58.2
-        },
-        {
-          "ticker": "SAP",
-          "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (40.9% descuento, correcto). Sin embargo, la ficha DESMIENTE la oportunidad: EBIT_EV_yield es 0.29%, lo cual es extremadamente bajo (rentabilidad operativa versus valor de empresa prácticamente nula). Esto sugiere que el descuento grande está reflejando un problema fundamental de rentabilidad, no una oportunidad. Con EBIT_EV yield de 0.29%, el negocio no está generando suficiente ganancia operativa. Fundamental score es alto (74.8%) pero ese 0.29% es una bandera roja que invalida la narrativa de descuento atractivo.",
-          "score": 50.6
-        },
-        {
-          "ticker": "UBER",
-          "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (50.2% descuento, correcto). modelos_acuerdo es 'DISPERSOS' con modelos_dispersion_pts (52.7%). Analista ve 50.2%, DCF ve 55.5%, P/E solo 2.8%. Los modelos están completamente divorciados (52.7 puntos de dispersión). upside_triangulated_pct (50.2%) es simplemente el analista. La ficha marca upside_divergence como 'MEDIA', lo que reconoce la divergencia, pero con una brecha de 52.7 puntos entre DCF/analista (50-55%) y P/E (2.8%), la ficha es incoherente. Per_z de 0.25 (ligeramente por encima de la media) sugiere que el P/E puede estar más correcto que DCF. La recomendación de descuento grande es indefendible con esta incoherencia extrema.",
-          "score": 49.8
         }
       ]
     }
   },
-  "generated_at": "2026-12-04T01:22:21Z"
+  "generated_at": "2026-12-04T07:46:27Z"
 }

@@ -1,78 +1,78 @@
 {
   "date": "2026-12-04",
-  "timestamp": "2026-12-04T01:54:27.356196",
-  "narrative": "La rotaci\u00f3n muestra una clara preferencia por sectores defensivos y de alta rentabilidad recurrente: los l\u00edderes son Railroads, farmac\u00e9uticos, diagn\u00f3sticos y servicios financieros, todos con RS >80, mientras que los rezagados son c\u00edclicos y de alta exposici\u00f3n tecnol\u00f3gica (semiconductores, equipamiento, retail y construcci\u00f3n). Este sesgo defensivo encaja con el r\u00e9gimen macro \u201cWATCH\u201d, que sugiere incertidumbre y aversi\u00f3n al riesgo, favoreciendo flujos hacia ingresos estables y menor volatilidad. Enfoca la b\u00fasqueda en Transportation/Industrials, Healthcare (especialmente pharma y diagnostics) y Financial Services; evita exposici\u00f3n a Technology (semiconductores y equipos) y a Consumer Cyclical (apparel retail, residential construction",
+  "timestamp": "2026-12-04T08:19:49.816100",
+  "narrative": "1. La rotaci\u00f3n muestra una clara preferencia por sectores defensivos: Railroads, Household & Personal Products, Diagnostics & Research y Drug Manufacturers lideran, mientras los c\u00edclicos y tecnol\u00f3gicos est\u00e1n rezagados.  \n2. Este patr\u00f3n es coherente con el r\u00e9gimen macro WATCH, que indica cautela y b\u00fasqueda de valor en sectores con flujo de caja estable y menor exposici\u00f3n a ciclos econ\u00f3micos.  \n3. Prioriza b\u00fasquedas en Industriales defensivos (Railroads, Rental & Leasing) y Healthcare (Diagnostics, Drug Manufacturers). Evita sectores tecnol\u00f3gicos (Semiconductors, Semiconductor Equipment) y c\u00edclicos",
   "macro_regime": "WATCH",
   "top_sectors": [
     {
       "industry": "Railroads",
       "sector": "Industrials",
-      "avg_rs_percentile": 95.4,
+      "avg_rs_percentile": 93.9,
       "num_tickers": 3,
-      "label": "Top 10%"
-    },
-    {
-      "industry": "Drug Manufacturers - General",
-      "sector": "Healthcare",
-      "avg_rs_percentile": 82.8,
-      "num_tickers": 2,
-      "label": "Top 10%"
-    },
-    {
-      "industry": "Diagnostics & Research",
-      "sector": "Healthcare",
-      "avg_rs_percentile": 82.2,
-      "num_tickers": 4,
-      "label": "Top 10%"
-    },
-    {
-      "industry": "Financial Data & Stock Exchanges",
-      "sector": "Financial Services",
-      "avg_rs_percentile": 81.3,
-      "num_tickers": 9,
       "label": "Top 10%"
     },
     {
       "industry": "Household & Personal Products",
       "sector": "Consumer Defensive",
-      "avg_rs_percentile": 80.2,
+      "avg_rs_percentile": 81.3,
       "num_tickers": 4,
+      "label": "Top 10%"
+    },
+    {
+      "industry": "Diagnostics & Research",
+      "sector": "Healthcare",
+      "avg_rs_percentile": 80.8,
+      "num_tickers": 4,
+      "label": "Top 10%"
+    },
+    {
+      "industry": "Rental & Leasing Services",
+      "sector": "Industrials",
+      "avg_rs_percentile": 80.7,
+      "num_tickers": 2,
+      "label": "Top 10%"
+    },
+    {
+      "industry": "Drug Manufacturers - General",
+      "sector": "Healthcare",
+      "avg_rs_percentile": 78.8,
+      "num_tickers": 2,
       "label": "Top 25%"
     }
   ],
   "bottom_sectors": [
     {
-      "industry": "Medical Devices",
-      "sector": "Healthcare",
-      "avg_rs_percentile": 28.8,
-      "num_tickers": 3,
+      "industry": "Semiconductors",
+      "sector": "Technology",
+      "avg_rs_percentile": 22.4,
+      "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
-      "industry": "Semiconductors",
-      "sector": "Technology",
-      "avg_rs_percentile": 22.0,
+      "industry": "Banks - Regional",
+      "sector": "Financial Services",
+      "avg_rs_percentile": 20.6,
       "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
       "industry": "Apparel Retail",
       "sector": "Consumer Cyclical",
-      "avg_rs_percentile": 18.8,
+      "avg_rs_percentile": 19.2,
       "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
       "industry": "Semiconductor Equipment & Materials",
       "sector": "Technology",
-      "avg_rs_percentile": 14.1,
+      "avg_rs_percentile": 18.7,
       "num_tickers": 4,
       "label": "Bottom 25%"
     },
     {
       "industry": "Residential Construction",
       "sector": "Consumer Cyclical",
-      "avg_rs_percentile": 10.7,
+      "avg_rs_percentile": 9.2,
       "num_tickers": 2,
       "label": "Bottom 25%"
     }
