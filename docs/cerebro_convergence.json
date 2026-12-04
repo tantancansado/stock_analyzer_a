@@ -1,67 +1,27 @@
 {
-  "generated_at": "2026-12-02",
-  "total_convergences": 7,
+  "generated_at": "2026-12-04",
+  "total_convergences": 2,
   "triple_or_more": 0,
   "convergences": [
     {
-      "ticker": "MKC",
-      "company_name": "McCormick & Company, Incorporated",
-      "sector": "Consumer Defensive",
+      "ticker": "CRH",
+      "company_name": "CRH plc",
+      "sector": "Basic Materials",
       "strategies": [
         "VALUE",
         "INSIDERS"
       ],
       "strategy_count": 2,
-      "convergence_score": 61,
-      "value_score": 58.4,
-      "conviction_grade": "B",
-      "analyst_upside_pct": 12.6,
-      "fcf_yield_pct": 7.16,
-      "current_price": 48.06,
-      "streak_days": 2,
+      "convergence_score": 69,
+      "value_score": 46.3,
+      "conviction_grade": "C",
+      "analyst_upside_pct": 25.3,
+      "fcf_yield_pct": 3.96,
+      "current_price": 96.44,
+      "streak_days": 3,
       "earnings_warning": false,
-      "days_to_earnings": 49.0,
-      "analysis": "La coincid"
-    },
-    {
-      "ticker": "MSCI",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "MOMENTUM"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 60,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 13,
-      "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": "La coincid"
-    },
-    {
-      "ticker": "ECL",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "MOMENTUM"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 60,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 12,
-      "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": "Convergencia de 2 estrategias: INSIDERS, MOMENTUM."
+      "days_to_earnings": 75.0,
+      "analysis": "Convergencia de 2 estrategias: VALUE, INSIDERS."
     },
     {
       "ticker": "AON",
@@ -72,76 +32,16 @@
         "INSIDERS"
       ],
       "strategy_count": 2,
-      "convergence_score": 59,
-      "value_score": 47.4,
+      "convergence_score": 69,
+      "value_score": 48.2,
       "conviction_grade": "nan",
-      "analyst_upside_pct": 8.0,
-      "fcf_yield_pct": 4.53,
-      "current_price": 340.03,
-      "streak_days": 2,
+      "analyst_upside_pct": 9.7,
+      "fcf_yield_pct": 4.6,
+      "current_price": 334.87,
+      "streak_days": 3,
       "earnings_warning": false,
-      "days_to_earnings": 57.0,
-      "analysis": null
-    },
-    {
-      "ticker": "CRH",
-      "company_name": "CRH plc",
-      "sector": "Basic Materials",
-      "strategies": [
-        "VALUE",
-        "INSIDERS"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 59,
-      "value_score": 47.6,
-      "conviction_grade": "C",
-      "analyst_upside_pct": 28.7,
-      "fcf_yield_pct": 4.07,
-      "current_price": 93.86,
-      "streak_days": 2,
-      "earnings_warning": false,
-      "days_to_earnings": 76.0,
-      "analysis": null
-    },
-    {
-      "ticker": "VRSN",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "OPTIONS"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 50,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 1,
-      "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": null
-    },
-    {
-      "ticker": "FICO",
-      "company_name": "",
-      "sector": "",
-      "strategies": [
-        "INSIDERS",
-        "OPTIONS"
-      ],
-      "strategy_count": 2,
-      "convergence_score": 50,
-      "value_score": null,
-      "conviction_grade": "",
-      "analyst_upside_pct": null,
-      "fcf_yield_pct": null,
-      "current_price": null,
-      "streak_days": 1,
-      "earnings_warning": false,
-      "days_to_earnings": null,
-      "analysis": null
+      "days_to_earnings": 56.0,
+      "analysis": "La coincidencia de la se\u00f1al\u202fVALUE (score\u202f48.2, upside\u202f\u2248"
     }
   ]
 }

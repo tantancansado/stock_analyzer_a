@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-04",
+  "baseline_date": "2026-10-19",
+  "days_tracked": 46,
+  "total": 5,
+  "high_count": 0,
+  "narrative": "",
+  "drifts": [
+    {
+      "ticker": "AON",
+      "company_name": "Aon plc",
+      "sector": "Financial Services",
+      "severity": "MEDIUM",
+      "drift_score": 4,
+      "days_tracked": 46,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 48.2,
+      "value_score_prev": 32.6,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 11pp (21%\u219210%)",
+        "Deuda/equity subi\u00f3 74% (1.6\u21922.8x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "OTIS",
+      "company_name": "Otis Worldwide Corporation",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 46,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 52.7,
+      "value_score_prev": 30.8,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 9pp (21%\u219212%)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "sector": "Technology",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 46,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 51.2,
+      "value_score_prev": 40.6,
+      "drift_flags": [
+        "Deuda/equity subi\u00f3 50% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 46,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 51.0,
+      "value_score_prev": 34.0,
+      "drift_flags": [
+        "Deuda/equity subi\u00f3 250% (0.0\u21920.1x)"
+      ],
+      "improvements": []
+    },
+    {
+      "ticker": "RELX",
+      "company_name": "RELX PLC",
+      "sector": "Industrials",
+      "severity": "LOW",
+      "drift_score": 2,
+      "days_tracked": 46,
+      "baseline_date": "2026-10-19",
+      "value_score_now": 50.7,
+      "value_score_prev": 32.3,
+      "drift_flags": [
+        "Upside analistas cay\u00f3 22pp (36%\u219214%)"
+      ],
+      "improvements": []
+    }
+  ]
+}
