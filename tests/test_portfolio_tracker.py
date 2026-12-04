@@ -1682,3 +1682,21 @@ class TestIdeasDePrioridad:
                                 'resultado_medio_pct': 10.0, 'sp500_medio_pct': a['sp500_pct']}
         import json
         json.dumps(h, allow_nan=False)
+
+
+def test_historial_con_un_dia_sin_cierre_del_sp500(monkeypatch, tmp_path):
+    """4-dic-2026: yfinance trajo un día sin cierre del S&P y el NaN tumbó el registro entero."""
+    import json
+    import portfolio_tracker as pt
+    docs = tmp_path / 'docs'
+    docs.mkdir()
+    pd.DataFrame([{'ticker': 'AAA', 'current_price': 110.0}]).to_csv(docs / 'fundamental_scores.csv', index=False)
+    t = _make_tracker(pd.DataFrame([{'ticker': 'AAA', 'strategy': 'VALUE', 'signal_date': pd.Timestamp('2026-11-18'),
+                                     'signal_price': 100.0, 'value_grupo': 'PRIORIDAD', 'company_name': float('nan')}]))
+    dias = pd.date_range('2026-11-16', '2026-12-03', freq='B')
+    cierre = np.linspace(100, 110, len(dias))
+    cierre[-1] = np.nan                                      # el último día, sin cierre
+    monkeypatch.setattr(pt, '_historial', lambda *a, **k: pd.DataFrame({'Close': cierre}, index=dias))
+    h = t.historial_ideas(docs, hoy=pd.Timestamp('2026-12-03'))
+    json.dumps(h, allow_nan=False)
+    assert h['ideas'][0]['empresa'] == 'AAA' and h['ideas'][0]['sp500_pct'] is not None

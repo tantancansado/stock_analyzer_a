@@ -19,6 +19,7 @@ FUERA_DE_EEUU = os.environ.get('MERCADOS_FUERA_DE_EEUU', 'off') == 'on'
 ESTRATEGIAS_FUERA_DE_EEUU = {'EU_VALUE', 'GLOBAL_VALUE'}
 from datetime import datetime, timedelta
 import json
+import math
 import time
 import argparse
 from value_bands import (UPSIDE_MIN, UPSIDE_GOLDEN_MAX, UPSIDE_ALTO,
@@ -631,7 +632,9 @@ class PortfolioTracker:
             actual = {}
         inicio = pd.Timestamp(ideas['signal_date'].min()).normalize() - timedelta(days=7)
         spy = _historial('SPY', inicio.strftime('%Y-%m-%d'), (hoy + timedelta(days=1)).strftime('%Y-%m-%d'))
-        spy = spy['Close'] if not spy.empty else pd.Series(dtype=float)
+        # yfinance trae a veces días sin cierre: un NaN aquí tumbó el registro entero el
+        # 4-dic-2026 (json con allow_nan=False). Fuera los huecos antes de buscar el precio.
+        spy = spy['Close'].dropna() if not spy.empty else pd.Series(dtype=float)
 
         def spy_en(fecha: pd.Timestamp):
             antes = spy[spy.index.normalize() <= fecha]
@@ -640,6 +643,15 @@ class PortfolioTracker:
         def _num(v):
             v = pd.to_numeric(v, errors='coerce')
             return None if pd.isna(v) else float(v)
+
+        def _pct(a, b):
+            if not a or not b:
+                return None
+            r = (b / a - 1) * 100
+            return round(r, 2) if math.isfinite(r) else None
+
+        def _txt(v):
+            return '' if v is None or (isinstance(v, float) and pd.isna(v)) else str(v)
 
         lista = []
         for _, f in ideas.sort_values('signal_date').iterrows():
@@ -651,13 +663,13 @@ class PortfolioTracker:
             p1 = _num(actual.get(t)) if abierta else _num(f.get('exit_price'))
             s0, s1 = spy_en(entrada), spy_en(salida or hoy)
             lista.append({
-                'ticker': t, 'empresa': str(f.get('company_name') or t),
+                'ticker': t, 'empresa': _txt(f.get('company_name')) or t,
                 'entrada': entrada.strftime('%Y-%m-%d'), 'precio_entrada': p0,
                 'salida': salida.strftime('%Y-%m-%d') if salida is not None else None,
-                'precio_salida': p1, 'motivo_salida': None if abierta else str(f.get('exit_motivo') or ''),
+                'precio_salida': p1, 'motivo_salida': None if abierta else _txt(f.get('exit_motivo')),
                 'abierta': bool(abierta), 'dias': int(((salida or hoy) - entrada).days),
-                'resultado_pct': round((p1 / p0 - 1) * 100, 2) if p0 and p1 else None,
-                'sp500_pct': round((s1 / s0 - 1) * 100, 2) if s0 and s1 else None,
+                'resultado_pct': _pct(p0, p1),
+                'sp500_pct': _pct(s0, s1),
                 'puede_doblar': str(f.get('value_dobla')).strip().lower() == 'true',
             })
         cerradas = [i for i in lista if not i['abierta'] and i['resultado_pct'] is not None]
@@ -1809,9 +1821,14 @@ def main():
         print("\n3. GENERATING REPORT")
         print("-" * 40)
         summary = tracker.generate_summary()
-        historial = tracker.historial_ideas()
-        if historial:
-            Path('docs/historial_ideas.json').write_text(json.dumps(historial, ensure_ascii=False, indent=1, allow_nan=False))
+        # Salida secundaria: si falla, se dice en el log y el paso crítico sigue (el 4-dic-2026 un
+        # NaN aquí cortó el cálculo principal entero).
+        try:
+            historial = tracker.historial_ideas()
+            if historial:
+                Path('docs/historial_ideas.json').write_text(json.dumps(historial, ensure_ascii=False, indent=1, allow_nan=False))
+        except Exception as e:
+            print(f"  ⚠️ No se pudo escribir docs/historial_ideas.json: {e}")
         tracker.print_report(summary)
 
     print("\nDone!")
