@@ -133,6 +133,23 @@ def con_su_grupo(entran: list[str], salen: list[str], ayer: dict | None,
     return [de_donde(t) for t in entran], [a_donde(t) for t in salen]
 
 
+def pesos_de_hoy(docs: Path | None = None) -> dict[str, dict]:
+    """{ticker: {peso, motivo}} de Peso en cartera (docs/position_sizing.csv). Vacío sin el fichero:
+    entonces todo Prioridad cuenta como compra, como antes."""
+    ruta = (docs or DOCS) / 'position_sizing.csv'
+    try:
+        with open(ruta, newline='') as f:
+            filas = list(csv.DictReader(f))
+    except OSError:
+        return {}
+    out = {}
+    for r in filas:
+        p = _f(r.get('peso_objetivo_pct'))
+        if p is not None:
+            out[str(r.get('ticker') or '').upper()] = {'peso': p, 'motivo': (r.get('peso_motivo') or '').strip()}
+    return out
+
+
 def lo_que_les_falta(vigilar: list[dict]) -> list[dict]:
     """[{falta, tickers}] de las de Observar, a partir de `value_falta`. Una lista y no
     {falta: tickers}: `cifra_que_no_esta` no mira las claves, y el «10 %» no contaba.
@@ -329,13 +346,25 @@ def gather_facts() -> dict:
         # la puerta, lo que cae bajo su media descendente es lo que mejor ha salido;
         # exigir ENTRADA dejaba fuera justo eso. Solo se aparta si la investigación de
         # por qué cae dice que es deterioro.
-        comprables = [ficha(r) for r in rows
-                      if r.get('value_grupo') == 'PRIORIDAD' and (r.get('why_cheap') or '') != 'DETERIORO']
+        prioridad = [r for r in rows
+                     if r.get('value_grupo') == 'PRIORIDAD' and (r.get('why_cheap') or '') != 'DETERIORO']
+        # Con el peso de Peso en cartera (position_sizer, corre antes): una de Prioridad sin
+        # dinero nuevo (tope por ciclo o por tema) no es una compra, es mantener si la tienes.
+        # El 3-dic decía «tres compras claras» con ADSK sin peso: la portada decía mantener.
+        pesos = pesos_de_hoy()
+        comprables, sin_dinero_nuevo = [], []
+        for r in prioridad:
+            p = pesos.get(str(r.get('ticker') or '').upper())
+            if p is not None and p['peso'] == 0:
+                sin_dinero_nuevo.append({'ticker': r.get('ticker'), 'empresa': r.get('company_name'), 'por_que': p['motivo']})
+            else:
+                comprables.append({**ficha(r), 'peso_pct': None if p is None else p['peso']})
         comprables.sort(key=lambda x: -(x['score'] or 0))
         # Vigilar: las más baratas de las que aún no tienen la combinación.
         vigilar = [ficha(r) for r in rows if r.get('value_grupo') == 'OBSERVAR']
         vigilar.sort(key=lambda x: -(x['score'] or 0))
     else:
+        sin_dinero_nuevo = []
         # Lista anterior a la nota de grupos.
         comprables = [ficha(r) for r in rows
                       if r.get('entry_readiness') == 'ENTRADA'
@@ -432,6 +461,7 @@ def gather_facts() -> dict:
         'picks_nuevos': nuevos,
         'picks_que_se_van': se_van,
         'comprables': comprables,
+        **({'prioridad_sin_dinero_nuevo': sin_dinero_nuevo} if sin_dinero_nuevo else {}),
         'vigilar': vigilar_hoy,
         **({'lo_que_les_falta': faltas} if faltas else {}),
         # Sin el total, «para vigilar quedan [las cinco]» decía que no había más (había 20).
@@ -456,7 +486,10 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    pipeline no terminó y los datos están a medias. No digas "no hay nada que
    comprar" en ese caso — no lo sabes. Di que el análisis no está completo y qué
    falta. Aun así, informa de las tesis rotas si las hay: esas sí son fiables.
-1. Qué comprar hoy: las de "comprables", que son las del grupo Prioridad de la app.
+1. Qué comprar hoy: las de "comprables", que son las del grupo Prioridad de la app con dinero
+   nuevo; di su peso ("peso_pct", % de la cartera) si viene. Las de "prioridad_sin_dinero_nuevo"
+   siguen en Prioridad pero la app no les da dinero nuevo (su "por_que"): di en media frase que, si
+   la tienes, se mantiene, y NUNCA las llames compra ni las cuentes entre las compras.
    Ese es el veredicto de la casa y no lo cambias: son comprables. NUNCA escribas
    «mejor esperar», «no hay prisa», «espera a los resultados» ni «sumar en caídas»,
    ni pongas condiciones o precios de entrada, stops o soportes. Si la lista de
@@ -479,7 +512,9 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    "recorrido_de_nuestros_modelos_pct".
    "bajo_su_maximo_del_ultimo_anio_pct" es cuánto está por debajo de su máximo del
    año, no lo que cayó por la causa: no los juntes en una cifra. De
-   "por_que_cae_detalle" cuenta la causa, no sus números.
+   "por_que_cae_detalle" cuenta la causa, no sus números, y si trae un matiz en contra
+   («aunque recortó la guía de ingresos») no lo quites: «subió la guía» a secas, con la de
+   ingresos recortada, es contar la mitad (revisor, 4-dic-2026, ADSK).
 3. Qué vigilar: las de "vigilar", del grupo Observar: baratas a las que les falta
    algo para Prioridad. Lo que les falta viene ya agrupado en "lo_que_les_falta"
    (cada "falta" con sus "tickers"): dilo así, cada cosa con las suyas («a A y B les

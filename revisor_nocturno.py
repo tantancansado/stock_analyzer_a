@@ -86,7 +86,10 @@ Reglas de la casa (son correctas; no las discutas):
   (analyst_upside_pct >= 5); para quedarse basta con que no baje de 0. Una PRIORIDAD con value_mantiene y
   el consenso entre 0 y 5 % es la regla; una OBSERVAR a la que solo le falta eso, también.
 - Peso en cartera: dos como mucho por ciclo de precios y dos como mucho por tipo de negocio (industry).
-  Una PRIORIDAD sin peso por eso es la regla, no un hallazgo.
+  El tope es del DINERO NUEVO, no del grupo: puede haber tres o más PRIORIDAD del mismo negocio, y la
+  que se queda sin peso es la regla, no un hallazgo. El briefing las da como «mantener si la tienes».
+- "cambios_desde_ayer" solo trae lo que cambia de grupo. Una PRIORIDAD que ya lo era ayer y sale en el
+  briefing entre las de hoy no es un cambio: no es hallazgo que no esté en "cambios_desde_ayer".
 - value_avisos dice frenazo de ventas, recorte del consenso y deuda alta (deuda neta > 2 veces el EBITDA,
   salvo financieras). Se dicen; no cambian grupo ni nota.
 - en_revision: el verificador de fichas le ha puesto pegas a una PRIORIDAD; se publica marcada y ya

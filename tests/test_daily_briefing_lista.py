@@ -340,3 +340,25 @@ class TestSalenDePrioridad:
     def test_el_prompt_pide_decir_de_prioridad(self):
         assert 'nunca «salen de la lista» a secas' in db.SYSTEM
         assert 'sale también de la lista' in db.SYSTEM
+
+
+class TestPrioridadSinDineroNuevo:
+    """3-dic-2026: el briefing decía «tres compras claras: Adobe, Paychex y Autodesk» con ADSK sin
+    dinero nuevo (tope de dos por tema) mientras la portada la ponía en «mantener»."""
+
+    def test_sin_peso_no_es_compra(self, tmp_path):
+        (tmp_path / 'position_sizing.csv').write_text(
+            'ticker,value_grupo,peso_objetivo_pct,peso_motivo\n'
+            'ADBE,PRIORIDAD,7.0,Se mueve un 43 %\n'
+            'PAYX,PRIORIDAD,9.5,Se mueve un 31 %\n'
+            'ADSK,PRIORIDAD,0.0,"Ya hay 2 del mismo tipo de negocio (Software - Application), ADBE y PAYX"\n')
+        filas = [_fila(ticker=t, company_name=t) for t in ('ADBE', 'PAYX', 'ADSK')]
+        h = _hechos(tmp_path, filas)
+        assert [c['ticker'] for c in h['comprables']] == ['ADBE', 'PAYX']
+        assert {c['ticker']: c['peso_pct'] for c in h['comprables']} == {'ADBE': 7.0, 'PAYX': 9.5}
+        assert h['prioridad_sin_dinero_nuevo'][0]['ticker'] == 'ADSK'
+        assert 'mismo tipo de negocio' in h['prioridad_sin_dinero_nuevo'][0]['por_que']
+
+    def test_sin_fichero_de_pesos_todo_prioridad_es_compra(self, tmp_path):
+        h = _hechos(tmp_path, [_fila(ticker='ADBE')])
+        assert [c['ticker'] for c in h['comprables']] == ['ADBE'] and 'prioridad_sin_dinero_nuevo' not in h

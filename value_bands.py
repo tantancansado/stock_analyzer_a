@@ -319,8 +319,10 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
                           if p == p and h == h else
                           f'PER a {zeta:+.2f}σ, le falta bajar de {PER_BAJO_SU_MEDIA:+.0f}σ'.replace('.', ','))
         if analista < MARGEN_ANALISTAS_PARA_ENTRAR:
-            partes.append(f'los analistas solo le ven un {analista:+.1f} % hasta su objetivo: para entrar en '
-                          f'Prioridad hace falta un {MARGEN_ANALISTAS_PARA_ENTRAR:.0f} %'.replace('.', ','))
+            # Sin la palabra «Prioridad»: la fila de una OBSERVAR diría los dos grupos (la prueba de
+            # humo lo cazó el 4-dic-2026 con BRO).
+            partes.append(f'los analistas solo le ven un {analista:+.1f} % hasta su objetivo, y para entrar '
+                          f'hace falta un {MARGEN_ANALISTAS_PARA_ENTRAR:.0f} %'.replace('.', ','))
         return ' · '.join(partes)
 
     salida['value_grupo'] = pd.Series('OBSERVAR', index=df.index, dtype=object).where(~prioridad, 'PRIORIDAD').where(dentro, '')

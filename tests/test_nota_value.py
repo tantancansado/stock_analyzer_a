@@ -483,8 +483,9 @@ class TestMargenConLosAnalistasParaEntrar:
     def test_bro_el_1_dic_no_habria_entrado(self):
         r = self._uno(anual=22.5, z=-1.98, analyst_upside_pct=0.7)
         assert r['value_grupo'] == 'OBSERVAR'
-        assert r['value_falta'] == ('los analistas solo le ven un +0,7 % hasta su objetivo: '
-                                    'para entrar en Prioridad hace falta un 5 %')
+        assert r['value_falta'] == ('los analistas solo le ven un +0,7 % hasta su objetivo, y para entrar '
+                                    'hace falta un 5 %')
+        assert 'Prioridad' not in r['value_falta']          # la fila de Observar no puede decir los dos grupos
 
     @pytest.mark.parametrize('margen,grupo', [(4.99, 'OBSERVAR'), (5.0, 'PRIORIDAD')])
     def test_el_corte_esta_en_cinco(self, margen, grupo):
