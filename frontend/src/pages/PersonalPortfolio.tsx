@@ -1,19 +1,17 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { precio } from '@/lib/moneda'
 import { Plus, RefreshCw, TrendingUp, TrendingDown, Wallet, AlertTriangle, X, Loader2, BookOpen, Send, Trash2, ChevronDown, ChevronUp, Zap, Brain, Pencil, Check, Landmark, Star,
-         Target, Gem, CalendarRange, CalendarDays, Clock } from 'lucide-react'
+         CalendarRange, CalendarDays, Clock } from 'lucide-react'
 import SignalBadge from '../components/SignalBadge'
 import type { LucideIcon } from 'lucide-react'
 import { nlPositionStatus } from '@/lib/nl'
 import { supabase } from '@/lib/supabase'
-import { apiClient, fetchMacroStress, fetchAnalystRevisions, fetchThesisDriftAlerts, refreshUserArtifacts, type MacroStressMarket, type AnalystRevision, type ThesisDriftAlert } from '@/api/client'
+import { apiClient, fetchAnalystRevisions, fetchThesisDriftAlerts, refreshUserArtifacts, type AnalystRevision, type ThesisDriftAlert } from '@/api/client'
 import AnalystRevisionBadge from '../components/AnalystRevisionBadge'
 import { useAuth } from '@/context/AuthContext'
 import TickerLogo from '../components/TickerLogo'
 import ValuationBar from '../components/ValuationBar'
 import PriceChart from '../components/PriceChart'
-import { useCerebroSignals, type CerebroMaps } from '../hooks/useCerebroSignals'
-import { usePortfolioConfluence, type ConfluenceSignals } from '../hooks/usePortfolioConfluence'
 import { useApi } from '../hooks/useApi'
 import PageHeader from '../components/PageHeader'
 import { Button } from '@/components/ui/button'
@@ -122,14 +120,6 @@ interface AnalysisResult {
   peso_cartera?: PesoCartera
   portfolio_analysis: PortfolioAnalysis
   positions: PositionResult[]
-}
-
-interface MacroExposureWarning {
-  marketId: string
-  marketLabel: string
-  score: number
-  regime: string
-  side: 'beneficiary' | 'loser'
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -953,15 +943,12 @@ function MetricChip({ label, value, valueClass = 'text-foreground' }: { label: s
   )
 }
 
-function PositionCard({ result, pos, userId, onRemove, onEdit, cerebro, confluence, macroWarnings, coveredCall, driftAlert }: {
+function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, driftAlert }: {
   result?: PositionResult
   pos: Position
   userId: string
   onRemove: () => void
   onEdit: (id: string, shares: number, avgPrice: number, ticker?: string) => void
-  cerebro: CerebroMaps
-  confluence: ConfluenceSignals | null
-  macroWarnings: MacroExposureWarning[]
   coveredCall?: Position
   driftAlert?: ThesisDriftAlert
 }) {
@@ -976,19 +963,12 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, cerebro, confluen
   const sym    = pos.currency === 'EUR' ? '€' : '$'
   const action = result?.action ?? 'MANTENER'
 
-  const exit   = cerebro.exitMap[ticker]
-  const trap   = cerebro.trapMap[ticker]
-  const sm     = cerebro.smMap[ticker]
-  const div    = cerebro.divMap[ticker]
-  const hasCerebro = !!(exit || trap || sm || div) || Boolean(driftAlert)
 
   const overweight  = result?.peso_accion === 'REDUCIR'
   const underweight = result?.peso_accion === 'AÑADIR'
 
   return (
     <div className={`glass rounded-2xl overflow-clip transition-all border h-full flex flex-col ${
-      exit?.severity === 'HIGH' ? 'border-red-500/40' :
-      trap ? 'border-amber-500/30' :
       action === 'AÑADIR' ? 'border-emerald-500/25' :
       action === 'VENDER' ? 'border-red-500/20' :
       'border-foreground/6'
@@ -1150,69 +1130,18 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, cerebro, confluen
           {nlPositionStatus({
             pl_pct:          pl ?? 0,
             action,
-            cerebro_exit:    !!exit,
-            cerebro_trap:    !!trap,
-            cerebro_smart_money: !!sm,
             upside_propio_pct:   result?.upside_propio_pct,
             peso_accion:         result?.peso_accion,
           })}
         </p>
       </div>
 
-      {/* ── CEREBRO SIGNALS (compact pills) ── */}
-      {hasCerebro && (
+      {/* La tesis rota (thesis_drift_monitor) es lo único de fuera de la regla de venta que se
+          dice aquí. Cerebro (EXIT, TRAP, SMART $, DIV), el «Bounce» y la exposición macro se
+          quitaron el 4-dic-2026: medidos, no deciden, y contradecían a la regla. */}
+      {driftAlert && (
         <div className="flex flex-wrap gap-1.5 px-4 mb-3">
-          {exit && (
-            <span className={`inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full border ${exit.severity === 'HIGH' ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/30'}`}>
-              <Brain size={12} />EXIT {exit.severity} · {exit.reasons[0]}
-            </span>
-          )}
-          {driftAlert && !exit && (
-            <span className={`inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full border ${driftAlert.severity === 'HIGH' ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/30'}`}>
-              <Brain size={12} />DRIFT · {driftAlert.reason}
-            </span>
-          )}
-          {trap && !exit && (
-            <span className="inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
-              <Brain size={12} />TRAP · {trap.flags[0]}
-            </span>
-          )}
-          {sm && (
-            <span className="inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-400 border border-violet-500/30">
-              <Brain size={12} />SMART $ · {sm.n_hedge_funds}HF {sm.n_insiders}INS
-            </span>
-          )}
-          {div && (
-            <span className="inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-              <Brain size={12} />DIV {div.rating} · {div.div_yield.toFixed(1)}%
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* ── CONFLUENCE SIGNALS ── */}
-      {confluence && (confluence.bounce || confluence.value) && (
-        <div className="flex flex-wrap gap-1.5 px-4 mb-3">
-          {confluence.bounce && <SignalBadge icon={Target} tono="info" texto="Bounce" />}
-          {confluence.value && <SignalBadge icon={Gem} tono="favor" texto="VALUE" />}
-        </div>
-      )}
-
-      {macroWarnings.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 px-4 mb-3">
-          {macroWarnings.map((warning) => (
-            <span
-              key={`${warning.marketId}-${warning.side}`}
-              className={`inline-flex items-center gap-1 text-micro font-bold px-2 py-0.5 rounded-full border ${
-                warning.side === 'beneficiary'
-                  ? 'bg-orange-500/15 text-orange-300 border-orange-500/30'
-                  : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
-              }`}
-            >
-              <AlertTriangle size={12} />
-              {warning.marketLabel} {warning.side === 'beneficiary' ? '↑' : '↓'} · {warning.score.toFixed(0)}
-            </span>
-          ))}
+          <SignalBadge icon={AlertTriangle} tono={driftAlert.severity === 'HIGH' ? 'alarma' : 'aviso'} texto={`Tesis: ${driftAlert.reason}`} />
         </div>
       )}
 
@@ -1575,9 +1504,6 @@ function invalidateCache() {
 
 export default function PersonalPortfolio() {
   const { user } = useAuth()
-  const cerebro    = useCerebroSignals()
-  const confluence = usePortfolioConfluence()
-  const { data: macroStressData }    = useApi(() => fetchMacroStress(), [])
   const { data: revisionsData }      = useApi(() => fetchAnalystRevisions(), [])
   const { data: driftAlertsData }    = useApi(() => fetchThesisDriftAlerts().then(d => ({ data: d })), [])
   // Drift del monitor de tesis (backend) — la alerta más severa por ticker
@@ -1768,39 +1694,6 @@ export default function PersonalPortfolio() {
   }, 0) ?? 0
 
   const dividendPositions = result?.positions.filter(p => p.dividend_yield && p.dividend_yield > 0) ?? []
-  const macroWarningsByTicker = useMemo<Record<string, MacroExposureWarning[]>>(() => {
-    const out: Record<string, MacroExposureWarning[]> = {}
-    const marketEntries = Object.entries(macroStressData?.markets ?? {})
-    if (!marketEntries.length || !positions.length) return out
-
-    const tickersInPortfolio = new Set(positions.map((pos) => pos.ticker.toUpperCase()))
-    for (const [marketId, market] of marketEntries) {
-      const score = market.stress_score ?? 0
-      if (score < 70) continue
-
-      const pushWarning = (ticker: string, side: 'beneficiary' | 'loser', marketData: MacroStressMarket) => {
-        const clean = ticker.toUpperCase()
-        if (!tickersInPortfolio.has(clean)) return
-        if (!out[clean]) out[clean] = []
-        out[clean].push({
-          marketId,
-          marketLabel: marketData.label,
-          score,
-          regime: marketData.regime,
-          side,
-        })
-      }
-
-      for (const ticker of market.equity_exposure?.beneficiaries ?? []) pushWarning(ticker, 'beneficiary', market)
-      for (const ticker of market.equity_exposure?.losers ?? []) pushWarning(ticker, 'loser', market)
-    }
-    return out
-  }, [macroStressData, positions])
-
-  const macroWarningEntries = useMemo(
-    () => Object.entries(macroWarningsByTicker).sort((a, b) => a[0].localeCompare(b[0])),
-    [macroWarningsByTicker],
-  )
 
   if (loadingDb) {
     return (
@@ -2095,45 +1988,8 @@ export default function PersonalPortfolio() {
           })()}
 
           {!analyzing && (() => {
-            const stockPositions = positions.filter(p => p.asset_type !== 'covered_call')
-            const posWithAlerts = stockPositions.filter(p =>
-              cerebro.exitMap[p.ticker] || cerebro.trapMap[p.ticker] || cerebro.divMap[p.ticker]
-            )
-            const criticalCount = stockPositions.filter(p =>
-              cerebro.exitMap[p.ticker]?.severity === 'HIGH' || cerebro.trapMap[p.ticker]?.severity === 'HIGH'
-            ).length
             return (
               <>
-                {macroWarningEntries.length > 0 && (
-                  <div className="flex items-start gap-3 rounded-xl border border-orange-500/25 bg-orange-500/8 p-4">
-                    <AlertTriangle size={16} className="mt-0.5 shrink-0 text-orange-300" />
-                    <div>
-                      <p className="text-cuerpo font-bold text-orange-300">
-                        Macro Stress detecta exposición en {macroWarningEntries.length} posición{macroWarningEntries.length > 1 ? 'es' : ''}
-                      </p>
-                      <p className="mt-0.5 text-mini text-muted-foreground">
-                        {macroWarningEntries
-                          .map(([ticker, warnings]) => `${ticker} → ${warnings.map(w => `${w.marketLabel} ${w.score.toFixed(0)}`).join(', ')}`)
-                          .join(' · ')}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {posWithAlerts.length > 0 && (
-                  <div className={`flex items-start gap-3 p-4 rounded-xl border ${criticalCount > 0 ? 'border-red-500/30 bg-red-500/8' : 'border-amber-500/25 bg-amber-500/6'}`}>
-                    <Brain size={16} className={criticalCount > 0 ? 'text-red-400 mt-0.5 shrink-0' : 'text-amber-400 mt-0.5 shrink-0'} />
-                    <div>
-                      <p className={`text-cuerpo font-bold ${criticalCount > 0 ? 'text-red-400' : 'text-amber-400'}`}>
-                        Cerebro IA detectó alertas en {posWithAlerts.length} de {positions.length} posiciones
-                        {criticalCount > 0 && ` — ${criticalCount} crítica${criticalCount > 1 ? 's' : ''}`}
-                      </p>
-                      <p className="text-mini text-muted-foreground mt-0.5">
-                        {posWithAlerts.map(p => p.ticker).join(', ')} · Ver detalles en cada posición
-                      </p>
-                    </div>
-                  </div>
-                )}
                 {(() => {
                   // Map ticker → covered_call position so we can embed it in the stock card
                   const ccByTicker = new Map<string, Position>()
@@ -2151,9 +2007,6 @@ export default function PersonalPortfolio() {
                             result={result?.positions.find(r => r.ticker === pos.ticker)}
                             onRemove={() => removePosition(pos.id)}
                             onEdit={updatePosition}
-                            cerebro={cerebro}
-                            confluence={confluence[pos.ticker] ?? null}
-                            macroWarnings={macroWarningsByTicker[pos.ticker] ?? []}
                             coveredCall={ccByTicker.get(pos.ticker)}
                             driftAlert={driftMap[pos.ticker.toUpperCase()]}
                           />

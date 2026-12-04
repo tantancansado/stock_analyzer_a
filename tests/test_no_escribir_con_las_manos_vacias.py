@@ -127,10 +127,3 @@ class TestValoresDeRelleno:
         src = inspect.getsource(sa)
         assert "_safe_float(raw.get('confidence')) or 50" not in src
         assert 'if confidence is not None else None' in src
-
-    def test_y_la_app_lo_dice_en_vez_de_pintar_null(self):
-        from pathlib import Path
-        src = (Path(__file__).resolve().parent.parent / 'frontend' / 'src'
-               / 'pages' / 'Strategies.tsx').read_text()
-        assert "s.confidence != null" in src
-        assert 'sin declarar' in src

@@ -1,13 +1,12 @@
-import { useLocation, Link } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import { Clock, Sun, Moon, Menu, Search, Brain, Grid3x3 } from 'lucide-react'
+import { Clock, Sun, Moon, Menu, Search, Grid3x3 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useTheme } from '../context/ThemeContext'
 import { useNothingTheme } from '../hooks/useNothingTheme'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { fetchCerebroAlerts, fetchPipelineStatus, type PipelineStatus as PipelineStatusType } from '../api/client'
-import { useApi } from '../hooks/useApi'
+import { fetchPipelineStatus, type PipelineStatus as PipelineStatusType } from '../api/client'
 
 const ROUTE_TITLES: Record<string, string> = {
   '/dashboard':       'Centro de mando',
@@ -69,8 +68,6 @@ export default function TopBar({ onMenuClick, onOpenCmd }: Readonly<Props>) {
   const [time, setTime]   = useState(new Date())
   const { theme, setTheme } = useTheme()
   const { enabled: nothingEnabled, toggle: toggleNothing } = useNothingTheme()
-  const { data: alertsData } = useApi(() => fetchCerebroAlerts(), [])
-  const highAlerts = alertsData?.high_count ?? 0
 
   useEffect(() => {
     const t = setInterval(() => setTime(new Date()), 30_000)
@@ -188,23 +185,6 @@ export default function TopBar({ onMenuClick, onOpenCmd }: Readonly<Props>) {
           <Clock size={12} strokeWidth={1.5} />
           {dateStr} · {timeStr}
         </span>
-
-        {/* Cerebro alert bell — ping only when there are real alerts */}
-        <Link
-          to="/dashboard?tab=cerebro"
-          className="topbar-action relative flex items-center justify-center h-8 w-8 rounded-lg border border-border/50 hover:bg-accent/10 transition-colors"
-          title="Cerebro"
-        >
-          <Brain size={16} strokeWidth={1.75} className="text-muted-foreground" />
-          {highAlerts > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center">
-              <span className="absolute inset-0 rounded-full bg-red-500 animate-ping opacity-50" />
-              <span className="relative flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 text-micro font-bold text-white leading-none">
-                {highAlerts > 9 ? '9+' : highAlerts}
-              </span>
-            </span>
-          )}
-        </Link>
 
         {/* Nothing theme toggle */}
         <Button

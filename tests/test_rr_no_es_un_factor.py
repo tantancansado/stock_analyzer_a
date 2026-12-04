@@ -90,11 +90,12 @@ def test_ninguna_pantalla_pinta_en_verde_un_rr_alto():
 def test_ninguna_pantalla_titula_el_upside_de_trampa_como_virtud():
     """«riesgo asimétrico excepcional» a R:R ≥4 es upside ≥32%, dentro del HARD
     REJECT (0% de acierto en 55 señales reales)."""
-    fuente = (RAIZ / 'frontend' / 'src' / 'pages' / 'Cerebro.tsx').read_text()
-    # Fuera los comentarios: ahí sí se nombran, para explicar por qué se quitaron.
-    codigo = re.sub(r'//[^\n]*|/\*.*?\*/', '', fuente, flags=re.S)
-    assert 'riesgo asimétrico excepcional' not in codigo
-    assert 'upside validado por analistas' not in codigo
+    # Vivía en Cerebro.tsx, borrada el 4-dic-2026: se vigila en todas las pantallas.
+    for f in (RAIZ / 'frontend' / 'src').rglob('*.tsx'):
+        # Fuera los comentarios: ahí sí se nombran, para explicar por qué se quitaron.
+        codigo = re.sub(r'//[^\n]*|/\*.*?\*/', '', f.read_text(), flags=re.S)
+        assert 'riesgo asimétrico excepcional' not in codigo, f.name
+        assert 'upside validado por analistas' not in codigo, f.name
 
 
 # ── El 50 que significa "no hay dato" y se publicaba como nota ───────────────

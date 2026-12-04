@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  BookOpen, Compass, Workflow, Bot, Shield, HelpCircle, Search,
-  LayoutDashboard, Brain, DollarSign, Radar, Users, Crosshair, Wheat, Mail,
-  Wallet, Calculator, TrendingUp, Activity, PieChart,
-  CalendarDays, AlertTriangle, Ruler, FlaskConical, Shuffle, Database, Landmark, Rocket,
+  BookOpen, Compass, Workflow, Bot, Shield, HelpCircle, Search, DollarSign, Users, Mail, Wallet, Calculator, CalendarDays, Ruler, Shuffle, Database, PauseCircle,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
@@ -29,27 +26,15 @@ const SECTIONS: Section[] = [
   { id: 'avisos',             title: 'Avisos: Telegram y correo', icon: Mail,   group: 'intro' },
 
   // Pages
-  { id: 'dashboard',          title: 'Centro de mando',       icon: LayoutDashboard, group: 'pages' },
-  { id: 'cerebro',            title: 'Cerebro',               icon: Brain,           group: 'pages' },
   { id: 'value',              title: 'Value (US/EU/Global)',  icon: DollarSign,      group: 'pages' },
-  { id: 'macro',              title: 'Macro Radar',           icon: Radar,           group: 'pages' },
   { id: 'insiders',           title: 'Insiders',              icon: Users,           group: 'pages' },
-  { id: 'bounce',             title: 'Rebotes técnicos',      icon: Crosshair,       group: 'pages' },
   { id: 'mi-cartera',         title: 'Mi cartera',            icon: Wallet,          group: 'pages' },
   { id: 'owner-earnings',     title: 'Valoración',            icon: Calculator,      group: 'pages' },
-  { id: 'entry-setups',       title: 'Entry setups',          icon: TrendingUp,      group: 'pages' },
-  { id: 'leaps',              title: 'LEAPS',                 icon: Rocket,          group: 'pages' },
-  { id: 'options',            title: 'Options flow',          icon: Activity,        group: 'pages' },
-  { id: 'sectores',           title: 'Sectores',              icon: PieChart,        group: 'pages' },
   { id: 'calendario',         title: 'Calendario',            icon: CalendarDays,    group: 'pages' },
-  { id: 'dividend-traps',     title: 'Dividend traps',        icon: AlertTriangle,   group: 'pages' },
   { id: 'position-sizing',    title: 'Peso en cartera',       icon: Ruler,           group: 'pages' },
-  { id: 'backtest',           title: 'Backtest',              icon: FlaskConical,    group: 'pages' },
   { id: 'comparar',           title: 'Comparar',              icon: Shuffle,         group: 'pages' },
   { id: 'datos',              title: 'Exportar datos',        icon: Database,        group: 'pages' },
-  { id: 'bonos',              title: 'Bonos & Preferentes',   icon: Landmark,        group: 'pages' },
-  { id: 'materias-primas',    title: 'Materias primas',       icon: Wheat,           group: 'pages' },
-  { id: 'corrupcion',         title: 'Corrupción institucional', icon: AlertTriangle, group: 'pages' },
+  { id: 'en-pausa',           title: 'En pausa',              icon: PauseCircle,     group: 'pages' },
 
   // Agents
   { id: 'agentes-overview',   title: 'Agentes — visión general', icon: Bot, group: 'agents' },
@@ -58,18 +43,11 @@ const SECTIONS: Section[] = [
   { id: 'agente-ai-filter',   title: 'AI Quality Filter',     icon: Bot, group: 'agents' },
   { id: 'agente-thesis',      title: 'Thesis Generator',      icon: Bot, group: 'agents' },
   { id: 'agente-entry-exit',  title: 'Entry/Exit Calculator', icon: Bot, group: 'agents' },
-  { id: 'agente-mean-rev',    title: 'Mean Reversion',        icon: Bot, group: 'agents' },
-  { id: 'agente-bounce',      title: 'Bounce Trader',         icon: Bot, group: 'agents' },
   { id: 'agente-insiders',    title: 'Insider Scanners',      icon: Bot, group: 'agents' },
-  { id: 'agente-options',     title: 'Options Flow Detector', icon: Bot, group: 'agents' },
-  { id: 'agente-sector',      title: 'Sector Rotation',       icon: Bot, group: 'agents' },
-  { id: 'agente-macro',       title: 'Macro / Country Scanner', icon: Bot, group: 'agents' },
   { id: 'agente-catalyst',    title: 'Catalyst Scanner',      icon: Bot, group: 'agents' },
   { id: 'agente-portfolio',   title: 'Portfolio Tracker',     icon: Bot, group: 'agents' },
   { id: 'agente-leaps',       title: 'LEAPS Analyzer',        icon: Bot, group: 'agents' },
   { id: 'agente-why-cheap',   title: 'Why Cheap',             icon: Bot, group: 'agents' },
-  { id: 'agente-ml-scorer',  title: 'ML Scorer',             icon: Bot, group: 'agents' },
-  { id: 'agente-cerebro',     title: 'Cerebro (orquestador)', icon: Bot, group: 'agents' },
 
   // Concepts
   { id: 'glosario',           title: 'Glosario',              icon: Shield, group: 'concepts' },
@@ -362,21 +340,20 @@ export default function Manual() {
           <Card>
             <ol className="list-decimal pl-5 space-y-3">
               <li>
-                <b>El correo del día</b> (o el briefing de Telegram) → llega solo tras el pipeline de la mañana: tesis rotas en tu cartera, ideas nuevas y el resumen del mercado.
+                <b>El briefing de Telegram</b> → llega solo tras el cálculo de la noche: ideas nuevas, ventas de lo que fue Prioridad y tesis rotas en tu cartera.
                 <div className="text-mini text-muted-foreground mt-0.5">Si solo tienes dos minutos, con esto basta. Ver <a href="#avisos" className="text-primary hover:underline">Avisos</a>.</div>
               </li>
               <li>
-                <b>Centro de mando</b> → estado del mercado y, en su pestaña Cerebro, qué hacer hoy.
-                <div className="text-mini text-muted-foreground mt-0.5">Si ves el banner rojo «Pipeline no ejecutado», los datos son viejos.</div>
+                <b>Qué hacer hoy</b> (la portada) → qué comprar y con cuánto, qué vender si la tienes y qué mantener.
               </li>
               <li>
-                <b>Mi cartera</b> → tus posiciones reales (se sincronizan solas con Interactive Brokers). ¿Alguna con señal de salida o resultados cerca?
+                <b>Mi cartera</b> → tus posiciones reales con lo que la regla dice de cada una.
               </li>
               <li>
-                <b>Value</b> → empieza por el filtro de timing <b>Entra</b>: lo que se puede comprar hoy. Expande la fila para ver la tesis.
+                <b>Value</b> → la lista entera: Prioridad (barata frente a su historia y creciendo) y Observar (le falta algo, y se dice qué). Toca una fila para ver su ficha.
               </li>
               <li>
-                <b>LEAPS</b> → una o dos ideas como mucho, la versión apalancada de lo mejor de Value. Si no hay ninguna, no hay.
+                <b>Resultados</b> → si la app funciona: la cartera modelo en vivo desde el 9-nov-2026, cada idea con su resultado y la regla hacia atrás desde 2021.
               </li>
             </ol>
           </Card>
@@ -385,7 +362,7 @@ export default function Manual() {
             subtitle="La app te avisa sola; no hace falta entrar a mirar." />
           <Card>
             <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Telegram:</b> ideas nuevas de Value, LEAPS que entran o que dejan de valer, rebotes técnicos de verdad y tesis rotas. Mensajes cortos; el ruido de mercado no se manda.</li>
+              <li><b>Telegram:</b> ideas nuevas de Value, ventas de lo que fue Prioridad, tesis rotas en tu cartera y el día que la cartera de la app pasa a ir por detrás (o por delante) del S&amp;P en 12 meses. El ruido de mercado no se manda.</li>
               <li><b>Correo diario:</b> al terminar el pipeline de la mañana — tu cartera con la variación del día, las tesis rotas <u>confirmadas por IA</u> (lo que la IA descarta como ruido no llega) y las ideas nuevas. El asunto ya te dice si hay algo grave.</li>
             </ul>
             <p className="text-cuerpo text-muted-foreground">Los dos trabajan sobre tu cartera real, la que se sincroniza con Interactive Brokers.</p>
@@ -396,38 +373,6 @@ export default function Manual() {
           <h2 className="text-seccion font-bold uppercase tracking-widest text-muted-foreground mt-10 mb-4 pb-1 border-b border-border/30">
             Secciones de la app
           </h2>
-
-          <SectionHeader id="dashboard" icon={LayoutDashboard} title="Centro de mando"
-            subtitle="Tu página de inicio — una foto del estado del mercado y tus mejores oportunidades." />
-          <Card>
-            <p className="font-semibold mb-1">Qué verás</p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Régimen de mercado:</b> según S&amp;P 500, Nasdaq y VIX. En correcciones se publican menos ideas de entrada.</li>
-              <li><b>Top 5 VALUE US + EU:</b> las mejores ideas filtradas por IA. Clic para ver tesis.</li>
-              <li><b>Acierto del sistema:</b> % de recomendaciones pasadas que ganaron a 90 y 180 días. A menos plazo no se mide: para ideas a 12 meses sería ruido.</li>
-              <li><b>Mini-widgets:</b> insiders recientes, options flow inusual, mean reversion candidates.</li>
-            </ul>
-            <OpenLink to="/dashboard" />
-          </Card>
-
-          <SectionHeader id="cerebro" icon={Brain} title="Cerebro"
-            subtitle="Pestaña del Centro de mando: cruza todos los datos y te dice qué hacer hoy." />
-          <Card>
-            <p className="mb-3">
-              Cerebro es el <b>briefing proactivo</b>: en lugar de mirar 15 tablas, te da un resumen ordenado por urgencia.
-              Cruza convergencias (ej. un ticker con insider buying + options alcistas + rebote técnico a la vez) y destaca lo importante.
-            </p>
-            <p className="font-semibold mb-1">Secciones del briefing</p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Entradas sugeridas:</b> tickers con convergencia VALUE + técnico óptimo hoy.</li>
-              <li><b>Smart money:</b> dónde están comprando insiders + instituciones.</li>
-              <li><b>Exit warnings:</b> tus posiciones con señal de venta.</li>
-              <li><b>Value traps:</b> empresas "baratas" con problemas estructurales. Aléjate.</li>
-              <li><b>Calidad decayendo:</b> ROE o márgenes que empeoran — revisar tesis.</li>
-              <li><b>Short squeeze potential:</b> alta short interest + accumulation.</li>
-            </ul>
-            <OpenLink to="/dashboard?tab=cerebro" />
-          </Card>
 
           <SectionHeader id="value" icon={DollarSign} title="Value (US / EU / Global)"
             subtitle="Ranking principal de oportunidades value con grades A–D." />
@@ -449,20 +394,6 @@ export default function Manual() {
             <div className="mt-3"><OpenLink to="/value" /></div>
           </Card>
 
-          <SectionHeader id="macro" icon={Radar} title="Macro Radar"
-            subtitle="Contexto macro por país — ¿en qué regímenes económicos estamos?" />
-          <Card>
-            <p className="mb-3">
-              Te muestra <b>ciclos de deuda</b> (Dalio), <b>inflación</b>, <b>soberanía monetaria</b> y <b>bancos centrales</b> por país.
-              Útil para decidir rotaciones sectoriales y evitar países con riesgo sistémico.
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Tab "Radar":</b> visión global — expansión vs recesión.</li>
-              <li><b>Tab "Países":</b> ficha detallada por país (PIB, inflación, política monetaria).</li>
-            </ul>
-            <OpenLink to="/macro-radar" />
-          </Card>
-
           <SectionHeader id="insiders" icon={Users} title="Insiders"
             subtitle="Compras de directivos con su propio dinero — señal fuerte de infravaloración." />
           <Card>
@@ -475,22 +406,6 @@ export default function Manual() {
               <li><b>Cluster buys:</b> cuando varios insiders compran en pocos días — señal mucho más fuerte que uno solo.</li>
             </ul>
             <OpenLink to="/insiders" />
-          </Card>
-
-          <SectionHeader id="bounce" icon={Crosshair} title="Rebotes técnicos (Bounce)"
-            subtitle="RSI2 extremo + confirmación multi-indicador, para trades de 1–3 DÍAS." />
-          <Card>
-            <p className="mb-3">
-              Esta sección es <b>más técnica y más arriesgada</b> que Value, y de horizonte mucho más corto: 1–3 días, no semanas. Dos tipos de señal:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Rebote con convicción:</b> caída técnica en empresa fundamentalmente sólida — tamaño normal, puede convertirse en posición.</li>
-              <li><b>Rebote técnico puro:</b> solo señales técnicas, sin respaldo fundamental — tamaño pequeño, objetivo +5–7%, stop ajustado.</li>
-            </ul>
-            <p className="text-cuerpo text-muted-foreground mb-3">
-              Úsala solo si ya dominas stops y tamaño de posición. No es el core del sistema.
-            </p>
-            <OpenLink to="/bounce" />
           </Card>
 
           <SectionHeader id="mi-cartera" icon={Wallet} title="Mi cartera"
@@ -520,64 +435,6 @@ export default function Manual() {
             <div className="mt-3"><OpenLink to="/owner-earnings" /></div>
           </Card>
 
-          <SectionHeader id="entry-setups" icon={TrendingUp} title="Entry setups"
-            subtitle="Patrones técnicos combinados — catalizadores, VCP y mean reversion en un solo lugar." />
-          <Card>
-            <p className="mb-3">Cuatro pestañas:</p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li><b>Catalizadores:</b> filtros sobre el universo curado — por ejemplo "upside en zona dorada" (10–30%), earnings próximos, etc.</li>
-              <li><b>Mean Reversion:</b> soporte, volumen y RSI para rebotes en el universo curado (Oversold Bounce, Bull Flag Pullback).</li>
-              <li><b>Momentum VCP:</b> Volatility Contraction Pattern estilo Minervini — tendencias Stage 2 confirmadas.</li>
-              <li><b>Universo Ampliado:</b> el mismo escaneo de rebotes técnicos pero sobre el S&amp;P 500 completo, no solo el universo curado — con objetivo y stop fijos (+4% / −2.5%) para que target y stop caigan siempre del lado correcto del precio.</li>
-            </ul>
-            <p className="text-cuerpo text-muted-foreground">
-              Todo setup publicado pasa antes por un validador que descarta configuraciones imposibles: objetivo por debajo del precio, stop por encima de la entrada, o riesgo/beneficio por debajo de 1:1.
-            </p>
-            <div className="mt-3"><OpenLink to="/entry-setups" /></div>
-          </Card>
-
-          <SectionHeader id="leaps" icon={Rocket} title="LEAPS"
-            subtitle="La versión apalancada de las ideas de Value — una o dos como mucho, ya revisadas." />
-          <Card>
-            <p className="mb-3">
-              Una call muy dentro de dinero a más de un año (delta 0,70–0,92) se mueve casi como la acción con unas dos veces de apalancamiento y menos capital.
-              Lo máximo que puedes perder es la prima. No es una lista aparte: <b>solo sale de empresas que Value ya ha verificado</b>.
-            </p>
-            <p className="font-semibold mb-1 text-cuerpo">Una idea solo se publica si</p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
-              <li>la acción no sigue cayendo (no está en «Espera»),</li>
-              <li>no presenta resultados en los próximos 14 días (la prima estaría inflada),</li>
-              <li>la volatilidad implícita no está cara,</li>
-              <li>el contrato gana al menos un 5% más que comprar la acción al llegar al objetivo, ya descontado el spread,</li>
-              <li>y Claude la aprueba.</li>
-            </ul>
-            <p className="text-cuerpo mb-3">
-              Cada tarjeta dice qué comprar exactamente, cuánto cuesta, cuánto ganas si llega a su objetivo frente a la acción, qué pasa si no se mueve, cuándo vender y qué rompería la idea.
-              Una idea se mantiene hasta dos semanas salvo que se rompa; si se rompe, te llega por Telegram.
-            </p>
-            <p className="text-cuerpo text-muted-foreground">Habrá semanas sin ninguna. Es lo esperado.</p>
-            <div className="mt-3"><OpenLink to="/leaps" /></div>
-          </Card>
-
-          <SectionHeader id="options" icon={Activity} title="Options flow"
-            subtitle="Flujo de opciones inusual — institucionales posicionándose." />
-          <Card>
-            <p className="mb-3">
-              Detecta <b>volumen de opciones muy por encima de la media</b>, diferenciando alcista (calls) vs bajista (puts).
-              Útil como confirmación cruzada — NO como señal aislada.
-            </p>
-            <OpenLink to="/options" />
-          </Card>
-
-          <SectionHeader id="sectores" icon={PieChart} title="Sectores"
-            subtitle="Rotación sectorial — qué sectores están fuertes o en corrección." />
-          <Card>
-            <p className="mb-3">
-              El sistema usa rotación <b>contrarian</b>: penaliza sectores sobrecalentados y premia los temporalmente caídos (si los fundamentales aguantan).
-            </p>
-            <OpenLink to="/sectors" />
-          </Card>
-
           <SectionHeader id="calendario" icon={CalendarDays} title="Calendario earnings + catalizadores"
             subtitle="Cuándo presentan resultados tus posiciones." />
           <Card>
@@ -586,21 +443,6 @@ export default function Manual() {
               Filtra por "solo mi cartera" para no ver ruido.
             </p>
             <OpenLink to="/earnings" />
-          </Card>
-
-          <SectionHeader id="dividend-traps" icon={AlertTriangle} title="Dividend traps"
-            subtitle="Empresas con dividend yield alto pero que están a punto de recortarlo." />
-          <Card>
-            <p className="mb-3">
-              Un yield del 10% no es un regalo — normalmente significa que el mercado descuenta un recorte. Esta sección detecta:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo">
-              <li>Payout ratio &gt; 90% (no sostenible).</li>
-              <li>FCF insuficiente para cubrir dividendo.</li>
-              <li>Deuda creciente + payout alto.</li>
-              <li>Revenue decreciendo + payout alto.</li>
-            </ul>
-            <div className="mt-3"><OpenLink to="/dividend-traps" /></div>
           </Card>
 
           <SectionHeader id="position-sizing" icon={Ruler} title="Peso en cartera"
@@ -614,21 +456,6 @@ export default function Manual() {
               <li><b>En Mi cartera</b>, el techo es el doble de su peso normal (una completa si no es Prioridad): por encima, recorta hasta el techo. Observar no se amplía.</li>
             </ul>
             <div className="mt-3"><OpenLink to="/position-sizing" /></div>
-          </Card>
-
-          <SectionHeader id="backtest" icon={FlaskConical} title="Backtest"
-            subtitle="Simulador histórico — ¿habría funcionado la estrategia en el pasado?" />
-          <Card>
-            <p className="mb-3">
-              Ejecuta la estrategia actual contra 1–5 años de datos históricos. Muestra:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo">
-              <li>Curva de equity vs S&amp;P 500.</li>
-              <li>Drawdown máximo.</li>
-              <li>Win rate, profit factor, Sharpe.</li>
-              <li>Trades individuales con entry/exit.</li>
-            </ul>
-            <div className="mt-3"><OpenLink to="/backtest" /></div>
           </Card>
 
           <SectionHeader id="comparar" icon={Shuffle} title="Comparar tickers"
@@ -650,42 +477,15 @@ export default function Manual() {
             <OpenLink to="/datos" />
           </Card>
 
-          <SectionHeader id="bonos" icon={Landmark} title="Bonos & Preferentes"
-            subtitle="Renta fija y acciones preferentes con rating VALUE." />
+          <SectionHeader id="en-pausa" icon={PauseCircle} title="En pausa"
+            subtitle="Lo que ya no se calcula, y por qué." />
           <Card>
-            <p className="mb-3">
-              La sección Bonos tiene dos partes diferenciadas:
-            </p>
-            <ul className="list-disc pl-5 space-y-2 text-cuerpo mb-4">
-              <li><b>ETFs de bonos</b> — 21 ETFs clasificados por tipo: T-Bills (BIL, SGOV, SHV), Treasury corto (VGSH, SHY), TIPS, IG Corp, High Yield, EUR Govt, EUR IG y EM. Cada uno muestra yield actual, duración, distancia al máximo 52w y rating VALUE (Muy atractivo → Neutral → Caro).</li>
-              <li><b>Calculadora de rendimiento</b> — introduce capital y plazo (1m hasta 3 años) y el sistema calcula ganancia, capital final y yield del período por instrumento, usando interés compuesto mensual.</li>
-              <li><b>Acciones preferentes</b> — instrumentos híbridos: pagan dividendo fijo como un bono ($25 par, NYSE) pero cotizan como acciones. Ventajas: senior al accionista común, yield 6-8%, sin vencimiento fijo. Riesgo principal: si el precio sube por encima del par ($25) la empresa puede rescatarlas (call risk).</li>
+            <ul className="list-disc pl-5 space-y-1.5 text-cuerpo mb-3">
+              <li><b>Desde el 3-dic-2026, módulos de trader:</b> LEAPS nuevas, rebotes técnicos, entry setups (VCP y momentum) y opciones inusuales. Medidos, no ganaban (LEAPS: 27 % de aciertos y −17 % de media a 90 días; rebotes: 31 % y −1,5 %), o no son tu forma de invertir. Las LEAPS que ya tienes se siguen vigilando.</li>
+              <li><b>Desde el 4-dic-2026, lo que no decide:</b> Macro, Sectores, Bonos, Materias primas, Dividendos en riesgo, Backtest, Cerebro, «¿Entro hoy?», señales técnicas y el predictor ML. Medido, nada de eso cambia qué comprar ni cuándo vender.</li>
+              <li><b>Europa, Global y Tokio</b> están apagados desde el 8 y 9 de noviembre: compras casi solo en EE. UU.</li>
             </ul>
-            <div className="bg-muted/20 rounded p-3 text-cuerpo text-muted-foreground space-y-1">
-              <p><b>¿Por qué estas preferentes ahora?</b> La Fed subió tipos 0→5.5% en 2022-2023. Las preferentes con cupón del 5.5-6% bajaron de $25 a $18-19 porque los bonos del tesoro pagaban lo mismo. Ahora compras $25 de valor a $18-19 y cobras 7-8% anual. Si los tipos bajan, el precio sube de vuelta hacia $25 (+30% de plusvalía adicional).</p>
-            </div>
-            <OpenLink to="/bonds" />
-          </Card>
-
-          <SectionHeader id="materias-primas" icon={Wheat} title="Materias primas"
-            subtitle="19 ETFs y ETC de metales, energía y agrícolas — más termómetro que fuente de compras." />
-          <Card>
-            <p className="mb-3">
-              El rating compara el precio con su media de dos años y su posición en el rango anual. Un «atractivo» solo cuenta si la IA lo verifica:
-              un fondo de futuros puede parecer barato solo por el coste de renovar contratos, y un ETF de mineras no es el metal.
-              Los que no se verifican se marcan «sin verificar». En cada ficha está la alternativa UCITS para IBKR Irlanda.
-            </p>
-            <OpenLink to="/commodities" />
-          </Card>
-
-          <SectionHeader id="corrupcion" icon={AlertTriangle} title="Corrupción institucional"
-            subtitle="Contratos públicos, operaciones del Congreso y órdenes ejecutivas." />
-          <Card>
-            <p className="mb-3">
-              Vigila contratos públicos adjudicados, operaciones bursátiles de congresistas y órdenes ejecutivas que pueden mover a empresas concretas.
-              Es una fuente de pistas para investigar, no una señal de compra por sí sola.
-            </p>
-            <OpenLink to="/corrupcion" />
+            <p className="text-cuerpo text-muted-foreground">El código sigue ahí y se puede encender. Sus rutas enseñan una página que dice que están en pausa.</p>
           </Card>
 
           {/* ──────────────── Agents ──────────────── */}
@@ -769,42 +569,12 @@ export default function Manual() {
             <p className="text-cuerpo text-muted-foreground">Verás estos 3 precios en la conviction panel de VALUE.</p>
           </Card>
 
-          <SectionHeader id="agente-mean-rev" icon={Bot} title="Mean Reversion Detector" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> detecta acciones que han caído lejos de su media móvil con volumen capitulatorio — candidatas a rebote.</p>
-            <p className="text-cuerpo text-muted-foreground">Usa z-score sobre el return de 20 días + ratio de volumen.</p>
-          </Card>
-
-          <SectionHeader id="agente-bounce" icon={Bot} title="Bounce Trader" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> versión más táctica del mean reversion, orientada a trades de 1–4 semanas con stops ajustados. Se conecta a Interactive Brokers (TWS) para ejecutar.</p>
-            <p className="text-cuerpo text-muted-foreground">Soporta modo paper (cuenta de simulación) y modo real (<code className="bg-muted/30 px-1 rounded">--live</code>, con confirmación explícita antes de mandar una orden real) — cuál esté activo depende de cómo se lance, no es fijo.</p>
-          </Card>
-
           <SectionHeader id="agente-insiders" icon={Bot} title="Insider Scanners (US + EU)" />
           <Card>
             <p className="mb-2"><b>Qué hace:</b> dos scrapers — uno para SEC Form 4 (US) y otro para regulatory filings europeos (nl.ts para Holanda, etc.).</p>
             <p className="text-cuerpo text-muted-foreground">
               Normaliza importe, rol (CEO &gt; CFO &gt; director), cluster buys. Calcula <code className="bg-muted/30 px-1 rounded">confidence_score</code> que ves en la app.
             </p>
-          </Card>
-
-          <SectionHeader id="agente-options" icon={Bot} title="Options Flow Detector" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> detecta volumen de opciones inusual (&gt; 3× media) con preferencia direccional clara.</p>
-            <p className="text-cuerpo text-muted-foreground">Put/call ratio, unusual calls / puts, sentiment score. Alimenta el <code className="bg-muted/30 px-1 rounded">value_score</code> con 10 pts.</p>
-          </Card>
-
-          <SectionHeader id="agente-sector" icon={Bot} title="Sector Rotation" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> clasifica los 11 sectores GICS en expansión / contracción / neutral vs índice.</p>
-            <p className="text-cuerpo text-muted-foreground">La lógica es contrarian: un sector en corrección leve suma puntos; un sector sobrecalentado resta.</p>
-          </Card>
-
-          <SectionHeader id="agente-macro" icon={Bot} title="Macro / Country Scanner" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> agrega datos macroeconómicos por país (PIB, inflación, política monetaria, deuda/PIB) y clasifica regímenes.</p>
-            <p className="text-cuerpo text-muted-foreground">Usado por la sección Macro Radar. Basado en frameworks de Dalio (ciclo de deuda largo/corto) + soberanía monetaria.</p>
           </Card>
 
           <SectionHeader id="agente-catalyst" icon={Bot} title="Catalyst Scanner" />
@@ -841,30 +611,6 @@ export default function Manual() {
             <p className="text-cuerpo text-muted-foreground">
               Sin búsquedas reales detrás del veredicto, sale "sin datos". La investigación recibe además las cifras de las propias cuentas: si dice «sentimiento» con el resultado operativo cayendo un 10% o más, no se da por buena. Solo se gasta en candidatos que ya tendrían sentido comprar.
             </p>
-          </Card>
-
-          <SectionHeader id="agente-ml-scorer" icon={Bot} title="ML Win Predictor" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> entrena un modelo XGBoost con el historial de señales de Value US y estima la probabilidad de que cada idea le gane al S&amp;P 500 a 90 días.</p>
-            <p className="mb-2"><b>Output:</b> <code className="bg-muted/30 px-1 rounded">docs/ml_win_probability.json</code> — alimenta <code className="bg-muted/30 px-1 rounded">ml_win_probability</code>/<code className="bg-muted/30 px-1 rounded">ml_win_label</code> y el campo <code className="bg-muted/30 px-1 rounded">ml_score</code> (0-100) del Super Score Integrador.</p>
-            <div className="mt-3 space-y-2 text-cuerpo">
-              <p className="text-muted-foreground">
-                Solo publica si acierta fuera de muestra: se entrena con señales cuyo plazo ya había terminado y se prueba con el mes siguiente, y hace falta un 0,60 de media sin ningún mes por debajo de 0,55, con 300 señales y un año de historia. Hoy no llega, así que no enseña nada. El modelo anterior medía a 14 días y publicaba un 0,78 que, medido así, era un 0,51: lo mismo que tirar una moneda.
-              </p>
-            </div>
-          </Card>
-
-          <SectionHeader id="agente-cerebro" icon={Bot} title="Cerebro (orquestador)" />
-          <Card>
-            <p className="mb-2"><b>Qué hace:</b> cuando todos los agentes anteriores han terminado, Cerebro cruza sus outputs para detectar:</p>
-            <ul className="list-disc pl-5 space-y-1 text-cuerpo mb-2">
-              <li>Convergencias (mismo ticker aparece en &gt;2 listas).</li>
-              <li>Entradas sugeridas para hoy.</li>
-              <li>Exits en tu cartera.</li>
-              <li>Value traps nuevas.</li>
-              <li>Alertas de calidad decayente.</li>
-            </ul>
-            <p className="text-cuerpo text-muted-foreground">Es el agente más "inteligente" — el único que toma decisiones cruzando fuentes, no solo puntuando una.</p>
           </Card>
 
           {/* ──────────────── Glossary + FAQ ──────────────── */}

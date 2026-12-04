@@ -1,4 +1,4 @@
-import { Users, Activity, PieChart, LayoutDashboard, Database, Ruler, Radar, CalendarDays, DollarSign, Wallet, Calculator, Shuffle, BookOpen, Landmark, BarChart2, Wheat } from 'lucide-react'
+import { Users, LayoutDashboard, Database, Ruler, CalendarDays, DollarSign, Wallet, Calculator, Shuffle, BookOpen, BarChart2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type NavLinkItem = { path: string; icon: LucideIcon; label: string; color: string; logo?: string; keywords?: string[]; adminOnly?: boolean }
@@ -6,9 +6,10 @@ export type NavCategory = { name: string; items: NavLinkItem[] }
 
 // Reordenado el 3-dic-2026 alrededor de lo que tiene ventaja medida: qué hacer hoy, tu
 // cartera y si funciona. Lo que no gana (LEAPS, rebotes, entry setups, opciones) está en
-// pausa (pages/EnPausa.tsx); lo demás es consulta, sin veredictos. Corrupción institucional,
-// Dividendos en riesgo y Backtest salen del menú (sin medir o de reglas anteriores); sus
-// rutas siguen funcionando.
+// pausa (pages/EnPausa.tsx); lo demás es consulta, sin veredictos. El 4-dic-2026 se pausa
+// también lo que no decide (LO_QUE_NO_DECIDE): Macro, Sectores, Bonos, Materias primas,
+// Dividendos en riesgo y Backtest; y se borran Corrupción institucional, Calibración,
+// Estadísticas y el Centro de mando, que no tenían datos vivos.
 export const NAV_CATEGORIES: NavCategory[] = [
   {
     name: 'Hoy',
@@ -16,7 +17,6 @@ export const NAV_CATEGORIES: NavCategory[] = [
       { path: '/hoy',            icon: LayoutDashboard, label: 'Qué hacer hoy',  color: 'var(--primary)', logo: 'llama-charts.png', keywords: ['hoy', 'inicio', 'home', 'comprar', 'vender', 'mantener', 'portada', 'qué hago'] },
       { path: '/my-portfolio',   icon: Wallet,          label: 'Mi cartera',     color: 'var(--success)', logo: 'llama-safe.png',          keywords: ['mis posiciones', 'personal', 'posiciones', 'mi cartera'] },
       { path: '/resultados',       icon: BarChart2,      label: 'Resultados',     color: 'var(--success)', keywords: ['resultados', 'rendimiento', 'ideas', 'historial', 'cerradas', 'ganancias', 'seguimiento', 'tracker', 'portfolio', 'simulación'] },
-      { path: '/signal-stats',     icon: Activity,      label: 'Estadísticas',      color: '#06b6d4', keywords: ['estadisticas', 'señales', 'semana', 'mes', 'quarter', 'historico', 'rendimiento'], adminOnly: true },
     ]
   },
   {
@@ -29,14 +29,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
   {
     name: 'Consulta',
     items: [
-      { path: '/macro-radar',    icon: Radar,           label: 'Macro',          color: '#e11d48', logo: 'llama-network.png',       keywords: ['macro', 'radar', 'economía', 'países', 'pib', 'global', 'country'] },
       { path: '/earnings',        icon: CalendarDays,  label: 'Calendario',      color: 'var(--warn)', keywords: ['earnings', 'resultados', 'calendario', 'catalyst', 'catalizador', 'fda', 'pdufa'] },
-      { path: '/sectors',         icon: PieChart,      label: 'Sectores',        color: '#6366f1', keywords: ['sector', 'rotacion', 'sectorial'] },
       { path: '/insiders',       icon: Users,           label: 'Directivos comprando',       color: '#8b5cf6', logo: 'llama-bags.png',          keywords: ['insiders', 'directivos', 'compras'] },
       { path: '/owner-earnings', icon: Calculator,      label: 'Valoración',     color: '#06b6d4', logo: 'llama-plant.png',         keywords: ['owner earnings', 'valoracion', 'compra', 'buffett', 'fcf', 'precio objetivo', 'dcf'] },
       { path: '/compare',         icon: Shuffle,       label: 'Comparar',        color: '#0ea5e9', keywords: ['comparar', 'comparador', 'compare'] },
-      { path: '/bonds',          icon: Landmark,        label: 'Bonos',          color: '#06b6d4',                                 keywords: ['bonos', 'renta fija', 'yield', 'treasury', 'etf', 'corporativo', 'tlt', 'ief'] },
-      { path: '/commodities',    icon: Wheat,           label: 'Materias primas', color: 'var(--warn)',                                keywords: ['materias primas', 'commodities', 'oro', 'plata', 'petroleo', 'trigo', 'cobre', 'cafe', 'cacao', 'gas'] },
     ]
   },
   {

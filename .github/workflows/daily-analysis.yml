@@ -237,6 +237,7 @@ jobs:
         run: python3 market_regime_detector.py
 
       - name: Sector Rotation Scan
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 sector_rotation_detector.py
 
@@ -248,6 +249,7 @@ jobs:
         run: python3 analyst_revisions_tracker.py
 
       - name: ML Win Predictor (XGBoost win probability)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 ml_win_predictor.py
 
@@ -312,6 +314,7 @@ jobs:
         run: python3 global_market_scanner.py --curated
 
       - name: Macro Radar (Early Warning System)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -320,6 +323,7 @@ jobs:
         run: python3 macro_radar.py
 
       - name: Macro Stress Radar (commodity dislocations)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
@@ -439,6 +443,7 @@ jobs:
         run: python3 thesis_drift_monitor.py
 
       - name: Technical Signal Analyzer
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 technical_signal_analyzer.py
 
@@ -449,12 +454,14 @@ jobs:
       # detectó ENTRY publicado con timing VIGILAR (SBGSY/ATLKY/DBOEY,
       # 6-ago-2026) por este desorden.
       - name: Entry Verdict Agent (¿Entro hoy? per ticker)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python3 entry_verdict_agent.py --llm-budget 30
 
       - name: Pattern Detector (VCP + TA-Lib candlesticks)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: pip install TA-Lib 2>/dev/null || true; python3 pattern_detector.py
 
@@ -549,10 +556,12 @@ jobs:
         run: python3 thesis_generator.py 50 --ai
 
       - name: Bond Scanner (ETF + corporate bond opportunities)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 bond_scanner.py
 
       - name: Commodity Scanner (ETF materias primas)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 commodity_scanner.py
 
@@ -565,6 +574,7 @@ jobs:
       # commodity no cambia de un día para otro; semanal cubre igual y baja a
       # ~$2/mes. Ver claude_budget.py para el tope global.
       - name: Commodity Narrative — qué mueve el precio de verdad, con fuentes (lunes)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -582,6 +592,7 @@ jobs:
       # verifica se enseña como «sin verificar». Va DESPUÉS de la narrativa
       # para poder usarla cuando existe.
       - name: Commodity AI Gate — verifica los ETF atractivos
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         timeout-minutes: 5
         env:
@@ -630,6 +641,7 @@ jobs:
         run: python3 hedge_fund_tracker.py
 
       - name: Backtest Engine
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 backtest_engine.py
 
@@ -725,10 +737,12 @@ jobs:
           esac
 
       - name: Macro Country Scanner
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 macro_country_scanner.py
 
       - name: Economic Calendar (FOMC/CPI/NFP schedule)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 economic_calendar_generator.py
 
@@ -760,6 +774,7 @@ jobs:
         run: python3 strategy_agent.py
 
       - name: Earnings Options Snapshot (straddle, skew, beat history per position)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -801,6 +816,7 @@ jobs:
         run: python3 new_value_alerts.py
 
       - name: Cerebro — Proactive AI Agent
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -810,10 +826,12 @@ jobs:
         run: python3 cerebro.py
 
       - name: Dividend Trap Scanner
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         run: python3 dividend_trap_scanner.py
 
       - name: Contrarian Discovery — quality companies cheap by circumstance
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -827,6 +845,7 @@ jobs:
       # a diario el resultado no cambia y gasta llamadas. No toca el score —
       # devuelve hipótesis para validar con el backtest.
       - name: Signal Post-Mortem (lunes)
+        if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -1216,6 +1235,11 @@ jobs:
               for _apagado in ('vcp', 'mean_reversion', 'options_flow', 'bounce_broad'):
                   for _tabla in (MODULES, COLUMNA_REQUERIDA, CLAVE_REQUERIDA, VACIO_EXPLICADO):
                       _tabla.pop(_apagado, None)
+          # Y lo que no decide (LO_QUE_NO_DECIDE), igual.
+          if os.environ.get('LO_QUE_NO_DECIDE', 'off') != 'on':
+              for _apagado in ('technical', 'cerebro', 'macro', 'economic_cal', 'earnings_opts'):
+                  for _tabla in (MODULES, COLUMNA_REQUERIDA, CLAVE_REQUERIDA, VACIO_EXPLICADO):
+                      _tabla.pop(_apagado, None)
 
           def _motivo_del_vacio(path, clave):
               if not clave or not path.endswith('.json'):
@@ -1587,3 +1611,11 @@ env:
   # Para encenderlos: 'on' aquí y las rutas en frontend/src/App.tsx. Sus ficheros de
   # entonces están en data/pausado_modulos_trader/.
   MODULOS_DE_TRADER: 'off'
+  # Lo que no decide, en pausa desde el 4-dic-2026: macro (radar, estrés, países y calendario
+  # económico), sectores, bonos, materias primas, Cerebro, «¿Entro hoy?», señales y patrones
+  # técnicos, el predictor ML, el agente de recortes y ampliaciones por niveles, opciones
+  # antes de resultados, trampas de dividendo, contrarian, backtest viejo y post-mortem.
+  # Medido, nada de eso cambia qué comprar ni cuándo vender (el mercado no decide, el flujo
+  # de opciones es eco, el timing no resta). Para encenderlo: 'on' aquí y las rutas en
+  # frontend/src/App.tsx. Sus ficheros de entonces están en data/pausado_lo_que_no_decide/.
+  LO_QUE_NO_DECIDE: 'off'

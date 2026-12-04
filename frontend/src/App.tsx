@@ -26,32 +26,21 @@ import PageLlama from './components/PageLlama'
 import Login from './pages/Login'
 import AvisoDatos from './components/AvisoDatos'
 
-const Dashboard        = lazy(() => import('./pages/Dashboard'))
 const Value            = lazy(() => import('./pages/Value'))
 const Insiders         = lazy(() => import('./pages/Insiders'))
 // LEAPS, rebotes, entry setups y opciones: en pausa desde el 3-dic-2026 (pages/EnPausa.tsx).
 const EnPausa          = lazy(() => import('./pages/EnPausa'))
 const Hoy              = lazy(() => import('./pages/Hoy'))
-const Sectors          = lazy(() => import('./pages/Sectors'))
 const MyPortfolio      = lazy(() => import('./pages/MyPortfolio'))
-const Backtest         = lazy(() => import('./pages/Backtest'))
 const Datos            = lazy(() => import('./pages/Datos'))
 const PositionSizing   = lazy(() => import('./pages/PositionSizing'))
 const Resultados       = lazy(() => import('./pages/Resultados'))
-const Macro            = lazy(() => import('./pages/Macro'))
 const Calendar         = lazy(() => import('./pages/Calendar'))
-const DividendTraps    = lazy(() => import('./pages/DividendTraps'))
 const Comparador       = lazy(() => import('./pages/Comparador'))
-const Calibration      = lazy(() => import('./pages/Calibration'))
 const OwnerEarnings    = lazy(() => import('./pages/OwnerEarnings'))
 const Manual           = lazy(() => import('./pages/Manual'))
-const LogoPreview      = lazy(() => import('./pages/LogoPreview'))
-const Bonds            = lazy(() => import('./pages/Bonds'))
 const AdminUsage       = lazy(() => import('./pages/AdminUsage'))
 const NoEncontrada     = lazy(() => import('./pages/NoEncontrada'))
-const SignalStats      = lazy(() => import('./pages/SignalStats'))
-const Commodities      = lazy(() => import('./pages/Commodities'))
-const CorrupcionInstitucional = lazy(() => import('./pages/CorrupcionInstitucional'))
 
 function NavItem({ item, onClose }: { item: NavLinkItem; onClose: () => void }) {
   return (
@@ -301,7 +290,7 @@ export default function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="/"               element={<Navigate to="/hoy" replace />} />
                   <Route path="/hoy"            element={<Hoy />} />
-                  <Route path="/dashboard"      element={<Dashboard />} />
+                  <Route path="/dashboard"      element={<Navigate to="/hoy" replace />} />
                   <Route path="/value"          element={<Value />} />
                   <Route path="/value-eu"       element={<Navigate to="/value?region=eu" replace />} />
                   <Route path="/value-global"   element={<Navigate to="/value?region=global" replace />} />
@@ -311,33 +300,29 @@ export default function App() {
                   <Route path="/options"        element={<EnPausa />} />
                   <Route path="/leaps"          element={<EnPausa />} />
                   <Route path="/mean-reversion" element={<Navigate to="/entry-setups?tab=mean-reversion" replace />} />
-                  <Route path="/sectors"        element={<Sectors />} />
+                  <Route path="/sectors"        element={<EnPausa />} />
                   <Route path="/portfolio"      element={<Navigate to="/my-portfolio?tab=signals" replace />} />
-                  <Route path="/calibration"   element={<Calibration />} />
-                  <Route path="/backtest"       element={<Backtest />} />
+                  <Route path="/backtest"       element={<EnPausa />} />
                   <Route path="/position-sizing" element={<PositionSizing />} />
                   <Route path="/resultados"     element={<Resultados />} />
-                  <Route path="/macro-radar"       element={<Macro />} />
-                  <Route path="/macro-countries"  element={<Navigate to="/macro-radar?tab=countries" replace />} />
-                  <Route path="/macro-stress"     element={<Navigate to="/macro-radar?tab=stress" replace />} />
+                  <Route path="/macro-radar"       element={<EnPausa />} />
+                  <Route path="/macro-countries"  element={<Navigate to="/macro-radar" replace />} />
+                  <Route path="/macro-stress"     element={<Navigate to="/macro-radar" replace />} />
                   <Route path="/earnings"       element={<Calendar />} />
                   <Route path="/catalysts"      element={<Navigate to="/earnings?tab=catalysts" replace />} />
-                  <Route path="/dividend-traps"   element={<DividendTraps />} />
+                  <Route path="/dividend-traps"   element={<EnPausa />} />
                   <Route path="/my-portfolio"  element={<MyPortfolio />} />
                   <Route path="/compare"        element={<Comparador />} />
                   {/* Cerebro se unificó dentro del Dashboard como pestaña */}
-                  <Route path="/cerebro"        element={<Navigate to="/dashboard?tab=cerebro" replace />} />
+                  <Route path="/cerebro"        element={<Navigate to="/hoy" replace />} />
                   <Route path="/bounce"         element={<EnPausa />} />
-                  <Route path="/bonds"          element={<Bonds />} />
+                  <Route path="/bonds"          element={<EnPausa />} />
                   <Route path="/owner-earnings" element={<OwnerEarnings />} />
                   <Route path="/datos"           element={<Datos />} />
                   <Route path="/manual"          element={<Manual />} />
-                  <Route path="/logo-preview"    element={<LogoPreview />} />
                   <Route path="/admin/usage"     element={<AdminUsage />} />
-                  <Route path="/signal-stats"    element={<SignalStats />} />
-                  <Route path="/commodities"     element={<Commodities />} />
-                  <Route path="/corrupcion"       element={<CorrupcionInstitucional />} />
-                  {/* Va la última: cualquier ruta que no case cae aquí. Sin
+                  <Route path="/commodities"     element={<EnPausa />} />
+                                    {/* Va la última: cualquier ruta que no case cae aquí. Sin
                       esto la app se quedaba COMPLETAMENTE en blanco ante un
                       enlace viejo o un typo, sin decir qué pasaba. */}
                   <Route path="*"                 element={<NoEncontrada />} />

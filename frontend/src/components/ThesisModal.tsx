@@ -9,67 +9,11 @@ import ThesisBody from './ThesisBody'
 import TickerLogo from './TickerLogo'
 import PriceChart from './PriceChart'
 import ScoreBreakdown from './ScoreBreakdown'
-import type { ValueOpportunity, TechnicalSignal } from '../api/client'
-import { useTechnicalSignals } from '../hooks/useTechnicalSignals'
+import type { ValueOpportunity } from '../api/client'
 import CapaModal from './CapaModal'
 import PanelAnimado, { FondoAnimado } from './PanelAnimado'
 import { colorUpside } from '../lib/bandasUpside'
 import TasaBase from './TasaBase'
-
-// ── Technical signals panel ───────────────────────────────────────────────────
-
-function TechnicalPanel({ ticker }: { ticker: string }) {
-  const { signals, summary, loading } = useTechnicalSignals(ticker)
-
-  if (loading) return (
-    <div className="flex items-center gap-2 text-mini text-muted-foreground py-2">
-      <div className="w-3 h-3 border-2 border-muted-foreground/30 border-t-primary rounded-full animate-spin" />
-      Cargando señales...
-    </div>
-  )
-
-  if (!summary && signals.length === 0) return null
-
-  const bullish = signals.filter((s: TechnicalSignal) => s.direction === 'BULLISH')
-  const bearish = signals.filter((s: TechnicalSignal) => s.direction === 'BEARISH')
-  const top = [...signals]
-    .sort((a: TechnicalSignal, b: TechnicalSignal) => a.days_ago - b.days_ago || b.strength - a.strength)
-    .slice(0, 5)
-
-  const biasColor = summary?.bias === 'BULLISH' ? 'text-emerald-400' : summary?.bias === 'BEARISH' ? 'text-red-400' : 'text-muted-foreground'
-  const biasBg = summary?.bias === 'BULLISH' ? 'bg-emerald-500/15 border-emerald-500/30' : summary?.bias === 'BEARISH' ? 'bg-red-500/15 border-red-500/30' : 'bg-muted/30 border-border/30'
-  const biasLabel = summary?.bias === 'BULLISH' ? 'ALCISTA' : summary?.bias === 'BEARISH' ? 'BAJISTA' : 'NEUTRO'
-
-  return (
-    <div>
-      <div className="flex items-center gap-2.5 mb-3 flex-wrap">
-        <h4 className="etiqueta-seccion">Señales Técnicas</h4>
-        <span className={`text-micro font-bold px-2 py-0.5 rounded-full border ${biasBg} ${biasColor}`}>
-          {biasLabel}
-        </span>
-        <span className="text-micro text-emerald-400 font-medium">+{bullish.length} alcistas</span>
-        <span className="text-micro text-red-400 font-medium">−{bearish.length} bajistas</span>
-      </div>
-      <div className="space-y-1">
-        {top.map((s: TechnicalSignal, i: number) => (
-          <div key={i} className="flex items-center gap-2 py-1 px-2 rounded-lg bg-muted/20 hover:bg-muted/30 transition-colors">
-            <span className={`shrink-0 text-micro font-bold w-8 text-center py-0.5 rounded border ${
-              s.direction === 'BULLISH' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25' :
-              s.direction === 'BEARISH' ? 'bg-red-500/10 text-red-400 border-red-500/25' :
-              'bg-muted/20 text-muted-foreground border-border/20'
-            }`}>
-              {s.direction === 'BULLISH' ? '▲' : s.direction === 'BEARISH' ? '▼' : '—'}{s.timeframe === 'WEEKLY' ? 'W' : 'D'}
-            </span>
-            <span className="text-mini text-foreground/80 flex-1">{s.signal_name}</span>
-            <span className="text-micro text-muted-foreground tabular-nums shrink-0">
-              {s.days_ago === 0 ? 'hoy' : s.days_ago === 1 ? 'ayer' : `${s.days_ago}d`}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 // ── Conviction panel ──────────────────────────────────────────────────────────
 
@@ -520,15 +464,12 @@ export default function ThesisModal({ row, thesisText, onClose }: Props) {
           <div className="flex-1 overflow-y-auto min-h-0 border-t border-border/30">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 lg:gap-0 lg:divide-x lg:divide-border/20">
 
-              {/* Left column: Chart + Technicals + Conviction (2/5) */}
+              {/* Left column: Chart + Conviction (2/5) */}
               <div className="lg:col-span-2 px-5 lg:px-5 py-4 space-y-5 lg:border-r-0">
                 {/* Mini chart */}
                 <div className="rounded-xl overflow-hidden border border-border/15 bg-muted/5">
                   <PriceChart ticker={row.ticker} height={140} />
                 </div>
-
-                {/* Technical Signals */}
-                <TechnicalPanel ticker={row.ticker} />
 
                 {/* Qué hizo las otras veces que estuvo así */}
                 <TasaBase

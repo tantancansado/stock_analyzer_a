@@ -49,8 +49,6 @@ const EN_DOLARES: { patron: RegExp; motivo: string }[] = [
 const LINEAS_EXENTAS: Record<string, string> = {
   'lib/formatters.ts:return `${sign}$${abs.toFixed(0)}`':
     'rama pequeña de fmtMoney; las de M/B están exentas arriba',
-  'pages/Confluencia.tsx:return `$${v}`':
-    'rama pequeña del formateador de flujo de opciones',
   'pages/OptionsFlow.tsx:return `$${v.toFixed(0)}`':
     'rama pequeña del formateador de primas',
 }

@@ -2,8 +2,8 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { TriangleAlert, Gem } from 'lucide-react'
 import { precio } from '../lib/moneda'
-import { Link, useSearchParams } from 'react-router-dom'
-import { fetchValueOpportunities, fetchMarketRegime, fetchThesis, fetchMacroRadar, type ValueOpportunity } from '../api/client'
+import { useSearchParams } from 'react-router-dom'
+import { fetchValueOpportunities, fetchMarketRegime, fetchThesis, type ValueOpportunity } from '../api/client'
 import StaleDataBanner from '../components/StaleDataBanner'
 import { useApi } from '../hooks/useApi'
 import { Badge } from '@/components/ui/badge'
@@ -48,12 +48,6 @@ const GRUPO_FILTROS: { clave: string; etiqueta: string }[] = [
   { clave: 'OBSERVAR',  etiqueta: 'Observar' },
 ]
 
-const MACRO_AVISO: Record<string, { bg: string; text: string; msg: string }> = {
-  STRESS: { bg: 'border-yellow-500/30 bg-yellow-500/8', text: 'text-yellow-400', msg: 'Estrés moderado en el mercado.' },
-  ALERT:  { bg: 'border-orange-500/30 bg-orange-500/8', text: 'text-orange-400', msg: 'Alerta macro elevada.' },
-  CRISIS: { bg: 'border-red-500/40 bg-red-500/10',     text: 'text-red-400',    msg: 'Posible régimen de crisis.' },
-}
-
 const PAGE_SIZE = 50
 
 const pct = (v: number | null | undefined, decimales = 1) =>
@@ -67,7 +61,6 @@ const divBB = (d: ValueOpportunity) =>
 export default function ValueUS() {
   const { data, loading, error } = useApi(() => fetchValueOpportunities(), [])
   const { data: regime } = useApi(() => fetchMarketRegime(), [])
-  const { data: macroRaw } = useApi(() => fetchMacroRadar(), [])
   const [expandedRow, setExpandedRow] = useState<ValueOpportunity | null>(null)
   const [thesisText, setThesisText] = useState<string>('')
   const [searchParams, setSearchParams] = useSearchParams()
@@ -164,8 +157,6 @@ export default function ValueUS() {
   // "UNKNOWN" no es un régimen, es la ausencia de dato: no se pinta.
   const regimeCrudo = usRegime?.regime || usRegime?.market_regime || ''
   const regimeLabel = nlRegimen(regimeCrudo)
-  const macro = macroRaw as { regime?: { name: string }; composite_score?: number; max_score?: number } | null
-  const aviso = macro?.regime?.name ? MACRO_AVISO[macro.regime.name] : undefined
 
   const fmtPotencial = (d: ValueOpportunity) => {
     const v = potencial(d)
@@ -196,18 +187,6 @@ export default function ValueUS() {
 
       {/* Lo primero tras la cabecera: si esta lista bate al índice o no. */}
       <RendimientoReal fuente="alpha_us" />
-
-      {aviso && macro && (
-        <div className={`mb-5 flex items-start gap-3 px-4 py-3 rounded-lg border ${aviso.bg}`}>
-          <TriangleAlert size={16} strokeWidth={2} className={`shrink-0 mt-0.5 ${aviso.text}`} />
-          <p className={`text-mini ${aviso.text}`}>
-            Macro: {aviso.msg} ({macro.composite_score?.toFixed(1)}/{macro.max_score})
-          </p>
-          <Link to="/macro-radar" className={`ml-auto shrink-0 text-micro font-semibold ${aviso.text} hover:underline`}>
-            Ver detalle →
-          </Link>
-        </div>
-      )}
 
       <CifrasClave cifras={rows.some(r => r.value_grupo) ? [
         { etiqueta: 'Prioridad', valor: rows.filter(r => r.value_grupo === 'PRIORIDAD').length,

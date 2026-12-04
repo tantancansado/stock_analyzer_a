@@ -5,7 +5,6 @@ import {
   resetTechnicalCache,
   subscribeToTechnicalData,
 } from '@/hooks/useTechnicalData'
-import { useTechnicalSignals } from '@/hooks/useTechnicalSignals'
 import { useTechnicalSummaryMap } from '@/hooks/useTechnicalSummaryMap'
 
 const fetchTechnicalSignalsMock = vi.fn()
@@ -100,18 +99,6 @@ describe('technical data cache and hooks', () => {
     })
 
     expect(second).toHaveBeenCalledWith(technicalPayload)
-  })
-
-  it('filters technical signals by ticker in the hook', async () => {
-    const { result } = renderHook(() => useTechnicalSignals('AAPL'))
-
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false)
-    })
-
-    expect(result.current.signals).toHaveLength(1)
-    expect(result.current.signals[0].ticker).toBe('AAPL')
-    expect(result.current.summary?.ticker).toBe('AAPL')
   })
 
   it('builds a summary map keyed by ticker', async () => {

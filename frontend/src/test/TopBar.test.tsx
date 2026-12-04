@@ -36,7 +36,6 @@ vi.mock('@/hooks/useApi', () => ({
 }))
 
 vi.mock('@/api/client', () => ({
-  fetchCerebroAlerts: vi.fn(),
   fetchPipelineStatus: () => fetchPipelineStatusMock(),
 }))
 
@@ -84,20 +83,6 @@ describe('TopBar', () => {
 
     expect(onMenuClick).toHaveBeenCalledOnce()
     expect(onOpenCmd).toHaveBeenCalledOnce()
-  })
-
-  it('shows the high alert badge when Cerebro has active alerts', () => {
-    renderTopBar('/dashboard')
-
-    expect(screen.getByTitle('Cerebro')).toHaveTextContent('3')
-  })
-
-  it('hides the high alert badge when there are no active alerts', () => {
-    useApiMock.mockReturnValue({ data: { high_count: 0 } })
-    renderTopBar('/dashboard')
-
-    expect(screen.getByTitle('Cerebro')).not.toHaveTextContent('9+')
-    expect(screen.getByTitle('Cerebro')).not.toHaveTextContent('0')
   })
 
   it('shows "Hoy" for a pipeline run from today', async () => {
