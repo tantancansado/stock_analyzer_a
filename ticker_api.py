@@ -4042,6 +4042,7 @@ def analyze_personal_portfolio():
             'fifty_two_week_high': info.get('fiftyTwoWeekHigh'),
             'fifty_two_week_low': info.get('fiftyTwoWeekLow'),
             'es_fondo': es_fondo,
+            'divisa_cotizacion': str(info.get('currency') or 'USD'),
         }
         row.update(extra)
         enriched.append(row)
@@ -4049,9 +4050,25 @@ def analyze_personal_portfolio():
     if not enriched:
         return jsonify({'error': 'No valid positions fetched'}), 400
 
-    total_value = sum(p['market_value'] for p in enriched) or 1
+    # El peso de cada posición, todo en dólares. Se sumaba cada valor en su divisa: un fondo
+    # en euros pesaba como si fueran dólares (4-dic-2026). Londres cotiza en peniques.
+    a_usd = {'USD': 1.0}
+    for d in sorted({p['divisa_cotizacion'] for p in enriched} - {'USD'}):
+        base, factor = ('GBP', 0.01) if d in ('GBp', 'GBX') else (d.upper(), 1.0)
+        try:
+            cambio = float(getattr(_yf.Ticker(f'{base}USD=X').fast_info, 'last_price', None) or 0)
+            if cambio > 0:
+                a_usd[d] = cambio * factor
+        except Exception:
+            pass
+    sin_cambio = sorted(p['ticker'] for p in enriched if p['divisa_cotizacion'] not in a_usd)
+    if sin_cambio:
+        _logger.warning("Sin cambio a dólares para %s: su peso se calcula sin convertir", sin_cambio)
     for p in enriched:
-        p['portfolio_pct'] = p['market_value'] / total_value * 100
+        p['valor_usd'] = p['market_value'] * a_usd.get(p['divisa_cotizacion'], 1.0)
+    total_value = sum(p['valor_usd'] for p in enriched) or 1
+    for p in enriched:
+        p['portfolio_pct'] = p['valor_usd'] / total_value * 100
     avisos_ciclo = _pesos_de_cartera(enriched, casa)
 
     macro_regime = 'DESCONOCIDO'
@@ -4240,6 +4257,7 @@ Reglas del inversor, no negociables:
     acciones = [r for r in result_positions if r['asset_type'] == 'stock' and not r['es_fondo']]
     return jsonify({
         'total_value': round(total_value, 2),
+        'sin_cambio_de_divisa': sin_cambio,
         'peso_cartera': {
             'reducir': [r['ticker'] for r in acciones if r['peso_accion'] == 'REDUCIR'],
             'añadir': [r['ticker'] for r in acciones if r['peso_accion'] == 'AÑADIR'],

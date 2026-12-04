@@ -1310,7 +1310,8 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
 // TTL: 6 hours. On mutation: invalidate immediately and re-analyze.
 
 // v2: el peso lo calcula la casa (position_sizer); los análisis guardados con el Kelly no lo traen.
-const CACHE_KEY   = 'sa-portfolio-analysis-v2'
+// v3 (4-dic-2026): el peso de cada posición, con todo pasado a dólares.
+const CACHE_KEY   = 'sa-portfolio-analysis-v3'
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000  // 6 hours
 
 interface CacheEntry {
