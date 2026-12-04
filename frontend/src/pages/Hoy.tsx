@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check, Scale } from 'lucide-react'
+import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check, Scale, Radio } from 'lucide-react'
 import { fetchValueOpportunities, fetchPesosValue, fetchResultados, type ValueOpportunity, type PesoIdea, type IdeaReal } from '../api/client'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
@@ -70,7 +70,7 @@ export default function Hoy() {
   const { isOwned } = usePersonalPortfolio()
   const lista = useApi(() => fetchValueOpportunities().then(r => ({ data: r.data.data })), [])
   const pesos = useApi(() => fetchPesosValue().then(d => ({ data: d })).catch(() => ({ data: [] as PesoIdea[] })), [])
-  const resultados = useApi(() => fetchResultados().then(d => ({ data: d })).catch(() => ({ data: { reales: null, simulacion: null } })), [])
+  const resultados = useApi(() => fetchResultados().then(d => ({ data: d })).catch(() => ({ data: { reales: null, simulacion: null, modelo: null } })), [])
 
   const cabecera = { title: 'Qué hacer hoy', subtitle: 'Comprar, vender y mantener, según la regla de Value US' } as const
   if (lista.loading || lista.error) return <PageShell {...cabecera} loading={lista.loading} error={lista.error} />
@@ -96,6 +96,7 @@ export default function Hoy() {
   const enLista = new Set(prioridad.map(r => r.ticker))
   const abiertasFuera = ideas.filter(i => i.abierta && !enLista.has(i.ticker))
   const sim = resultados.data?.simulacion
+  const modelo = resultados.data?.modelo
 
   return (
     <>
@@ -154,6 +155,20 @@ export default function Hoy() {
         <span className="flex-1 text-apoyo text-foreground">Tu cartera: qué toca en cada posición que tienes</span>
         <ChevronRight size={16} className="text-muted-foreground" />
       </Link>
+
+      {modelo && modelo.serie.length > 0 && (() => {
+        const u = modelo.serie[modelo.serie.length - 1]
+        return (
+          <Link to="/resultados" className="glass rounded-2xl px-4 py-3 mb-5 flex items-center gap-3 hover:bg-muted/20 transition-colors">
+            <Radio size={16} className="text-muted-foreground shrink-0" />
+            <span className="flex-1 text-apoyo text-foreground">
+              La app seguida al pie de la letra desde el 9 nov: {fmtPct(u.valor - 100)} · el S&P, {fmtPct(u.sp500 - 100)}.
+              <span className="block text-mini text-muted-foreground">Se juzga a los 12 meses, con el criterio fijado de antemano.</span>
+            </span>
+            <ChevronRight size={16} className="text-muted-foreground" />
+          </Link>
+        )
+      })()}
 
       {sim?.cartera && sim.resumen_cartera && (
         <>

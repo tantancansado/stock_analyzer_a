@@ -1700,3 +1700,20 @@ def test_historial_con_un_dia_sin_cierre_del_sp500(monkeypatch, tmp_path):
     h = t.historial_ideas(docs, hoy=pd.Timestamp('2026-12-03'))
     json.dumps(h, allow_nan=False)
     assert h['ideas'][0]['empresa'] == 'AAA' and h['ideas'][0]['sp500_pct'] is not None
+
+
+def test_una_prioridad_abierta_no_se_repite_aunque_pase_el_enfriamiento(monkeypatch, tmp_path):
+    """4-dic-2026: ADBE, abierta desde el 12-nov, se volvió a apuntar a los 22 días."""
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'docs').mkdir()
+    hoy = pd.Timestamp.now()
+    pd.DataFrame([{'ticker': 'ADBE', 'company_name': 'ADBE', 'current_price': 217.8, 'value_score': 98.0,
+                   'value_grupo': 'PRIORIDAD', 'score_timestamp': hoy.strftime('%Y-%m-%d %H:%M:%S'),
+                   'data_as_of_date': hoy.strftime('%Y-%m-%d')}]).to_csv(tmp_path / 'docs' / 'value_opportunities_filtered.csv', index=False)
+    t = _make_tracker()
+    t.recommendations = pd.concat([t.recommendations, pd.DataFrame([{
+        'ticker': 'ADBE', 'strategy': 'VALUE', 'signal_date': hoy.normalize() - pd.Timedelta(days=22),
+        'signal_price': 237.6, 'value_grupo': 'PRIORIDAD', 'status': 'ACTIVE'}])], ignore_index=True)
+    monkeypatch.setattr(t, '_save_recommendations', lambda: None)
+    t.record_signals()
+    assert len(t.recommendations[t.recommendations['ticker'] == 'ADBE']) == 1

@@ -1,0 +1,253 @@
+{
+ "generado": "2026-12-04",
+ "inicio": "2026-11-09",
+ "base_oro_pct": 20.0,
+ "operaciones": [
+  {
+   "ticker": "INTU",
+   "entrada": "2026-11-09",
+   "precio_entrada": 341.5,
+   "peso_pct": 3.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "FICO",
+   "entrada": "2026-11-09",
+   "precio_entrada": 704.55,
+   "peso_pct": 2.0,
+   "salida": "2026-11-12",
+   "precio_salida": 728.85,
+   "motivo": "las noticias dicen que la caída es deterioro del negocio"
+  },
+  {
+   "ticker": "BSX",
+   "entrada": "2026-11-09",
+   "precio_entrada": 42.75,
+   "peso_pct": 3.5,
+   "salida": "2026-11-11",
+   "precio_salida": 44.7,
+   "motivo": "las noticias dicen que la caída es deterioro del negocio"
+  },
+  {
+   "ticker": "BRO",
+   "entrada": "2026-11-09",
+   "precio_entrada": 72.12,
+   "peso_pct": 4.5,
+   "salida": "2026-11-26",
+   "precio_salida": 78.43,
+   "motivo": "los analistas la ven por debajo del precio"
+  },
+  {
+   "ticker": "PGR",
+   "entrada": "2026-11-09",
+   "precio_entrada": 227.77,
+   "peso_pct": 5.0,
+   "salida": "2026-11-11",
+   "precio_salida": 231.75,
+   "motivo": "el beneficio es de pico: un 98 % sobre su tendencia"
+  },
+  {
+   "ticker": "ADBE",
+   "entrada": "2026-11-12",
+   "precio_entrada": 237.6,
+   "peso_pct": 7.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "PAYX",
+   "entrada": "2026-11-18",
+   "precio_entrada": 114.1,
+   "peso_pct": 9.5,
+   "salida": "2026-11-25",
+   "precio_salida": 115.08,
+   "motivo": "los analistas la ven por debajo del precio"
+  },
+  {
+   "ticker": "ADSK",
+   "entrada": "2026-11-20",
+   "precio_entrada": 243.45,
+   "peso_pct": 0.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "FCNCA",
+   "entrada": "2026-11-20",
+   "precio_entrada": 2154.3,
+   "peso_pct": 10.0,
+   "salida": "2026-12-01",
+   "precio_salida": 2237.14,
+   "motivo": "nuestra valoración solo le ve +3%"
+  },
+  {
+   "ticker": "PAYX",
+   "entrada": "2026-12-01",
+   "precio_entrada": 115.3,
+   "peso_pct": 9.5,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "BRO",
+   "entrada": "2026-12-01",
+   "precio_entrada": 75.5,
+   "peso_pct": 9.0,
+   "salida": "2026-12-02",
+   "precio_salida": 76.61,
+   "motivo": "los analistas la ven por debajo del precio"
+  }
+ ],
+ "serie": [
+  {
+   "fecha": "2026-11-09",
+   "valor": 100.054,
+   "sp500": 100.0,
+   "en_ideas_pct": 18.1
+  },
+  {
+   "fecha": "2026-11-10",
+   "valor": 99.617,
+   "sp500": 99.632,
+   "en_ideas_pct": 18.4
+  },
+  {
+   "fecha": "2026-11-11",
+   "valor": 100.281,
+   "sp500": 100.946,
+   "en_ideas_pct": 9.5
+  },
+  {
+   "fecha": "2026-11-12",
+   "valor": 99.481,
+   "sp500": 100.589,
+   "en_ideas_pct": 14.5
+  },
+  {
+   "fecha": "2026-11-13",
+   "valor": 99.489,
+   "sp500": 100.223,
+   "en_ideas_pct": 14.7
+  },
+  {
+   "fecha": "2026-11-16",
+   "valor": 98.279,
+   "sp500": 98.307,
+   "en_ideas_pct": 15.1
+  },
+  {
+   "fecha": "2026-11-17",
+   "valor": 96.972,
+   "sp500": 97.31,
+   "en_ideas_pct": 14.7
+  },
+  {
+   "fecha": "2026-11-18",
+   "valor": 95.921,
+   "sp500": 97.012,
+   "en_ideas_pct": 24.0
+  },
+  {
+   "fecha": "2026-11-19",
+   "valor": 94.141,
+   "sp500": 95.108,
+   "en_ideas_pct": 24.0
+  },
+  {
+   "fecha": "2026-11-20",
+   "valor": 90.88,
+   "sp500": 91.646,
+   "en_ideas_pct": 34.2
+  },
+  {
+   "fecha": "2026-11-23",
+   "valor": 93.918,
+   "sp500": 95.961,
+   "en_ideas_pct": 33.5
+  },
+  {
+   "fecha": "2026-11-24",
+   "valor": 94.146,
+   "sp500": 95.495,
+   "en_ideas_pct": 34.3
+  },
+  {
+   "fecha": "2026-11-25",
+   "valor": 94.246,
+   "sp500": 95.218,
+   "en_ideas_pct": 24.6
+  },
+  {
+   "fecha": "2026-11-27",
+   "valor": 95.606,
+   "sp500": 96.762,
+   "en_ideas_pct": 19.3
+  },
+  {
+   "fecha": "2026-11-30",
+   "valor": 95.916,
+   "sp500": 97.373,
+   "en_ideas_pct": 19.3
+  },
+  {
+   "fecha": "2026-12-01",
+   "valor": 96.028,
+   "sp500": 98.188,
+   "en_ideas_pct": 27.6
+  },
+  {
+   "fecha": "2026-12-02",
+   "valor": 96.68,
+   "sp500": 98.163,
+   "en_ideas_pct": 18.8
+  },
+  {
+   "fecha": "2026-12-03",
+   "valor": 96.798,
+   "sp500": 98.205,
+   "en_ideas_pct": 18.5
+  }
+ ],
+ "posiciones": [
+  {
+   "ticker": "INTU",
+   "entrada": "2026-11-09",
+   "peso_hoy_pct": 2.5,
+   "resultado_pct": -20.2
+  },
+  {
+   "ticker": "ADBE",
+   "entrada": "2026-11-12",
+   "peso_hoy_pct": 6.6,
+   "resultado_pct": -8.33
+  },
+  {
+   "ticker": "PAYX",
+   "entrada": "2026-12-01",
+   "peso_hoy_pct": 9.5,
+   "resultado_pct": 0.0
+  }
+ ],
+ "realizado": {
+  "2026": -0.666
+ },
+ "criterio": {
+  "texto": "A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos estimados, y su ventaja dentro del rango de lo que daba la simulación en 12 meses.",
+  "fijado_el": "2026-12-03",
+  "juzgar_el": "2027-11-09",
+  "dias_en_vivo": 24,
+  "dias_que_faltan": 341,
+  "valor_tras_impuestos": 96.8,
+  "ventaja_tras_impuestos_pts": -1.41,
+  "rango_simulacion_12m_pts": [
+   -5.3,
+   17.8
+  ],
+  "cumple_hoy": false
+ }
+}

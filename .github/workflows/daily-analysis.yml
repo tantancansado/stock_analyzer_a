@@ -637,6 +637,12 @@ jobs:
         continue-on-error: true
         run: python3 position_sizer.py
 
+      # La app seguida al pie de la letra desde el 9-nov-2026 (Resultados). Va tras el peso
+      # del día: una idea que entra hoy se apunta con el peso que la app le da hoy.
+      - name: Cartera modelo en vivo
+        continue-on-error: true
+        run: python3 cartera_modelo.py
+
       - name: Earnings Calendar
         continue-on-error: true
         run: python3 earnings_calendar.py

@@ -559,19 +559,35 @@ export interface SimulacionValue {
   resumen: { todas: TramoSimulacion | null; '2021-23': TramoSimulacion | null; '2024-26': TramoSimulacion | null; abiertas: TramoSimulacion | null }
 }
 
-/** Los dos ficheros de la página de Resultados. El que aún no existe llega como null:
+/** La cartera modelo en vivo (cartera_modelo.py): la app seguida al pie de la letra desde el 9-nov-2026. */
+export interface CarteraModelo {
+  generado: string
+  inicio: string
+  base_oro_pct: number
+  operaciones: { ticker: string; entrada: string; precio_entrada: number; peso_pct: number | null; salida: string | null; precio_salida: number | null; motivo: string | null }[]
+  serie: { fecha: string; valor: number; sp500: number; en_ideas_pct: number }[]
+  posiciones: { ticker: string; entrada: string; peso_hoy_pct: number; resultado_pct: number }[]
+  realizado: Record<string, number>
+  criterio: {
+    texto: string; fijado_el: string; juzgar_el: string; dias_en_vivo: number; dias_que_faltan: number
+    valor_tras_impuestos: number; ventaja_tras_impuestos_pts: number; rango_simulacion_12m_pts: [number, number] | null; cumple_hoy: boolean
+  }
+}
+
+/** Los ficheros de la página de Resultados. El que aún no existe llega como null:
  *  la página dice qué falta en vez de fallar entera. */
-export async function fetchResultados(): Promise<{ reales: HistorialIdeas | null; simulacion: SimulacionValue | null }> {
+export async function fetchResultados(): Promise<{ reales: HistorialIdeas | null; simulacion: SimulacionValue | null; modelo: CarteraModelo | null }> {
   const leer = async <T,>(fichero: string): Promise<T | null> => {
     const res = await fetch(`${STATIC_DATA_BASE}/${fichero}`, { cache: 'no-store' })
     if (res.status === 404) return null
     if (!res.ok) throw new Error(`No se pudo leer ${fichero}: ${res.status}`)
     return res.json() as Promise<T>
   }
-  const [reales, simulacion] = await Promise.all([
+  const [reales, simulacion, modelo] = await Promise.all([
     leer<HistorialIdeas>('historial_ideas.json'), leer<SimulacionValue>('simulacion_value.json'),
+    leer<CarteraModelo>('cartera_modelo.json'),
   ])
-  return { reales, simulacion }
+  return { reales, simulacion, modelo }
 }
 
 /**

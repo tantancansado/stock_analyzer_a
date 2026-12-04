@@ -295,8 +295,13 @@ class PortfolioTracker:
                 # SAP nunca se medían. El enfriamiento de abajo evita repetir señal.
                 for _, row in vdf.iterrows():
                     ticker = str(row['ticker']).upper().strip()
-                    sube = row.get('value_grupo') == 'PRIORIDAD' and ticker not in prioridad_abierta
-                    if ticker in cooldown_tickers and not sube:
+                    # Prioridad: una idea abierta por empresa, pasen los días que pasen (el 4-dic-2026
+                    # ADBE, abierta desde el 12-nov, volvió a apuntarse al caducar el enfriamiento de 21
+                    # días). El resto, con el enfriamiento de siempre.
+                    if row.get('value_grupo') == 'PRIORIDAD':
+                        if ticker in prioridad_abierta:
+                            continue
+                    elif ticker in cooldown_tickers:
                         continue
                     price = row.get('current_price', 0)
                     if not price or pd.isna(price) or float(price) <= 0:

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { History, LineChart as IconoSimulacion, Clock } from 'lucide-react'
+import { History, LineChart as IconoSimulacion, Clock, Radio } from 'lucide-react'
 import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
 import { fetchResultados, type IdeaReal, type OperacionSimulada, type TramoSimulacion, type SimulacionValue } from '../api/client'
 import { useApi } from '../hooks/useApi'
@@ -8,6 +8,7 @@ import EmptyState from '../components/EmptyState'
 import SignalBadge from '../components/SignalBadge'
 import CifrasClave from '../components/CifrasClave'
 import CarteraFrenteAlSp500 from '../components/CarteraFrenteAlSp500'
+import CarteraEnVivo from '../components/CarteraEnVivo'
 import { BotonMasDatos, useMasDatos } from '../components/MasDatos'
 import PageHeader from '@/components/PageHeader'
 import PageShell from '@/components/PageShell'
@@ -266,7 +267,7 @@ function Simulacion({ sim, avanzada }: { readonly sim: SimulacionValue; readonly
 
 export default function Resultados() {
   const [avanzada, alternar] = useMasDatos('resultados')
-  const [pestana, setPestana] = useState<'reales' | 'simulacion'>('reales')
+  const [pestana, setPestana] = useState<'vivo' | 'reales' | 'simulacion'>('vivo')
   const { data, loading, error } = useApi(() => fetchResultados().then(d => ({ data: d })), [])
 
   const cabecera = {
@@ -285,8 +286,9 @@ export default function Resultados() {
 
       <div className="flex gap-1 p-1 mb-5 bg-muted/20 rounded-lg border border-border/30 w-fit">
         {([
-          { id: 'reales' as const, label: 'Ideas reales', icon: History },
-          { id: 'simulacion' as const, label: 'Desde 2021 (simulación)', icon: IconoSimulacion },
+          { id: 'vivo' as const, label: 'En vivo', icon: Radio },
+          { id: 'reales' as const, label: 'Cada idea', icon: History },
+          { id: 'simulacion' as const, label: 'Desde 2021', icon: IconoSimulacion },
         ]).map(({ id, label, icon: Icon }) => (
           <button key={id} type="button" onClick={() => setPestana(id)} className={cn('seg-tab', pestana === id && 'active')}>
             <Icon size={16} />
@@ -294,6 +296,10 @@ export default function Resultados() {
           </button>
         ))}
       </div>
+
+      {pestana === 'vivo' && (data?.modelo && data.modelo.serie.length > 0
+        ? <CarteraEnVivo modelo={data.modelo} />
+        : <div className="glass rounded-2xl"><EmptyState icon={<Radio size={32} strokeWidth={1.5} />} title="La cartera modelo aún no se ha calculado" subtitle="Sale con el próximo cálculo diario" /></div>)}
 
       {pestana === 'reales' && (reales && reales.ideas.length > 0
         ? <IdeasReales ideas={reales.ideas} resumen={reales.resumen} avanzada={avanzada} />
