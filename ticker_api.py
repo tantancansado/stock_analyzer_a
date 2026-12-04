@@ -48,7 +48,7 @@ import os
 import logging
 import math
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
 
 from currency_normalizer import normalize_info
 from ticker_api_config import load_runtime_config
@@ -4774,6 +4774,29 @@ def price_history(ticker: str):
         return jsonify({'ticker': ticker, 'prices': prices})
     except Exception as e:
         return jsonify({'ticker': ticker, 'prices': [], 'error': str(e)})
+
+
+_REGLA_CACHE: dict[tuple[str, str], dict] = {}
+
+
+@app.route('/api/regla/<ticker>')
+def regla_para_cualquiera(ticker):
+    """«¿Y esta?»: la regla de Value US aplicada hoy a una empresa de fuera del universo
+    (regla_cualquiera.py). Una consulta por empresa y día: las cuentas de la SEC no cambian
+    dentro del día y así no se le pide lo mismo dos veces."""
+    ticker = ticker.upper().strip()
+    if not _validate_ticker(ticker):
+        return jsonify({"error": f"Ticker inválido: '{ticker}'"}), 400
+    clave = (ticker, date.today().isoformat())
+    if clave not in _REGLA_CACHE:
+        try:
+            from regla_cualquiera import veredicto
+            _REGLA_CACHE[clave] = veredicto(ticker)
+        except Exception as e:
+            _logger.exception("regla para %s", ticker)
+            return jsonify({'ticker': ticker, 'grupo': None,
+                            'porque': f'ahora no se ha podido calcular ({type(e).__name__}); prueba en un rato'}), 502
+    return jsonify(_REGLA_CACHE[clave])
 
 
 @app.route('/api/portfolio-prices', methods=['POST'])

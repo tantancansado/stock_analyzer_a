@@ -472,6 +472,37 @@ export interface PesoIdea {
   peso_motivo: string
 }
 
+/** El estado de cada empresa del universo frente a la regla (value_estado.csv, lo publicado). */
+export interface EstadoValue { ticker: string; value_grupo: string; motivo_fuera: string }
+export async function fetchEstadoValue(): Promise<EstadoValue[]> {
+  const res = await fetch(`${STATIC_DATA_BASE}/value_estado.csv`, { cache: 'no-store' })
+  if (!res.ok) throw new Error(`CSV fetch failed: ${res.status}`)
+  return parseCsvRows(await res.text()).map(r => ({ ticker: r.ticker, value_grupo: r.value_grupo ?? '', motivo_fuera: r.motivo_fuera ?? '' }))
+}
+
+/** «¿Y esta?»: la regla aplicada hoy a una empresa de fuera del universo (Railway, regla_cualquiera.py). */
+export interface VeredictoRegla {
+  ticker: string
+  nombre?: string
+  precio?: number
+  divisa?: string
+  grupo: 'PRIORIDAD' | 'OBSERVAR' | 'FUERA' | null
+  porque: string
+  falta?: string[]
+  recorrido_pct?: number | null
+  a_falta_del_estudio?: boolean
+  datos?: {
+    ventas_anual_pct: number | null; ventas_trimestre_pct: number | null; per_hoy: number | null
+    per_media: number | null; per_entrada: number | null; analistas_pct: number | null
+    beneficio_sobre_tendencia_pct: number | null
+  }
+  fuente?: string
+}
+export async function fetchReglaParaCualquiera(ticker: string): Promise<VeredictoRegla> {
+  const res = await apiClient.get<VeredictoRegla>(`/api/regla/${encodeURIComponent(ticker)}`, { timeout: 60_000 })
+  return res.data
+}
+
 export async function fetchPesosValue(): Promise<PesoIdea[]> {
   const res = await fetch(`${STATIC_DATA_BASE}/position_sizing.csv`, { cache: 'no-store' })
   if (!res.ok) throw new Error(`CSV fetch failed: ${res.status}`)

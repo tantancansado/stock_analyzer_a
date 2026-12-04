@@ -30,6 +30,7 @@ const Value            = lazy(() => import('./pages/Value'))
 const Insiders         = lazy(() => import('./pages/Insiders'))
 // LEAPS, rebotes, entry setups y opciones: en pausa desde el 3-dic-2026 (pages/EnPausa.tsx).
 const EnPausa          = lazy(() => import('./pages/EnPausa'))
+const Consulta         = lazy(() => import('./pages/Consulta'))
 const Hoy              = lazy(() => import('./pages/Hoy'))
 const MyPortfolio      = lazy(() => import('./pages/MyPortfolio'))
 const Datos            = lazy(() => import('./pages/Datos'))
@@ -313,6 +314,7 @@ export default function App() {
                   <Route path="/dividend-traps"   element={<EnPausa />} />
                   <Route path="/my-portfolio"  element={<MyPortfolio />} />
                   <Route path="/compare"        element={<Comparador />} />
+                  <Route path="/consulta"       element={<Consulta />} />
                   {/* Cerebro se unificó dentro del Dashboard como pestaña */}
                   <Route path="/cerebro"        element={<Navigate to="/hoy" replace />} />
                   <Route path="/bounce"         element={<EnPausa />} />

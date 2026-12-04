@@ -1,4 +1,4 @@
-import { Users, LayoutDashboard, Database, Ruler, CalendarDays, DollarSign, Wallet, Calculator, Shuffle, BookOpen, BarChart2 } from 'lucide-react'
+import { Users, Search, LayoutDashboard, Database, Ruler, CalendarDays, DollarSign, Wallet, Calculator, Shuffle, BookOpen, BarChart2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type NavLinkItem = { path: string; icon: LucideIcon; label: string; color: string; logo?: string; keywords?: string[]; adminOnly?: boolean }
@@ -29,6 +29,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
   {
     name: 'Consulta',
     items: [
+      { path: '/consulta',       icon: Search,          label: '¿Y esta?',       color: 'var(--primary)', keywords: ['consulta', 'cualquier empresa', 'ticker', 'regla', 'y esta', 'buscar', 'otra empresa'] },
       { path: '/earnings',        icon: CalendarDays,  label: 'Calendario',      color: 'var(--warn)', keywords: ['earnings', 'resultados', 'calendario', 'catalyst', 'catalizador', 'fda', 'pdufa'] },
       { path: '/insiders',       icon: Users,           label: 'Directivos comprando',       color: '#8b5cf6', logo: 'llama-bags.png',          keywords: ['insiders', 'directivos', 'compras'] },
       { path: '/owner-earnings', icon: Calculator,      label: 'Valoración',     color: '#06b6d4', logo: 'llama-plant.png',         keywords: ['owner earnings', 'valoracion', 'compra', 'buffett', 'fcf', 'precio objetivo', 'dcf'] },

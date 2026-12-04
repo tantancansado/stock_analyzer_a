@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { precio } from '@/lib/moneda'
 import { Plus, RefreshCw, TrendingUp, TrendingDown, Wallet, AlertTriangle, X, Loader2, BookOpen, Send, Trash2, ChevronDown, ChevronUp, Zap, Brain, Pencil, Check, Landmark, Star,
@@ -1134,6 +1135,11 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
             peso_accion:         result?.peso_accion,
           })}
         </p>
+        {(pos.asset_type ?? 'stock') === 'stock' && (
+          <Link to={`/consulta?t=${encodeURIComponent(ticker)}`} className="text-mini font-semibold text-primary hover:underline">
+            ¿Qué dice la regla de {ticker}? →
+          </Link>
+        )}
       </div>
 
       {/* La tesis rota (thesis_drift_monitor) es lo único de fuera de la regla de venta que se

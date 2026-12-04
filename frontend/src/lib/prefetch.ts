@@ -32,6 +32,7 @@ const RUTAS: Record<string, () => Promise<unknown>> = {
   '/earnings':        () => import('../pages/Calendar'),
   '/dividend-traps':  () => import('../pages/EnPausa'),
   '/compare':         () => import('../pages/Comparador'),
+  '/consulta':        () => import('../pages/Consulta'),
   '/bounce':         () => import('../pages/EnPausa'),
   '/owner-earnings':  () => import('../pages/OwnerEarnings'),
   '/manual':          () => import('../pages/Manual'),
