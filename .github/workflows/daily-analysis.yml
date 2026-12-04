@@ -1545,6 +1545,35 @@ jobs:
               print('aviso enviado:', r.status)
           AVISO
 
+      # El 4-dic-2026 el aviso de las 3:10 decía «lo que veas hoy puede ser de ayer» y el
+      # reintento de las 07:23 lo arregló sin que nadie lo dijera. Si este run sale bien y
+      # antes, tras el mismo cierre (21:00 UTC), falló otro, se dice que ya está.
+      - name: Avisar si un reintento lo ha arreglado
+        if: success() && needs.core-scoring.result == 'success' && needs.scanners.result == 'success'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          REPO:   ${{ github.repository }}
+        run: |
+          corte=$(date -u -d 'today 21:00' +%s)
+          [ "$(date -u +%s)" -ge "$corte" ] || corte=$(date -u -d 'yesterday 21:00' +%s)
+          desde=$(date -u -d "@$corte" +%Y-%m-%dT%H:%M:%SZ)
+          fallo=0
+          for id in $(gh run list -R "$REPO" -w daily-analysis.yml -L 20 --json databaseId,createdAt \
+                      --jq ".[] | select(.createdAt >= \"$desde\" and .databaseId != $RUN_ID) | .databaseId" || true); do
+            c=$(gh run view "$id" -R "$REPO" --json jobs --jq '.jobs[] | select(.name == "core-scoring") | .conclusion' || true)
+            [ "$c" = "failure" ] && fallo=1
+          done
+          if [ "$fallo" != 1 ]; then echo "sin fallo previo tras este cierre: nada que avisar"; exit 0; fi
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "sin credenciales de Telegram"; exit 0; fi
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode parse_mode=HTML \
+            --data-urlencode text="✅ <b>Arreglado</b>: el reintento ha terminado bien y los datos de hoy ya están al día." \
+            && echo "aviso de recuperación enviado"
+
 env:
   PYTHONUNBUFFERED: 1
   # Europa y Global, apagados el 8-nov-2026: el usuario compra casi solo en EE. UU.

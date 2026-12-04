@@ -491,7 +491,7 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    siguen en Prioridad pero la app no les da dinero nuevo (su "por_que"): di en media frase que, si
    la tienes, se mantiene, y NUNCA las llames compra ni las cuentes entre las compras.
    Ese es el veredicto de la casa y no lo cambias: son comprables. NUNCA escribas
-   «mejor esperar», «no hay prisa», «espera a los resultados» ni «sumar en caídas»,
+   «mejor esperar», «no hay prisa», «espera a los resultados», «vigílala de cerca» ni «sumar en caídas»,
    ni pongas condiciones o precios de entrada, stops o soportes. Si la lista de
    comprables viene vacía Y los datos están completos, la PRIMERA línea es que hoy
    no hay nada, sin rodeos ni consuelo.
@@ -574,6 +574,7 @@ Reglas de escritura — esto importa tanto como el contenido:
 _CONTRADICE = re.compile(
     r'\b(?:mejor|conviene|toca|hay que|habría que)\s+esperar\b'
     r'|\bno hay prisa\b|\bsin prisa\b'
+    r'|\bvig[ií]la(?:la|lo)?\s+de\s+cerca\b'          # 4-dic-2026, PAYX: «vigílala de cerca aunque el veredicto no cambia»
     r'|\besperar?\s+a\s+(?:ver|que|los resultados|el trimestre|la reacción)'
     r'|\ben (?:las )?caídas\b'
     r'|\bsoportes?\b|medias?\s+móvil', re.I)

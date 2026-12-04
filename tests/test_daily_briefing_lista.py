@@ -362,3 +362,10 @@ class TestPrioridadSinDineroNuevo:
     def test_sin_fichero_de_pesos_todo_prioridad_es_compra(self, tmp_path):
         h = _hechos(tmp_path, [_fila(ticker='ADBE')])
         assert [c['ticker'] for c in h['comprables']] == ['ADBE'] and 'prioridad_sin_dinero_nuevo' not in h
+
+
+def test_vigilala_de_cerca_contradice_a_la_casa():
+    """4-dic-2026, PAYX en Prioridad: «así que vigílala de cerca aunque el veredicto no cambia»."""
+    assert db.contradice_a_la_casa('Paychex: así que vigílala de cerca aunque el veredicto no cambia.')
+    assert db.contradice_a_la_casa('vigila de cerca a Paychex')
+    assert db.contradice_a_la_casa('Paychex sigue siendo Prioridad sin motivo de venta.') is None

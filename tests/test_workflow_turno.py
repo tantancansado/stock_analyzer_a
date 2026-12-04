@@ -87,3 +87,30 @@ def test_los_avisos_son_antes_de_que_abra_wall_street(cron):
     """Todos leen el mismo cierre: el mercado abre a las 13:30-14:30 UTC."""
     assert {'cron': cron} in _workflow()[True]['schedule']
     assert int(cron.split()[1]) < 13
+
+
+def _aviso_recuperacion(tmp_path, ejecuciones: dict[str, str]):
+    paso = next(s for s in _workflow()['jobs']['deploy']['steps'] if s.get('name') == 'Avisar si un reintento lo ha arreglado')
+    script = 'desde=2026-12-03T21:00:00Z\n' + '\n'.join(
+        linea for linea in paso['run'].split('\n') if not linea.startswith(('corte=', '[ "$(date', 'desde=')))
+    lista = 'printf %s "$IDS"'
+    (tmp_path / 'gh').write_text('#!/bin/bash\n'
+                                 'if [ "$2" = "list" ]; then ' + lista + '; fi\n'
+                                 'if [ "$2" = "view" ]; then v="CORE_$3"; printf %s "${!v}"; fi\n')
+    (tmp_path / 'curl').write_text(f'#!/bin/bash\necho enviado > {tmp_path}/telegram\n')
+    for f in ('gh', 'curl'):
+        (tmp_path / f).chmod(0o755)
+    env = {**os.environ, 'PATH': f'{tmp_path}:{os.environ["PATH"]}', 'RUN_ID': '999', 'REPO': 'x/y',
+           'TELEGRAM_BOT_TOKEN': 't', 'TELEGRAM_CHAT_ID': 'c',
+           'IDS': '\n'.join(ejecuciones), **{f'CORE_{i}': c for i, c in ejecuciones.items()}}
+    subprocess.run(['bash', '-c', script], check=True, env=env, capture_output=True)
+    return (tmp_path / 'telegram').exists()
+
+
+def test_tras_un_fallo_el_reintento_que_sale_bien_lo_dice(tmp_path):
+    """4-dic-2026: «se ha roto» a las 3:10 y nadie dijo que el de las 07:23 lo arregló."""
+    assert _aviso_recuperacion(tmp_path, {'1': 'failure'})
+
+
+def test_sin_fallo_previo_no_avisa(tmp_path):
+    assert not _aviso_recuperacion(tmp_path, {})
