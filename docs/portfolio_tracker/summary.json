@@ -1,8 +1,8 @@
 {
-  "total_signals": 153,
-  "unique_tickers": 85,
-  "date_range": "2026-04-08 to 2026-12-02",
-  "active_signals": 60,
+  "total_signals": 157,
+  "unique_tickers": 86,
+  "date_range": "2026-04-08 to 2026-12-04",
+  "active_signals": 64,
   "completed_signals": 93,
   "overall": {
     "90d": {
@@ -164,7 +164,7 @@
     }
   },
   "value_strategy": {
-    "count": 153,
+    "count": 157,
     "90d": {
       "count": 75,
       "win_rate": 68.0,
@@ -254,12 +254,12 @@
     },
     "contrato": {
       "90d": {
-        "count": 44,
-        "win_rate": 27.3,
-        "ci_low": 16.3,
-        "ci_high": 41.8,
-        "avg_return": -17.4,
-        "median_return": -20.91,
+        "count": 47,
+        "win_rate": 25.5,
+        "ci_low": 15.3,
+        "ci_high": 39.5,
+        "avg_return": -17.38,
+        "median_return": -19.49,
         "best": 41.39,
         "worst": -62.47
       },
@@ -274,7 +274,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 105,
+    "edad_max_dias": 106,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -410,6 +410,50 @@
   "performers_horizon": "180d",
   "recent_signals": [
     {
+      "ticker": "BAC",
+      "company_name": "Bank of America Corporation",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 47.49,
+      "sector": "Financial Services",
+      "value_score": 41.5,
+      "days_active": 0,
+      "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "ABT",
+      "company_name": "Abbott Laboratories",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 102.11,
+      "sector": "Healthcare",
+      "value_score": 49.3,
+      "days_active": 0,
+      "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "VRSK",
+      "company_name": "Verisk Analytics, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 196.76,
+      "sector": "Industrials",
+      "value_score": 49.9,
+      "days_active": 0,
+      "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "ADBE",
+      "company_name": "Adobe Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 217.81,
+      "sector": "Technology",
+      "value_score": 98.4,
+      "days_active": 0,
+      "first_result_date": "2026-12-11"
+    },
+    {
       "ticker": "GOOG",
       "company_name": "Alphabet Inc.",
       "strategy": "VALUE",
@@ -417,7 +461,7 @@
       "signal_price": 288.49,
       "sector": "Communication Services",
       "value_score": 42.7,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-09"
     },
     {
@@ -428,7 +472,7 @@
       "signal_price": 93.86,
       "sector": "Basic Materials",
       "value_score": 47.6,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-09"
     },
     {
@@ -439,7 +483,7 @@
       "signal_price": 420.85,
       "sector": "Technology",
       "value_score": 50.9,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-09"
     },
     {
@@ -450,7 +494,7 @@
       "signal_price": 3257.36,
       "sector": "Technology",
       "value_score": 53.6,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-09"
     },
     {
@@ -461,19 +505,8 @@
       "signal_price": 48.06,
       "sector": "Consumer Defensive",
       "value_score": 58.4,
-      "days_active": 1,
-      "first_result_date": "2026-12-09"
-    },
-    {
-      "ticker": "BRO",
-      "company_name": "Brown & Brown, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 75.5,
-      "sector": "Financial Services",
-      "value_score": 93.2,
       "days_active": 2,
-      "first_result_date": "2026-12-08"
+      "first_result_date": "2026-12-09"
     },
     {
       "ticker": "NYT",
@@ -483,7 +516,7 @@
       "signal_price": 71.65,
       "sector": "Communication Services",
       "value_score": 48.7,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -494,7 +527,7 @@
       "signal_price": 65.84,
       "sector": "Technology",
       "value_score": 59.4,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -505,7 +538,7 @@
       "signal_price": 184.7,
       "sector": "Technology",
       "value_score": 54.3,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -516,18 +549,7 @@
       "signal_price": 71.19,
       "sector": "Industrials",
       "value_score": 51.6,
-      "days_active": 2,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "JKHY",
-      "company_name": "Jack Henry & Associates, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 177.83,
-      "sector": "Technology",
-      "value_score": 50.5,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -538,7 +560,18 @@
       "signal_price": 40.03,
       "sector": "Industrials",
       "value_score": 50.9,
-      "days_active": 2,
+      "days_active": 3,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 177.83,
+      "sector": "Technology",
+      "value_score": 50.5,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -549,7 +582,7 @@
       "signal_price": 342.36,
       "sector": "Financial Services",
       "value_score": 47.0,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -560,7 +593,7 @@
       "signal_price": 487.2,
       "sector": "Technology",
       "value_score": 45.0,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -571,7 +604,18 @@
       "signal_price": 115.3,
       "sector": "Technology",
       "value_score": 92.2,
-      "days_active": 2,
+      "days_active": 3,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "BRO",
+      "company_name": "Brown & Brown, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 75.5,
+      "sector": "Financial Services",
+      "value_score": 93.2,
+      "days_active": 3,
       "first_result_date": "2026-12-08"
     },
     {
@@ -582,52 +626,8 @@
       "signal_price": 243.44,
       "sector": "Healthcare",
       "value_score": 51.7,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-02"
-    },
-    {
-      "ticker": "ADSK",
-      "company_name": "Autodesk, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-20",
-      "signal_price": 243.45,
-      "sector": "Technology",
-      "value_score": 90.3,
-      "days_active": 13,
-      "first_result_date": "2026-11-27"
-    },
-    {
-      "ticker": "FCNCA",
-      "company_name": "First Citizens BancShares, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-20",
-      "signal_price": 2154.3,
-      "sector": "Financial Services",
-      "value_score": 86.8,
-      "days_active": 13,
-      "first_result_date": "2026-11-27"
-    },
-    {
-      "ticker": "OTIS",
-      "company_name": "Otis Worldwide Corporation",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-20",
-      "signal_price": 75.95,
-      "sector": "Industrials",
-      "value_score": 53.7,
-      "days_active": 13,
-      "first_result_date": "2026-11-27"
-    },
-    {
-      "ticker": "SGSOY",
-      "company_name": "SGS SA",
-      "strategy": "VALUE",
-      "signal_date": "2026-11-19",
-      "signal_price": 12.04,
-      "sector": "Industrials",
-      "value_score": 52.0,
-      "days_active": 14,
-      "first_result_date": "2026-11-26"
     }
   ],
   "avg_max_drawdown": -2.74,
@@ -730,5 +730,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-03T11:33:36.981598"
+  "generated_at": "2026-12-04T01:55:43.312003"
 }

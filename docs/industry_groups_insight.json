@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-02",
-  "timestamp": "2026-12-02T22:25:30.962936",
-  "narrative": "La rotaci\u00f3n muestra una clara preferencia por sectores defensivos y de ingresos recurrentes: los l\u00edderes son Railroads (industrial defensivo) y varios sub\u2011segmentos de salud y consumo b\u00e1sico, mientras que los rezagados son c\u00edclicos y de alta sensibilidad tecnol\u00f3gica (semiconductores, equipamiento, retail y construcci\u00f3n). Este sesgo coincide con el r\u00e9gimen macro \u201cWATCH\u201d, que indica incertidumbre y volatilidad, favoreciendo activos con flujos estables y menor exposici\u00f3n a ciclos de demanda. Enf\u00f3quense ahora en Healthcare (especialmente fabricantes de f\u00e1rmacos y diagn\u00f3stico), Consumer Defensive y servicios financieros de datos; eviten exposici\u00f3n a Technology (semiconductores y equipos) y a Consumer Cyclical (apparel retail y construcci\u00f3n residencial).",
+  "date": "2026-12-04",
+  "timestamp": "2026-12-04T01:54:27.356196",
+  "narrative": "La rotaci\u00f3n muestra una clara preferencia por sectores defensivos y de alta rentabilidad recurrente: los l\u00edderes son Railroads, farmac\u00e9uticos, diagn\u00f3sticos y servicios financieros, todos con RS >80, mientras que los rezagados son c\u00edclicos y de alta exposici\u00f3n tecnol\u00f3gica (semiconductores, equipamiento, retail y construcci\u00f3n). Este sesgo defensivo encaja con el r\u00e9gimen macro \u201cWATCH\u201d, que sugiere incertidumbre y aversi\u00f3n al riesgo, favoreciendo flujos hacia ingresos estables y menor volatilidad. Enfoca la b\u00fasqueda en Transportation/Industrials, Healthcare (especialmente pharma y diagnostics) y Financial Services; evita exposici\u00f3n a Technology (semiconductores y equipos) y a Consumer Cyclical (apparel retail, residential construction",
   "macro_regime": "WATCH",
   "top_sectors": [
     {
@@ -21,7 +21,7 @@
     {
       "industry": "Diagnostics & Research",
       "sector": "Healthcare",
-      "avg_rs_percentile": 81.6,
+      "avg_rs_percentile": 82.2,
       "num_tickers": 4,
       "label": "Top 10%"
     },
@@ -44,14 +44,14 @@
     {
       "industry": "Medical Devices",
       "sector": "Healthcare",
-      "avg_rs_percentile": 28.7,
+      "avg_rs_percentile": 28.8,
       "num_tickers": 3,
       "label": "Bottom 25%"
     },
     {
       "industry": "Semiconductors",
       "sector": "Technology",
-      "avg_rs_percentile": 21.9,
+      "avg_rs_percentile": 22.0,
       "num_tickers": 2,
       "label": "Bottom 25%"
     },
@@ -65,14 +65,14 @@
     {
       "industry": "Semiconductor Equipment & Materials",
       "sector": "Technology",
-      "avg_rs_percentile": 14.0,
+      "avg_rs_percentile": 14.1,
       "num_tickers": 4,
       "label": "Bottom 25%"
     },
     {
       "industry": "Residential Construction",
       "sector": "Consumer Cyclical",
-      "avg_rs_percentile": 10.0,
+      "avg_rs_percentile": 10.7,
       "num_tickers": 2,
       "label": "Bottom 25%"
     }

@@ -1,47 +1,47 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 31,
-      "publicadas": 25,
+      "candidatas": 38,
+      "publicadas": 32,
       "excluidos": [
+        {
+          "ticker": "CPRT",
+          "paso": "verificador_ia",
+          "motivo": "upside_requiere_verificacion es true (correcto, 38.1% descuento). Pero la ficha DESMIENTE la oportunidad: rev_growth_yoy (2.4%) y ventas_anual_pct (0.4%) son ambos anémicos, crecimiento prácticamente nulo. Modelos_dispersion_pts (106.8%) es extrema: DCF dice +2.7%, P/E dice +109.5%, analista dice +38.1%. Los modelos no convergen. Con crecimiento muerto (0.4%) y modelos que no se ponen de acuerdo, un descuento grande es una trampa, no una oportunidad. La ficha lo sostiene al marcar upside_requiere_verificacion=true, pero es insostenible.",
+          "score": 55.3
+        },
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE. Analyst 38.5% vs DCF 129.3% vs P/E 7.7%: dispersión 121.6 pts (gigantesca). Upside_triangulated_pct es 38.5% (mediana de 38.5, 129.3, 7.7 sería 38.5, coincide). Pero la dispersión sugiere que uno de los tres modelos está fundamentalmente equivocado. FCF_yield 9.86% es muy alto (posible). Pero con esta divergencia (DCF casi 130% vs P/E 7.7%), la recomendación es indefendible sin aclaración de cuál modelo es fiable. La ficha no ofrece esa aclaración.",
-          "score": 50.7
+          "motivo": "upside_requiere_verificacion es true (36.5% descuento, correcto). modelos_acuerdo es 'DISPERSOS' con modelos_dispersion_pts (116.3%) extrema: analista (36.5%), DCF (122.4%), P/E (6.1%). Los modelos no convergen en absoluto. upside_triangulated_pct (36.5%) es simplemente el analista, no una mediana. Con dispersión tan extrema (116.3 puntos), la ficha es incoherente: DCF ve +122% pero P/E solo +6%. Uno de los dos modelos está fundamentalmente equivocado. Per_z (-0.14) está en la media, per_norm (15.1) cercano a mediana (16.03), lo que sugiere que P/E está más correcto. Entonces DCF está sobrevalorado. La recomendación no es confiable con esta incoherencia.",
+          "score": 50.5
         },
         {
           "ticker": "ESLOY",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE (analyst 43.7% vs modelos dispersos 17.9% DCF y 39.7% P/E). Pero fundamental_score es bajo (53.0), piotroski_score es muy bajo (4), y peg_ratio es extremadamente alto (19.85) para crecimiento 7.5% (esperado ~2.6). Esto sugiere BPA anómalo o error de unidad. La alarma de verificación tiene justificación estructural (descuento grande vs modelos bajos), pero los indicadores de calidad sugieren posible error de datos subyacente, no oportunidad clara.",
-          "score": 52.1
+          "motivo": "upside_requiere_verificacion es true (44.9% descuento, correcto). Sin embargo, la ficha DESMIENTE la oportunidad: falta target_price_dcf_upside_pct en la descripción del protocolo aunque aparece (30.6%). Más importante: crecimiento de ingresos es bajo (7.5% rev_growth_yoy = 7.5% ventas_anual_pct), PEG ratio es 1.67 (crecimiento/valor no muy atractivo), y analista ve 44.9% upside vs DCF 30.6%. Los modelos divergen sin convergencia clara. Fundamental score bajo (52.5%) y Piotroski bajo (4) refuerzan que el descuento grande es una trampa por calidad, no oportunidad.",
+          "score": 52.2
         },
         {
-          "ticker": "MSFT",
+          "ticker": "MKC",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE. Analyst 33.5% vs P/E 20.1% (mediana correcta 26.8%). DCF no aplicable (capex 69% flujo operativo). Fundamental_score 77.2 es alto, pero FCF_yield 1.69% es extremadamente bajo. Con solo dos modelos propios en desacuerdo (13.4 pts, comparable a coherentes), y analista viendo 33.5% upside en un valor que crece fuerte (18.8% ingresos) pero tiene FCF yield bajísimo, la recomendación descansa en el análisis cualitativo no mostrado. La ficha es internamente consistente, pero la dependencia del juicio del analista (sin DCF como contrapeso) en un valor con FCF bajo es riesgosa.",
-          "score": 45.8
-        },
-        {
-          "ticker": "RELX",
-          "paso": "verificador_ia",
-          "motivo": "Rev_growth_yoy 1.7% y ventas_anual_pct 1.7%: coinciden. Pero modelos_dispersion_pts 42.4 (DCF 10.9% vs P/E 53.3% vs analyst 12.4%), y upside_triangulated_pct es 12.4% (analyst). La mediana de (10.9, 53.3, 12.4) debería ser 12.4 (correcto). Pero con crecimiento 1.7%, un P/E upside de 53.3% es sospechoso. EBIT_EV_yield 1.04% es muy bajo (sugerencia de múltiplo empresarial muy alto o error). La divergencia P/E vs el resto (41 puntos) sin justificación en la calidad operativa invalida el upside triangulated.",
-          "score": 50.6
+          "motivo": "Contradicción interna: rev_growth_yoy (17.4%) pero ventas_anual_pct (1.7%). Si las ventas crecen solo 1.7% año a año, rev_growth_yoy no puede ser 17.4%. Estos campos miden conceptos equivalentes y no cuadran. Uno de los dos es erróneo de unidad/escala o fuente. · upside_requiere_verificacion es false a pesar de que upside_triangulated_pct (75.5%) es un descuento muy alto (>>30%). Con crecimiento de ingresos solo 1.7% (no 17.4%), el alto upside no se sostiene por fundamentales.",
+          "score": 58.2
         },
         {
           "ticker": "SAP",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE. Analyst 38.5% vs DCF 19.4% vs P/E 53.1%: dispersión 33.7 pts. Upside_triangulated_pct es 38.5% (mediana de 19.4, 38.5, 53.1 debería ser 38.5, correcto). Pero EBIT_EV_yield es 0.29%, anormalmente bajo, sugiriendo un múltiplo EV extremadamente alto o error de datos. Con crecimiento 13.2% y margen operativo aparentemente bajo (EV yield 0.29%), el descuento de 38.5% que propone el analista no tiene soporte fundamentales claro. La ficha muestra un valor sobrevalorado en EV, no una oportunidad.",
-          "score": 50.5
+          "motivo": "upside_requiere_verificacion es true (40.9% descuento, correcto). Sin embargo, la ficha DESMIENTE la oportunidad: EBIT_EV_yield es 0.29%, lo cual es extremadamente bajo (rentabilidad operativa versus valor de empresa prácticamente nula). Esto sugiere que el descuento grande está reflejando un problema fundamental de rentabilidad, no una oportunidad. Con EBIT_EV yield de 0.29%, el negocio no está generando suficiente ganancia operativa. Fundamental score es alto (74.8%) pero ese 0.29% es una bandera roja que invalida la narrativa de descuento atractivo.",
+          "score": 50.6
         },
         {
           "ticker": "UBER",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE. Analyst 48.4% vs DCF 53.7% vs P/E 1.5%: dispersión 52.2 pts (gigantesca). Upside_triangulated_pct es 48.4% (mediana de 1.5, 48.4, 53.7 debería ser 48.4, correcto). Pero upside_divergence es MEDIA, no ALTA ni BAJA. Esto señala conflicto no resuelto: analyst ve 48%, DCF ve 54%, P/E ve casi nada (1.5%). Con PEG 27.0x per/mediana 27.41 (cerca de hoy) y crecimiento 9.6%, el PEG parece consistente (~2.8), pero la caída brutal del P/E (1.5%) vs DCF sugiere BPA proyectado u actual con problema. Fundamental_score bajo (50.7) no sostiene un descuento de casi 50%.",
-          "score": 49.6
+          "motivo": "upside_requiere_verificacion es true (50.2% descuento, correcto). modelos_acuerdo es 'DISPERSOS' con modelos_dispersion_pts (52.7%). Analista ve 50.2%, DCF ve 55.5%, P/E solo 2.8%. Los modelos están completamente divorciados (52.7 puntos de dispersión). upside_triangulated_pct (50.2%) es simplemente el analista. La ficha marca upside_divergence como 'MEDIA', lo que reconoce la divergencia, pero con una brecha de 52.7 puntos entre DCF/analista (50-55%) y P/E (2.8%), la ficha es incoherente. Per_z de 0.25 (ligeramente por encima de la media) sugiere que el P/E puede estar más correcto que DCF. La recomendación de descuento grande es indefendible con esta incoherencia extrema.",
+          "score": 49.8
         }
       ]
     }
   },
-  "generated_at": "2026-12-02T21:53:41Z"
+  "generated_at": "2026-12-04T01:22:21Z"
 }

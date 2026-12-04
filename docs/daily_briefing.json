@@ -1,185 +1,44 @@
 {
-  "fecha": "2026-12-02",
-  "texto": "<b>Hoy hay tres compras claras en Prioridad: Adobe, Paychex y Autodesk.</b>\n\nAdobe cae por el miedo del mercado a que la IA le coma el negocio, pese a llevar trimestres batiendo expectativas y subiendo guías; presenta resultados en 6 días. Recorrido hasta objetivo del 64%, y nuestros modelos ven que podría llegar a doblar (110%). Está un 39% bajo su máximo del año.\n\nPaychex tiene beneficio sano, pero avisa que sus ventas se frenan (+5,9% el último trimestre frente al +16,5% del año). Recorrido del 18%, un 9% bajo máximo.\n\nAutodesk acaba de batir y subir su guía de beneficio, aunque recortó algo la de ventas, y eso explica la caída. Recorrido del 25%, un 21% bajo máximo.\n\nPara vigilar, de las 20 en Observar las cinco más baratas son McCormick, Broadridge, Constellation Software, Otis y ResMed. A McCormick, Broadridge, Otis y ResMed les falta crecer más del 10% en ventas; a Constellation, historia de PER con la que compararla.\n\nSale de Prioridad BRO, que deja también la lista.",
-  "hechos": {
-    "fecha": "2026-12-02",
-    "total_lista": 23,
-    "datos_incompletos": [],
-    "picks_nuevos": [],
-    "picks_que_se_van": [
-      "BRO (sale también de la lista)"
-    ],
-    "comprables": [
-      {
-        "ticker": "ADBE",
-        "empresa": "Adobe Inc.",
-        "score": 98.2,
-        "precio": 222.81,
-        "fcf_yield": 12.21,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Desde mayo de 2026 Adobe ha batido estimaciones de ingresos y BPA trimestre tras trimestre y ha elevado su guidance, pero la acción ha caído por el miedo del mercado a que herramie",
-        "dias_a_resultados": 6.0,
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -2.46,
-        "ventas_ultimo_anio_pct": 10.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "puede_doblar": true,
-        "recorrido_de_nuestros_modelos_pct": 110.3,
-        "potencial_pct": 64.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -38.6
-      },
-      {
-        "ticker": "PAYX",
-        "empresa": "Paychex, Inc.",
-        "score": 92.1,
-        "precio": 116.02,
-        "fcf_yield": 4.88,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Según sus cuentas, el primer trimestre fiscal 2027 (agosto 2026) mostró BPA diluido +14% y márgenes operativos en expansión, pero Stifel (1 dic 2026) señaló que la guía de ingresos",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.8,
-        "ventas_ultimo_anio_pct": 16.5,
-        "avisos": "sus ventas se frenan: +5,9 % el último trimestre frente a +16,5 % el último año",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 17.7,
-        "bajo_su_maximo_del_ultimo_anio_pct": -9.3
-      },
-      {
-        "ticker": "ADSK",
-        "empresa": "Autodesk, Inc.",
-        "score": 90.2,
-        "precio": 246.87,
-        "fcf_yield": 5.46,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "En el Q3 fiscal 2027 (publicado el 24 de noviembre de 2026) Autodesk superó expectativas de ingresos y BPA y elevó su guía de BPA para el año, aunque recortó ligeramente la guía de",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.01,
-        "ventas_ultimo_anio_pct": 17.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 24.6,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.0
-      }
-    ],
-    "vigilar": [
-      {
-        "ticker": "MKC",
-        "empresa": "McCormick & Company, Incorpora",
-        "score": 58.4,
-        "precio": 48.06,
-        "fcf_yield": 7.16,
-        "por_que_cae": "EVENTO",
-        "por_que_cae_detalle": "Cargos especiales de $0.50/acción en Q3 2026 (impairment en proyecto de Malasia y costos de integración) explican caída de BPA reportado a $0.36. Volumen plano vs crecimiento de pr",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.83,
-        "ventas_ultimo_anio_pct": 1.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 76.6,
-        "bajo_su_maximo_del_ultimo_anio_pct": -33.6
-      },
-      {
-        "ticker": "BR",
-        "empresa": "Broadridge Financial Solutions",
-        "score": 54.7,
-        "precio": 182.14,
-        "fcf_yield": 6.29,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring reve",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.04,
-        "ventas_ultimo_anio_pct": 8.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 45.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.9
-      },
-      {
-        "ticker": "CSU.TO",
-        "empresa": "Constellation Software Inc.",
-        "score": 53.6,
-        "precio": 3257.36,
-        "fcf_yield": 5.46,
-        "por_que_cae": "",
-        "por_que_cae_detalle": "",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": null,
-        "ventas_ultimo_anio_pct": 15.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 54.6,
-        "bajo_su_maximo_del_ultimo_anio_pct": -8.6
-      },
-      {
-        "ticker": "OTIS",
-        "empresa": "Otis Worldwide Corporation",
-        "score": 52.5,
-        "precio": 78.88,
-        "fcf_yield": 5.57,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.66,
-        "ventas_ultimo_anio_pct": 1.2,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 18.0,
-        "bajo_su_maximo_del_ultimo_anio_pct": -16.6
-      },
-      {
-        "ticker": "RMD",
-        "empresa": "ResMed Inc.",
-        "score": 52.2,
-        "precio": 236.41,
-        "fcf_yield": 4.78,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.88,
-        "ventas_ultimo_anio_pct": 9.9,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 36.0,
-        "bajo_su_maximo_del_ultimo_anio_pct": -14.9
-      }
-    ],
-    "lo_que_les_falta": [
-      {
-        "falta": "crecer al 10 % en ventas",
-        "tickers": [
-          "MKC",
-          "BR",
-          "OTIS",
-          "RMD"
-        ]
-      },
-      {
-        "falta": "historia de PER con que compararla",
-        "tickers": [
-          "CSU.TO"
-        ]
-      }
-    ],
-    "vigilar_total": 20,
-    "tesis_rotas": [],
-    "rotas_son_tuyas": true,
-    "mercado": null
-  }
+  "date": "2026-12-04",
+  "timestamp": "2026-12-04T01:54:25.927377",
+  "narrative": "",
+  "macro_regime": "WATCH",
+  "picks_count": 8,
+  "top_picks": [
+    {
+      "ticker": "ADBE",
+      "sector": "Technology",
+      "value_score": 98.4,
+      "analyst_upside_pct": 21.5,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "PAYX",
+      "sector": "Technology",
+      "value_score": 92.2,
+      "analyst_upside_pct": 0.7,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "ADSK",
+      "sector": "Technology",
+      "value_score": 90.8,
+      "analyst_upside_pct": 29.8,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "BR",
+      "sector": "Technology",
+      "value_score": 55.1,
+      "analyst_upside_pct": 16.5,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "CSU.TO",
+      "sector": "Technology",
+      "value_score": 54.0,
+      "analyst_upside_pct": 32.5,
+      "conviction_grade": null
+    }
+  ]
 }

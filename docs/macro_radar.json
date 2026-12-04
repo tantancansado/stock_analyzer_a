@@ -1,27 +1,27 @@
 {
-  "timestamp": "2026-12-02T22:02:05.674018",
-  "date": "2026-12-02",
+  "timestamp": "2026-12-04T01:31:23.846415",
+  "date": "2026-12-04",
   "regime": {
     "name": "WATCH",
     "color": "#84cc16",
     "description": "Sin estr\u00e9s de cr\u00e9dito ni de tipos, pero el mercado est\u00e1 cayendo: Nasdaq 100 un 12 % bajo su m\u00e1ximo."
   },
-  "composite_score": 5.5,
-  "composite_pct": 59.2,
+  "composite_score": 6.5,
+  "composite_pct": 60.8,
   "max_score": 30,
   "signals": {
     "vix": {
-      "current": 18.38,
-      "percentile": 61.6,
+      "current": 18.46,
+      "percentile": 63.7,
       "score": 0.5,
-      "change_5d": -35.0,
-      "interpretation": "VIX 18.4 (moderado)",
+      "change_5d": -31.1,
+      "interpretation": "VIX 18.5 (moderado)",
       "label": "Volatilidad (VIX)",
       "description": "Fear gauge. >30 = stress, >40 = crisis, <15 = complacency"
     },
     "yield_curve": {
-      "current": 86.1,
-      "percentile": 61.6,
+      "current": 86.3,
+      "percentile": 61.5,
       "score": 1.5,
       "interpretation": "Spread 2s10s: 86bps (normal)",
       "label": "Curva Tipos (2s10s)",
@@ -29,7 +29,7 @@
     },
     "credit": {
       "current": 0.7417,
-      "percentile": 71.4,
+      "percentile": 71.2,
       "score": 1,
       "change_5d": 0.7,
       "change_20d": -0.1,
@@ -38,12 +38,12 @@
       "description": "HY spread >400bps = systemic stress. Ratio compression = risk-off"
     },
     "copper_gold": {
-      "current": 0.0169,
-      "percentile": 78.6,
+      "current": 0.0167,
+      "percentile": 74.8,
       "score": 1,
-      "change_5d": 2.4,
-      "change_20d": -5.0,
-      "interpretation": "Cobre/Oro en p79, subiendo (+2.4% 5d)",
+      "change_5d": 1.1,
+      "change_20d": -6.1,
+      "interpretation": "Cobre/Oro en p75, subiendo (+1.1% 5d)",
       "label": "Cobre/Oro (Dr. Copper)",
       "description": "Falling = recession pessimism. Most underappreciated indicator"
     },
@@ -58,18 +58,18 @@
       "description": "Gold outperformance signals safe-haven rotation"
     },
     "oil": {
-      "current": 87.48,
-      "percentile": 57.2,
-      "score": -1,
-      "change_5d": 6.6,
-      "change_20d": -9.0,
-      "interpretation": "Petroleo $87.5 (subida rapida)",
+      "current": 84.45,
+      "percentile": 49.8,
+      "score": 0,
+      "change_5d": 0.9,
+      "change_20d": -4.2,
+      "interpretation": "Petroleo $84.4 (rango normal)",
       "label": "Petr\u00f3leo (Geopol\u00edtico)",
       "description": "Fastest commodity to price geopolitical conflicts. Spike = risk"
     },
     "defense": {
       "current": 0.0984,
-      "percentile": 23.2,
+      "percentile": 23.4,
       "score": 2,
       "change_5d": 3.8,
       "change_20d": 3.0,
@@ -78,22 +78,22 @@
       "description": "ITA/XAR vs SPY. Outperformance precedes geopolitical escalations"
     },
     "dollar": {
-      "current": 104.84,
+      "current": 105.14,
       "percentile": 99.6,
       "score": -1,
-      "change_5d": 1.0,
-      "change_20d": 2.92,
-      "interpretation": "DXY 104.8 (dolar muy fuerte)",
+      "change_5d": 1.42,
+      "change_20d": 3.57,
+      "interpretation": "DXY 105.1 (dolar muy fuerte)",
       "label": "D\u00f3lar (DXY)",
       "description": "Rising USD = EM stress, global risk-off. Spike = dollar squeeze"
     },
     "yen": {
-      "current": 160.79,
+      "current": 160.99,
       "percentile": 89.1,
       "score": 1,
-      "change_5d": 0.96,
-      "change_20d": 1.47,
-      "interpretation": "USD/JPY 160.8 (yen debil (risk-on))",
+      "change_5d": 1.07,
+      "change_20d": 2.22,
+      "interpretation": "USD/JPY 161.0 (yen debil (risk-on))",
       "label": "Yen (Safe Haven)",
       "description": "USDJPY falling = yen strengthening = risk-off / fear"
     },
@@ -110,26 +110,26 @@
       "description": "SPY vs 200d MA + momentum. Proxy for broad market health"
     },
     "skew": {
-      "current": 152.58,
-      "percentile": 89.1,
+      "current": 155.07,
+      "percentile": 94.5,
       "score": -2,
-      "change_5d": 8.7,
-      "interpretation": "SKEW 153 (crash insurance extremo)",
+      "change_5d": 9.2,
+      "interpretation": "SKEW 155 (crash insurance extremo)",
       "label": "SKEW Index (Tail Risk)",
       "description": "CBOE SKEW: when VIX is calm but SKEW >130 = institutions buying deep OTM puts. Retail never checks this."
     },
     "vvix": {
-      "current": 86.95,
-      "percentile": 10.1,
+      "current": 88.18,
+      "percentile": 15.3,
       "score": 1,
-      "change_5d": -23.8,
-      "interpretation": "VVIX 86.9 (p10, baja incertidumbre)",
+      "change_5d": -23.6,
+      "interpretation": "VVIX 88.2 (p15, baja incertidumbre)",
       "label": "VVIX (Vol of Vol)",
       "description": "Volatility of VIX. Rising VVIX while VIX is moderate = smart money buying vol insurance. Precedes VIX spikes."
     },
     "regional_banks": {
       "current": 0.0926,
-      "percentile": 22.1,
+      "percentile": 21.5,
       "score": -1,
       "change_5d": -4.5,
       "change_20d": -4.1,
@@ -139,17 +139,17 @@
     },
     "small_cap": {
       "current": 0.3749,
-      "percentile": 39.9,
+      "percentile": 39.4,
       "score": -0.5,
       "change_5d": 0.9,
       "change_20d": 1.1,
-      "interpretation": "IWM/SPY en l\u00ednea (p40)",
+      "interpretation": "IWM/SPY en l\u00ednea (p39)",
       "label": "Small Cap vs Large (IWM)",
       "description": "IWM/SPY ratio. Small caps access credit differently. Divergence = liquidity concentrating = late cycle signal."
     },
     "real_yields": {
       "current": 1.304,
-      "percentile": 73.2,
+      "percentile": 73.0,
       "score": 1,
       "change_5d": 0.8,
       "change_20d": -0.3,
@@ -166,7 +166,7 @@
       "name": "Crisis SVB",
       "date": "Mar 2023",
       "duration_days": 14,
-      "similarity": 70.9,
+      "similarity": 72.6,
       "outcome": {
         "spy_30d": 5,
         "spy_90d": 12,
@@ -176,34 +176,11 @@
       "key_difference": "Riesgo sist\u00e9mico pero localizado. Bancos regionales fue la se\u00f1al clave (KRE -40%).",
       "closest_signals": [
         "small_cap",
-        "vix",
-        "regional_banks"
-      ],
-      "diverging_signals": [
-        "credit",
-        "gold_spy"
-      ]
-    },
-    {
-      "id": "ukraine_war_2022",
-      "name": "Guerra Ucrania",
-      "date": "Feb 2022",
-      "duration_days": 20,
-      "similarity": 67.1,
-      "outcome": {
-        "spy_30d": -8,
-        "spy_90d": -15,
-        "spy_180d": -20,
-        "description": "Inicio del mercado bajista 2022. SPY -20% en 6 meses."
-      },
-      "key_difference": "Geopol\u00edtica + inflaci\u00f3n estructural. No fue shock temporal \u2014 dio paso al ciclo bajista completo.",
-      "closest_signals": [
-        "small_cap",
-        "real_yields",
+        "oil",
         "vix"
       ],
       "diverging_signals": [
-        "defense",
+        "credit",
         "gold_spy"
       ]
     },
@@ -212,7 +189,7 @@
       "name": "Desaceleraci\u00f3n China",
       "date": "Ago 2015",
       "duration_days": 45,
-      "similarity": 65.5,
+      "similarity": 67.1,
       "outcome": {
         "spy_30d": -11,
         "spy_90d": -5,
@@ -228,6 +205,29 @@
       "diverging_signals": [
         "gold_spy",
         "copper_gold"
+      ]
+    },
+    {
+      "id": "ukraine_war_2022",
+      "name": "Guerra Ucrania",
+      "date": "Feb 2022",
+      "duration_days": 20,
+      "similarity": 66.9,
+      "outcome": {
+        "spy_30d": -8,
+        "spy_90d": -15,
+        "spy_180d": -20,
+        "description": "Inicio del mercado bajista 2022. SPY -20% en 6 meses."
+      },
+      "key_difference": "Geopol\u00edtica + inflaci\u00f3n estructural. No fue shock temporal \u2014 dio paso al ciclo bajista completo.",
+      "closest_signals": [
+        "small_cap",
+        "real_yields",
+        "vix"
+      ],
+      "diverging_signals": [
+        "defense",
+        "gold_spy"
       ]
     }
   ],
@@ -1221,11 +1221,11 @@
       "pct_from_52w_low": 19.6,
       "pct_from_ath": -12.3,
       "ytd_pct": 9.0,
-      "volume_ratio_5d": 0.83,
+      "volume_ratio_5d": 0.7,
       "speed_5d": 4.4,
       "speed_20d": -2.8,
       "speed_63d": -6.0,
-      "distribution_days_25s": 11,
+      "distribution_days_25s": 10,
       "weinstein_stage": 1,
       "minervini_score": 3,
       "minervini_max": 8,
@@ -1289,7 +1289,7 @@
       "pct_from_52w_low": 17.5,
       "pct_from_ath": -5.2,
       "ytd_pct": 9.0,
-      "volume_ratio_5d": 0.78,
+      "volume_ratio_5d": 0.68,
       "speed_5d": 2.8,
       "speed_20d": -2.1,
       "speed_63d": -3.2,
@@ -1357,7 +1357,7 @@
       "pct_from_52w_low": 16.2,
       "pct_from_ath": -9.0,
       "ytd_pct": 12.1,
-      "volume_ratio_5d": 0.79,
+      "volume_ratio_5d": 0.71,
       "speed_5d": 3.7,
       "speed_20d": -1.0,
       "speed_63d": -5.5,
@@ -1425,7 +1425,7 @@
       "pct_from_52w_low": 14.5,
       "pct_from_ath": -5.1,
       "ytd_pct": 7.3,
-      "volume_ratio_5d": 0.65,
+      "volume_ratio_5d": 0.56,
       "speed_5d": 2.6,
       "speed_20d": -0.8,
       "speed_63d": -3.0,
@@ -1493,7 +1493,7 @@
       "pct_from_52w_low": 8.6,
       "pct_from_ath": -9.1,
       "ytd_pct": -2.8,
-      "volume_ratio_5d": 0.58,
+      "volume_ratio_5d": 0.5,
       "speed_5d": 1.2,
       "speed_20d": -3.6,
       "speed_63d": -6.8,
@@ -1560,11 +1560,11 @@
       "pct_from_52w_low": 14.6,
       "pct_from_ath": -15.8,
       "ytd_pct": 7.2,
-      "volume_ratio_5d": 0.82,
+      "volume_ratio_5d": 0.73,
       "speed_5d": 5.8,
       "speed_20d": -1.9,
       "speed_63d": -10.7,
-      "distribution_days_25s": 13,
+      "distribution_days_25s": 12,
       "weinstein_stage": 1,
       "minervini_score": 1,
       "minervini_max": 8,
@@ -1628,7 +1628,7 @@
       "pct_from_52w_low": 3.9,
       "pct_from_ath": -32.4,
       "ytd_pct": -15.8,
-      "volume_ratio_5d": 0.93,
+      "volume_ratio_5d": 0.86,
       "speed_5d": 3.1,
       "speed_20d": -6.6,
       "speed_63d": -16.7,
@@ -1692,9 +1692,9 @@
       "gc_dc_days": 127,
       "pct_from_52w_high": -9.0,
       "pct_from_52w_low": 3.9,
-      "pct_from_ath": -39.6,
+      "pct_from_ath": -39.3,
       "ytd_pct": -4.7,
-      "volume_ratio_5d": 1.03,
+      "volume_ratio_5d": 0.93,
       "speed_5d": -2.1,
       "speed_20d": -1.6,
       "speed_63d": -1.8,

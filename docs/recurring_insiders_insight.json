@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-02",
-  "timestamp": "2026-12-02T22:25:30.245026",
-  "narrative": "Los tickers con mayor actividad (ETN, CRH, ROL, HEI, RSG) pertenecen mayormente a sectores de infraestructura y servicios b\u00e1sicos (energ\u00eda, materiales, transporte y seguros), lo que sugiere un clustering tem\u00e1tico en activos defensivos y de flujo estable. Cuando varios insiders diferentes adquieren acciones del mismo ticker en un lapso corto, indica convergencia de informaci\u00f3n interna positiva y confianza compartida en la valoraci\u00f3n futura de la compa\u00f1\u00eda. Para un inversor value/GARP",
+  "date": "2026-12-04",
+  "timestamp": "2026-12-04T01:54:26.602170",
+  "narrative": "Los tickers con mayor actividad (ETN, HEI, RSG) pertenecen mayormente a sectores defensivos y de infraestructura (energ\u00eda, servicios p\u00fablicos y transporte), lo que sugiere un clustering tem\u00e1tico orientado a negocios con flujos de caja estables y alta barrera de entrada. Cuando varios insiders diferentes adquieren acciones del mismo valor en un lapso corto, indica confianza compartida en la valoraci\u00f3n actual y en perspectivas de crecimiento a corto\u2011plazo, reduciendo la probabilidad",
   "total_tickers": 8,
   "total_us": 8,
   "total_eu": 0,
@@ -9,10 +9,10 @@
     {
       "ticker": "ETN",
       "market": "US",
-      "purchase_count": 15,
+      "purchase_count": 16,
       "unique_insiders": 2,
       "confidence_score": 100.0,
-      "days_span": 12
+      "days_span": 13
     },
     {
       "ticker": "CRH",
@@ -41,10 +41,10 @@
     {
       "ticker": "RSG",
       "market": "US",
-      "purchase_count": 19,
+      "purchase_count": 17,
       "unique_insiders": 1,
       "confidence_score": 100.0,
-      "days_span": 16
+      "days_span": 15
     }
   ]
 }

@@ -673,17 +673,17 @@
  },
  "BAC": {
   "veredicto": "EVENTO",
-  "resumen": "Cargo regulatorio de $1.2B por compliance de anti-lavado de dinero en Q3 2026 (octubre). El negocio subyacente permanece sano con NII +8%, ingresos +3% y guidance de full-year NII elevada en Q2.",
-  "confianza": 90,
+  "resumen": "Q3 2026 mostró miss en ganancias e ingresos (-1.82%/-1.9% vs. previsión) con cargo regulatorio de $1.2B por AML, tras dos trimestres excepcionales (Q1-Q2 +25-34% EPS). Según sus cuentas, BPA interanual -16.8%. Sin evidencia de recorte de guidance ni deterioro en NII, depósitos o préstamos.",
+  "confianza": 62,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000070858/000007085826000481/bac09302026ex992.htm",
-   "https://www.marketbeat.com/earnings/reports/2026-10-14-bank-of-america-co-stock/",
-   "https://vestedfinance.com/blog/us-stocks/bank-of-america-q3-earnings-2026/",
-   "https://www.benzinga.com/news/26/10/62355886/bank-america-q3-2026-earnings-call-transcript"
+   "https://es.tradingview.com/news/prnewswire:8f5267556541b:0/",
+   "https://www.investing.com/equities/bank-of-america-earnings",
+   "https://es-us.finanzas.yahoo.com/noticias/bank-of-america-sorprende-mercado-171313843.html",
+   "https://www.sec.gov/Archives/edgar/data/0000070858/000007085826000353/bac06302026ex992.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-15",
-  "fecha": "2026-11-19",
+  "fecha": "2026-12-04",
   "criterio": 3
  },
  "FCNCA": {
@@ -703,17 +703,17 @@
  },
  "PEP": {
   "veredicto": "DETERIORO",
-  "resumen": "Poder de fijar precios: tras bajar precios en bolsas grandes, debe subir en pequeñas; márgenes bajo presión sostenida por costos; restructuring de supply chain (cierres de plantas mayo-junio 2026) señala eficiencia deteriorada.",
+  "resumen": "Poder de fijación de precios en bebidas norteamericanas (negocio principal) erode por presión de volumen persistente y competencia, con márgenes bajo presión",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000050/q320268-kxexhibit991.htm",
-   "https://www.sec.gov/Archives/edgar/data/77476/000007747626000019/q120268-kxexhibit991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000037/q220268-kxexhibit991.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000048/pep-20260905.htm"
+   "https://www.sec.gov/Archives/edgar/data/77476/000007747626000019/q120268-kxexhibit991.htm",
+   "https://www.cnbc.com/2026/10/08/pepsico-pep-q3-2026-earnings.html"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-02",
-  "fecha": "2026-11-20",
+  "fecha": "2026-12-04",
   "criterio": 3
  },
  "JKHY": {
@@ -744,6 +744,21 @@
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
   "fecha": "2026-11-23",
+  "criterio": 3
+ },
+ "ROL": {
+  "veredicto": "DETERIORO",
+  "resumen": "La captación de clientes residenciales se ha visto erosionada por el cambio de hábitos de búsqueda impulsado por IA, lo que ha obligado a recortar el guidance de crecimiento orgánico dos trimestres seguidos mientras los márgenes operativos se deterioran de forma sostenida",
+  "confianza": 65,
+  "fuentes": [
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-rollins-misses-q3-2026-estimates-as-growth-slows-93CH-4966486",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-rollins-misses-q2-2026-estimates-and-cuts-outlook-93CH-4809226",
+   "https://www.sec.gov/Archives/edgar/data/0000084839/000008483926000042/rol-20261021xex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000084839/000008483926000022/rol-20260331.htm"
+  ],
+  "modelo": "claude-sonnet-5",
+  "resultados": "2027-02-10",
+  "fecha": "2026-12-04",
   "criterio": 3
  }
 }
