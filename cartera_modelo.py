@@ -14,13 +14,13 @@ cuando empezó la regla de Prioridad de hoy. Es lo que decide si el usuario pued
 
 El criterio para fiarse se fija hoy, antes de saber el resultado, para que la meta no se mueva:
 a los 12 meses en vivo, la cartera por delante del S&P después de impuestos estimados, y su
-ventaja dentro del rango de lo que daba la simulación (percentiles 10-90 de sus 12 meses).
+ventaja dentro del rango de lo que daba la simulación (percentiles 10-90 de sus 12 meses),
+fijado en números ese día (RANGO_FIJADO_PTS) para que no cambie con la simulación de cada día.
 """
 import json
 from datetime import date
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 DOCS = Path('docs')
@@ -28,6 +28,9 @@ SALIDA = DOCS / 'cartera_modelo.json'
 INICIO = '2026-11-09'
 TIPO_IMPUESTO = 0.21
 DIAS_PARA_JUZGAR = 365
+# El rango de la simulación a 12 meses (percentiles 10-90 de su ventaja sobre el S&P) el día que
+# se fijó el criterio. Se calculaba cada día con la simulación de ese día: la meta se movía sola.
+RANGO_FIJADO_PTS = (-5.3, 17.8)
 
 
 def libro(ideas: pd.DataFrame, anterior: list[dict], pesos_hoy: dict[str, float], hoy: str) -> list[dict]:
@@ -126,7 +129,7 @@ def recalcular(operaciones: list[dict], cierres: pd.DataFrame, base_oro_pct: flo
     return {'serie': serie, 'posiciones': posiciones, 'realizado': {k: round(v, 3) for k, v in realizado.items()}}
 
 
-def criterio(serie: list[dict], realizado: dict[str, float], sim: dict | None) -> dict:
+def criterio(serie: list[dict], realizado: dict[str, float]) -> dict:
     """El criterio para fiarse, fijado el 3-dic-2026, y cómo va."""
     if not serie:
         return {}
@@ -134,12 +137,7 @@ def criterio(serie: list[dict], realizado: dict[str, float], sim: dict | None) -
     dias = (pd.Timestamp(ultimo['fecha']) - pd.Timestamp(INICIO)).days
     impuesto = TIPO_IMPUESTO * max(0.0, sum(realizado.values()))
     neto = ultimo['valor'] - impuesto
-    rango = None
-    cartera = (sim or {}).get('cartera') or []
-    if len(cartera) > 12:
-        df = pd.DataFrame(cartera)
-        ventaja = ((df['app'] / df['app'].shift(12)) - (df['sp500'] / df['sp500'].shift(12))).dropna() * 100
-        rango = [round(float(np.percentile(ventaja, 10)), 1), round(float(np.percentile(ventaja, 90)), 1)]
+    rango = list(RANGO_FIJADO_PTS)
     ventaja_hoy = round(neto - ultimo['sp500'], 2)
     return {
         'texto': ('A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos '
@@ -148,7 +146,7 @@ def criterio(serie: list[dict], realizado: dict[str, float], sim: dict | None) -
         'dias_en_vivo': dias, 'dias_que_faltan': max(0, DIAS_PARA_JUZGAR - dias),
         'valor_tras_impuestos': round(neto, 2), 'ventaja_tras_impuestos_pts': ventaja_hoy,
         'rango_simulacion_12m_pts': rango,
-        'cumple_hoy': bool(ventaja_hoy > 0 and (rango is None or rango[0] <= ventaja_hoy <= rango[1])),
+        'cumple_hoy': bool(ventaja_hoy > 0 and rango[0] <= ventaja_hoy <= rango[1]),
     }
 
 
@@ -180,12 +178,8 @@ def main() -> None:
     cierres.index = pd.to_datetime(cierres.index).tz_localize(None)
     from position_sizer import BASE_ORO_PCT
     r = recalcular(ops, cierres.dropna(subset=['SPY', 'GLD']), BASE_ORO_PCT)
-    try:
-        sim = json.loads((DOCS / 'simulacion_value.json').read_text())
-    except (OSError, ValueError):
-        sim = None
     salida = {'generado': hoy, 'inicio': INICIO, 'base_oro_pct': BASE_ORO_PCT, 'operaciones': ops, **r,
-              'criterio': criterio(r['serie'], r['realizado'], sim)}
+              'criterio': criterio(r['serie'], r['realizado'])}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False))
     u = r['serie'][-1] if r['serie'] else {}
     print(f"  Cartera modelo desde {INICIO}: {u.get('valor', 0) - 100:+.2f} % · S&P {u.get('sp500', 0) - 100:+.2f} % "

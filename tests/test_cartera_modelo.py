@@ -1,7 +1,7 @@
 """La cartera modelo en vivo: la app seguida al pie de la letra desde el 9-nov-2026."""
 import pandas as pd
 
-from cartera_modelo import INICIO, criterio, libro, recalcular
+from cartera_modelo import INICIO, RANGO_FIJADO_PTS, criterio, libro, recalcular
 
 
 def _cierres(dias, **series):
@@ -53,6 +53,9 @@ def test_el_libro_no_cambia_el_peso_ya_apuntado_ni_lo_inventa():
 
 def test_criterio_fijado_antes():
     serie = [{'fecha': INICIO, 'valor': 100.0, 'sp500': 100.0}, {'fecha': '2026-12-03', 'valor': 104.0, 'sp500': 101.0}]
-    c = criterio(serie, {'2026': 10.0}, None)
+    c = criterio(serie, {'2026': 10.0})
     assert c['fijado_el'] == '2026-12-03' and c['juzgar_el'] == '2027-11-09'
     assert c['valor_tras_impuestos'] == round(104.0 - 0.21 * 10.0, 2) and c['cumple_hoy'] is True
+    # La meta no se mueve: el rango es el del día en que se fijó, no el de la simulación de hoy.
+    assert c['rango_simulacion_12m_pts'] == [-5.3, 17.8] == list(RANGO_FIJADO_PTS)
+    assert criterio([serie[0], {**serie[1], 'valor': 125.0}], {})['cumple_hoy'] is False   # +24: fuera del rango
