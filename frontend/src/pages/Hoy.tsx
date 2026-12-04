@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ShoppingCart, LogOut, Hand, Wallet, ChevronRight, Check, Scale, Radio } from 'lucide-react'
-import { fetchValueOpportunities, fetchPesosValue, fetchResultados, type ValueOpportunity, type PesoIdea, type IdeaReal } from '../api/client'
+import { fetchValueOpportunities, fetchPesosValue, fetchResultados, fetchCotizaciones, type ValueOpportunity, type PesoIdea, type IdeaReal } from '../api/client'
+import { enAcciones, euros } from '@/lib/hoyEnAcciones'
 import { useApi } from '../hooks/useApi'
 import TickerLogo from '../components/TickerLogo'
 import CarteraFrenteAlSp500 from '../components/CarteraFrenteAlSp500'
@@ -67,19 +68,10 @@ function Fila({ ticker, titulo, texto, cifra, sub, laTienes }: {
 }
 
 export default function Hoy() {
-  const { isOwned } = usePersonalPortfolio()
+  const { isOwned, positions } = usePersonalPortfolio()
   const lista = useApi(() => fetchValueOpportunities().then(r => ({ data: r.data.data })), [])
   const pesos = useApi(() => fetchPesosValue().then(d => ({ data: d })).catch(() => ({ data: [] as PesoIdea[] })), [])
   const resultados = useApi(() => fetchResultados().then(d => ({ data: d })).catch(() => ({ data: { reales: null, simulacion: null, modelo: null } })), [])
-
-  const cabecera = { title: 'Qué hacer hoy', subtitle: 'Comprar, vender y mantener, según la regla de Value US' } as const
-  if (lista.loading || lista.error) return <PageShell {...cabecera} loading={lista.loading} error={lista.error} />
-
-  const filas: ValueOpportunity[] = lista.data ?? []
-  const peso = new Map((pesos.data ?? []).map(p => [p.ticker, p]))
-  const prioridad = filas.filter(r => r.value_grupo === 'PRIORIDAD')
-  const comprar = prioridad.filter(r => (peso.get(r.ticker)?.peso_objetivo_pct ?? 0) > 0)
-  const sinDineroNuevo = prioridad.filter(r => !comprar.includes(r))
 
   const ideas: IdeaReal[] = resultados.data?.reales?.ideas ?? []
   const generado = resultados.data?.reales?.generado
@@ -93,10 +85,39 @@ export default function Hoy() {
     if (!previa || (previa.salida ?? '') < i.salida) ventasPorTicker.set(i.ticker, i)
   }
   const ventas = [...ventasPorTicker.values()].sort((a, b) => (b.salida ?? '').localeCompare(a.salida ?? ''))
+
+  // Con tu cartera (solo en tu navegador), los pesos pasan a acciones y euros.
+  const clavePrecios = [...new Set([
+    ...positions.filter(p => !p.asset_type || p.asset_type === 'stock').map(p => p.ticker),
+    ...(pesos.data ?? []).filter(p => (p.peso_objetivo_pct ?? 0) > 0).map(p => p.ticker),
+    ...ventas.map(v => v.ticker),
+  ])].sort().join(',')
+  const cot = useApi(() => (positions.length && clavePrecios
+    ? fetchCotizaciones(clavePrecios.split(',')) : Promise.resolve(null)).then(d => ({ data: d })), [clavePrecios, positions.length])
+
+  const cabecera = { title: 'Qué hacer hoy', subtitle: 'Comprar, vender y mantener, según la regla de Value US' } as const
+  if (lista.loading || lista.error) return <PageShell {...cabecera} loading={lista.loading} error={lista.error} />
+
+  const filas: ValueOpportunity[] = lista.data ?? []
+  const peso = new Map((pesos.data ?? []).map(p => [p.ticker, p]))
+  const prioridad = filas.filter(r => r.value_grupo === 'PRIORIDAD')
+  const comprar = prioridad.filter(r => (peso.get(r.ticker)?.peso_objetivo_pct ?? 0) > 0)
+  const sinDineroNuevo = prioridad.filter(r => !comprar.includes(r))
+
   const enLista = new Set(prioridad.map(r => r.ticker))
   const abiertasFuera = ideas.filter(i => i.abierta && !enLista.has(i.ticker))
   const sim = resultados.data?.simulacion
   const modelo = resultados.data?.modelo
+  const en = cot.data && modelo
+    ? enAcciones(positions, comprar.map(r => ({ ticker: r.ticker, pesoPct: peso.get(r.ticker)?.peso_objetivo_pct ?? 0 })),
+                 ventas.map(v => v.ticker), cot.data, modelo.base_oro_pct)
+    : null
+  const enAccionesDe = (t: string) => {
+    const c = en?.compras[t]
+    if (!c) return undefined
+    if (c.acciones > 0) return `Para tu cartera: ${c.acciones.toLocaleString('es-ES')} acciones (≈ ${euros(c.importeEur)})`
+    return c.yaTienesEur > 0 ? 'Ya tienes lo que le toca' : 'Con tu cartera, no llega a una acción'
+  }
 
   return (
     <>
@@ -111,11 +132,17 @@ export default function Hoy() {
             <Fila key={r.ticker} ticker={r.ticker} titulo={r.company_name ?? undefined}
                   texto={getValueDecision({ row: r }).headline}
                   cifra={p?.peso_objetivo_pct != null ? `${fmtPct(p.peso_objetivo_pct, false)} de la cartera` : undefined}
-                  sub={pot != null ? `Nuestro potencial: ${fmtPct(pot)}` : undefined}
+                  sub={[pot != null ? `Nuestro potencial: ${fmtPct(pot)}` : null, enAccionesDe(r.ticker)].filter(Boolean).join(' · ') || undefined}
                   laTienes={isOwned(r.ticker) && 'info'} />
           )
         })}
       </Bloque>
+
+      {en && en.sinPrecio.length > 0 && Object.keys(en.compras).length > 0 && (
+        <p className="text-mini text-muted-foreground -mt-3 mb-5 px-1">
+          Las acciones salen sobre tu cartera sin contar {en.sinPrecio.join(', ')}, que ahora no tiene precio.
+        </p>
+      )}
 
       <Bloque icono={LogOut} titulo="Vender, si la tienes"
               vacio={ventas.length === 0 && `Ninguna idea ha recibido señal de venta en los últimos ${DIAS_VENTA_RECIENTE} días.`}>
@@ -123,7 +150,9 @@ export default function Hoy() {
           <Fila key={`${i.ticker}-${i.entrada}`} ticker={i.ticker} titulo={i.empresa}
                 texto={`Toca vender: ${i.motivo_salida ?? 'la regla dice vender'}.`}
                 cifra={i.resultado_pct != null ? fmtPct(i.resultado_pct) : undefined}
-                sub={`Desde que saltó la idea, el ${new Date(i.entrada).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`}
+                sub={[`Desde que saltó la idea, el ${new Date(i.entrada).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`,
+                      en?.ventas[i.ticker] ? `vende tus ${en.ventas[i.ticker].acciones.toLocaleString('es-ES')} acciones (≈ ${euros(en.ventas[i.ticker].importeEur)})` : null,
+                     ].filter(Boolean).join(' · ')}
                 laTienes={isOwned(i.ticker) && 'alarma'} />
         ))}
       </Bloque>
@@ -146,7 +175,14 @@ export default function Hoy() {
 
       <Link to="/position-sizing" className="glass rounded-2xl px-4 py-3 mb-3 flex items-center gap-3 hover:bg-muted/20 transition-colors">
         <Scale size={16} className="text-muted-foreground shrink-0" />
-        <span className="flex-1 text-apoyo text-foreground">Lo que no está en ideas: 80 % en un fondo del S&P 500 y 20 % en oro</span>
+        <span className="flex-1 text-apoyo text-foreground">
+          Lo que no está en ideas: 80 % en un fondo del S&P 500 y 20 % en oro
+          {en?.aLaBase && (
+            <span className="block text-mini text-muted-foreground">
+              Con lo que vendas hoy: ≈ {euros(en.aLaBase.sp500Eur)} al S&P 500 y ≈ {euros(en.aLaBase.oroEur)} al oro.
+            </span>
+          )}
+        </span>
         <ChevronRight size={16} className="text-muted-foreground" />
       </Link>
 

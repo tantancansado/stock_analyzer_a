@@ -71,7 +71,7 @@ describe('PersonalPortfolioContext', () => {
     })
 
     expect(fromMock).toHaveBeenCalledWith('personal_portfolio_positions')
-    expect(selectMock).toHaveBeenCalledWith('id, ticker, shares, avg_price, currency')
+    expect(selectMock).toHaveBeenCalledWith('id, ticker, shares, avg_price, currency, asset_type')
     expect(eqMock).toHaveBeenCalledWith('user_id', 'user-1')
     expect(screen.getByTestId('owned')).toHaveTextContent('true')
     expect(screen.getByTestId('shares')).toHaveTextContent('5')

@@ -8,6 +8,7 @@ interface OwnedPosition {
   shares: number
   avg_price: number
   currency: 'USD' | 'EUR'
+  asset_type?: string | null
 }
 
 interface PersonalPortfolioCtx {
@@ -35,7 +36,7 @@ export function PersonalPortfolioProvider({ children }: { children: ReactNode })
     setLoading(true)
     supabase
       .from('personal_portfolio_positions')
-      .select('id, ticker, shares, avg_price, currency')
+      .select('id, ticker, shares, avg_price, currency, asset_type')
       .eq('user_id', user.id)
       .then(({ data }) => {
         if (cancelled) return

@@ -2314,6 +2314,20 @@ export async function fetchPreferredStocks(): Promise<PreferredStock[]> {
   return res.data.data ?? []
 }
 
+/** Precio, divisa y cambio a euros de unos tickers (Railway). Lo usa «Qué hacer hoy» para
+ *  pasar los pesos a acciones; la cartera se queda en el navegador. */
+export async function fetchCotizaciones(tickers: string[]): Promise<import('@/lib/hoyEnAcciones').Cotizaciones | null> {
+  if (!tickers.length) return null
+  try {
+    const res = await apiClient.post<{ prices: Record<string, number>; divisas?: Record<string, string>; a_eur?: Record<string, number> }>(
+      '/api/portfolio-prices', { tickers })
+    if (!res.data.divisas || !res.data.a_eur) return null      // la API de antes: sin divisa no se convierte
+    return { precios: res.data.prices ?? {}, divisas: res.data.divisas, aEur: res.data.a_eur }
+  } catch {
+    return null
+  }
+}
+
 export async function fetchPortfolioPrices(tickers: string[]): Promise<Record<string, number>> {
   if (!tickers.length) return {}
   try {

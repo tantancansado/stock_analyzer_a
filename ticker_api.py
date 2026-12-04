@@ -4778,22 +4778,36 @@ def price_history(ticker: str):
 
 @app.route('/api/portfolio-prices', methods=['POST'])
 def portfolio_prices():
-    """Fast current-price lookup for a list of tickers (portfolio P&L widget)."""
+    """Precio de ahora de cada ticker, su divisa y cuánto vale en euros una unidad de cada
+    divisa (`a_eur`). «Qué hacer hoy» pasa los pesos a acciones y euros con esto, en el
+    navegador: la cartera no sale de ahí. Londres cotiza en peniques (GBp): su cambio va
+    ya dividido entre 100. Sin cambio para una divisa, no se inventa: queda fuera."""
     import yfinance as yf
     data = request.get_json(silent=True) or {}
-    tickers = [t.upper().strip() for t in (data.get('tickers') or []) if t]
+    tickers = [t.upper().strip() for t in (data.get('tickers') or []) if t][:60]
     if not tickers:
-        return jsonify({'prices': {}})
+        return jsonify({'prices': {}, 'divisas': {}, 'a_eur': {}})
     prices: dict[str, float] = {}
+    divisas: dict[str, str] = {}
     for t in tickers:
         try:
             info = yf.Ticker(t).fast_info
             price = float(getattr(info, 'last_price', None) or 0)
             if price > 0:
                 prices[t] = round(price, 4)
+                divisas[t] = str(getattr(info, 'currency', None) or '')
         except Exception:
             pass
-    return jsonify({'prices': prices})
+    a_eur: dict[str, float] = {'EUR': 1.0}
+    for d in sorted({d for d in divisas.values() if d and d != 'EUR'}):
+        base, factor = ('GBP', 0.01) if d in ('GBp', 'GBX') else (d.upper(), 1.0)
+        try:
+            cambio = float(getattr(yf.Ticker(f'{base}EUR=X').fast_info, 'last_price', None) or 0)
+            if cambio > 0:
+                a_eur[d] = round(cambio * factor, 6)
+        except Exception:
+            pass
+    return jsonify({'prices': prices, 'divisas': divisas, 'a_eur': a_eur})
 
 
 @app.route('/api/bonds')
