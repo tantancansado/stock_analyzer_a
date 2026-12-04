@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-04",
-  "total_convergences": 2,
+  "total_convergences": 5,
   "triple_or_more": 0,
   "convergences": [
     {
@@ -41,7 +41,67 @@
       "streak_days": 3,
       "earnings_warning": false,
       "days_to_earnings": 56.0,
-      "analysis": "La coincidencia de la se\u00f1al\u202fVALUE (score\u202f48.2, upside\u202f\u2248"
+      "analysis": "La coincidencia de los"
+    },
+    {
+      "ticker": "MKC",
+      "company_name": "McCormick & Company, Incorporated",
+      "sector": "Consumer Defensive",
+      "strategies": [
+        "VALUE",
+        "INSIDERS"
+      ],
+      "strategy_count": 2,
+      "convergence_score": 61,
+      "value_score": 58.2,
+      "conviction_grade": "B",
+      "analyst_upside_pct": 11.8,
+      "fcf_yield_pct": 7.11,
+      "current_price": 48.37,
+      "streak_days": 1,
+      "earnings_warning": false,
+      "days_to_earnings": 48.0,
+      "analysis": "La convergencia entre la estrategia VALUE (punt"
+    },
+    {
+      "ticker": "VRSN",
+      "company_name": "",
+      "sector": "",
+      "strategies": [
+        "INSIDERS",
+        "MOMENTUM"
+      ],
+      "strategy_count": 2,
+      "convergence_score": 50,
+      "value_score": null,
+      "conviction_grade": "",
+      "analyst_upside_pct": null,
+      "fcf_yield_pct": null,
+      "current_price": null,
+      "streak_days": 1,
+      "earnings_warning": false,
+      "days_to_earnings": null,
+      "analysis": null
+    },
+    {
+      "ticker": "MSCI",
+      "company_name": "",
+      "sector": "",
+      "strategies": [
+        "INSIDERS",
+        "MOMENTUM"
+      ],
+      "strategy_count": 2,
+      "convergence_score": 50,
+      "value_score": null,
+      "conviction_grade": "",
+      "analyst_upside_pct": null,
+      "fcf_yield_pct": null,
+      "current_price": null,
+      "streak_days": 1,
+      "earnings_warning": false,
+      "days_to_earnings": null,
+      "analysis": null
     }
   ]
 }

@@ -1,56 +1,56 @@
 {
   "generated_at": "2026-12-04",
   "macro_regime": "WATCH",
-  "composite_score": 6.5,
+  "composite_score": 5.5,
   "sesgo": "DEFENSIVO",
   "confianza": 58,
-  "situacion": "Mercado en vigilancia (WATCH +6.5/30) con tensi\u00f3n defensiva: oro, defensa y curva empin\u00e1ndose mientras SKEW, d\u00f3lar fuerte y bancos regionales env\u00edan se\u00f1ales de alerta temprana.",
-  "narrativa": "La combinaci\u00f3n de SKEW en percentil 94.5, DXY en m\u00e1ximos de percentil y debilidad relativa en KRE recrea parcialmente el patr\u00f3n pre-SVB (72.6% similitud), aunque sin riesgos sist\u00e9micos confirmados todav\u00eda. Para un inversor VALUE esto implica mantener calidad con balance s\u00f3lido, evitar apalancamiento financiero regional y aprovechar la rotaci\u00f3n hacia duraci\u00f3n (TLT) y defensivos como cobertura t\u00e1ctica mientras se esperan los catalizadores de NFP y CPI.",
+  "situacion": "Mercado en r\u00e9gimen WATCH con se\u00f1ales de alerta temprana: skew de volatilidad en percentil 94.5 y bancos regionales d\u00e9biles, mientras oro, defensa y curva de tipos ganan protagonismo.",
+  "narrativa": "La combinaci\u00f3n de un d\u00f3lar en m\u00e1ximos hist\u00f3ricos, estr\u00e9s incipiente en bancos regionales (paralelismo del 76% con la crisis SVB) y un SKEW elevado sugiere que el mercado est\u00e1 pagando prima por cobertura de cola sin p\u00e1nico generalizado todav\u00eda. Para un inversor VALUE esto implica mantener exposici\u00f3n a calidad con FCF robusto y balance s\u00f3lido, evitando apalancamiento financiero regional, y usar duraci\u00f3n larga de bonos como cobertura macro mientras el NFP y el CPI de esta semana definen la narrativa de tipos.",
   "acciones_inmediatas": [
     {
       "prioridad": 1,
       "accion": "VIGILAR",
       "instrumento": "KRE",
-      "razon": "Debilidad relativa en bancos regionales coincide con el patr\u00f3n de la crisis SVB detectado por el an\u00e1logo hist\u00f3rico",
-      "catalizador": "Reacci\u00f3n del sector tras NFP de hoy y CPI del 10/12",
+      "razon": "Bancos regionales en percentil 10.9 con score -2.0, eco directo del patr\u00f3n previo a SVB 2023.",
+      "catalizador": "Deterioro adicional en spreads de cr\u00e9dito regional o nuevo m\u00ednimo en KRE",
       "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "Recuperaci\u00f3n de KRE por encima de su media de 50 d\u00edas con volumen"
+      "invalidacion": "Estabilizaci\u00f3n de KRE por encima de su media de 20 sesiones"
     },
     {
       "prioridad": 2,
       "accion": "COMPRAR",
       "instrumento": "TLT/VGLT",
-      "razon": "Yield del 30yr en 5.42% ofrece entrada hist\u00f3ricamente atractiva en bonos largos seg\u00fan modelo rule-based (score 95)",
-      "catalizador": "Dato de NFP hoy puede confirmar enfriamiento laboral y presionar yields a la baja",
+      "razon": "Yield del 30 a\u00f1os en 5.42% en zona hist\u00f3ricamente atractiva para entrada en duraci\u00f3n larga, score macro 95.",
+      "catalizador": "Confirmaci\u00f3n de debilidad en NFP de hoy que refuerce expectativas de recortes",
       "size_hint": "media (3-4%)",
-      "invalidacion": "Yield 30yr rompe por encima de 5.60% de forma sostenida"
+      "invalidacion": "Repunte sorpresivo de inflaci\u00f3n o NFP muy fuerte que eleve yields por encima de 5.6%"
     },
     {
       "prioridad": 3,
-      "accion": "VENDER",
-      "instrumento": "BSX, CLPBY, ESLOY",
-      "razon": "Se\u00f1al EXIT confirmada por Cerebro en los tres nombres, deterioro de tesis fundamental",
-      "catalizador": "Se\u00f1al de salida activa, sin esperar catalizador adicional",
-      "size_hint": "grande (5%+)",
-      "invalidacion": "Cerebro revierte se\u00f1al a HOLD/BUY con mejora de m\u00e9tricas"
+      "accion": "CUBRIR",
+      "instrumento": "Oro / GLD",
+      "razon": "Se\u00f1al positiva de oro vs mercado junto a SKEW elevado sugiere demanda creciente de cobertura de cola.",
+      "catalizador": "Escalada del estr\u00e9s en bancos regionales o sorpresa negativa en CPI del 10/12",
+      "size_hint": "peque\u00f1a (1-2%)",
+      "invalidacion": "Normalizaci\u00f3n del SKEW por debajo del percentil 80"
     },
     {
       "prioridad": 4,
-      "accion": "ESPERAR",
+      "accion": "VIGILAR",
       "instrumento": "ADBE",
-      "razon": "Pick VALUE de alta calidad (score 98.4, FCF 12.49%) pero earnings en 5 d\u00edas a\u00f1ade volatilidad binaria antes de entrar",
-      "catalizador": "Publicaci\u00f3n de resultados ADBE",
+      "razon": "Top pick VALUE con FCF 12.49% y score 98.4, pero earnings en 5 d\u00edas a\u00f1ade riesgo de evento.",
+      "catalizador": "Publicaci\u00f3n de resultados ADBE el 09/12",
       "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "Entrada anticipada solo si cae >8% por p\u00e1nico de mercado sin deterioro de fundamentales"
+      "invalidacion": "Guidance d\u00e9bil o deterioro de m\u00e1rgenes en el reporte"
     },
     {
       "prioridad": 5,
-      "accion": "CUBRIR",
-      "instrumento": "Oro (GLD) / Defensa (ITA)",
-      "razon": "Ambas se\u00f1ales positivas +2.0 ofrecen cobertura natural ante el SKEW elevado y tensi\u00f3n geopol\u00edtica/d\u00f3lar fuerte",
-      "catalizador": "Escalada de tail risk visible en SKEW o sorpresa negativa en NFP/CPI",
-      "size_hint": "peque\u00f1a (1-2%)",
-      "invalidacion": "SKEW retrocede por debajo del percentil 80 de forma sostenida"
+      "accion": "VENDER",
+      "instrumento": "BRO, BSX, CLPBY",
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro en las tres posiciones.",
+      "catalizador": "Se\u00f1al de salida ya confirmada por el sistema",
+      "size_hint": "grande (5%+)",
+      "invalidacion": "N/A, se\u00f1al de salida ya generada"
     }
   ],
   "macro_plays": [
@@ -70,7 +70,7 @@
       }
     }
   ],
-  "macro_plays_commentary": "La oportunidad en TLT/VGLT es la m\u00e1s clara del d\u00eda dado el nivel de yields y el contexto de aversi\u00f3n al riesgo creciente.",
+  "macro_plays_commentary": "La entrada en TLT/VGLT con yield del 30y en 5.42% es la jugada macro m\u00e1s clara del d\u00eda, alineada con el sesgo defensivo de oro y curva 2s10s empin\u00e1ndose.",
   "value_en_entorno": [
     {
       "ticker": "ADBE",
@@ -85,25 +85,32 @@
       "sector": "Technology",
       "fcf_yield_pct": 5.69,
       "grade": "B"
+    },
+    {
+      "ticker": "MKC",
+      "score": 58.2,
+      "sector": "Consumer Defensive",
+      "fcf_yield_pct": 7.11,
+      "grade": "B"
     }
   ],
-  "value_en_entorno_razon": "ADBE y ADSK combinan alta generaci\u00f3n de FCF y calidad de balance (grade B), caracter\u00edsticas defensivas id\u00f3neas cuando el mercado premia duraci\u00f3n y calidad ante se\u00f1ales de estr\u00e9s bancario y d\u00f3lar fuerte.",
+  "value_en_entorno_razon": "ADBE, ADSK y MKC combinan FCF yields s\u00f3lidos, calidad de balance (grade B) y baja sensibilidad al estr\u00e9s bancario regional, lo que los hace resilientes si el r\u00e9gimen WATCH deriva hacia un escenario m\u00e1s defensivo.",
   "evitar": [
     {
+      "ticker": "BRO",
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro"
+    },
+    {
       "ticker": "BSX",
-      "razon": "Se\u00f1al EXIT de Cerebro, deterioro de tesis"
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro"
     },
     {
       "ticker": "CLPBY",
-      "razon": "Se\u00f1al EXIT de Cerebro, riesgo de capital"
-    },
-    {
-      "ticker": "ESLOY",
-      "razon": "Se\u00f1al EXIT de Cerebro, perdida de momentum fundamental"
+      "razon": "Se\u00f1al EXIT activa del modelo Cerebro"
     },
     {
       "ticker": "KRE",
-      "razon": "Percentil bajo y paralelismo con crisis SVB hist\u00f3rica"
+      "razon": "Percentil 10.9 con paralelismo directo a la crisis SVB"
     }
   ],
   "agenda_semana": [
@@ -111,28 +118,34 @@
       "fecha": "2026-12-04",
       "evento": "Non-Farm Payrolls",
       "impacto": "ALTO",
-      "accion_sugerida": "Reducir tama\u00f1o de nuevas posiciones hasta conocer el dato, vigilar reacci\u00f3n en yields y KRE"
+      "accion_sugerida": "Reducir tama\u00f1o de nuevas posiciones hasta conocer el dato y su efecto en yields"
     },
     {
       "fecha": "2026-12-08",
       "evento": "Earnings SUNB/AZO/LULU",
       "impacto": "MEDIO",
-      "accion_sugerida": "Evitar entradas nuevas en estos nombres hasta publicaci\u00f3n"
+      "accion_sugerida": "Revisar exposici\u00f3n indirecta en consumo discrecional"
     },
     {
       "fecha": "2026-12-09",
       "evento": "Earnings AVGO/ADBE",
       "impacto": "ALTO",
-      "accion_sugerida": "Esperar resultados antes de aumentar posici\u00f3n en ADBE"
+      "accion_sugerida": "Evitar entradas grandes en ADBE hasta pasar el reporte"
     },
     {
       "fecha": "2026-12-10",
       "evento": "CPI December",
       "impacto": "ALTO",
-      "accion_sugerida": "Mantener cobertura en oro/TLT hasta conocer dato de inflaci\u00f3n"
+      "accion_sugerida": "Posicionar cobertura en oro/TLT antes del dato por riesgo de sorpresa inflacionaria"
+    },
+    {
+      "fecha": "2026-12-10",
+      "evento": "Earnings COST",
+      "impacto": "MEDIO",
+      "accion_sugerida": "Usar como term\u00f3metro de consumo defensivo"
     }
   ],
-  "frase_del_dia": "S\u00e9 temeroso cuando otros son codiciosos, y codicioso cuando otros son temerosos \u2014 Warren Buffett, clave cuando el SKEW susurra tail risk.",
-  "mensaje_telegram": "\ud83d\udcca WATCH +6.5/30: SKEW alto, USD fuerte, KRE d\u00e9bil (eco SVB). \ud83d\udee1\ufe0f Oro+Defensa+TLT como cobertura. \ud83d\udcb0 VALUE: ADBE/ADSK calidad, esperar earnings. \ud83d\udeab Salir BSX/CLPBY/ESLOY. NFP hoy, CPI 10/12 \ud83d\udc40",
+  "frase_del_dia": "El mercado puede permanecer irracional m\u00e1s tiempo del que t\u00fa puedes permanecer solvente, as\u00ed que protege el capital antes de buscar el retorno \u2014 John Maynard Keynes",
+  "mensaje_telegram": "\ud83d\udcca Mercado WATCH: SKEW alto + KRE d\u00e9bil = eco SVB. \ud83d\udee1\ufe0f Sesgo defensivo: oro, TLT/VGLT (yield 5.42%) y value de calidad (ADBE, ADSK, MKC). \u26a0\ufe0f Salir de BRO/BSX/CLPBY. \ud83d\udcc5 NFP hoy, CPI 10/12, ADBE earnings 09/12. Prudencia y cobertura.",
   "ai_powered": true
 }

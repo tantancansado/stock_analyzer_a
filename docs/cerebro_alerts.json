@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-04",
-  "total": 20,
+  "total": 21,
   "high_count": 3,
   "alerts": [
     {
@@ -65,6 +65,21 @@
           "VALUE",
           "INSIDERS"
         ]
+      }
+    },
+    {
+      "ticker": "BRO",
+      "type": "VALUE_CONTRADICTION",
+      "severity": "MEDIUM",
+      "title": "Contradicci\u00f3n IA: BRO en VALUE pero Cerebro dice EXIT",
+      "message": "Score VALUE 53 (Grado ?) \u2014 pero Cerebro detecta candidato a salida (adj -15pts). Raz\u00f3n: Se\u00f1al salida HIGH: Score cay\u00f3 42pts (95 \u2192 53).",
+      "date": "2026-12-04",
+      "data": {
+        "value_score": 53.1,
+        "conviction_grade": "",
+        "cerebro_signal": "EXIT",
+        "cerebro_score_adj": -15,
+        "cerebro_reason": "Se\u00f1al salida HIGH: Score cay\u00f3 42pts (95 \u2192 53)"
       }
     },
     {

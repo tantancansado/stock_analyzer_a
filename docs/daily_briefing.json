@@ -1,44 +1,189 @@
 {
-  "date": "2026-12-04",
-  "timestamp": "2026-12-04T08:19:46.792805",
-  "narrative": "",
-  "macro_regime": "WATCH",
-  "picks_count": 8,
-  "top_picks": [
-    {
-      "ticker": "ADBE",
-      "sector": "Technology",
-      "value_score": 98.4,
-      "analyst_upside_pct": 21.5,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "PAYX",
-      "sector": "Technology",
-      "value_score": 92.2,
-      "analyst_upside_pct": 0.7,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "ADSK",
-      "sector": "Technology",
-      "value_score": 90.8,
-      "analyst_upside_pct": 29.8,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "MKC",
-      "sector": "Consumer Defensive",
-      "value_score": 58.2,
-      "analyst_upside_pct": 11.8,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "BR",
-      "sector": "Technology",
-      "value_score": 55.1,
-      "analyst_upside_pct": 16.5,
-      "conviction_grade": null
-    }
-  ]
+  "fecha": "2026-12-04",
+  "texto": "<b>Hoy comprables: Adobe, Paychex y Autodesk.</b>\n\n<b>Adobe (ADBE)</b> cae por puro sentimiento: el negocio bate ingresos y BPA trimestre tras trimestre y sube guidance, pero el mercado teme que la IA le coma el producto. Presenta resultados en 5 días. Recorrido hasta precio objetivo del 68%, y nuestros modelos ven hasta un 115% si se despliega del todo. Está un 40% bajo su máximo del año.\n\n<b>Paychex (PAYX)</b> sigue siendo Prioridad sin motivo de venta. Stifel ha puesto en duda su guía de ingresos y sus ventas se están frenando (+5,9% último trimestre frente al +16,5% anual), así que vigílala de cerca aunque el veredicto no cambia. Resultados en 14 días. Recorrido del 18%, un 10% bajo su máximo.\n\n<b>Autodesk (ADSK)</b> también cae por sentimiento: batió ingresos y BPA y subió guía de BPA, aunque recortó algo la de ingresos. Recorrido del 30%, un 23% bajo su máximo.\n\nPara vigilar, las más baratas de las 26 en Observar: a McCormick, Broadridge y Otis les falta crecer más en ventas; a Constellation Software, historia de PER con la que compararla; a Brown & Brown, que los analistas le vean al menos un 5% de subida.",
+  "hechos": {
+    "fecha": "2026-12-04",
+    "total_lista": 29,
+    "datos_incompletos": [],
+    "picks_nuevos": [],
+    "picks_que_se_van": [],
+    "comprables": [
+      {
+        "ticker": "ADBE",
+        "empresa": "Adobe Inc.",
+        "score": 98.4,
+        "precio": 217.81,
+        "fcf_yield": 12.49,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Desde mayo de 2026 Adobe ha batido estimaciones de ingresos y BPA trimestre tras trimestre y ha elevado su guidance, pero la acción ha caído por el miedo del mercado a que herramie",
+        "dias_a_resultados": 5.0,
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -2.51,
+        "ventas_ultimo_anio_pct": 10.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "puede_doblar": true,
+        "recorrido_de_nuestros_modelos_pct": 115.1,
+        "potencial_pct": 68.3,
+        "bajo_su_maximo_del_ultimo_anio_pct": -39.9
+      },
+      {
+        "ticker": "PAYX",
+        "empresa": "Paychex, Inc.",
+        "score": 92.2,
+        "precio": 115.3,
+        "fcf_yield": 4.91,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "Según sus cuentas, el primer trimestre fiscal 2027 (agosto 2026) mostró BPA diluido +14% y márgenes operativos en expansión, pero Stifel (1 dic 2026) señaló que la guía de ingresos",
+        "dias_a_resultados": 14.0,
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -1.83,
+        "ventas_ultimo_anio_pct": 16.5,
+        "avisos": "sus ventas se frenan: +5,9 % el último trimestre frente a +16,5 % el último año",
+        "en_revision": false,
+        "se_mantiene": true,
+        "potencial_pct": 18.5,
+        "bajo_su_maximo_del_ultimo_anio_pct": -9.9
+      },
+      {
+        "ticker": "ADSK",
+        "empresa": "Autodesk, Inc.",
+        "score": 90.8,
+        "precio": 237.1,
+        "fcf_yield": 5.69,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "En el Q3 fiscal 2027 (publicado el 24 de noviembre de 2026) Autodesk superó expectativas de ingresos y BPA y elevó su guía de BPA para el año, aunque recortó ligeramente la guía de",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -1.11,
+        "ventas_ultimo_anio_pct": 17.7,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 29.8,
+        "bajo_su_maximo_del_ultimo_anio_pct": -23.3
+      }
+    ],
+    "vigilar": [
+      {
+        "ticker": "MKC",
+        "empresa": "McCormick & Company, Incorpora",
+        "score": 58.2,
+        "precio": 48.37,
+        "fcf_yield": 7.11,
+        "por_que_cae": "EVENTO",
+        "por_que_cae_detalle": "Cargos especiales de $0.50/acción en Q3 2026 (impairment en proyecto de Malasia y costos de integración) explican caída de BPA reportado a $0.36. Volumen plano vs crecimiento de pr",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -2.8,
+        "ventas_ultimo_anio_pct": 1.7,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 75.5,
+        "bajo_su_maximo_del_ultimo_anio_pct": -33.2
+      },
+      {
+        "ticker": "BR",
+        "empresa": "Broadridge Financial Solutions",
+        "score": 55.1,
+        "precio": 178.93,
+        "fcf_yield": 6.41,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring reve",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -2.14,
+        "ventas_ultimo_anio_pct": 8.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 48.0,
+        "bajo_su_maximo_del_ultimo_anio_pct": -23.2
+      },
+      {
+        "ticker": "CSU.TO",
+        "empresa": "Constellation Software Inc.",
+        "score": 54.0,
+        "precio": 3180.35,
+        "fcf_yield": 5.62,
+        "por_que_cae": "",
+        "por_que_cae_detalle": "",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": null,
+        "ventas_ultimo_anio_pct": 15.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 59.0,
+        "bajo_su_maximo_del_ultimo_anio_pct": -10.8
+      },
+      {
+        "ticker": "BRO",
+        "empresa": "Brown & Brown, Inc.",
+        "score": 53.1,
+        "precio": 75.61,
+        "fcf_yield": 5.93,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "En el 3T2026 (26 oct) el crecimiento orgánico se frenó a 1.2% y el margen EBITDAC ajustado cayó 200 puntos básicos, sobre todo por menor ingreso por inversiones y por el ablandamie",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.97,
+        "ventas_ultimo_anio_pct": 22.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 31.7,
+        "bajo_su_maximo_del_ultimo_anio_pct": -8.4
+      },
+      {
+        "ticker": "OTIS",
+        "empresa": "Otis Worldwide Corporation",
+        "score": 52.7,
+        "precio": 78.42,
+        "fcf_yield": 5.6,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.7,
+        "ventas_ultimo_anio_pct": 1.2,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 18.6,
+        "bajo_su_maximo_del_ultimo_anio_pct": -17.1
+      }
+    ],
+    "lo_que_les_falta": [
+      {
+        "falta": "crecer al 10 % en ventas",
+        "tickers": [
+          "MKC",
+          "BR",
+          "OTIS"
+        ]
+      },
+      {
+        "falta": "historia de PER con que compararla",
+        "tickers": [
+          "CSU.TO"
+        ]
+      },
+      {
+        "falta": "que los analistas le vean al menos un 5 % hasta su objetivo",
+        "tickers": [
+          "BRO"
+        ]
+      }
+    ],
+    "vigilar_total": 26,
+    "tesis_rotas": [],
+    "rotas_son_tuyas": true,
+    "mercado": null
+  }
 }

@@ -3,38 +3,20 @@
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "lista_incumple_su_regla:43b5eabccf",
-      "ticker": null,
+      "clave": "lista_incumple_su_regla:ADBE",
+      "ticker": "ADBE",
       "tipo": "lista_incumple_su_regla",
-      "titulo": "Tres PRIORIDAD en la misma industria (máximo permitido: dos)",
-      "por_que": "ADBE, PAYX y ADSK están las tres en PRIORIDAD con industry 'Software - Application'. La regla de la casa limita a dos por tipo de negocio, y aquí hay tres sin ninguna nota de value_falta o aviso que explique la excepción.",
-      "cita": "\"industry\": \"Software - Application\"",
-      "donde_mirar": "Cálculo de peso en cartera / control de concentración por industry al asignar PRIORIDAD"
-    },
-    {
-      "clave": "cambio_sin_motivo:ADSK",
-      "ticker": "ADSK",
-      "tipo": "cambio_sin_motivo",
-      "titulo": "ADSK entra en PRIORIDAD pero no figura en cambios_desde_ayer",
-      "por_que": "El briefing presenta a Autodesk como una de las tres fichas PRIORIDAD de hoy, lo que implica un cambio de grupo, pero 'cambian' está vacío y ADSK no aparece ni en 'entran' ni en 'salen'; según la propia regla, cambios_desde_ayer es la lista entera de movimientos.",
-      "cita": "\"cambian\": []",
-      "donde_mirar": "Generación de cambios_desde_ayer comparando grupo de hoy vs. ayer"
-    },
-    {
-      "clave": "texto_contradice_datos:ADSK",
-      "ticker": "ADSK",
-      "tipo": "texto_contradice_datos",
-      "titulo": "El briefing dice que Autodesk 'sube guía' sin mencionar el recorte de ingresos",
-      "por_que": "El resumen de why_cheap aclara que Autodesk elevó la guía de BPA pero recortó ligeramente la de ingresos; el briefing simplifica a 'superar expectativas y subir guía', omitiendo el matiz que sí figura en los datos.",
-      "cita": "aunque recortó ligeramente la guía de ingresos por un dólar más fuerte",
-      "donde_mirar": "Redacción automática del briefing a partir de why_cheap_resumen"
+      "titulo": "Adobe entra en PRIORIDAD pero no figura en cambios_desde_ayer",
+      "por_que": "ADBE tiene value_grupo PRIORIDAD y value_mantiene=false (entrada nueva), pero la lista 'entran' de cambios_desde_ayer solo recoge BRO, FCNCA, MSFT, RELX, SAP y UBER, todas en OBSERVAR. Falta el movimiento más relevante del día.",
+      "cita": "\"entran\": [\"BRO\", \"FCNCA\", \"MSFT\", \"RELX\", \"SAP\", \"UBER\"]",
+      "donde_mirar": "Generador de cambios_desde_ayer / comparación de value_grupo entre días"
     }
   ],
-  "descartados": [],
+  "descartados": [
+    "BR: Caída de BPA del -42,7% no cuadra con el resumen, que solo describe un -8% operativo (la cita no está en los datos)"
+  ],
   "incidencias_nuevas": [
-    45,
-    46,
-    47
+    49
   ],
   "avisos": []
 }

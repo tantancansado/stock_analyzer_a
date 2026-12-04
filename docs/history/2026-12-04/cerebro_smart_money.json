@@ -1,9 +1,9 @@
 {
   "generated_at": "2026-12-04",
-  "total": 29,
+  "total": 30,
   "tier1": 10,
   "tier2": 0,
-  "tier3": 19,
+  "tier3": 20,
   "narrative": "",
   "signals": [
     {
@@ -16,33 +16,14 @@
       "n_hedge_funds": 6,
       "hedge_funds": [
         "Sound Shore",
-        "Ariel Investments",
         "Davis Advisors (Chris Davis)",
-        "First Eagle",
-        "Appaloosa (Tepper)"
+        "Ariel Investments",
+        "Appaloosa (Tepper)",
+        "Hillman Capital"
       ],
       "n_insiders": 1,
       "insider_purchases": 4,
       "convergence_score": 100,
-      "in_value": false
-    },
-    {
-      "ticker": "SUNB",
-      "company_name": "SUNB",
-      "sector": "",
-      "value_score": null,
-      "tier": 1,
-      "tier_label": "HF+Insiders",
-      "n_hedge_funds": 4,
-      "hedge_funds": [
-        "Fairfax (Watsa)",
-        "AKO Capital",
-        "Giverny Capital (Rochon)",
-        "First Eagle"
-      ],
-      "n_insiders": 1,
-      "insider_purchases": 4,
-      "convergence_score": 70,
       "in_value": false
     },
     {
@@ -54,10 +35,10 @@
       "tier_label": "HF+Insiders",
       "n_hedge_funds": 4,
       "hedge_funds": [
-        "Maverick Capital",
-        "Fundsmith (Terry Smith)",
         "Jensen Investment",
-        "Wedgewood Partners"
+        "Fundsmith (Terry Smith)",
+        "Wedgewood Partners",
+        "Maverick Capital"
       ],
       "n_insiders": 1,
       "insider_purchases": 4,
@@ -65,21 +46,22 @@
       "in_value": false
     },
     {
-      "ticker": "PEP",
-      "company_name": "PEP",
+      "ticker": "SUNB",
+      "company_name": "SUNB",
       "sector": "",
       "value_score": null,
       "tier": 1,
       "tier_label": "HF+Insiders",
-      "n_hedge_funds": 3,
+      "n_hedge_funds": 4,
       "hedge_funds": [
-        "Torray",
-        "Yacktman",
-        "Matrix Asset Advisors"
+        "AKO Capital",
+        "Giverny Capital (Rochon)",
+        "Fairfax (Watsa)",
+        "First Eagle"
       ],
       "n_insiders": 1,
       "insider_purchases": 4,
-      "convergence_score": 55,
+      "convergence_score": 70,
       "in_value": false
     },
     {
@@ -92,12 +74,47 @@
       "n_hedge_funds": 3,
       "hedge_funds": [
         "Maverick Capital",
-        "Baupost (Klarman)",
-        "Mairs & Power"
+        "Mairs & Power",
+        "Baupost (Klarman)"
       ],
       "n_insiders": 1,
       "insider_purchases": 5,
       "convergence_score": 55,
+      "in_value": false
+    },
+    {
+      "ticker": "PEP",
+      "company_name": "PEP",
+      "sector": "",
+      "value_score": null,
+      "tier": 1,
+      "tier_label": "HF+Insiders",
+      "n_hedge_funds": 3,
+      "hedge_funds": [
+        "Yacktman",
+        "Matrix Asset Advisors",
+        "Torray"
+      ],
+      "n_insiders": 1,
+      "insider_purchases": 4,
+      "convergence_score": 55,
+      "in_value": false
+    },
+    {
+      "ticker": "FICO",
+      "company_name": "FICO",
+      "sector": "",
+      "value_score": null,
+      "tier": 1,
+      "tier_label": "HF+Insiders",
+      "n_hedge_funds": 2,
+      "hedge_funds": [
+        "Akre Capital",
+        "Yacktman"
+      ],
+      "n_insiders": 1,
+      "insider_purchases": 4,
+      "convergence_score": 40,
       "in_value": false
     },
     {
@@ -118,23 +135,6 @@
       "in_value": false
     },
     {
-      "ticker": "FICO",
-      "company_name": "FICO",
-      "sector": "",
-      "value_score": null,
-      "tier": 1,
-      "tier_label": "HF+Insiders",
-      "n_hedge_funds": 2,
-      "hedge_funds": [
-        "Yacktman",
-        "Akre Capital"
-      ],
-      "n_insiders": 1,
-      "insider_purchases": 4,
-      "convergence_score": 40,
-      "in_value": false
-    },
-    {
       "ticker": "HEI",
       "company_name": "HEI",
       "sector": "",
@@ -148,22 +148,6 @@
       "n_insiders": 2,
       "insider_purchases": 32,
       "convergence_score": 35,
-      "in_value": false
-    },
-    {
-      "ticker": "VRSN",
-      "company_name": "VRSN",
-      "sector": "",
-      "value_score": null,
-      "tier": 1,
-      "tier_label": "HF+Insiders",
-      "n_hedge_funds": 1,
-      "hedge_funds": [
-        "Fundsmith (Terry Smith)"
-      ],
-      "n_insiders": 1,
-      "insider_purchases": 4,
-      "convergence_score": 25,
       "in_value": false
     },
     {
@@ -183,6 +167,22 @@
       "in_value": false
     },
     {
+      "ticker": "VRSN",
+      "company_name": "VRSN",
+      "sector": "",
+      "value_score": null,
+      "tier": 1,
+      "tier_label": "HF+Insiders",
+      "n_hedge_funds": 1,
+      "hedge_funds": [
+        "Fundsmith (Terry Smith)"
+      ],
+      "n_insiders": 1,
+      "insider_purchases": 4,
+      "convergence_score": 25,
+      "in_value": false
+    },
+    {
       "ticker": "MSFT",
       "company_name": "Microsoft Corporation",
       "sector": "Technology",
@@ -191,11 +191,11 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 10,
       "hedge_funds": [
-        "Oakmark (Nygren)",
-        "Pzena",
-        "AltaRock Partners",
         "Maverick Capital",
-        "Kahn Brothers"
+        "Oakmark (Nygren)",
+        "Third Point (Loeb)",
+        "Pzena",
+        "AltaRock Partners"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -211,31 +211,11 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 12,
       "hedge_funds": [
-        "Giverny Capital (Rochon)",
-        "Sound Shore",
         "Maverick Capital",
-        "Valley Forge Capital",
-        "ValueAct"
-      ],
-      "n_insiders": 0,
-      "insider_purchases": 0,
-      "convergence_score": 100,
-      "in_value": true
-    },
-    {
-      "ticker": "COF",
-      "company_name": "Capital One Financial Corporation",
-      "sector": "Financial Services",
-      "value_score": 41.9,
-      "tier": 3,
-      "tier_label": "HF+Value",
-      "n_hedge_funds": 7,
-      "hedge_funds": [
-        "Giverny Capital (Rochon)",
-        "Viking Global",
-        "Ariel Investments",
-        "Davis Advisors (Chris Davis)",
-        "Third Point (Loeb)"
+        "Sound Shore",
+        "ValueAct",
+        "Egerton Capital",
+        "Davis Advisors (Chris Davis)"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -251,31 +231,11 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 14,
       "hedge_funds": [
-        "Oakmark (Nygren)",
         "Maverick Capital",
-        "First Pacific Advisors",
-        "Patient Capital (McLemore)",
-        "Polen Capital"
-      ],
-      "n_insiders": 0,
-      "insider_purchases": 0,
-      "convergence_score": 100,
-      "in_value": true
-    },
-    {
-      "ticker": "GOOG",
-      "company_name": "Alphabet Inc.",
-      "sector": "Communication Services",
-      "value_score": 42.8,
-      "tier": 3,
-      "tier_label": "HF+Value",
-      "n_hedge_funds": 7,
-      "hedge_funds": [
         "Oakmark (Nygren)",
-        "TCI (Chris Hohn)",
-        "Maverick Capital",
-        "Mairs & Power",
-        "Hillman Capital"
+        "CAS Investment (Sosin)",
+        "Third Point (Loeb)",
+        "Egerton Capital"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -291,15 +251,95 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 5,
       "hedge_funds": [
-        "Pzena",
-        "Tweedy Browne",
         "Maverick Capital",
+        "Tweedy Browne",
+        "Davis Advisors (Chris Davis)",
         "Patient Capital (McLemore)",
-        "Davis Advisors (Chris Davis)"
+        "Pzena"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
       "convergence_score": 100,
+      "in_value": true
+    },
+    {
+      "ticker": "GOOG",
+      "company_name": "Alphabet Inc.",
+      "sector": "Communication Services",
+      "value_score": 42.8,
+      "tier": 3,
+      "tier_label": "HF+Value",
+      "n_hedge_funds": 7,
+      "hedge_funds": [
+        "Maverick Capital",
+        "Oakmark (Nygren)",
+        "Mairs & Power",
+        "Vulcan Value Partners",
+        "TCI (Chris Hohn)"
+      ],
+      "n_insiders": 0,
+      "insider_purchases": 0,
+      "convergence_score": 100,
+      "in_value": true
+    },
+    {
+      "ticker": "COF",
+      "company_name": "Capital One Financial Corporation",
+      "sector": "Financial Services",
+      "value_score": 41.9,
+      "tier": 3,
+      "tier_label": "HF+Value",
+      "n_hedge_funds": 7,
+      "hedge_funds": [
+        "Third Point (Loeb)",
+        "Davis Advisors (Chris Davis)",
+        "Giverny Capital (Rochon)",
+        "Cooperman",
+        "Ariel Investments"
+      ],
+      "n_insiders": 0,
+      "insider_purchases": 0,
+      "convergence_score": 100,
+      "in_value": true
+    },
+    {
+      "ticker": "UBER",
+      "company_name": "Uber Technologies, Inc.",
+      "sector": "Technology",
+      "value_score": 49.8,
+      "tier": 3,
+      "tier_label": "HF+Value",
+      "n_hedge_funds": 5,
+      "hedge_funds": [
+        "Sound Shore",
+        "Fairfax (Watsa)",
+        "Dorsey Asset Management",
+        "First Pacific Advisors",
+        "Matrix Asset Advisors"
+      ],
+      "n_insiders": 0,
+      "insider_purchases": 0,
+      "convergence_score": 90,
+      "in_value": true
+    },
+    {
+      "ticker": "SAP",
+      "company_name": "SAP SE",
+      "sector": "Technology",
+      "value_score": 50.6,
+      "tier": 3,
+      "tier_label": "HF+Value",
+      "n_hedge_funds": 5,
+      "hedge_funds": [
+        "Oakmark (Nygren)",
+        "Davis Advisors (Chris Davis)",
+        "First Pacific Advisors",
+        "Causeway (Ketterer)",
+        "Pzena"
+      ],
+      "n_insiders": 0,
+      "insider_purchases": 0,
+      "convergence_score": 90,
       "in_value": true
     },
     {
@@ -311,9 +351,9 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 3,
       "hedge_funds": [
+        "Oakmark (Nygren)",
         "Markel (Gayner)",
-        "First Eagle",
-        "Oakmark (Nygren)"
+        "First Eagle"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -330,8 +370,8 @@
       "n_hedge_funds": 3,
       "hedge_funds": [
         "Markel (Gayner)",
-        "Vulcan Value Partners",
-        "Dorsey Asset Management"
+        "Dorsey Asset Management",
+        "Vulcan Value Partners"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -347,9 +387,9 @@
       "tier_label": "HF+Value",
       "n_hedge_funds": 3,
       "hedge_funds": [
-        "Dodge & Cox",
         "First Eagle",
-        "Causeway (Ketterer)"
+        "Causeway (Ketterer)",
+        "Dodge & Cox"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -440,6 +480,22 @@
       "in_value": true
     },
     {
+      "ticker": "NYT",
+      "company_name": "The New York Times Company",
+      "sector": "Communication Services",
+      "value_score": 48.6,
+      "tier": 3,
+      "tier_label": "HF+Value",
+      "n_hedge_funds": 1,
+      "hedge_funds": [
+        "Giverny Capital (Rochon)"
+      ],
+      "n_insiders": 0,
+      "insider_purchases": 0,
+      "convergence_score": 30,
+      "in_value": true
+    },
+    {
       "ticker": "VRSK",
       "company_name": "Verisk Analytics, Inc.",
       "sector": "Industrials",
@@ -449,22 +505,6 @@
       "n_hedge_funds": 1,
       "hedge_funds": [
         "Yacktman"
-      ],
-      "n_insiders": 0,
-      "insider_purchases": 0,
-      "convergence_score": 30,
-      "in_value": true
-    },
-    {
-      "ticker": "JKHY",
-      "company_name": "Jack Henry & Associates, Inc.",
-      "sector": "Technology",
-      "value_score": 51.2,
-      "tier": 3,
-      "tier_label": "HF+Value",
-      "n_hedge_funds": 1,
-      "hedge_funds": [
-        "Torray"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,
@@ -488,31 +528,15 @@
       "in_value": true
     },
     {
-      "ticker": "NYT",
-      "company_name": "The New York Times Company",
-      "sector": "Communication Services",
-      "value_score": 48.6,
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "sector": "Technology",
+      "value_score": 51.2,
       "tier": 3,
       "tier_label": "HF+Value",
       "n_hedge_funds": 1,
       "hedge_funds": [
-        "Giverny Capital (Rochon)"
-      ],
-      "n_insiders": 0,
-      "insider_purchases": 0,
-      "convergence_score": 30,
-      "in_value": true
-    },
-    {
-      "ticker": "ABT",
-      "company_name": "Abbott Laboratories",
-      "sector": "Healthcare",
-      "value_score": 49.3,
-      "tier": 3,
-      "tier_label": "HF+Value",
-      "n_hedge_funds": 1,
-      "hedge_funds": [
-        "Matrix Asset Advisors"
+        "Torray"
       ],
       "n_insiders": 0,
       "insider_purchases": 0,

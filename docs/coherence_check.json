@@ -1,13 +1,12 @@
 {
   "total_problemas": 0,
   "desfases_conocidos": [
-    "⏳ ⚠️  value_opportunities.csv: upside DCF = (objetivo − precio) / precio — 1/15 filas, peor desvío 4% (ABT)",
-    "⏳ ⚠️  value_opportunities_filtered.csv: upside DCF = (objetivo − precio) / precio — 1/15 filas, peor desvío 4% (ABT)",
-    "⏳ ⚠️  momentum_opportunities.csv: upside analista = (objetivo − precio) / precio — 1/2 filas, peor desvío 2% (DOL.TO)",
-    "⏳ ⚠️  momentum_opportunities.csv: distancia al máximo 52s — 1/2 filas, peor desvío 2% (DOL.TO)",
+    "⏳ ⚠️  momentum_opportunities.csv: upside analista = (objetivo − precio) / precio — 4/26 filas, peor desvío 5% (AAPL, DOL.TO, CHD, CP)",
+    "⏳ ⚠️  momentum_opportunities.csv: upside P/E = (objetivo − precio) / precio — 1/26 filas, peor desvío 3% (MA)",
+    "⏳ ⚠️  momentum_opportunities.csv: distancia al máximo 52s — 4/26 filas, peor desvío 4% (DOL.TO, VLTO, MSI, CP)",
     "⏳ ⚠️  commodity_opportunities.csv: distancia al mínimo = (precio − mín) / mín — 1/19 filas, peor desvío 3% (PDBC)"
   ],
   "detalle": {},
-  "tickers_value": 28,
-  "tickers_verdicts": 34
+  "tickers_value": 29,
+  "tickers_verdicts": 55
 }
