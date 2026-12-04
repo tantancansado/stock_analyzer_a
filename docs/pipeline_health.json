@@ -1,7 +1,7 @@
 {
   "origen": "github-actions",
-  "run_id": "47240065263",
-  "generated_at": "2026-12-04T02:10:29Z",
+  "run_id": "47289178408",
+  "generated_at": "2026-12-04T08:40:14Z",
   "pipeline_date": "2026-12-04",
   "ok_count": 13,
   "total": 13,
@@ -14,7 +14,7 @@
       "path": "docs/value_opportunities.csv",
       "columna_requerida": "entry_readiness",
       "columna_poblada": true,
-      "rows": 28,
+      "rows": 29,
       "min_rows": 20
     },
     "value_filtered": {
@@ -25,7 +25,7 @@
       "path": "docs/value_opportunities_filtered.csv",
       "columna_requerida": "entry_readiness, rr_operativo",
       "columna_poblada": true,
-      "rows": 28,
+      "rows": 29,
       "min_rows": 10
     },
     "fundamental": {
@@ -41,13 +41,13 @@
     },
     "technical": {
       "status": "ok",
-      "date": "2026-12-02",
-      "days_ago": 2,
+      "date": "2026-12-04",
+      "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/technical_signals_summary.csv",
       "columna_requerida": "bias",
       "columna_poblada": true,
-      "rows": 55,
+      "rows": 52,
       "min_rows": 30
     },
     "cerebro": {
