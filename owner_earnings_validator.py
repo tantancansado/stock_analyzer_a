@@ -287,78 +287,91 @@ def load_batch() -> list[dict]:
     return raw.get("results", []) or []
 
 
-# Cuánto puede pasar sin revalidar aunque la entrada no cambie. No es por el
-# dato —si la entrada es idéntica el veredicto también lo es— sino por si cambia
-# el criterio del validador o el modelo detrás.
+# Cuánto puede pasar sin revalidar aunque las cuentas no cambien: por si cambia el
+# criterio del validador. Y lo que no está en la lista guarda su veredicto lo mismo.
 REVALIDAR_CADA_DIAS = 30
+LISTA = Path("docs/value_opportunities.csv")
+# La entrada lleva el precio del día, así que la huella del fichero entero cambiaba
+# cada día y se volvían a preguntar las 180 empresas: 21 de los 55 minutos del cálculo
+# crítico (4-dic-2026). Lo que se usa del veredicto, si la caja libre es fiable, no
+# depende del precio.
+CAMPOS_DE_PRECIO = {"current_price", "market_cap", "tev", "ntm_fcf_yield_pct", "ntm_pe", "ntm_ev_ebitda",
+                    "upside_pct", "safety_margin_pct", "signal", "price_consistency_issue"}
 
 
-def _huella_entrada(results: list[dict]) -> str:
-    """Huella de lo que el validador va a leer. Si no cambia, su salida tampoco.
-
-    No es una heurística: el validador es determinista respecto a su entrada.
-    Mismo `owner_earnings_batch.json` → mismo prompt por ticker → mismo veredicto.
-    """
+def _huella_ticker(oe: dict) -> str:
+    """Huella de las cuentas de una empresa, sin lo que cambia con el precio."""
     import hashlib
-    crudo = json.dumps(results, sort_keys=True, default=str).encode()
-    return hashlib.sha256(crudo).hexdigest()[:16]
+    crudo = json.dumps({k: v for k, v in oe.items() if k not in CAMPOS_DE_PRECIO}, sort_keys=True, default=str)
+    return hashlib.sha256(crudo.encode()).hexdigest()[:16]
 
 
-def _ya_validado(results: list[dict]) -> str | None:
-    """Fecha de la validación anterior si sirve para esta entrada, o None."""
-    if not OUT_JSON.exists():
+def _de_la_lista() -> set[str] | None:
+    """Las empresas de la lista de Value US de hoy, que es donde el veredicto se usa."""
+    try:
+        return set(pd.read_csv(LISTA, usecols=["ticker"])["ticker"].astype(str).str.upper())
+    except (OSError, ValueError):
         return None
+
+
+def _previos() -> dict:
     try:
         previo = json.loads(OUT_JSON.read_text())
-    except Exception:
-        return None
-    if previo.get("huella_entrada") != _huella_entrada(results):
-        return None
-    if previo.get("model") != MODEL:
-        return None          # otro modelo, otro veredicto posible
-    try:
-        cuando = datetime.fromisoformat(str(previo.get("validated_at")))
-        if cuando.tzinfo is None:
-            cuando = cuando.replace(tzinfo=timezone.utc)
-    except Exception:
-        return None
-    if (datetime.now(timezone.utc) - cuando).days > REVALIDAR_CADA_DIAS:
-        return None
-    return cuando.date().isoformat()
+    except (OSError, ValueError):
+        return {}
+    return (previo.get("results") or {}) if previo.get("model") == MODEL else {}
+
+
+def que_validar(results: list[dict], previos: dict, lista: set[str] | None,
+                ahora: datetime) -> tuple[list[dict], dict]:
+    """(lo que hay que preguntar, lo que sirve de antes).
+
+    Se pregunta por una empresa de la lista si sus cuentas cambiaron o su veredicto
+    tiene más de REVALIDAR_CADA_DIAS. Las de fuera de la lista no se preguntan:
+    conservan el veredicto anterior mientras no caduque. Sin lista, todas cuentan
+    como de la lista.
+    """
+    preguntar, sirven = [], {}
+    for oe in results:
+        t = str(oe.get("ticker", "")).upper()
+        prev = previos.get(t) or {}
+        try:
+            cuando = datetime.fromisoformat(str(prev.get("validated_at")))
+            if cuando.tzinfo is None:
+                cuando = cuando.replace(tzinfo=timezone.utc)
+            vigente = (ahora - cuando).days <= REVALIDAR_CADA_DIAS
+        except ValueError:
+            vigente = False
+        en_lista = lista is None or t in lista
+        if vigente and (not en_lista or prev.get("huella") == _huella_ticker(oe)):
+            sirven[t] = prev
+        elif en_lista:
+            preguntar.append(oe)
+    return preguntar, sirven
 
 
 def run(ticker_filter: Optional[str] = None, dry_run: bool = False,
         forzar: bool = False) -> None:
     results = load_batch()
 
-    # El paso más caro del pipeline: 13,5 min al día más tokens de Groq. Y su
-    # entrada solo cambia cuando se refresca TIKR, que es SEMANAL — medido:
-    # `owner_earnings_batch.json` tiene un commit por semana desde julio, los
-    # lunes, un día después de que TIKR se actualice los domingos.
-    #
-    # Los otros seis días el fichero de entrada es byte a byte el mismo, así que
-    # el veredicto no es que rara vez cambie: es que NO PUEDE cambiar. Se
-    # volvía a preguntar igualmente.
-    #
-    # Esto no cachea por ticker ni adivina nada: compara la huella de la entrada
-    # entera. O es la misma —y entonces la salida anterior ya es la respuesta— o
-    # no lo es y se valida todo.
+    sirven: dict = {}
     if not forzar and not ticker_filter:
-        desde = _ya_validado(results)
-        if desde:
-            print(f"✅ La entrada no ha cambiado desde {desde}: el veredicto anterior "
-                  f"sigue siendo el de estas cifras.")
-            print(f"   {len(results)} tickers · sin llamadas a {MODEL} · "
-                  f"se revalida solo si cambian las cuentas o pasan "
-                  f"{REVALIDAR_CADA_DIAS} días.")
-            print(f"   (--force para revalidar igualmente)")
-            return
+        lista = _de_la_lista()
+        if lista is None:
+            print(f"⚠️  Sin {LISTA}: se valida todo el universo")
+        results, sirven = que_validar(results, _previos(), lista, datetime.now(timezone.utc))
+        print(f"   {len(sirven)} veredictos siguen valiendo · {len(results)} por preguntar")
     if ticker_filter:
         results = [r for r in results if r.get("ticker", "").upper() == ticker_filter.upper()]
+        # Validar una sola no borra el veredicto de las demás.
+        sirven = {k: v for k, v in _previos().items() if k != ticker_filter.upper()}
         if not results:
             print(f"❌ Ticker {ticker_filter} no encontrado en {INPUT_PATH}")
             return
 
+    if not results and sirven and not dry_run:
+        _escribir([], dict(sirven))
+        return
     if not GROQ_API_KEY:
         print("❌ GROQ_API_KEY no definido — abortando")
         return
@@ -396,6 +409,7 @@ def run(ticker_filter: Optional[str] = None, dry_run: bool = False,
             "score_adjustment": adj,
             "oe_ai_verdict": verdict_str,
             "validated_at": validated_at,
+            "huella": _huella_ticker(oe),
         }
 
         emoji = {"RELIABLE": "🟢", "MIXED": "🟡", "UNRELIABLE": "🔴"}.get(result["data_quality"], "⚪")
@@ -415,17 +429,21 @@ def run(ticker_filter: Optional[str] = None, dry_run: bool = False,
         print("\n💡 dry-run — no se escriben archivos")
         return
 
+    _escribir(rows, {**sirven, **by_ticker})
+
+
+def _escribir(rows: list[dict], by_ticker: dict) -> None:
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-    summary.to_csv(OUT_CSV, index=False)
+    columnas = ["ticker", "data_quality", "thesis_verdict", "reasoning", "confidence", "score_adjustment", "validated_at"]
+    pd.DataFrame([{"ticker": t, **{c: r.get(c) for c in columnas[1:]}} for t, r in sorted(by_ticker.items())],
+                 columns=columnas).to_csv(OUT_CSV, index=False)
     OUT_JSON.write_text(json.dumps({
         "model": MODEL,
-        "validated_at": validated_at,
-        # Sin esto no se puede saber si la validación de mañana sobra.
-        "huella_entrada": _huella_entrada(results),
-        "total": len(rows),
+        "validated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "total": len(by_ticker),
+        "preguntados_hoy": len(rows),
         "results": by_ticker,
     }, ensure_ascii=False, indent=2))
-
     print(f"\n💾 CSV:  {OUT_CSV}")
     print(f"💾 JSON: {OUT_JSON}")
 
