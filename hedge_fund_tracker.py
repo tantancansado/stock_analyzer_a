@@ -15,8 +15,12 @@ Salidas:
   docs/hedge_fund_summary.json  por ticker: quién la tiene, quién compra y quién vende
   data/institutional/13f_gestores.json  estado: las dos últimas carteras de cada una
 
-Dato de la ficha, no cuenta en la nota: no está medido que seguirles dé ventaja
-y llega hasta 45 días después del cierre del trimestre.
+Dato de la ficha, no cuenta en la nota. Medido el 4-dic-2026 con sus 13F desde 2013 (15.407
+movimientos de las 79): en todo el universo, que compren o vendan no anticipa nada (a 12 meses
+contra la media del universo, «al menos una compra» +0,1 / -0,2 / +1,1 en 2014-17, 2018-21 y
+2022-26); dentro de Prioridad, las que compraban salieron PEOR (+3,6 frente a +8,9 en 2021-23,
+-5,7 frente a -1,5 en 2024-26): los gestores value compran lo mismo que ya está barato. Llega
+hasta 45 días después del cierre del trimestre.
 """
 
 import json

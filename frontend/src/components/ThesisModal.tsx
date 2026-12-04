@@ -292,19 +292,20 @@ function GrandesInversores({ row }: Readonly<{ row: ValueOpportunity }>) {
         </p>
         {compran && (
           <p className="text-micro leading-relaxed">
-            <span className="font-semibold text-emerald-400">Compran: </span>
+            <span className="font-semibold text-foreground">Compran: </span>
             <span className="text-muted-foreground">{compran}</span>
           </p>
         )}
         {venden && (
           <p className="text-micro leading-relaxed">
-            <span className="font-semibold text-red-400">Venden: </span>
+            <span className="font-semibold text-foreground">Venden: </span>
             <span className="text-muted-foreground">{venden}</span>
           </p>
         )}
         <p className="text-micro leading-relaxed text-muted-foreground">
-          Dato informativo, no cuenta en la nota: no está medido que seguirles dé
-          ventaja, y sus carteras se conocen hasta 45 días después de cerrar el trimestre.
+          Dato, no señal. Medido con sus informes a la SEC desde 2013: en todo el universo, que
+          compren o vendan no anticipa nada, y dentro de Prioridad las que compraban salieron peor
+          que las demás. Sus carteras se conocen hasta 45 días después de cerrar el trimestre.
         </p>
       </div>
     </div>
