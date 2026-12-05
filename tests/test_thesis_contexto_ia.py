@@ -164,13 +164,23 @@ def test_us_no_publicado_no_gasta_ia():
 def test_us_publicado_si_usa_ia():
     g = _gen(publicados={'MCD'})
     with patch('groq_utils.claude_chat', return_value=COMPLETA):
-        assert g._generate_narrative(_row(), None) == COMPLETA
+        assert g._generate_narrative(_row(value_grupo='PRIORIDAD'), None) == COMPLETA
+
+
+def test_observar_se_queda_con_la_plantilla():
+    """Solo la Prioridad paga tesis con IA: en Observar no entra dinero nuevo."""
+    g = _gen(publicados={'MCD'})
+    with patch('groq_utils.claude_chat') as cl, \
+         patch.object(g, '_narrative_value', return_value='PLANTILLA'):
+        assert g._generate_narrative(_row(value_grupo='OBSERVAR'), None) == 'PLANTILLA'
+        assert g._generate_narrative(_row(), None) == 'PLANTILLA'
+    cl.assert_not_called()
 
 
 def test_sin_lista_de_publicados_no_se_restringe():
     g = _gen(publicados=None)
     with patch('groq_utils.claude_chat', return_value=COMPLETA):
-        assert g._generate_narrative(_row(ticker='ZZZ'), None) == COMPLETA
+        assert g._generate_narrative(_row(ticker='ZZZ', value_grupo='PRIORIDAD'), None) == COMPLETA
 
 
 def test_europa_nunca_se_filtra_por_la_lista_de_us():

@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { precio } from '@/lib/moneda'
-import { Plus, RefreshCw, TrendingUp, TrendingDown, Wallet, AlertTriangle, X, Loader2, BookOpen, Send, Trash2, ChevronDown, ChevronUp, Zap, Brain, Pencil, Check, Landmark, Star,
-         CalendarRange, CalendarDays, Clock } from 'lucide-react'
+import { Plus, RefreshCw, TrendingUp, TrendingDown, Wallet, AlertTriangle, X, Loader2, BookOpen, Send, Trash2, ChevronDown, ChevronUp, Zap, Pencil, Check, Landmark, Star } from 'lucide-react'
 import SignalBadge from '../components/SignalBadge'
 import type { LucideIcon } from 'lucide-react'
 import { nlPositionStatus } from '@/lib/nl'
@@ -83,13 +82,8 @@ interface PositionResult {
   days_to_maturity?: number
   current_yield?: number
   action: 'MANTENER' | 'AÑADIR' | 'REDUCIR' | 'VENDER'
-  conviction: 'ALTA' | 'MEDIA' | 'BAJA'
   target_price?: number
   recommended_weight_pct: number | null
-  analysis: string
-  key_risk: string
-  options_strategy?: string
-  options_rationale?: string
   // Peso y valoración de la casa (position_sizer y Value US), solo acciones
   es_fondo?: boolean
   value_grupo?: string
@@ -110,16 +104,9 @@ interface PesoCartera {
   en_prioridad_pct: number
 }
 
-interface PortfolioAnalysis {
-  summary?: string
-  concentration_warning?: string | null
-  overall_recommendation?: string
-}
-
 interface AnalysisResult {
   total_value: number
   peso_cartera?: PesoCartera
-  portfolio_analysis: PortfolioAnalysis
   positions: PositionResult[]
 }
 
@@ -137,12 +124,6 @@ const ACTION_BAR: Record<string, string> = {
   MANTENER: 'bg-blue-500/60',
   REDUCIR:  'bg-amber-500/60',
   VENDER:   'bg-red-500/60',
-}
-
-const CONVICTION_DOT: Record<string, string> = {
-  ALTA:  'bg-emerald-400',
-  MEDIA: 'bg-amber-400',
-  BAJA:  'bg-red-400',
 }
 
 // ── Journal Section ───────────────────────────────────────────────────────────
@@ -501,329 +482,6 @@ function AddForm({ onAdd, saving }: { onAdd: (p: Omit<Position, 'id'>) => Promis
   )
 }
 
-// ── Options Panel ─────────────────────────────────────────────────────────────
-
-const STRAT_META: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  COVERED_CALL:      { label: 'Covered Call',       color: 'text-amber-400',   bg: 'bg-amber-500/8',   border: 'border-amber-500/20' },
-  PROTECTIVE_PUT:    { label: 'Protective Put',      color: 'text-blue-400',    bg: 'bg-blue-500/8',    border: 'border-blue-500/20' },
-  COLLAR:            { label: 'Collar',              color: 'text-purple-400',  bg: 'bg-purple-500/8',  border: 'border-purple-500/20' },
-  BUY_MORE:          { label: 'Añadir posición',     color: 'text-emerald-400', bg: 'bg-emerald-500/8', border: 'border-emerald-500/20' },
-  CASH_SECURED_PUT:  { label: 'Cash-Secured Put',   color: 'text-cyan-400',    bg: 'bg-cyan-500/8',    border: 'border-cyan-500/20' },
-  TRAILING_STOP:     { label: 'Trailing Stop',       color: 'text-amber-400',   bg: 'bg-amber-500/8',   border: 'border-amber-500/20' },
-  HOLD:              { label: 'Mantener',            color: 'text-primary',     bg: 'bg-primary/10',     border: 'border-primary/20' },
-  SELL:              { label: 'Cerrar posición',     color: 'text-red-400',     bg: 'bg-red-500/8',     border: 'border-red-500/20' },
-}
-
-interface OptionsChainData {
-  ticker: string
-  current_price: number
-  expiries: Array<{
-    expiry: string
-    days_out: number
-    bucket: string
-    covered_calls: Array<{ strike: number; bid: number; ask: number; mid: number; volume: number; open_interest: number; iv: number; pct_otm: number; annual_yield_pct: number; spread_pct?: number }>
-    protective_puts: Array<{ strike: number; bid: number; ask: number; mid: number; volume: number; open_interest: number; iv: number; pct_otm: number; cost_pct: number; spread_pct?: number }>
-  }>
-  ai_recommendation: {
-    recommended_strategy: string
-    thesis_alignment?: string
-    primary_contract: {
-      action?: string; type: string; strike: number; expiry: string
-      premium_approx?: number; premium?: number; total_cost_100_shares?: number
-      horizon?: string; rationale?: string; order_instructions?: string
-    } | null
-    secondary_contract: { type: string; strike: number; expiry: string; premium: number; rationale: string } | null
-    expected_outcome?: string
-    profit_if_target?: string
-    loss_if_drops?: string
-    scenario_bull?: string
-    scenario_bear?: string
-    max_risk?: string
-    when_to_close?: string
-    step_by_step?: string
-  } | null
-  ai_error?: string | null
-}
-
-/** ¿Es esta fila el contrato que recomienda la IA? */
-function esRecomendado(data: OptionsChainData, tipo: 'CALL' | 'PUT', expiry: string, strike: number) {
-  const pc = data.ai_recommendation?.primary_contract
-  return !!pc && pc.type?.toUpperCase() === tipo && pc.expiry === expiry && Math.abs(Number(pc.strike) - strike) < 0.01
-}
-
-/** Un spread enorme hace que la «prima» sea teórica: avisarlo en la fila. */
-const SPREAD_ANCHO = 30
-
-function OptionsPanel({ result, sym }: { result: PositionResult; sym: string }) {
-  const [open, setOpen] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [data, setData] = useState<OptionsChainData | null>(null)
-  const [err, setErr] = useState('')
-
-  const meta = STRAT_META[result.options_strategy ?? ''] ?? STRAT_META['HOLD']
-
-  const fetchChain = async () => {
-    if (data) { setOpen(o => !o); return }
-    setOpen(true)
-    setLoading(true)
-    setErr('')
-    try {
-      const params = new URLSearchParams({
-        price:      String(result.current_price ?? 0),
-        pl:         String(result.pl_pct ?? 0),
-        upside:     String(result.upside_propio_pct ?? result.analyst_upside ?? 0),
-        action:     result.action,
-        conviction: result.conviction,
-        thesis:     result.analysis ?? '',
-        key_risk:   result.key_risk ?? '',
-        weight:     String(result.portfolio_pct ?? 0),
-        techo:      String(result.peso_techo_pct ?? 0),
-        target:     String(result.target_price ?? 0),
-      })
-      const { data: json } = await apiClient.get(`/api/options-chain/${result.ticker}?${params}`)
-      setData(json)
-    } catch {
-      setErr('Error de red')
-    }
-    setLoading(false)
-  }
-
-  return (
-    <div className="border-t border-border/20">
-      {/* Header strip — always visible */}
-      <div className={`mx-0 px-5 py-2.5 ${meta.bg} border-b ${meta.border}`}>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 flex-1 min-w-0">
-            <Zap size={12} className={meta.color} />
-            <span className="etiqueta-seccion">Estrategia IA</span>
-            <span className={`text-mini font-bold ${meta.color}`}>{meta.label}</span>
-            {result.options_rationale && (
-              <span className="text-mini text-muted-foreground truncate hidden sm:block">{result.options_rationale}</span>
-            )}
-          </div>
-          <button
-            onClick={fetchChain}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-micro font-semibold border transition-all ${meta.border} ${meta.color} hover:${meta.bg}`}
-          >
-            {loading ? <Loader2 size={12} className="animate-spin" /> : <ChevronDown size={12} className={open ? 'rotate-180' : ''} />}
-            {data ? (open ? 'Ocultar' : 'Ver contratos') : 'Ver contratos reales'}
-          </button>
-        </div>
-        {result.options_rationale && (
-          <p className="text-mini text-muted-foreground mt-1 sm:hidden">{result.options_rationale}</p>
-        )}
-      </div>
-
-      {/* Options chain detail */}
-      {open && (
-        <div className="px-5 py-4 space-y-4">
-          {loading && (
-            <div className="flex items-center gap-2 text-mini text-muted-foreground">
-              <Loader2 size={16} className="animate-spin" /> Cargando cadena de opciones desde Yahoo Finance…
-            </div>
-          )}
-          {err && (
-            <div className="text-mini text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
-              {err.includes('no tiene opciones') ? (
-                <span>{err} — Las estrategias basadas en opciones no están disponibles para este activo. Consulta el análisis de la IA arriba.</span>
-              ) : err}
-            </div>
-          )}
-
-          {data && (
-            <>
-              {/* AI recommendation */}
-              {data.ai_recommendation && (() => {
-                const rec = data.ai_recommendation!
-                const pc = rec.primary_contract
-                const premium = pc?.premium_approx ?? pc?.premium ?? 0
-                return (
-                <div className={`p-3 rounded-xl ${meta.bg} border ${meta.border} space-y-2.5`}>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="etiqueta-seccion">Recomendación IA</span>
-                    <span className={`text-mini font-bold ${meta.color}`}>{rec.recommended_strategy?.replace(/_/g, ' ')}</span>
-                    {rec.thesis_alignment && (
-                      <span className="text-micro text-muted-foreground flex-1">— {rec.thesis_alignment}</span>
-                    )}
-                  </div>
-
-                  {pc && (
-                    <div className="p-3 rounded-lg bg-background/40 border border-primary/20 space-y-2">
-                      {/* Contract header */}
-                      <div className="flex items-center gap-3 flex-wrap">
-                        <span className={`text-mini font-bold px-2 py-0.5 rounded ${pc.action === 'COMPRAR' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
-                          {pc.action ?? (rec.recommended_strategy?.includes('COVERED') ? 'VENDER' : 'COMPRAR')}
-                        </span>
-                        <span className="font-bold text-foreground text-seccion">{pc.type?.toUpperCase()} ${pc.strike}</span>
-                        <span className="text-muted-foreground text-cuerpo">exp {pc.expiry}</span>
-                        <span className="text-micro text-muted-foreground uppercase">{pc.horizon}</span>
-                      </div>
-                      {/* Key numbers */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-mini">
-                        <div>
-                          <div className="text-muted-foreground text-micro uppercase mb-0.5">Prima por contrato</div>
-                          <div className={`font-bold text-cuerpo ${meta.color}`}>{sym}{premium?.toFixed(2)}</div>
-                        </div>
-                        {pc.total_cost_100_shares != null && (
-                          <div>
-                            <div className="text-muted-foreground text-micro uppercase mb-0.5">Coste total (100 acc)</div>
-                            <div className="font-bold text-cuerpo text-foreground">{sym}{pc.total_cost_100_shares?.toFixed(0)}</div>
-                          </div>
-                        )}
-                        {(rec.profit_if_target ?? rec.expected_outcome) && (
-                          <div>
-                            <div className="text-muted-foreground text-micro uppercase mb-0.5">Si acierta</div>
-                            <div className="text-emerald-400 text-mini">{rec.profit_if_target ?? rec.expected_outcome}</div>
-                          </div>
-                        )}
-                      </div>
-                      {/* Order instructions — the "para tontos" section */}
-                      {pc.order_instructions && (
-                        <div className="p-2 rounded-lg bg-primary/5 border border-primary/20 text-mini text-foreground/80">
-                          <div className="etiqueta-seccion text-primary mb-1">Orden exacta en tu broker</div>
-                          {pc.order_instructions}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Step by step */}
-                  {rec.step_by_step && (
-                    <div className="p-2 rounded-lg bg-blue-500/5 border border-blue-500/15 text-mini text-foreground/70 leading-relaxed">
-                      <div className="etiqueta-seccion text-blue-400 mb-1">Paso a paso</div>
-                      {rec.step_by_step}
-                    </div>
-                  )}
-
-                  {pc?.rationale && (
-                    <p className="text-mini text-foreground/70 leading-relaxed border-l-2 border-primary/30 pl-2.5">
-                      {pc.rationale}
-                    </p>
-                  )}
-
-                  {/* Bull/Bear scenarios */}
-                  <div className="grid grid-cols-2 gap-2 text-micro">
-                    {(rec.profit_if_target || rec.scenario_bull) && (
-                      <div className="p-2 rounded-lg bg-emerald-500/8 border border-emerald-500/15">
-                        <div className="text-emerald-400 font-semibold mb-0.5">Si sube al target</div>
-                        <div className="text-muted-foreground">{rec.profit_if_target || rec.scenario_bull}</div>
-                      </div>
-                    )}
-                    {(rec.loss_if_drops || rec.scenario_bear) && (
-                      <div className="p-2 rounded-lg bg-red-500/8 border border-red-500/15">
-                        <div className="text-red-400 font-semibold mb-0.5">Si cae -15%</div>
-                        <div className="text-muted-foreground">{rec.loss_if_drops || rec.scenario_bear}</div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 text-micro pt-1 border-t border-border/20">
-                    {rec.max_risk && <div><span className="text-red-400 font-semibold">Riesgo máx: </span><span className="text-muted-foreground">{rec.max_risk}</span></div>}
-                    {rec.when_to_close && <div><span className="text-amber-400 font-semibold">Cuándo cerrar: </span><span className="text-muted-foreground">{rec.when_to_close}</span></div>}
-                  </div>
-                </div>
-                )
-              })()}
-
-              {!data.ai_recommendation && data.ai_error && (
-                <div className="text-mini text-muted-foreground bg-foreground/5 border border-border/30 rounded-lg px-3 py-2">
-                  Sin contrato recomendado: {data.ai_error}. Las tablas son la cadena real, sin selección.
-                </div>
-              )}
-
-              {/* Raw contracts per expiry */}
-              {data.expiries.map(exp => (
-                <div key={exp.expiry}>
-                  <div className="etiqueta-seccion mb-2">
-                    {exp.bucket === 'long' ? <CalendarRange size={12} strokeWidth={2.25} className="inline -mt-px mr-1" /> : exp.bucket === 'medium' ? <CalendarDays size={12} strokeWidth={2.25} className="inline -mt-px mr-1" /> : <Clock size={12} strokeWidth={2.25} className="inline -mt-px mr-1" />}
-                  {exp.bucket === 'long' ? 'LEAPS' : exp.bucket === 'medium' ? 'Medio plazo' : 'Corto plazo'} — {exp.expiry} · {exp.days_out} días
-                  </div>
-
-                  {exp.covered_calls.length > 0 && (
-                    <div className="mb-3">
-                      <div className="text-micro font-semibold text-amber-400 mb-1.5">Covered Calls disponibles</div>
-                      <div className="table-x-wrap">
-                        <table className="w-full text-mini border-collapse">
-                          <thead>
-                            <tr className="border-b border-border/30">
-                              {['Strike', 'Bid', 'Ask', 'Prima', '% OTM', 'Yield anual (al bid)', 'Vol', 'IV%'].map(h => (
-                                <th key={h} className="text-left py-1 px-2 text-muted-foreground font-semibold whitespace-nowrap">{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {exp.covered_calls.map((c, i) => {
-                              const rec = esRecomendado(data, 'CALL', exp.expiry, c.strike)
-                              return (
-                              <tr key={i} className={`border-b border-border/10 ${rec ? 'bg-primary/10' : 'hover:bg-muted/10'}`}>
-                                <td className="py-1.5 px-2 font-bold text-foreground whitespace-nowrap">
-                                  {sym}{c.strike}
-                                  {rec && <span className="ml-1.5 text-micro font-semibold text-primary">recomendado</span>}
-                                  {(c.spread_pct ?? 0) > SPREAD_ANCHO && <span className="ml-1.5 text-micro text-muted-foreground" title="Spread ancho: la prima real será la del bid">spread {c.spread_pct}%</span>}
-                                </td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{sym}{c.bid}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{sym}{c.ask}</td>
-                                <td className="py-1.5 px-2 font-bold text-amber-400">{sym}{c.mid}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">+{c.pct_otm}%</td>
-                                <td className="py-1.5 px-2 font-bold text-emerald-400">{c.annual_yield_pct}%</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{c.volume.toLocaleString()}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{c.iv}%</td>
-                              </tr>
-                              )
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-
-                  {exp.protective_puts.length > 0 && (
-                    <div>
-                      <div className="text-micro font-semibold text-blue-400 mb-1.5">Protective Puts disponibles</div>
-                      <div className="table-x-wrap">
-                        <table className="w-full text-mini border-collapse">
-                          <thead>
-                            <tr className="border-b border-border/30">
-                              {['Strike', 'Bid', 'Ask', 'Prima', '% OTM', 'Coste % (al ask)', 'Vol', 'IV%'].map(h => (
-                                <th key={h} className="text-left py-1 px-2 text-muted-foreground font-semibold whitespace-nowrap">{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {exp.protective_puts.map((p, i) => {
-                              const rec = esRecomendado(data, 'PUT', exp.expiry, p.strike)
-                              return (
-                              <tr key={i} className={`border-b border-border/10 ${rec ? 'bg-primary/10' : 'hover:bg-muted/10'}`}>
-                                <td className="py-1.5 px-2 font-bold text-foreground whitespace-nowrap">
-                                  {sym}{p.strike}
-                                  {rec && <span className="ml-1.5 text-micro font-semibold text-primary">recomendado</span>}
-                                  {(p.spread_pct ?? 0) > SPREAD_ANCHO && <span className="ml-1.5 text-micro text-muted-foreground" title="Spread ancho: pagarás cerca del ask">spread {p.spread_pct}%</span>}
-                                </td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{sym}{p.bid}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{sym}{p.ask}</td>
-                                <td className="py-1.5 px-2 font-bold text-blue-400">{sym}{p.mid}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">-{p.pct_otm}%</td>
-                                <td className="py-1.5 px-2 text-red-400">{p.cost_pct}%</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{p.volume.toLocaleString()}</td>
-                                <td className="py-1.5 px-2 text-muted-foreground">{p.iv}%</td>
-                              </tr>
-                              )
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
 // ── Covered Call Tracker ──────────────────────────────────────────────────────
 
 function CoveredCallTracker({ pos, currentPrice }: { pos: Position; currentPrice: number }) {
@@ -953,7 +611,6 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
   coveredCall?: Position
   driftAlert?: ThesisDriftAlert
 }) {
-  const [expanded, setExpanded] = useState(false)
   const [editing, setEditing]   = useState(false)
   const [editTicker, setEditTicker]   = useState(pos.ticker)
   const [editShares, setEditShares]   = useState(String(pos.shares))
@@ -1117,12 +774,6 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
             {result.pl_abs >= 0 ? '+' : ''}{sym}{Math.abs(result.pl_abs).toFixed(0)}
           </span>
         )}
-        {result && (
-          <span className="ml-auto flex items-center gap-1.5 text-micro">
-            <span className={`w-1.5 h-1.5 rounded-full ${CONVICTION_DOT[result.conviction]}`} />
-            <span className="text-muted-foreground uppercase tracking-wide">{result.conviction}</span>
-          </span>
-        )}
       </div>
 
       {/* ── NL STATUS SENTENCE ── */}
@@ -1264,36 +915,6 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
         </div>
       )}
 
-      {/* ── AI ANALYSIS (expand toggle) ── */}
-      {result?.analysis && (
-        <div className="mx-3 mb-3">
-          <button
-            onClick={() => setExpanded(v => !v)}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-muted/10 border border-border/20 text-mini text-muted-foreground hover:border-border/40 transition-colors"
-          >
-            <span className="flex items-center gap-1.5 font-medium">
-              <Brain size={12} className="text-primary" />
-              Análisis IA
-            </span>
-            {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-          </button>
-          {expanded && (
-            <div className="mt-1.5 px-3 py-3 rounded-xl bg-muted/8 border border-border/15 space-y-2">
-              <p className="text-mini text-foreground/75 leading-relaxed">{result.analysis}</p>
-              {result.key_risk && (
-                <div className="flex items-start gap-2 px-2.5 py-2 rounded-lg border border-amber-500/20 bg-amber-500/5">
-                  <AlertTriangle size={12} className="text-amber-400 mt-0.5 shrink-0" />
-                  <p className="text-mini text-amber-300 leading-relaxed">{result.key_risk}</p>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── OPTIONS PANEL (stocks only) ── */}
-      {result && (pos.asset_type ?? 'stock') === 'stock' && <div className="mx-3 mb-3"><OptionsPanel result={result} sym={sym} /></div>}
-
       {/* ── COVERED CALL TRACKER ── */}
       {coveredCall && (
         <CoveredCallTracker pos={coveredCall} currentPrice={cur} />
@@ -1311,7 +932,8 @@ function PositionCard({ result, pos, userId, onRemove, onEdit, coveredCall, drif
 
 // v2: el peso lo calcula la casa (position_sizer); los análisis guardados con el Kelly no lo traen.
 // v3 (4-dic-2026): el peso de cada posición, con todo pasado a dólares.
-const CACHE_KEY   = 'sa-portfolio-analysis-v3'
+// v4 (5-dic-2026): sin el texto de la IA, que ya no se pide.
+const CACHE_KEY   = 'sa-portfolio-analysis-v4'
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000  // 6 hours
 
 interface CacheEntry {
@@ -1788,21 +1410,6 @@ export default function PersonalPortfolio() {
               )}
             </div>
           </div>
-
-          {result.portfolio_analysis?.summary && (
-            <div className="pt-3 border-t border-border/30 space-y-2">
-              <p className="text-cuerpo text-foreground/80 leading-relaxed">{result.portfolio_analysis.summary}</p>
-              {result.portfolio_analysis.overall_recommendation && (
-                <p className="text-cuerpo text-muted-foreground leading-relaxed">{result.portfolio_analysis.overall_recommendation}</p>
-              )}
-              {result.portfolio_analysis.concentration_warning && (
-                <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-500/8 border border-amber-500/20">
-                  <AlertTriangle size={12} className="text-amber-400 mt-0.5 shrink-0" />
-                  <p className="text-mini text-amber-300">{result.portfolio_analysis.concentration_warning}</p>
-                </div>
-              )}
-            </div>
-          )}
 
           <PesoEnCartera positions={result.positions} ciclos={result.peso_cartera?.ciclos ?? []} />
           <CaminoAlObjetivo positions={result.positions} />

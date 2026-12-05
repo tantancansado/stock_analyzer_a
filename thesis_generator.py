@@ -831,10 +831,14 @@ class ThesisGenerator:
             return self._narrative_5d(row, vcp_row)
 
     def _merece_ia(self, row) -> bool:
-        """Un US que la web no enseña (no pasó el gate) se queda con la plantilla:
-        7 tesis al día se pagaban para tickers que nadie ve."""
+        """En Value US, solo la Prioridad lleva tesis escrita por la IA: es la que se compra.
+        Observar se queda con la plantilla, que dice el grupo y lo que le falta (5-dic-2026:
+        unas 15 tesis al día, 3,2 $ al mes, para una lista en la que no entra dinero nuevo).
+        Un US que la web no enseña (no pasó el gate), tampoco."""
         if row.get('_universo') != 'VALUE':
             return True
+        if str(row.get('value_grupo') or '').upper() != 'PRIORIDAD':
+            return False
         publicados = self._publicados_us
         return publicados is None or str(row.get('ticker', '')) in publicados
 

@@ -3886,8 +3886,12 @@ def search_tickers():
 @app.route('/api/analyze-personal-portfolio', methods=['POST'])
 @limiter.limit("10 per minute")
 def analyze_personal_portfolio():
-    """Analyze user's personal portfolio positions with yfinance + AI."""
-    import os as _os, json as _json, re as _re
+    """La cartera con lo que decide la casa: peso, objetivo propio y motivo de venta.
+
+    Sin IA desde el 5-dic-2026: era una llamada a Sonnet por análisis que el contador de
+    gasto no veía (Railway no lo guarda) y su texto no decidía nada que no dijera la casa;
+    además proponía LEAPS, coberturas con opciones y stops, todo medido o fuera de la regla.
+    """
 
     if request.content_length and request.content_length > 512_000:  # 512KB max
         return jsonify({'error': 'Request too large'}), 413
@@ -3895,10 +3899,6 @@ def analyze_personal_portfolio():
     positions = data.get('positions', [])
     if not positions:
         return jsonify({'error': 'No positions provided'}), 400
-
-    groq_key = _os.environ.get('GROQ_API_KEY', '')
-    if not groq_key:
-        return jsonify({'error': 'GROQ_API_KEY not configured'}), 500
 
     import yfinance as _yf
     from datetime import timedelta as _td
@@ -4071,117 +4071,6 @@ def analyze_personal_portfolio():
         p['portfolio_pct'] = p['valor_usd'] / total_value * 100
     avisos_ciclo = _pesos_de_cartera(enriched, casa)
 
-    macro_regime = 'DESCONOCIDO'
-    try:
-        mr = _load_json(DOCS / 'macro_radar.json')
-        macro_regime = mr.get('regime', {}).get('name', 'DESCONOCIDO')
-    except Exception:
-        pass
-
-    lines = []
-    for p in enriched:
-        atype = p.get('asset_type', 'stock')
-        if atype == 'option':
-            l = (f"- {p['ticker']} OPCIÓN {(p.get('option_type') or '').upper()} "
-                 f"strike ${p.get('option_strike',0):.2f} exp {p.get('option_expiry','')} "
-                 f"| {p.get('portfolio_pct',0):.1f}% cartera | P&L: {p['pl_pct']:+.1f}% "
-                 f"| {'ITM' if p.get('itm') else 'OTM'} | {p.get('days_to_expiry','?')} días a exp")
-        elif atype == 'bond':
-            l = (f"- {p['ticker']} BONO {p.get('coupon_rate',0):.2f}% cupón "
-                 f"| precio {p['current_price']:.2f}% | YTM {p.get('ytm','?')}% "
-                 f"| {p.get('portfolio_pct',0):.1f}% cartera | P&L: {p['pl_pct']:+.1f}%")
-            if p.get('days_to_maturity'): l += f" | {p['days_to_maturity']}d a vencimiento"
-        elif atype == 'preferred':
-            l = (f"- {p['ticker']} PREFERRED {p.get('coupon_rate',0):.2f}% div fijo "
-                 f"| precio {p['current_price']:.2f} | yield {p.get('current_yield','?')}% "
-                 f"| {p.get('portfolio_pct',0):.1f}% cartera | P&L: {p['pl_pct']:+.1f}%")
-        else:
-            l = (f"- {p['ticker']} ({p.get('company_name','')}): "
-                 f"{p['portfolio_pct']:.1f}% cartera | precio actual {p['currency']}{p['current_price']:.2f} "
-                 f"| P&L: {p['pl_pct']:+.1f}%")
-            if p.get('forward_pe'):     l += f" | PE fwd: {p['forward_pe']:.1f}x"
-            if p.get('objetivo_propio'):
-                l += f" | NUESTRO objetivo: {p['currency']}{p['objetivo_propio']:.2f} ({p['upside_propio_pct']:+.1f}%)"
-            if p.get('analyst_target'): l += f" | consenso: {p['currency']}{p['analyst_target']:.2f} ({p.get('analyst_upside',0):+.1f}%)"
-            if p.get('fcf_yield'):      l += f" | FCF yield: {p['fcf_yield']:.1f}%"
-            if p.get('sector'):         l += f" | Sector: {p['sector']}"
-            l += f" | Value US: {p.get('value_grupo') or 'fuera de la lista'}"
-            if p.get('es_fondo'):
-                l += " | FONDO: es la base de la cartera, sin peso propio"
-            elif p.get('peso_motivo'):
-                l += f" | PESO (lo calcula la casa, no lo cambies): {p['peso_accion']} — {p['peso_motivo']}"
-        lines.append(l)
-    if avisos_ciclo:
-        lines.append('MISMA APUESTA: ' + ' '.join(avisos_ciclo))
-
-    tickers_list = ', '.join(p['ticker'] for p in enriched)
-    prompt = f"""Eres un analista value/GARP al estilo Lynch-Graham. El usuario tiene esta cartera personal ({len(enriched)} posiciones, valor total ~${total_value:,.0f}):
-
-{chr(10).join(lines)}
-
-Régimen macro actual: {macro_regime}
-
-Analiza la cartera y devuelve ÚNICAMENTE un JSON válido con esta estructura exacta (sin texto extra, sin markdown):
-{{
-  "portfolio_analysis": {{
-    "summary": "evaluación global en 2-3 frases",
-    "concentration_warning": "aviso si hay concentración excesiva en sector/posición, o null",
-    "overall_recommendation": "qué hacer con la cartera en conjunto en 1-2 frases"
-  }},
-  "positions": [
-    {{
-      "ticker": "XXX",
-      "action": "MANTENER",
-      "conviction": "ALTA",
-      "analysis": "2-3 frases sobre esta posición: tesis vigente o rota, valoración actual",
-      "key_risk": "principal riesgo en 1 frase",
-      "options_strategy": "COVERED_CALL",
-      "options_rationale": "1-2 frases: por qué esta estrategia ahora, qué zonas de strike/expiry buscar y qué objetivo persigue"
-    }}
-  ]
-}}
-
-La cartera puede contener acciones, opciones, bonos y preferred stocks — adapta el análisis al tipo de instrumento.
-Para opciones: evalúa si mantener hasta expiración, cerrar con beneficio/pérdida, o rodar a otro vencimiento.
-Para bonos/preferred: evalúa yield vs alternativas, riesgo de crédito y si mantener o vender.
-Valores posibles para action: MANTENER, AÑADIR, REDUCIR, VENDER
-Valores posibles para conviction: ALTA, MEDIA, BAJA
-Valores posibles para options_strategy: COVERED_CALL (vender call OTM para ingresos), PROTECTIVE_PUT (comprar put para proteger), COLLAR (vender call + comprar put), BUY_MORE (añadir sin opciones), CASH_SECURED_PUT (vender put para entrar más barato), TRAILING_STOP (stop dinámico sin opciones), HOLD (mantener sin acción adicional), SELL (cerrar posición)
-Cubre estos tickers en orden: {tickers_list}
-Sé honesto: si la tesis se ha roto, di VENDER. El peso de cada posición ya lo ha calculado la casa (PESO): no propongas otro; explícalo si hace falta, y si dice REDUCIR, tu action no puede ser AÑADIR.
-El objetivo que manda es el NUESTRO (DCF, P/E y consenso); el del consenso es un dato más. No pongas stops: el inversor vende a precio objetivo, nunca por un nivel técnico.
-Para options_strategy: sé específico — si recomiendas COVERED_CALL indica el rango de delta objetivo (~0.25-0.35 OTM), si es PROTECTIVE_PUT indica cuánto downside proteger.
-Reglas del inversor, no negociables:
-- Solo una posición en Prioridad de Value US admite AÑADIR, BUY_MORE o CASH_SECURED_PUT, y nunca si su PESO dice REDUCIR o MANTENER por estar en su techo.
-- Si PESO dice VENDER, fue Prioridad y ya no lo es: esa es la venta del inversor, y tu action es VENDER.
-- Lo demás se vende a precio objetivo por valoración, no a un porcentaje: no propongas COVERED_CALL con strikes por debajo de su target_price, porque le obligaría a vender antes de tiempo."""
-
-    try:
-        from groq_utils import claude_chat as _claude_chat, CLAUDE_SONNET
-        ai_text = _claude_chat(
-            messages=[{'role': 'user', 'content': prompt}],
-            model=CLAUDE_SONNET,
-            max_tokens=4096,
-            temperature=0.25,
-        )
-        if ai_text:
-            import re as _re
-            _m = _re.search(r'\{[\s\S]*\}', ai_text)
-            ai_result = _json.loads(_m.group(0)) if _m else _json.loads(ai_text)
-        else:
-            raise ValueError("empty")
-    except Exception:
-        try:
-            from groq import Groq as _Groq
-            from groq_utils import groq_chat as _groq_chat
-            client = _Groq(api_key=groq_key)
-            resp = _groq_chat(client, messages=[{'role': 'user', 'content': prompt}],
-                              max_tokens=4096, temperature=0.25,
-                              response_format={"type": "json_object"})
-            ai_result = _json.loads(resp.choices[0].message.content.strip())
-        except Exception:
-            ai_result = None
-
     result_positions = []
     for p in enriched:
         row = {
@@ -4219,11 +4108,9 @@ Reglas del inversor, no negociables:
             'ytm': p.get('ytm'),
             'days_to_maturity': p.get('days_to_maturity'),
             'current_yield': p.get('current_yield'),
-            'action': p.get('peso_accion') or 'MANTENER', 'conviction': 'MEDIA',
+            'action': p.get('peso_accion') or 'MANTENER',
             'target_price': p.get('objetivo_propio') or p.get('analyst_target'),
             'recommended_weight_pct': p.get('peso_recomendado_pct'),
-            'analysis': '', 'key_risk': '',
-            'options_strategy': '', 'options_rationale': '',
             # Peso y valoración de la casa (position_sizer, Value US)
             'es_fondo': p.get('es_fondo', False),
             'value_grupo': p.get('value_grupo') or '',
@@ -4236,22 +4123,6 @@ Reglas del inversor, no negociables:
             'peso_motivo': p.get('peso_motivo'),
             'ciclo': p.get('ciclo'),
         }
-        if ai_result and 'positions' in ai_result:
-            for ap in ai_result['positions']:
-                if str(ap.get('ticker', '')).upper() == p['ticker']:
-                    row.update({
-                        'action': _accion_final(ap.get('action'), p),
-                        'conviction': ap.get('conviction', 'MEDIA'),
-                        'analysis': ap.get('analysis', ''),
-                        'key_risk': ap.get('key_risk', ''),
-                        'options_strategy': ap.get('options_strategy', ''),
-                        'options_rationale': ap.get('options_rationale', ''),
-                    })
-                    _corregir_si_añade_sobreponderada(row, p)
-                    break
-        if p.get('peso_accion') == 'VENDER':
-            # La venta de lo que fue Prioridad la decide la casa, no la IA.
-            row.update(action='VENDER', options_strategy='SELL', options_rationale=p.get('peso_motivo', ''))
         result_positions.append(row)
 
     acciones = [r for r in result_positions if r['asset_type'] == 'stock' and not r['es_fondo']]
@@ -4264,7 +4135,6 @@ Reglas del inversor, no negociables:
             'ciclos': avisos_ciclo,
             'en_prioridad_pct': round(sum(r['portfolio_pct'] for r in acciones if r['value_grupo'] == 'PRIORIDAD'), 1),
         },
-        'portfolio_analysis': ai_result.get('portfolio_analysis', {}) if ai_result else {},
         'positions': result_positions,
     })
 
@@ -4341,341 +4211,6 @@ def _pesos_de_cartera(enriched: list[dict], casa: dict) -> list[str]:
         otros = [t for t in grupos.get(p['ticker'], ()) if t != p['ticker']]
         p['ciclo'] = otros
     return ps.aviso_de_ciclos(pesos, corr, vol) if not corr.empty else []
-
-
-def _accion_final(accion_ia, p: dict) -> str:
-    """La IA decide si la tesis sigue viva (VENDER); el peso, la casa.
-
-    Sin esto la IA proponía AÑADIR a lo que no es Prioridad, que es sugerir una compra
-    sin el análisis de la lista detrás.
-    """
-    accion_ia = str(accion_ia or '').upper()
-    if accion_ia == 'VENDER':
-        return 'VENDER'
-    if p.get('asset_type', 'stock') != 'stock' or p.get('es_fondo') or not p.get('peso_accion'):
-        return accion_ia if accion_ia in ('MANTENER', 'REDUCIR') else 'MANTENER'
-    return p['peso_accion']
-
-
-def _sobreponderada(p: dict) -> bool:
-    """Pesa más que su techo (position_sizer.peso_de_posicion)."""
-    techo = p.get('peso_techo_pct')
-    return bool(techo) and (p.get('portfolio_pct') or 0) > techo
-
-
-def _corregir_si_añade_sobreponderada(row: dict, p: dict) -> None:
-    """La IA no veía el peso óptimo y proponía añadir a posiciones que ya lo
-    triplicaban; la ficha decía «↑ SOBRE» y la estrategia «vende puts para
-    aumentar peso». Si aun viéndolo lo propone, no se publica."""
-    if not _sobreponderada(p):
-        return
-    if row.get('options_strategy') in ('CASH_SECURED_PUT', 'BUY_MORE') or row.get('action') == 'AÑADIR':
-        row['options_strategy'] = 'HOLD'
-        if row.get('action') == 'AÑADIR':
-            row['action'] = 'MANTENER'
-        row['options_rationale'] = (
-            f"Ya pesa un {p.get('portfolio_pct', 0):.1f}% con un techo del "
-            f"{p['peso_techo_pct']:.1f}%: no añadas, ni con acciones ni vendiendo puts.")
-
-
-def _validar_contrato(rec: dict, expiries: list, objetivo: float | None,
-                      sobreponderada: bool) -> str | None:
-    """Motivo para descartar la recomendación de contrato, o None si vale."""
-    pc = (rec or {}).get('primary_contract')
-    estrategia = str((rec or {}).get('recommended_strategy') or '')
-    if sobreponderada and estrategia in ('CASH_SECURED_PUT', 'LEAPS_CALL'):
-        return 'proponía añadir exposición a una posición que ya está sobreponderada'
-    if not pc:
-        return None
-    try:
-        strike = float(pc.get('strike'))
-    except (TypeError, ValueError):
-        return 'el contrato no traía un strike legible'
-    tipo = str(pc.get('type') or '').upper()
-    lista = 'covered_calls' if tipo == 'CALL' else 'protective_puts'
-    existe = any(e['expiry'] == pc.get('expiry') and any(abs(c['strike'] - strike) < 0.01 for c in e[lista])
-                 for e in expiries)
-    if not existe:
-        return 'el contrato propuesto no está en la cadena real'
-    if tipo == 'CALL' and str(pc.get('action') or '').upper() == 'VENDER' and objetivo and strike < objetivo:
-        return (f'vender la call de {strike:g} obligaría a vender por debajo del objetivo '
-                f'({objetivo:g}), y el criterio es vender a precio objetivo')
-    return None
-
-
-@app.route('/api/options-chain/<ticker>')
-# Mismo motivo: Groq/Claude en cada request para elegir el contrato óptimo.
-@limiter.limit("20 per hour")
-def options_chain(ticker: str):
-    """Return real options contracts across all horizons + thesis-aware Groq recommendation.
-
-    Buckets expiries into short (30-75d), medium (3-6mo), long (6-15mo LEAPS).
-    Groq receives the full investment thesis and selects the optimal contract
-    across ALL horizons — not just the nearest expiry.
-    """
-    import yfinance as _yf, json as _json, os as _os, re as _re, math as _math
-    from datetime import datetime as _dt
-
-    def _safe_float(val, default=0.0):
-        try:
-            return float(val or default)
-        except (TypeError, ValueError):
-            return default
-
-    ticker    = ticker.upper().strip()[:10]
-    cur_price = _safe_float(request.args.get('price'), 0.0)
-    pl_pct    = _safe_float(request.args.get('pl'), 0.0)
-    upside    = _safe_float(request.args.get('upside'), 0.0)
-    action    = request.args.get('action', 'MANTENER')
-    conviction= request.args.get('conviction', 'MEDIA')
-    thesis    = (request.args.get('thesis', '') or '')[:800]   # AI analysis text
-    key_risk  = (request.args.get('key_risk', '') or '')[:300]
-    peso      = _safe_float(request.args.get('weight'), 0.0)
-    techo     = _safe_float(request.args.get('techo'), 0.0)
-    objetivo  = _safe_float(request.args.get('target'), 0.0) or None
-    sobrepond = _sobreponderada({'portfolio_pct': peso, 'peso_techo_pct': techo})
-
-    try:
-        t = _yf.Ticker(ticker)
-        if not cur_price:
-            info = t.info
-            cur_price = (info.get('currentPrice') or info.get('regularMarketPrice')
-                         or info.get('previousClose') or 0)
-        if not cur_price:
-            return jsonify({'error': 'No se pudo obtener precio actual'}), 400
-
-        all_expiries = t.options
-        if not all_expiries:
-            return jsonify({'error': f'{ticker} no tiene opciones negociables (puede ser acción europea o de baja liquidez)'}), 404
-
-        # ── Bucket all available expiries ─────────────────────────────────
-        today = _dt.now().date()
-
-        def bucket(days):
-            if days < 75:    return 'short'    # 30-75d: covered call income
-            if days < 180:   return 'medium'   # 3-6mo: balanced
-            if days <= 450:  return 'long'     # 6-15mo: LEAPS, thesis plays
-            return None
-
-        buckets = {'short': [], 'medium': [], 'long': []}
-        for exp in all_expiries:
-            d = _dt.strptime(exp, '%Y-%m-%d').date()
-            days_out = (d - today).days
-            if days_out < 20:
-                continue
-            b = bucket(days_out)
-            if b and len(buckets[b]) < 2:   # max 2 per bucket
-                buckets[b].append((days_out, exp))
-
-        # Fall back: if no buckets filled, take first 3 available
-        selected_expiries = []
-        for b in ['short', 'medium', 'long']:
-            selected_expiries.extend(buckets[b])
-        if not selected_expiries:
-            for exp in all_expiries[:3]:
-                d = _dt.strptime(exp, '%Y-%m-%d').date()
-                selected_expiries.append(((d - today).days, exp))
-
-        selected_expiries.sort()
-
-        def _safe_int(v):
-            """Convert to int, handling NaN/None/float safely."""
-            if v is None or (isinstance(v, float) and (_math.isnan(v) or _math.isinf(v))):
-                return 0
-            try:
-                return int(v)
-            except (ValueError, TypeError):
-                return 0
-
-        def _safe_float(v, default=0.0):
-            if v is None or (isinstance(v, float) and (_math.isnan(v) or _math.isinf(v))):
-                return default
-            try:
-                return float(v)
-            except (ValueError, TypeError):
-                return default
-
-        def row_to_dict(row, kind, days_out):
-            d = {
-                'strike':        round(_safe_float(row['strike']), 2),
-                'bid':           round(_safe_float(row.get('bid', 0)), 2),
-                'ask':           round(_safe_float(row.get('ask', 0)), 2),
-                'mid':           round(_safe_float(row.get('mid', 0)), 2),
-                'volume':        _safe_int(row.get('volume', 0)),
-                'open_interest': _safe_int(row.get('openInterest', 0)),
-                'iv':            round(_safe_float(row.get('impliedVolatility', 0)) * 100, 1),
-                'pct_otm':       round(_safe_float(row.get('pct_otm', 0)), 1),
-                'spread_pct':    round(_safe_float(row.get('spread_pct', 0)), 0),
-            }
-            if kind == 'call':
-                d['annual_yield_pct'] = round(_safe_float(row.get('annual_yield', 0)), 1)
-            else:
-                d['cost_pct'] = round(_safe_float(row.get('cost_pct', 0)), 1)
-            return d
-
-        result_expiries = []
-        for days_out, exp in selected_expiries:
-            chain = t.option_chain(exp)
-
-            calls_df = chain.calls.copy()
-            calls_df = calls_df[
-                (calls_df['strike'] > cur_price * 1.02) &
-                (calls_df['strike'] < cur_price * 1.25) &
-                (calls_df['bid'] > 0)
-            ].copy()
-            if not calls_df.empty:
-                calls_df['openInterest'] = calls_df['openInterest'].fillna(0)
-                calls_df['volume']       = calls_df['volume'].fillna(0)
-                calls_df['mid']          = (calls_df['bid'] + calls_df['ask']) / 2
-                calls_df['pct_otm']      = (calls_df['strike'] - cur_price) / cur_price * 100
-                # Al vender se cobra el bid, no el medio: con spreads de 2,10/8,05
-                # el «rendimiento» al medio se duplicaba.
-                calls_df['annual_yield'] = calls_df['bid'] / cur_price * (365 / max(days_out, 1)) * 100
-                calls_df['spread_pct']   = (calls_df['ask'] - calls_df['bid']) / calls_df['mid'] * 100
-                calls_df = calls_df.nlargest(5, 'openInterest').sort_values('strike')
-
-            puts_df = chain.puts.copy()
-            puts_df = puts_df[
-                (puts_df['strike'] < cur_price * 0.98) &
-                (puts_df['strike'] > cur_price * 0.80) &
-                (puts_df['bid'] > 0)
-            ].copy()
-            if not puts_df.empty:
-                puts_df['openInterest'] = puts_df['openInterest'].fillna(0)
-                puts_df['volume']       = puts_df['volume'].fillna(0)
-                puts_df['mid']      = (puts_df['bid'] + puts_df['ask']) / 2
-                puts_df['pct_otm']  = (cur_price - puts_df['strike']) / cur_price * 100
-                puts_df['cost_pct'] = puts_df['ask'] / cur_price * 100   # al comprar se paga el ask
-                puts_df['spread_pct'] = (puts_df['ask'] - puts_df['bid']) / puts_df['mid'] * 100
-                puts_df = puts_df.nlargest(5, 'openInterest').sort_values('strike')
-
-            result_expiries.append({
-                'expiry':          exp,
-                'days_out':        days_out,
-                'bucket':          bucket(days_out) or 'short',
-                'covered_calls':   [row_to_dict(r, 'call', days_out) for _, r in calls_df.iterrows()],
-                'protective_puts': [row_to_dict(r, 'put',  days_out) for _, r in puts_df.iterrows()],
-            })
-
-        # ── Thesis-aware Groq recommendation across ALL horizons ──────────
-        groq_key = _os.environ.get('GROQ_API_KEY', '')
-        ai_recommendation = None
-        if groq_key and result_expiries:
-            # Build a compact contracts summary per expiry for Groq
-            contracts_text = []
-            for exp_data in result_expiries:
-                calls_str = '; '.join(
-                    f"CALL ${c['strike']} cobras(bid) ${c['bid']} yield={c['annual_yield_pct']}%/año OTM={c['pct_otm']}% spread={c['spread_pct']:.0f}%"
-                    for c in exp_data['covered_calls'][:3]
-                ) or 'sin liquidez'
-                puts_str = '; '.join(
-                    f"PUT ${p['strike']} pagas(ask) ${p['ask']} cobras(bid) ${p['bid']} coste={p['cost_pct']}% OTM={p['pct_otm']}% spread={p['spread_pct']:.0f}%"
-                    for p in exp_data['protective_puts'][:3]
-                ) or 'sin liquidez'
-                contracts_text.append(
-                    f"  [{exp_data['bucket'].upper()} — {exp_data['expiry']} ({exp_data['days_out']}d)]\n"
-                    f"    Calls: {calls_str}\n"
-                    f"    Puts:  {puts_str}"
-                )
-
-            thesis_block = f"\nTesis de inversión: {thesis}" if thesis else ''
-            risk_block   = f"\nRiesgo principal: {key_risk}" if key_risk else ''
-
-            prompt = f"""Eres un asesor de opciones que da instrucciones EXACTAS y ULTRA-ESPECÍFICAS. El usuario va a abrir su broker y ejecutar la orden AHORA MISMO. No puede haber ambigüedad.
-
-POSICIÓN ACTUAL:
-- Ticker: {ticker}
-- Precio actual: ${cur_price:.2f}
-- P&L actual: {pl_pct:+.1f}%
-- Upside según analistas: {upside:+.1f}%
-- Acción recomendada: {action}
-- Convicción: {conviction}{thesis_block}{risk_block}
-- Precio objetivo de la posición: {f"${objetivo:.2f}" if objetivo else "sin objetivo"}
-- Peso en cartera: {peso:.1f}% · peso óptimo por volatilidad: {peso_opt:.1f}%{" → SOBREPONDERADA" if sobrepond else ""}
-
-CONTRATOS DISPONIBLES EN EL MERCADO AHORA MISMO:
-{chr(10).join(contracts_text)}
-
-INSTRUCCIONES CRÍTICAS:
-1. Elige EXACTAMENTE UN contrato principal de la lista de arriba. NO inventes strikes ni expiries que no estén en la lista.
-2. Si la convicción es ALTA y el upside >20%, NO vendas covered calls que limiten — mejor LEAPS call o protective put.
-3. Si la posición está en pérdida y la tesis es intacta, considera LEAPS call para duplicar exposición a bajo coste.
-4. Si hay poco upside, covered call OTM genera ingreso.
-5. Piensa en el horizonte de la tesis: catalizador a 6-12 meses → expiry LEAPS.
-6. El inversor vende a PRECIO OBJETIVO: nunca vendas una call con strike por debajo del precio objetivo.
-7. Si está SOBREPONDERADA, no propongas CASH_SECURED_PUT ni LEAPS_CALL: no se añade exposición.
-8. Usa precios ejecutables: al VENDER cobras el bid, al COMPRAR pagas el ask. Evita contratos con spread > 30%.
-9. Si ningún contrato encaja con estas reglas, "HOLD" con primary_contract null es la respuesta correcta.
-
-RESPONDE EN JSON VÁLIDO (sin markdown, sin texto extra). Incluye instrucciones tan claras que un principiante pueda ejecutar la orden:
-{{
-  "recommended_strategy": "COVERED_CALL | PROTECTIVE_PUT | COLLAR | LEAPS_CALL | CASH_SECURED_PUT | HOLD",
-  "thesis_alignment": "por qué esta estrategia encaja con la tesis en 1-2 frases",
-  "primary_contract": {{
-    "action": "COMPRAR | VENDER",
-    "type": "CALL | PUT",
-    "strike": 123.00,
-    "expiry": "YYYY-MM-DD",
-    "premium_approx": 2.50,
-    "total_cost_100_shares": 250.00,
-    "horizon": "corto | medio | largo",
-    "order_instructions": "En tu broker: Sell to Open 1x {ticker} CALL $strike exp DD/MM/YYYY, limit price $X.XX. Necesitas tener 100 acciones."
-  }},
-  "secondary_contract": null,
-  "profit_if_target": "Si {ticker} sube a $X (target analistas), ganas $Y (+Z%) con este contrato",
-  "loss_if_drops": "Si {ticker} cae un 15% a $X, pierdes $Y (-Z%)",
-  "max_risk": "Lo máximo que puedes perder es $X (la prima pagada / asignación a $strike)",
-  "when_to_close": "Cierra la posición cuando: condición exacta (precio, fecha, % ganancia)",
-  "step_by_step": "1. Abre tu broker. 2. Busca {ticker} opciones. 3. Selecciona [tipo] strike $X exp DD/MM/YYYY. 4. Pon orden [compra/venta] limit a $X.XX. 5. Confirma."
-}}"""
-
-            try:
-                from groq_utils import claude_chat as _claude_chat, CLAUDE_SONNET
-                # 800 tokens no daban para el JSON de 10 campos con frases, y Sonnet 5
-                # piensa antes de escribir: la respuesta salía cortada, el
-                # json.loads fallaba y la tarjeta no aparecía, sin decir nada.
-                _ai_text = _claude_chat(
-                    messages=[{'role': 'user', 'content': prompt}],
-                    model=CLAUDE_SONNET,
-                    max_tokens=3000,
-                    temperature=0.2,
-                )
-                if _ai_text:
-                    import re as _re
-                    _m = _re.search(r'\{[\s\S]*\}', _ai_text)
-                    ai_recommendation = _json.loads(_m.group(0)) if _m else _json.loads(_ai_text)
-                else:
-                    raise ValueError("empty")
-            except Exception:
-                try:
-                    from groq import Groq as _Groq
-                    from groq_utils import groq_chat as _groq_chat
-                    client = _Groq(api_key=groq_key)
-                    resp = _groq_chat(client, messages=[{'role': 'user', 'content': prompt}],
-                                     max_tokens=2500, temperature=0.2,
-                                     response_format={"type": "json_object"})
-                    ai_recommendation = _json.loads(resp.choices[0].message.content.strip())
-                except Exception:
-                    ai_recommendation = None
-
-        ai_error = None
-        if ai_recommendation is None and result_expiries:
-            ai_error = 'no se pudo generar la recomendación (la IA no respondió)'
-        elif ai_recommendation is not None:
-            ai_error = _validar_contrato(ai_recommendation, result_expiries, objetivo, sobrepond)
-            if ai_error:
-                ai_recommendation = None
-
-        return jsonify({
-            'ticker':           ticker,
-            'current_price':    round(cur_price, 2),
-            'expiries':         result_expiries,
-            'ai_recommendation': ai_recommendation,
-            'ai_error':         ai_error,
-        })
-
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
 
 
 # ─────────────────────────────────────────────────────────────────────────────
