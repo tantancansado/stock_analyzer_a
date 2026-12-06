@@ -35,7 +35,7 @@ import csv
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from value_bands import NOTA_PRIORIDAD
@@ -44,12 +44,13 @@ DOCS = Path("docs")
 HEALTH_PATH = DOCS / "pipeline_health.json"
 STATE_PATH = DOCS / ".data_watchdog_state.json"
 
-# Si pipeline_health.json tiene más de esto, el pipeline entero no ha corrido.
-# El watchdog corre L-V por la mañana DESPUÉS del pipeline (04:00 UTC), así que
-# el health de hoy debería tener <4h. 26h = si un día laborable a media mañana
-# el health pasa de 26h, el run de hoy no ha ocurrido (y el gap del finde no
-# aplica porque el watchdog tampoco corre sábado/domingo).
-HEALTH_MAX_AGE_HOURS = 26
+# El pipeline entero no ha corrido si pipeline_health.json es anterior al último
+# cierre de Wall Street que ya debería estar calculado: las 21:00 UTC del último
+# día laborable, con estas horas de margen (el aviso de las 00:17 y su repuesto de
+# las 03:41 han tenido tiempo de terminar a las 06:30). Era «más de 26 horas», que
+# solo valía con el cálculo de lunes a viernes: desde el 6-dic el del viernes se
+# hace el sábado, y el lunes el dato tiene dos días sin que falte nada.
+MARGEN_TRAS_EL_CIERRE_HORAS = 9
 
 # No repetir la misma alerta hasta que pasen estas horas (si el problema sigue)
 REALERT_HOURS = 24
@@ -173,6 +174,17 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def ultimo_cierre_exigible(ahora: datetime) -> datetime:
+    """Las 21:00 UTC del último día laborable que ya debería estar calculado."""
+    t = ahora - timedelta(hours=MARGEN_TRAS_EL_CIERRE_HORAS)
+    cierre = t.replace(hour=21, minute=0, second=0, microsecond=0)
+    if cierre > t:
+        cierre -= timedelta(days=1)
+    while cierre.weekday() >= 5:
+        cierre -= timedelta(days=1)
+    return cierre
+
+
 def _parse_iso(raw: str) -> datetime | None:
     if not raw:
         return None
@@ -270,7 +282,7 @@ def find_problems() -> tuple[list[dict], bool]:
         })
     else:
         age_h = (_now() - gen).total_seconds() / 3600
-        if age_h > HEALTH_MAX_AGE_HOURS:
+        if gen < ultimo_cierre_exigible(_now()):
             health_stale = True
             problems.append({
                 "module": "pipeline_health",

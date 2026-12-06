@@ -14,6 +14,8 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
 WORKFLOW = RAIZ / '.github' / 'workflows' / 'daily-analysis.yml'
+# Las líneas que calculan el último cierre con la hora real: en los tests se fija `desde`.
+SIN_FECHA = ('corte=', '[ "$(date', 'while [ "$(date', 'desde=')
 
 
 def _workflow():
@@ -24,7 +26,7 @@ def _decide(tmp_path, ejecuciones: dict[str, str], evento='schedule', falla_la_l
     """`ejecuciones`: {id: conclusión de su core-scoring} desde el último cierre."""
     script = _workflow()['jobs']['turno']['steps'][0]['run']
     script = 'desde=2026-12-02T21:00:00Z\n' + '\n'.join(
-        linea for linea in script.split('\n') if not linea.startswith(('corte=', '[ "$(date', 'desde=')))
+        linea for linea in script.split('\n') if not linea.startswith(SIN_FECHA))
     gh = tmp_path / 'gh'
     lista = 'exit 1' if falla_la_lista else 'printf %s "$IDS"'
     gh.write_text('#!/bin/bash\n'
@@ -82,17 +84,43 @@ def test_nunca_dos_a_la_vez():
     assert _workflow()['concurrency'] == {'group': 'daily-analysis', 'cancel-in-progress': False}
 
 
-@pytest.mark.parametrize('cron', ['17 0 * * 1-5', '41 3 * * 1-5', '23 7 * * 1-5', '53 11 * * 1-5'])
+@pytest.mark.parametrize('cron', ['17 0 * * 2-6', '41 3 * * 2-6', '23 7 * * 2-6', '53 11 * * 2-6'])
 def test_los_avisos_son_antes_de_que_abra_wall_street(cron):
-    """Todos leen el mismo cierre: el mercado abre a las 13:30-14:30 UTC."""
+    """Todos leen el mismo cierre: el mercado abre a las 13:30-14:30 UTC. De martes a
+    sábado (6-dic-2026): el cierre del viernes se calcula el sábado, no el lunes."""
     assert {'cron': cron} in _workflow()[True]['schedule']
     assert int(cron.split()[1]) < 13
+
+
+def _date_de_gnu() -> bool:
+    return subprocess.run(['date', '-u', '-d', '@0'], capture_output=True).returncode == 0
+
+
+@pytest.mark.skipif(not _date_de_gnu(), reason='hace falta el date de GNU (el de CI)')
+@pytest.mark.parametrize('ahora, cierre', [
+    ('2026-12-05 00:17', '2026-12-04T21:00:00Z'),   # sábado: el del viernes
+    ('2026-12-05 22:30', '2026-12-04T21:00:00Z'),   # sábado noche: sigue siendo el del viernes
+    ('2026-12-06 08:53', '2026-12-04T21:00:00Z'),   # domingo
+    ('2026-12-07 03:00', '2026-12-04T21:00:00Z'),   # lunes de madrugada
+    ('2026-12-08 00:17', '2026-12-07T21:00:00Z'),   # martes: el del lunes
+    ('2026-12-08 21:30', '2026-12-08T21:00:00Z'),
+])
+def test_el_ultimo_cierre_es_de_un_dia_laborable(ahora, cierre):
+    """Sin mirar el día de la semana, un aviso que GitHub arranca el sábado por la noche
+    o el domingo volvía a calcular el mismo cierre del viernes."""
+    script = _workflow()['jobs']['turno']['steps'][0]['run']
+    lineas = [l for l in script.split('\n') if l.startswith(SIN_FECHA)]
+    dia = ahora.split()[0]
+    codigo = '\n'.join(lineas).replace("'today 21:00'", f"'{dia} 21:00'").replace(
+        '$(date -u +%s)', f"$(date -u -d '{ahora}' +%s)")
+    r = subprocess.run(['bash', '-c', codigo + '\necho "$desde"'], capture_output=True, text=True, check=True)
+    assert r.stdout.strip() == cierre
 
 
 def _aviso_recuperacion(tmp_path, ejecuciones: dict[str, str]):
     paso = next(s for s in _workflow()['jobs']['deploy']['steps'] if s.get('name') == 'Avisar si un reintento lo ha arreglado')
     script = 'desde=2026-12-03T21:00:00Z\n' + '\n'.join(
-        linea for linea in paso['run'].split('\n') if not linea.startswith(('corte=', '[ "$(date', 'desde=')))
+        linea for linea in paso['run'].split('\n') if not linea.startswith(SIN_FECHA))
     lista = 'printf %s "$IDS"'
     (tmp_path / 'gh').write_text('#!/bin/bash\n'
                                  'if [ "$2" = "list" ]; then ' + lista + '; fi\n'

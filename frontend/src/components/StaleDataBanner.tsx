@@ -9,11 +9,23 @@ function daysSince(isoDate: string): number {
   return (Date.now() - new Date(isoDate).getTime()) / (1000 * 60 * 60 * 24)
 }
 
-function isPipelineStale(lastRun: string): boolean {
-  const days = daysSince(lastRun)
-  const dow = new Date().getUTCDay()
-  const isWeekend = dow === 0 || dow === 6
-  return days > (isWeekend ? 3.5 : 1.5)
+// Viejo = anterior al último cierre de Wall Street que ya debería estar calculado:
+// las 21:00 UTC del último día laborable, con margen hasta la apertura del día
+// siguiente (los cuatro avisos del cálculo diario acaban antes). Desde el 6-dic-2026
+// el cierre del viernes se calcula el sábado, y el lunes ese dato es el último que
+// hay: con «más de día y medio» el aviso habría salido cada lunes.
+const MARGEN_TRAS_EL_CIERRE_H = 17
+
+export function ultimoCierreExigible(ahora: Date = new Date()): Date {
+  const t = new Date(ahora.getTime() - MARGEN_TRAS_EL_CIERRE_H * 3600_000)
+  const cierre = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 21))
+  if (cierre > t) cierre.setUTCDate(cierre.getUTCDate() - 1)
+  while (cierre.getUTCDay() === 0 || cierre.getUTCDay() === 6) cierre.setUTCDate(cierre.getUTCDate() - 1)
+  return cierre
+}
+
+export function isPipelineStale(lastRun: string, ahora: Date = new Date()): boolean {
+  return new Date(lastRun) < ultimoCierreExigible(ahora)
 }
 
 function daysLabel(isoDate: string): string {
@@ -24,6 +36,14 @@ function daysLabel(isoDate: string): string {
 }
 
 const dias = (n: number) => `${n} ${n === 1 ? 'día' : 'días'}`
+
+export function etiquetaDeFecha(fecha: string | null | undefined, hoy: string): string {
+  if (!fecha) return 'Datos al día'
+  const n = Math.round((Date.parse(hoy) - Date.parse(fecha.slice(0, 10))) / 86400_000)
+  if (n <= 0) return 'Datos de hoy'
+  if (n === 1) return 'Datos de ayer'
+  return `Datos de hace ${n} días`
+}
 
 function formatDate(isoDate: string): string {
   return new Date(isoDate).toLocaleDateString('es-ES', {
@@ -92,11 +112,12 @@ export default function StaleDataBanner({ module, dataDate, className = '' }: St
       // sinsentido que salía cuando days_ago era 0 pero la fecha del módulo no
       // coincidía con hoy por zona horaria. Ahora una frase, y la fecha exacta
       // en el tooltip para quien la necesite.
-      const esDeHoy = mod.date === today || mod.days_ago === 0
+      //
+      // Los días se cuentan aquí, no con `days_ago`: ese se calcula al generar el
+      // health y vale 0 para siempre, así que el domingo decía «Datos de hoy» de un
+      // cálculo del viernes.
       const dateFormatted = mod.date ? formatDateShort(mod.date) : ''
-      const etiqueta = esDeHoy
-        ? 'Datos de hoy'
-        : mod.days_ago === 1 ? 'Datos de ayer' : `Datos de hace ${mod.days_ago} días`
+      const etiqueta = etiquetaDeFecha(mod.date ?? health.pipeline_date, today)
       // «Todo está bien» no merece una pastilla verde con borde ocupando su
       // propia línea encima del título. Un estado sano se dice en voz baja: un
       // punto y el texto, en gris, del tamaño de un pie de foto. Las pastillas

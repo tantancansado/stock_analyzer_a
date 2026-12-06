@@ -26,49 +26,13 @@ class MarketRegimeDetector:
         self.cache_dir = Path('cache/market_regime')
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-        # Load ticker cache if available (for Railway deployment)
-        self.ticker_cache = {}
-        self._load_ticker_cache()
-
-    def _load_ticker_cache(self):
-        """Load ticker cache from JSON (optional, for Railway)"""
-        cache_path = Path('docs/ticker_data_cache.json')
-        if cache_path.exists():
-            try:
-                with open(cache_path, 'r') as f:
-                    self.ticker_cache = json.load(f)
-            except Exception:
-                pass  # Silently fail, will use yfinance fallback
-
     def _get_historical_data(self, symbol: str) -> pd.DataFrame:
+        """Un año de precios de Yahoo para SPY, QQQ o ^VIX.
+
+        Antes miraba primero en docs/ticker_data_cache.json (16 MB que se cargaban enteros
+        en cada instancia), pero esos tres símbolos nunca estuvieron ahí, y desde el
+        6-dic-2026 ese fichero ya no guarda históricos.
         """
-        Get historical data from cache or yfinance
-
-        Args:
-            symbol: Ticker symbol (e.g., 'SPY', 'QQQ', '^VIX')
-
-        Returns:
-            DataFrame with OHLCV data or None
-        """
-        # 1. Try cache first (fast, no API calls)
-        if symbol in self.ticker_cache:
-            try:
-                ticker_data = self.ticker_cache[symbol]
-                historical = ticker_data.get('historical', {})
-
-                if historical and historical.get('dates'):
-                    hist = pd.DataFrame({
-                        'Open': historical['open'],
-                        'High': historical['high'],
-                        'Low': historical['low'],
-                        'Close': historical['close'],
-                        'Volume': historical['volume']
-                    }, index=pd.to_datetime(historical['dates']))
-                    return hist
-            except Exception:
-                pass  # Fall through to yfinance
-
-        # 2. Fallback to yfinance (may fail with rate limiting)
         try:
             ticker = yf.Ticker(symbol)
             hist = ticker.history(period='1y')

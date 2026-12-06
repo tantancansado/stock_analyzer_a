@@ -1226,8 +1226,6 @@ class SuperScoreIntegrator:
 
     def save_results(self, df: pd.DataFrame, filename: str = 'super_scores_ultimate', score_column: str = 'super_score_ultimate'):
         """Guarda resultados integrados"""
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-
         # Doble guard antes de publicar la lista VALUE: rangos imposibles
         # (determinista) y coherencia de la ficha (Claude). Lo que no se puede
         # verificar no se recomienda — ver data_integrity y ai_pick_verifier.
@@ -1274,17 +1272,10 @@ class SuperScoreIntegrator:
         df.to_csv(csv_path, index=False)
         print(f"\n💾 CSV guardado: {csv_path}")
 
-        # JSON con detalles
-        json_path = Path(f'docs/{filename}_{timestamp}.json')
-        results_dict = df.to_dict('records')
-        results_dict = self._convert_to_native(results_dict)
-
-        with open(json_path, 'w') as f:
-            json.dump(results_dict, f, indent=2)
-
-        print(f"💾 JSON guardado: {json_path}")
-
-        return csv_path, json_path
+        # Hasta el 6-dic-2026 se guardaba además una copia en JSON con la hora en el
+        # nombre: nadie la leía, y eran dos ficheros nuevos por cálculo (322, 62 MB,
+        # publicados en la web). El historial de la lista ya está en git y en docs/history.
+        return csv_path
 
     def _get_sp500_tickers(self) -> list:
         """Los tickers del S&P 500 (ver market_configs.sp500_tickers)."""
@@ -1292,22 +1283,15 @@ class SuperScoreIntegrator:
         return sp500_tickers()
 
     def export_ticker_data_cache(self, df: pd.DataFrame, include_all_sp500: bool = True):
-        """
-        Exporta datos RAW de yfinance para cada ticker a un JSON público
+        """Nombre, sector y precio de cada ticker que se puede consultar, para la API de Railway.
 
-        Este cache se usa para el ticker analyzer web tool, evitando llamadas API
-        desde Railway y reduciendo rate limiting.
-
-        Para cada ticker exporta:
-        - Info básica (nombre, sector, industria, market cap)
-        - Precio actual y volumen
-        - Historical prices (últimos 200 días para filtros)
-        - Datos fundamentales
-
-        Args:
-            df: DataFrame con tickers VCP que ya tienen scores completos
-            include_all_sp500: Si True, también cachea todos los tickers del S&P 500
-                               aunque no tengan patrón VCP (para cobertura total desde Railway)
+        La API lee de aquí la identidad (nombre, sector, industria) para el buscador y la
+        ficha, y el precio de las empresas que no están en las listas del día. Hasta el
+        6-dic-2026 guardaba además 200 días de precios y cinco medias móviles que nadie
+        leía: 16 MB nuevos en el repo cada día y 550 consultas a Yahoo de una en una, unos
+        7 minutos del cálculo crítico. Ahora los precios salen de una sola descarga, y la
+        identidad, de las listas del día o de la víspera (no cambia): a Yahoo solo se le
+        pregunta por las empresas nuevas.
         """
         import yfinance as yf
 
@@ -1315,8 +1299,7 @@ class SuperScoreIntegrator:
         print("📦 EXPORTANDO TICKER DATA CACHE")
         print("="*80)
 
-        # Build ordered list: VCP tickers first (have full scores), then extra S&P500
-        vcp_tickers = set(df['ticker'].tolist())
+        con_score = set(df['ticker'].tolist())
         all_tickers = df['ticker'].tolist()
 
         # El universo CURADO va siempre, pase lo que pase con Wikipedia. Es lo
@@ -1329,142 +1312,91 @@ class SuperScoreIntegrator:
         # ABT. Y sin ruido: el aviso era una línea de log entre mil.
         try:
             from curated_tickers import get_universe
-            curados = [t for t in get_universe(include_hf_watch=True)
-                       if t not in vcp_tickers]
+            curados = [t for t in get_universe(include_hf_watch=True) if t not in con_score]
             all_tickers = all_tickers + curados
-            vcp_tickers |= set(curados)
             print(f"📋 {len(df)} con score + {len(curados)} del universo curado")
         except Exception as exc:
             print(f"⚠️  No se pudo leer el universo curado: {exc}")
 
         if include_all_sp500:
             sp500_list = self._get_sp500_tickers()
-            extra_tickers = [t for t in sp500_list if t not in vcp_tickers]
+            ya = set(all_tickers)
+            extra_tickers = [t for t in sp500_list if t not in ya]
             all_tickers = all_tickers + extra_tickers
             if not sp500_list:
                 print("   (el S&P 500 no se pudo leer — el universo curado ya está dentro, "
                       "así que la app no se queda sin fichas)")
             print(f"📋 + {len(extra_tickers)} tickers S&P500 adicionales")
+        all_tickers = list(dict.fromkeys(all_tickers))
 
-        print(f"📊 Total a cachear: {len(all_tickers)} tickers")
-        print("Esto puede tardar varios minutos...\n")
-
-        # Pre-build scores lookup from df for quick access
-        scores_lookup = df.set_index('ticker').to_dict('index') if not df.empty else {}
-
-        ticker_cache = {}
-        successful = 0
-        failed = 0
-
-        for idx, ticker in enumerate(all_tickers):
-            try:
-                print(f"  [{idx+1}/{len(all_tickers)}] Fetching {ticker}...", end=" ")
-
-                # Fetch ticker data
-                stock = yf.Ticker(ticker)
-                info = stock.info
-
-                # Get historical data (200 days for moving average calculations)
-                hist = stock.history(period="200d")
-
-                if hist.empty:
-                    print("❌ No historical data")
-                    failed += 1
-                    continue
-
-                # Get pre-computed scores for VCP tickers
-                row = scores_lookup.get(ticker, {})
-                has_scores = ticker in vcp_tickers
-
-                # Prepare ticker data
-                ticker_data = {
-                    # Basic info
-                    "ticker": ticker,
-                    "company_name": info.get('longName', info.get('shortName', row.get('company_name', ticker))),
-                    "sector": info.get('sector', row.get('sector', 'N/A')),
-                    "industry": info.get('industry', row.get('industry', 'N/A')),
-
-                    # Whether this ticker has full pipeline scores
-                    "has_vcp_pattern": has_scores,
-
-                    # Current price & volume
-                    "current_price": float(info.get('currentPrice', hist['Close'].iloc[-1])),
-                    "previous_close": float(info.get('previousClose', hist['Close'].iloc[-2] if len(hist) > 1 else hist['Close'].iloc[-1])),
-                    "volume": int(info.get('volume', hist['Volume'].iloc[-1])),
-                    "avg_volume": int(info.get('averageVolume', hist['Volume'].mean())),
-
-                    # Market cap & shares
-                    "market_cap": int(info.get('marketCap', 0)),
-                    "shares_outstanding": int(info.get('sharesOutstanding', 0)),
-
-                    # Price metrics
-                    "fifty_two_week_high": float(info.get('fiftyTwoWeekHigh', hist['High'].max())),
-                    "fifty_two_week_low": float(info.get('fiftyTwoWeekLow', hist['Low'].min())),
-
-                    # Historical data (OHLCV)
-                    "historical": {
-                        "dates": [d.strftime('%Y-%m-%d') for d in hist.index],
-                        "open": [float(x) for x in hist['Open'].values],
-                        "high": [float(x) for x in hist['High'].values],
-                        "low": [float(x) for x in hist['Low'].values],
-                        "close": [float(x) for x in hist['Close'].values],
-                        "volume": [int(x) for x in hist['Volume'].values]
-                    },
-
-                    # Moving averages (pre-calculated)
-                    "sma_10": float(hist['Close'].tail(10).mean()),
-                    "sma_20": float(hist['Close'].tail(20).mean()),
-                    "sma_50": float(hist['Close'].tail(50).mean()),
-                    "sma_150": float(hist['Close'].tail(150).mean()),
-                    "sma_200": float(hist['Close'].tail(200).mean()),
-
-                    # Metadata
-                    "last_updated": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-                    "data_source": "yfinance"
-                }
-
-                ticker_cache[ticker] = ticker_data
-                successful += 1
-                print("✅")
-
-            except Exception as e:
-                print(f"❌ {str(e)[:50]}")
-                failed += 1
-
-            time.sleep(YFINANCE_RATE_DELAY)
-
-        # Save to JSON
         cache_path = Path('docs/ticker_data_cache.json')
+        try:
+            anterior = json.loads(cache_path.read_text())
+        except Exception:
+            anterior = {}
+
+        try:
+            cierres = yf.download(all_tickers, period='5d', auto_adjust=False,
+                                  progress=False, threads=True)['Close']
+        except Exception as exc:
+            cierres = pd.DataFrame()
+            print(f"⚠️  La descarga de precios falló: {str(exc)[:80]}")
+        if cierres.empty:
+            # Se queda el de ayer, que lleva su fecha en `last_updated`: un fichero vacío
+            # dejaba al buscador sin nombres y no arreglaba nada.
+            print("❌ Sin precios: el caché de fichas NO se actualiza hoy (se queda el anterior)")
+            return cache_path
+
+        filas = df.set_index('ticker').to_dict('index') if not df.empty else {}
+        ahora = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        ticker_cache, sin_precio, preguntadas = {}, [], 0
+
+        for ticker in all_tickers:
+            serie = cierres[ticker].dropna() if ticker in cierres else pd.Series(dtype=float)
+            if serie.empty:
+                sin_precio.append(ticker)
+                continue
+
+            fila, previa = filas.get(ticker, {}), anterior.get(ticker, {})
+
+            def texto(d, k):
+                v = d.get(k)
+                return v.strip() if isinstance(v, str) and v.strip() else None
+
+            if texto(fila, 'company_name'):
+                identidad = {k: texto(fila, k) or texto(previa, k) or 'N/A'
+                             for k in ('company_name', 'sector', 'industry')}
+            elif texto(previa, 'company_name') and previa['company_name'] != ticker:
+                identidad = {k: texto(previa, k) or 'N/A' for k in ('company_name', 'sector', 'industry')}
+            else:
+                try:
+                    info = yf.Ticker(ticker).info or {}
+                except Exception:
+                    info = {}
+                preguntadas += 1
+                time.sleep(YFINANCE_RATE_DELAY)
+                identidad = {'company_name': info.get('longName') or info.get('shortName') or ticker,
+                             'sector': info.get('sector', 'N/A'), 'industry': info.get('industry', 'N/A')}
+
+            ticker_cache[ticker] = {
+                'ticker': ticker,
+                **identidad,
+                'current_price': float(serie.iloc[-1]),
+                'previous_close': float(serie.iloc[-2] if len(serie) > 1 else serie.iloc[-1]),
+                'last_updated': ahora,
+                'data_source': 'yfinance',
+            }
+
         with open(cache_path, 'w') as f:
-            json.dump(ticker_cache, f, indent=2)
+            json.dump(ticker_cache, f, indent=1, ensure_ascii=False, allow_nan=False)
 
-        print(f"\n" + "="*80)
-        print(f"✅ Ticker data cache exported: {cache_path}")
-        print(f"   Successful: {successful}/{len(all_tickers)}")
-        print(f"   Failed: {failed}/{len(all_tickers)}")
-        print(f"   VCP tickers: {len(vcp_tickers)}")
-        print(f"   Extra S&P500: {len(all_tickers) - len(vcp_tickers)}")
-        print(f"   File size: {cache_path.stat().st_size / 1024:.1f} KB")
-        print("="*80)
-
+        print(f"✅ Ticker data cache: {len(ticker_cache)}/{len(all_tickers)} con precio "
+              f"({preguntadas} identidades nuevas preguntadas a Yahoo), "
+              f"{cache_path.stat().st_size / 1024:.0f} KB")
+        if sin_precio:
+            print(f"   Sin precio (fuera del caché; la API los analiza en vivo): {sin_precio[:20]}"
+                  f"{' …' if len(sin_precio) > 20 else ''}")
         return cache_path
-
-    def _convert_to_native(self, obj):
-        """Convierte numpy types a Python natives"""
-        if isinstance(obj, dict):
-            return {k: self._convert_to_native(v) for k, v in obj.items()}
-        elif isinstance(obj, list):
-            return [self._convert_to_native(item) for item in obj]
-        elif isinstance(obj, (np.integer, np.floating)):
-            return float(obj)
-        elif isinstance(obj, np.bool_):
-            return bool(obj)
-        elif isinstance(obj, np.ndarray):
-            return obj.tolist()
-        elif pd.isna(obj):
-            return None
-        else:
-            return obj
 
     def print_summary(self, df: pd.DataFrame):
         """Imprime resumen de resultados"""

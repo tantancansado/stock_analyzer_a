@@ -75,7 +75,10 @@ describe('utility components', () => {
 
   it('dice "hoy", nunca "hace 0 días"', async () => {
     // days_ago 0 con una fecha que no cuadra con hoy por zona horaria daba
-    // "Actualizado hace 0d", que no significa nada.
+    // "Actualizado hace 0d", que no significa nada. Desde el 6-dic-2026 los días se
+    // cuentan con la fecha del módulo (days_ago se congela al generar el health):
+    // una fecha de mañana por desfase horario sigue siendo «hoy».
+    const manana = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
     fetchPipelineStatusMock.mockResolvedValue({
       last_run: new Date().toISOString(),
       run_date: new Date().toISOString().slice(0, 10),
@@ -86,11 +89,26 @@ describe('utility components', () => {
       pipeline_date: new Date().toISOString().slice(0, 10),
       ok_count: 1,
       total: 1,
-      modules: { cerebro: { status: 'ok', date: '2000-01-01', days_ago: 0 } },
+      modules: { cerebro: { status: 'ok', date: manana, days_ago: 0 } },
     })
     const { default: StaleDataBanner } = await loadBannerModule()
     render(<StaleDataBanner module="cerebro" />)
     expect(await screen.findByText('Datos de hoy')).toBeInTheDocument()
+  })
+
+  it('no dice «de hoy» de un cálculo de hace dos días aunque el health dijera days_ago 0', async () => {
+    const haceDos = new Date(Date.now() - 2 * 86_400_000).toISOString()
+    fetchPipelineStatusMock.mockResolvedValue({ last_run: haceDos, run_date: haceDos.slice(0, 10), status: 'ok' })
+    fetchPipelineHealthMock.mockResolvedValue({
+      generated_at: new Date().toISOString(),
+      pipeline_date: new Date().toISOString().slice(0, 10),
+      ok_count: 1,
+      total: 1,
+      modules: { cerebro: { status: 'ok', date: haceDos.slice(0, 10), days_ago: 0 } },
+    })
+    const { default: StaleDataBanner } = await loadBannerModule()
+    render(<StaleDataBanner module="cerebro" />)
+    expect(await screen.findByText('Datos de hace 2 días')).toBeInTheDocument()
   })
 
   it('shows a legacy stale warning when the pipeline is old', async () => {

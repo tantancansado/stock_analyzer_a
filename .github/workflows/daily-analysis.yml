@@ -2,7 +2,11 @@ name: Daily Market Analysis - Full Pipeline
 
 on:
   schedule:
-    # 00:17 UTC L-V. Dos motivos, los dos medidos el 11-sep-2026:
+    # 00:17 UTC de martes a sábado: el día siguiente a cada cierre de Wall Street
+    # (6-dic-2026). Con lunes a viernes, el cierre del viernes no se calculaba
+    # hasta el lunes de madrugada: el fin de semana la app enseñaba el del jueves
+    # y el lunes no había margen si GitHub se saltaba los avisos.
+    # La hora, por dos motivos medidos el 11-sep-2026:
     #
     # 1. La hora. Estaba en 04:00 "con margen de 3h para terminar antes de las
     #    9:00 España" y NUNCA se cumplia: retraso medio de +5,6h (10 runs
@@ -19,15 +23,15 @@ on:
     # OJO: el escaneo de LEAPS (leaps-scan.yml) NO debe moverse aqui — corre a
     # las 15:00 UTC a proposito, con el mercado USA abierto, porque necesita
     # bid/ask reales en las opciones.
-    - cron: '17 0 * * 1-5'
+    - cron: '17 0 * * 2-6'
     # Tres de repuesto (3-dic-2026). GitHub llegó a arrancar el de las 00:17 con
     # 15 y 21 horas de retraso (1 y 2-dic), y algunos días no lo arranca: un
     # aviso programado que no llega no se recupera. Todos antes de que abra
     # Wall Street, para que lean el mismo cierre. El trabajo `turno` hace que
     # solo calcule el primero que llegue tras cada cierre; los demás se saltan.
-    - cron: '41 3 * * 1-5'
-    - cron: '23 7 * * 1-5'
-    - cron: '53 11 * * 1-5'
+    - cron: '41 3 * * 2-6'
+    - cron: '23 7 * * 2-6'
+    - cron: '53 11 * * 2-6'
   workflow_dispatch:  # Manual trigger: corre siempre, aunque ya haya cálculo
 
 # Dos a la vez nunca: el segundo espera, y su `turno` ve que ya está hecho.
@@ -55,7 +59,7 @@ concurrency:
 
 jobs:
   # ════════════════════════════════════════════════════════════════════════════
-  # JOB T — ¿Toca calcular? Una ejecución por cierre de Wall Street (21:00 UTC)
+  # JOB T — ¿Toca calcular? Una ejecución por cierre de Wall Street (21:00 UTC, L-V)
   #  Con varios avisos programados, el primero que llega tras el cierre calcula y
   #  el resto se salta. Hecho = core-scoring con éxito (el 30-nov falló el VCP y
   #  el cálculo estaba bien). Tras dos core-scoring fallidos no reintenta solo:
@@ -79,8 +83,12 @@ jobs:
             echo "Lanzado a mano ($EVENTO): corre siempre."
             echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # El último cierre: las 21:00 UTC del último día laborable ya pasado. Sin
+          # mirar el día de la semana, un aviso que GitHub arranca el sábado por la
+          # noche o el domingo volvía a calcular el mismo cierre del viernes.
           corte=$(date -u -d 'today 21:00' +%s)
-          [ "$(date -u +%s)" -ge "$corte" ] || corte=$(date -u -d 'yesterday 21:00' +%s)
+          [ "$(date -u +%s)" -ge "$corte" ] || corte=$((corte - 86400))
+          while [ "$(date -u -d "@$corte" +%u)" -gt 5 ]; do corte=$((corte - 86400)); done
           desde=$(date -u -d "@$corte" +%Y-%m-%dT%H:%M:%SZ)
           if ! ids=$(gh run list -R "$GITHUB_REPOSITORY" -w daily-analysis.yml -L 30 --json databaseId,createdAt \
                      --jq ".[] | select(.createdAt >= \"$desde\" and .databaseId != $GITHUB_RUN_ID) | .databaseId"); then
@@ -573,17 +581,18 @@ jobs:
       # usuario (inversor VALUE de renta variable). La narrativa de una
       # commodity no cambia de un día para otro; semanal cubre igual y baja a
       # ~$2/mes. Ver claude_budget.py para el tope global.
-      - name: Commodity Narrative — qué mueve el precio de verdad, con fuentes (lunes)
+      - name: Commodity Narrative — qué mueve el precio de verdad, con fuentes (sábado)
         if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         timeout-minutes: 8
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          # Sábado: desde el 6-dic-2026 el cálculo va de martes a sábado y el lunes no hay.
+          if [ "$(date -u +%u)" = "6" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python3 enrich_commodity_narrative.py || echo "Commodity narrative enrichment failed"
           else
-            echo "No es lunes — narrativa de commodities omitida (ahorro de API)"
+            echo "No es sábado — narrativa de commodities omitida (ahorro de API)"
           fi
 
       # Diario y barato: una sola llamada solo con los ETF que la regla marca
@@ -841,19 +850,20 @@ jobs:
         continue-on-error: true
         run: python3 score_drift_detector.py
 
-      # Qué separa a las señales que funcionan de las que no. Solo los lunes:
+      # Qué separa a las señales que funcionan de las que no. Solo los sábados (el lunes
+      # no hay cálculo desde el 6-dic-2026):
       # a diario el resultado no cambia y gasta llamadas. No toca el score —
       # devuelve hipótesis para validar con el backtest.
-      - name: Signal Post-Mortem (lunes)
+      - name: Signal Post-Mortem (sábado)
         if: env.LO_QUE_NO_DECIDE == 'on'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ "$(date +%u)" = "1" ]; then
+          if [ "$(date -u +%u)" = "6" ]; then
             python3 signal_postmortem.py || echo "Signal post-mortem failed"
           else
-            echo "No es lunes — post-mortem se salta"
+            echo "No es sábado — post-mortem se salta"
           fi
 
       # Cartera real contra su precio objetivo propio. No manda nada: deja el
@@ -1582,8 +1592,10 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           REPO:   ${{ github.repository }}
         run: |
+          # El mismo último cierre que usa `turno` (21:00 UTC del último día laborable).
           corte=$(date -u -d 'today 21:00' +%s)
-          [ "$(date -u +%s)" -ge "$corte" ] || corte=$(date -u -d 'yesterday 21:00' +%s)
+          [ "$(date -u +%s)" -ge "$corte" ] || corte=$((corte - 86400))
+          while [ "$(date -u -d "@$corte" +%u)" -gt 5 ]; do corte=$((corte - 86400)); done
           desde=$(date -u -d "@$corte" +%Y-%m-%dT%H:%M:%SZ)
           fallo=0
           for id in $(gh run list -R "$REPO" -w daily-analysis.yml -L 20 --json databaseId,createdAt \

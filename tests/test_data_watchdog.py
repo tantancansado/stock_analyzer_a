@@ -23,18 +23,38 @@ def _iso(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def test_find_problems_detects_stale_health(tmp_path, monkeypatch):
-    health = {
-        "generated_at": _iso(wd._now() - timedelta(days=3)),
-        "modules": {"value_us": {"status": "ok"}},
-    }
+def _health_de(tmp_path, monkeypatch, generado, ahora):
+    from datetime import datetime, timezone
+    health = {"generated_at": generado, "modules": {"value_us": {"status": "ok"}}}
     p = tmp_path / "pipeline_health.json"
     p.write_text(json.dumps(health))
     monkeypatch.setattr(wd, "HEALTH_PATH", p)
+    monkeypatch.setattr(wd, "_now", lambda: datetime.fromisoformat(ahora).replace(tzinfo=timezone.utc))
+    return wd.find_problems()
 
-    problems, health_stale = wd.find_problems()
+
+def test_find_problems_detects_stale_health(tmp_path, monkeypatch):
+    # Martes a media mañana con el cálculo del sábado: falta el cierre del lunes.
+    problems, health_stale = _health_de(tmp_path, monkeypatch, "2026-12-05T01:30:00Z", "2026-12-08T10:30:00")
     assert health_stale is True
     assert any(x["module"] == "pipeline_health" and x["status"] == "stale" for x in problems)
+
+
+@pytest.mark.parametrize("generado, ahora, falta", [
+    # El lunes, el del sábado (cierre del viernes) es el último que hay: no falta nada.
+    ("2026-12-05T01:30:00Z", "2026-12-07T18:30:00", False),
+    ("2026-12-05T01:30:00Z", "2026-12-06T10:30:00", False),
+    # El sábado a las 06:30 ya tiene que estar el del viernes.
+    ("2026-12-04T07:30:00Z", "2026-12-05T06:30:00", True),
+    # El martes a las 06:30, el del lunes; antes de las 06:00 aún no se exige.
+    ("2026-12-05T01:30:00Z", "2026-12-08T06:30:00", True),
+    ("2026-12-05T01:30:00Z", "2026-12-08T05:30:00", False),
+])
+def test_el_finde_no_es_un_pipeline_parado(tmp_path, monkeypatch, generado, ahora, falta):
+    """Desde el 6-dic el cierre del viernes se calcula el sábado. Con «más de 26 horas»
+    el lunes habría avisado cada semana de un pipeline parado que no lo estaba."""
+    _, health_stale = _health_de(tmp_path, monkeypatch, generado, ahora)
+    assert health_stale is falta
 
 
 def test_find_problems_flags_critical_module(tmp_path, monkeypatch):

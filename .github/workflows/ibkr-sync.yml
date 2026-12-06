@@ -2,12 +2,14 @@ name: Sincronizar cartera con IBKR
 
 # Informe Flex de solo lectura: añade/actualiza las posiciones de la app con
 # las de Interactive Brokers. Dos pasadas por si a las 04:00 IBKR aún no ha
-# generado el informe del día anterior; repetir no duplica nada.
+# generado el informe del día anterior; repetir no duplica nada. De martes a
+# sábado, el día siguiente a cada sesión: lo que compras el viernes llega el
+# sábado y no el lunes (6-dic-2026).
 # El repo es público: el script solo imprime recuentos, nunca posiciones.
 on:
   schedule:
-    - cron: '0 4 * * 1-5'
-    - cron: '0 12 * * 1-5'
+    - cron: '0 4 * * 2-6'
+    - cron: '0 12 * * 2-6'
   workflow_dispatch:
     inputs:
       dry_run:
