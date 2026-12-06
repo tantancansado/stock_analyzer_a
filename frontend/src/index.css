@@ -304,7 +304,12 @@
   --radius:                 0.75rem;            /* 12px — Apple redondea */
 
   --sidebar-width: 224px;
-  --topbar-height: 50px;
+  /* La barra crece con el área segura superior (Dynamic Island / notch): el PWA
+     corre con la barra de estado translúcida, así que sin esto el contenido se
+     mete debajo. Las cabeceras pegajosas de tabla usan este valor como `top`, por
+     eso el inset va DENTRO del token y no solo en el padding de la barra. En un
+     navegador sin áreas seguras, env() vale 0 y queda en 50px. */
+  --topbar-height: calc(50px + env(safe-area-inset-top, 0px));
 }
 
 
@@ -545,8 +550,53 @@ button:active:not(:disabled) { transform: scale(0.97); }
   backdrop-filter: var(--cromo-desenfoque);
   box-shadow: var(--cromo-sombra);
 }
-.app-chrome--lateral { border-right: 1px solid var(--cromo-borde); }
-.app-chrome--superior { border-bottom: 1px solid var(--cromo-borde); }
+.app-chrome--lateral {
+  border-right: 1px solid var(--cromo-borde);
+  /* El lateral es fixed y llega a los bordes de la pantalla: en un iPhone con
+     Dynamic Island y barra inferior hay que apartar su contenido de ambas, y en
+     horizontal, del notch de la izquierda. */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.app-chrome--superior {
+  border-bottom: 1px solid var(--cromo-borde);
+  /* La altura y el padding horizontal viven aquí (antes h-[50px] y px-6 inline)
+     para poder sumarles las áreas seguras sin pelear por especificidad. */
+  min-height: 50px;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+/* El contenido de la página. El padding sale aquí (antes p-5 md:p-8 inline) para
+   que en un iPhone no quede bajo el notch en horizontal ni bajo la barra lateral
+   del plegable. El margen inferior lo pone ya `body` (padding-bottom con el inset). */
+.app-main {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 1.25rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 768px) {
+  .app-main {
+    padding: 2rem;
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Plegable en postura de libro: dos segmentos lado a lado con la bisagra en medio
+   (un Duo). El contenido se queda dentro del panel izquierdo para no partirse por
+   la bisagra. Si el plegable es de una sola pantalla continua —el de iPhone— no
+   hay dos segmentos y esta regla no llega a activarse; donde el navegador no la
+   entiende, se ignora entera. */
+@media (horizontal-viewport-segments: 2) {
+  .app-main > * {
+    max-width: env(viewport-segment-right 0 0, 100%);
+  }
+}
 
 /* La PIEL de un panel, en tokens.
    ───────────────────────────────────────────────────────────────────

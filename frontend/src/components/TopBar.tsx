@@ -127,7 +127,7 @@ export default function TopBar({ onMenuClick, onOpenCmd }: Readonly<Props>) {
   // Aquí solo queda la disposición: con las utilidades inline que había antes,
   // cada tema tenía que ganar por especificidad a base de !important.
   return (
-    <header className="app-chrome app-chrome--superior sticky top-0 z-50 flex h-[50px] items-center justify-between gap-3 px-6 flex-shrink-0 transition-colors">
+    <header className="app-chrome app-chrome--superior sticky top-0 z-50 flex items-center justify-between gap-3 flex-shrink-0 transition-colors">
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <Button
           variant="ghost"

@@ -267,7 +267,7 @@ export default function App() {
         {user && <TopBar onMenuClick={() => setSidebarOpen(o => !o)} onOpenCmd={openCmd} />}
         {user && <PageLlama />}
         <ScrollToTop />
-        <main className="flex-1 p-5 md:p-8 min-w-0" style={{ overflowX: 'clip' }}>
+        <main className="app-main" style={{ overflowX: 'clip' }}>
           {/* Va aquí, fuera del AnimatePresence que cambia de página: el fallo
               es de un caché COMPARTIDO, así que afecta a todas y no debe
               desaparecer al navegar. No pinta nada mientras todo cargue bien. */}

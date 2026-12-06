@@ -71,7 +71,7 @@
 
   /* Sharp corners — Nothing OS style */
   --radius: 0.125rem;                    /* 2px — almost square */
-  --topbar-height: 50px;
+  --topbar-height: calc(50px + env(safe-area-inset-top, 0px));  /* área segura, como el tema base */
 }
 
 /* ── Fonts: monospace everywhere for data ────────────────────────── */
