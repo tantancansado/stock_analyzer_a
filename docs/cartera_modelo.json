@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-04",
+ "generado": "2026-12-06",
  "inicio": "2026-11-09",
  "base_oro_pct": 20.0,
  "operaciones": [
@@ -89,9 +89,9 @@
    "entrada": "2026-12-01",
    "precio_entrada": 115.3,
    "peso_pct": 9.5,
-   "salida": null,
-   "precio_salida": null,
-   "motivo": null
+   "salida": "2026-12-06",
+   "precio_salida": 116.29,
+   "motivo": "los analistas la ven por debajo del precio"
   },
   {
    "ticker": "BRO",
@@ -101,6 +101,15 @@
    "salida": "2026-12-02",
    "precio_salida": 76.61,
    "motivo": "los analistas la ven por debajo del precio"
+  },
+  {
+   "ticker": "MSFT",
+   "entrada": "2026-12-06",
+   "precio_entrada": 450.0,
+   "peso_pct": 9.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
   }
  ],
  "serie": [
@@ -211,6 +220,12 @@
    "valor": 96.798,
    "sp500": 98.205,
    "en_ideas_pct": 18.5
+  },
+  {
+   "fecha": "2026-12-04",
+   "valor": 96.163,
+   "sp500": 96.73,
+   "en_ideas_pct": 18.8
   }
  ],
  "posiciones": [
@@ -218,19 +233,19 @@
    "ticker": "INTU",
    "entrada": "2026-11-09",
    "peso_hoy_pct": 2.5,
-   "resultado_pct": -20.2
+   "resultado_pct": -18.99
   },
   {
    "ticker": "ADBE",
    "entrada": "2026-11-12",
-   "peso_hoy_pct": 6.6,
-   "resultado_pct": -8.33
+   "peso_hoy_pct": 6.7,
+   "resultado_pct": -8.0
   },
   {
    "ticker": "PAYX",
    "entrada": "2026-12-01",
-   "peso_hoy_pct": 9.5,
-   "resultado_pct": 0.0
+   "peso_hoy_pct": 9.6,
+   "resultado_pct": 0.86
   }
  ],
  "realizado": {
@@ -240,10 +255,10 @@
   "texto": "A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos estimados, y su ventaja dentro del rango de lo que daba la simulación en 12 meses.",
   "fijado_el": "2026-12-03",
   "juzgar_el": "2027-11-09",
-  "dias_en_vivo": 24,
-  "dias_que_faltan": 341,
-  "valor_tras_impuestos": 96.8,
-  "ventaja_tras_impuestos_pts": -1.41,
+  "dias_en_vivo": 25,
+  "dias_que_faltan": 340,
+  "valor_tras_impuestos": 96.16,
+  "ventaja_tras_impuestos_pts": -0.57,
   "rango_simulacion_12m_pts": [
    -5.3,
    17.8

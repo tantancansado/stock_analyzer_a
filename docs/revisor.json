@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-06",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "lista_incumple_su_regla:ADBE",
-      "ticker": "ADBE",
-      "tipo": "lista_incumple_su_regla",
-      "titulo": "Adobe entra en PRIORIDAD pero no figura en cambios_desde_ayer",
-      "por_que": "ADBE tiene value_grupo PRIORIDAD y value_mantiene=false (entrada nueva), pero la lista 'entran' de cambios_desde_ayer solo recoge BRO, FCNCA, MSFT, RELX, SAP y UBER, todas en OBSERVAR. Falta el movimiento más relevante del día.",
-      "cita": "\"entran\": [\"BRO\", \"FCNCA\", \"MSFT\", \"RELX\", \"SAP\", \"UBER\"]",
-      "donde_mirar": "Generador de cambios_desde_ayer / comparación de value_grupo entre días"
+      "clave": "revisor:sin_claude",
+      "ticker": null,
+      "tipo": "otro",
+      "titulo": "el revisor no pudo preguntar a Claude",
+      "por_que": "Claude no respondió: presupuesto, crédito, API caída o se quedó sin espacio pensando (el log del paso dice cuál)",
+      "cita": "Claude no respondió: presupuesto, crédito, API caída o se quedó sin espacio pensando (el log del paso dice cuál)",
+      "donde_mirar": "el paso «Revisor nocturno» del workflow y docs/revisor.json"
     }
   ],
-  "descartados": [
-    "BR: Caída de BPA del -42,7% no cuadra con el resumen, que solo describe un -8% operativo (la cita no está en los datos)"
-  ],
+  "descartados": [],
   "incidencias_nuevas": [
-    49
+    51
   ],
-  "avisos": []
+  "avisos": [
+    "sin revisión de Claude: Claude no respondió: presupuesto, crédito, API caída o se quedó sin espacio pensando (el log del paso dice cuál)"
+  ]
 }

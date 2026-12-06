@@ -1,10 +1,31 @@
 {
-  "generated_at": "2026-12-04",
-  "alerts": [],
+  "generated_at": "2026-12-06",
+  "alerts": [
+    {
+      "type": "SCORE_UP",
+      "ticker": "MSFT",
+      "company_name": "Microsoft Corporation",
+      "sector": "Technology",
+      "score_today": 87.8,
+      "score_prev": 46.5,
+      "delta": 41.3,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "EXITED",
+      "ticker": "PAYX",
+      "company_name": "Paychex, Inc.",
+      "sector": "Technology",
+      "score_today": null,
+      "score_prev": 92.2,
+      "delta": null,
+      "grade": "PRIORIDAD"
+    }
+  ],
   "counts": {
     "new_entries": 0,
-    "exited": 0,
-    "score_up": 0,
+    "exited": 1,
+    "score_up": 1,
     "score_down": 0
   }
 }
