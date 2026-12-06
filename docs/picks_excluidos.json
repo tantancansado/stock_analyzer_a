@@ -1,23 +1,10 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 36,
-      "publicadas": 34,
-      "excluidos": [
-        {
-          "ticker": "CPRT",
-          "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (descuento grande de 38.1%), pero los indicadores fundamentales la desmientan: rev_growth_yoy es 2.4% y ventas_anual_pct es 0.4%. El crecimiento ha colapsado casi a cero. PEG ratio de 2.39 es alto para ese crecimiento: el mercado paga caro por una compañía que casi no crece. El descuento que ve el analista (38.1%) choca con un negocio que ha perdido momentum y tendencia técnica débil (ma_filter_pass false). Esto no es oportunidad, es una trampa: los modelos DCF (2.7%) y P/E (109.5%) también están dispersos. El descuento es defensivo, no atractivo. · Modelos_dispersion_pts de 106.8 es la mayor dispersión en la cartera, indicando que no hay consenso en valor.",
-          "score": 55.3
-        },
-        {
-          "ticker": "DVA",
-          "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es true (analista ve 36.5% de descuento), pero modelos_dispersion_pts es 120.0, la mayor dispersión en la cartera. DCF ve 126.1% de upside (duplicación del precio) mientras que P/E ve 6.1% (casi nada). Esta es una contradicción patológica: no hay forma de que ambos modelos sean correctos. upside_triangulated_pct (36.5%) toma el valor del analista, descartando ambos modelos. Esto sugiere que ni DCF ni P/E convergen, invalidando la recomendación. Con rev_growth_yoy de 4.6%, ventas_anual_pct de 6.1% y fcf_yield_pct de 9.72% (muy alto), existe posible error de dato o problema no visible. El descuento que ve el analista (36.5%) NO está respaldado por los modelos propios: esto es una trampa, no una oportunidad. · FCF yield de 9.72% es extremadamente alto (solo DVA en la cartera lo supera o se aproxima). Con tan poco crecimiento (4.6%), este rendimiento solo es sostenible si es un return of capital (dividendo o buyback), no return on capital. Riesgo de que sea un cash trap.",
-          "score": 50.5
-        }
-      ]
+      "candidatas": 35,
+      "publicadas": 35,
+      "excluidos": []
     }
   },
-  "generated_at": "2026-12-04T07:46:27Z"
+  "generated_at": "2026-12-06T11:14:48Z"
 }

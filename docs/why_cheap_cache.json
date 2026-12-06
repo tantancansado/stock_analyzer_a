@@ -56,19 +56,6 @@
   "fecha": "2026-11-27",
   "criterio": 3
  },
- "HLMA.L": {
-  "veredicto": "EVENTO",
-  "resumen": "Halma reportó resultados récord el 11 de junio de 2026, pero emitió guidance cautelosa esperando 'crecimiento orgánico de bajos dos dígitos' (vs. expectativas previas de 'mediados de dos dígitos'), alertando sobre incertidumbre económica y geopolítica en sus mercados finales.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.tipranks.com/stocks/gb:hlma/earnings",
-   "https://www.marketscreener.com/quote/stock/HALMA-PLC-9590130/calendar/",
-   "https://www.tipranks.com/stocks/gb:hlma/revenue",
-   "https://www.halma.com/~/media/Files/H/Halma/Corp-V2/reports-and-presentations/reports/2026/halma_hy26_report.pdf"
-  ],
-  "fecha": "2026-10-22",
-  "ultimo_fallo": "2026-11-05"
- },
  "WKL.AS": {
   "veredicto": "SENTIMIENTO",
   "resumen": "Caída por revaluación de riesgo IA y ajuste de múltiplos (WACC +310 bps), no por deterioro operativo. Ingresos +7% org, FCF +10%, márgenes 27.5% - fundamentales sólidos.",
@@ -183,19 +170,6 @@
   ],
   "fecha": "2026-11-03"
  },
- "AVGO": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Broadcom ha caído ~32% desde su máximo histórico de $495 en junio 2026, a pesar de beats consistentes en resultados y guidance alcista. La caída se debe a compresión de márgenes (75% → 73% bruto por shift hacia chips AI de menor margen) y expectativas extraordinarias del mercado que no se pueden cum",
-  "confianza": 78,
-  "fuentes": [
-   "https://www.rava.com/perfil/AVGO",
-   "https://mx.investing.com/analysis/broadcom-2025-el-gigante-del-chip-imparable-200481878",
-   "https://roboforex.com/es/beginners/analytics/forex-forecast/stocks/stocks-forecast-broadcom-avgo/",
-   "https://www.bloomberglinea.com/negocios/broadcom-da-un-pronostico-optimista-ante-un-crecimiento-impulsado-por-acuerdos-de-ia/"
-  ],
-  "fecha": "2026-10-21",
-  "ultimo_fallo": "2026-11-04"
- },
  "UBER": {
   "veredicto": "EVENTO",
   "resumen": "Guidance de EPS para 2026 redujo significativamente por debajo de consenso (71.2% miss), cambios en modelo de negocio impactaron ingresos -8pp, y presión en ARPU (-3.6% YoY) por inversión en supply driver en mercados internacionales. Reporte 4 noviembre 2026.",
@@ -213,16 +187,18 @@
  },
  "DVA": {
   "veredicto": "EVENTO",
-  "resumen": "Caída por anuncio de plan de competencia en diálisis de la administración Trump (Oct 20, 2026). Negocio fundamentalmente sólido con guidance reafirmado en 2026, sin deterioro de estructura, pero con presión de costos y RPT débil en H2.",
-  "confianza": 78,
+  "resumen": "Según sus cuentas, BPA +48.3% y resultado operativo +11.6% en Q3 2026. Pero guidance de ingresos operativos 2026 se estrechó (límite superior bajó de $2.35 a $2.25B) por inversiones en tecnología más caras de lo esperado que presionan márgenes trimestrales.",
+  "confianza": 72,
   "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000132/dva93026ex991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000060/dva33126ex991.htm",
-   "https://www.gurufocus.com/news/9132685/davita-inc-dva-shares-drop-over-6-amid-new-kidney-care-plan-announcement",
-   "https://www.gurufocus.com/news/9132851/a-look-at-davita-inc-dva-after-62-decline-gf-value-19805-vs-price-17535",
-   "https://www.heygotrade.com/en/us-stock/dva/"
+   "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000105/dva63026ex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/927066/000092706626000004/dva-123125ex991.htm"
   ],
-  "fecha": "2026-10-22",
-  "ultimo_fallo": "2026-11-05"
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-02-01",
+  "fecha": "2026-12-06",
+  "criterio": 3
  },
  "FICO": {
   "veredicto": "DETERIORO",
@@ -484,19 +460,6 @@
   "fecha": "2026-12-01",
   "criterio": 3
  },
- "AUTO.L": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Guidance FY 2027 reducida (£395-415m vs £408m FY2026) tras fuertes resultados en H2 2026; valuaciones ajustadas a la baja por presiones minoristas cíclicas y desaceleración de crecimiento, sin deterioro estructural del negocio.",
-  "confianza": 72,
-  "fuentes": [
-   "https://en.wikipedia.org/wiki/Autotrader_Group",
-   "https://finance.yahoo.com/news/auto-trader-group-full-2025-133815695.html",
-   "https://www.google.com/finance/quote/AUTO:LON?hl=en",
-   "https://en.wikipedia.org/wiki/AutoTrader_(South_Africa)"
-  ],
-  "fecha": "2026-10-21",
-  "ultimo_fallo": "2026-11-05"
- },
  "DG.PA": {
   "veredicto": "EVENTO",
   "resumen": "Incertidumbre sobre aumento de impuesto francés TEITLD a autopistas (parlamento en revisión, octubre 2026), combinada con ruido político. Negocio confirma guidance de crecimiento pero mercado castiga exposición France y descontaba peor outcome regulatorio.",
@@ -612,18 +575,18 @@
   "criterio": 3
  },
  "SYK": {
-  "veredicto": "DETERIORO",
-  "resumen": "Un problema de fabricación no resuelto en su unidad de Peripheral Vascular lleva varios trimestres provocando backorders, pérdida de ventas y, según el propio CFO, incapacidad para ganar nuevos clientes en ese negocio.",
+  "veredicto": "CICLICO",
+  "resumen": "En el 3T26 (publicado el 29-oct-2026) Stryker recortó el guidance de crecimiento orgánico del año (de 8.3-9.3% a 6.5-7.0%) tras un debilitamiento del mercado de caderas y rodillas en EE.UU., y registró un impairment no monetario de 293M$ en su unidad de Peripheral Vascular ligado a Inari.",
   "confianza": 70,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000025/sykex991earningsq12026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000059/sykex991earningsq32026.htm",
    "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000048/sykex991earningsq22026.htm",
-   "https://www.sec.gov/Archives/edgar/data/310764/000031076426000006/sykex991earningsq42025.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000059/sykex991earningsq32026.htm"
+   "https://www.gurufocus.com/news/9152592/stryker-corp-reports-q3-2026-earnings-gaap-eps-of-196-and-revenue-of-65-billion-miss-estimates",
+   "https://sec-api.io/insights/stryker-syk-q3-2026-earnings-sec-filing-analysis"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-11-12",
+  "fecha": "2026-12-06",
   "criterio": 3
  },
  "COF": {
@@ -759,6 +722,51 @@
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-10",
   "fecha": "2026-12-04",
+  "criterio": 3
+ },
+ "MSFT": {
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Según sus cuentas, el negocio sigue fuerte (resultado operativo +21%, BPA +32%, Azure +48%), pero la acción cayó con fuerza a comienzos de diciembre de 2026 por un informe de que los ingresos de OpenAI se estancaron cerca de 50.000 millones, una caída generalizada de valores de IA…",
+  "confianza": 68,
+  "fuentes": [
+   "https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-4-2026/",
+   "https://cryptobriefing.com/microsoft-stock-drops-openai-revenue-stall/",
+   "https://www.fool.com/investing/2026/12/05/microsoft-stock-just-lost-usd320-billion-in-a-week-more-than-nvidia-here-s-what-investors-should-do/",
+   "https://api.finexus.net/api/news/earnings/133261/html"
+  ],
+  "modelo": "claude-sonnet-5",
+  "resultados": "2027-01-27",
+  "fecha": "2026-12-06",
+  "criterio": 3
+ },
+ "CPRT": {
+  "veredicto": "DETERIORO",
+  "resumen": "Deterioro en márgenes operativos y de rentabilidad neta: según sus cuentas, ingreso operativo -10.6% y BPA -17.4% en Q4; gastos operacionales por unidad +12.7% frente a caída de volúmenes de seguros (-4.2% global…",
+  "confianza": 78,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526387902/cprt-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526482831/cprt-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526234447/cprt-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/900075/000119312526059440/cprt-ex99_1.htm"
+  ],
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-02-18",
+  "fecha": "2026-12-06",
+  "criterio": 3
+ },
+ "CSU.TO": {
+  "veredicto": "CICLICO",
+  "resumen": "Según sus cuentas, Q3 mostró crecimiento de ingresos +19% pero earnings apenas +1%, con crecimiento orgánico de solo 2% (impulsado por M&A) y desaceleración en recurring revenue a 4%. Healthcare en EE.UU. declinó 10%.",
+  "confianza": 65,
+  "fuentes": [
+   "https://www.marketscreener.com/news/constellation-software-inc-reports-earnings-results-for-the-third-quarter-and-nine-months-ended-sep-ce785fd2dc80f421",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-constellation-software-beats-on-eps-in-q3-2026-93CH-5012262",
+   "https://finance.yahoo.com/markets/stocks/articles/constellation-software-tsx-csu-stock-031707224.html",
+   "https://simplywall.st/stocks/ca/software/tsx-csu/constellation-software-shares/news/constellation-software-tsxcsu-q3-earnings-clash-with-flat-pr/amp"
+  ],
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-03-08",
+  "fecha": "2026-12-06",
   "criterio": 3
  }
 }

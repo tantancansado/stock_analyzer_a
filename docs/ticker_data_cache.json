@@ -1,4 +1,14 @@
 {
+ "FICO": {
+  "ticker": "FICO",
+  "company_name": "Fair Isaac Corporation",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 653.4600219726562,
+  "previous_close": 663.2000122070312,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
  "ADBE": {
   "ticker": "ADBE",
   "company_name": "Adobe Inc.",
@@ -6,357 +16,7 @@
   "industry": "Software - Application",
   "current_price": 218.60000610351562,
   "previous_close": 217.80999755859375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "PAYX": {
-  "ticker": "PAYX",
-  "company_name": "Paychex, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 116.29000091552734,
-  "previous_close": 115.30000305175781,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ADSK": {
-  "ticker": "ADSK",
-  "company_name": "Autodesk, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 241.85000610351562,
-  "previous_close": 237.10000610351562,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MKC": {
-  "ticker": "MKC",
-  "company_name": "McCormick & Company, Incorporated",
-  "sector": "Consumer Defensive",
-  "industry": "Packaged Foods",
-  "current_price": 49.13999938964844,
-  "previous_close": 48.369998931884766,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BR": {
-  "ticker": "BR",
-  "company_name": "Broadridge Financial Solutions, Inc.",
-  "sector": "Technology",
-  "industry": "Information Technology Services",
-  "current_price": 180.6199951171875,
-  "previous_close": 178.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CSU.TO": {
-  "ticker": "CSU.TO",
-  "company_name": "Constellation Software Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 3128.239990234375,
-  "previous_close": 3180.35009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BRO": {
-  "ticker": "BRO",
-  "company_name": "Brown & Brown, Inc.",
-  "sector": "Financial Services",
-  "industry": "Insurance Brokers",
-  "current_price": 75.26000213623047,
-  "previous_close": 75.61000061035156,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "OTIS": {
-  "ticker": "OTIS",
-  "company_name": "Otis Worldwide Corporation",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 79.23999786376953,
-  "previous_close": 78.41999816894531,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "RMD": {
-  "ticker": "RMD",
-  "company_name": "ResMed Inc.",
-  "sector": "Healthcare",
-  "industry": "Medical Instruments & Supplies",
-  "current_price": 239.67999267578125,
-  "previous_close": 235.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "JKHY": {
-  "ticker": "JKHY",
-  "company_name": "Jack Henry & Associates, Inc.",
-  "sector": "Technology",
-  "industry": "Information Technology Services",
-  "current_price": 174.5399932861328,
-  "previous_close": 172.64999389648438,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TYL": {
-  "ticker": "TYL",
-  "company_name": "Tyler Technologies, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 426.19000244140625,
-  "previous_close": 418.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "GGG": {
-  "ticker": "GGG",
-  "company_name": "Graco Inc.",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 72.8499984741211,
-  "previous_close": 72.7699966430664,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "RELX": {
-  "ticker": "RELX",
-  "company_name": "RELX PLC",
-  "sector": "Industrials",
-  "industry": "Specialty Business Services",
-  "current_price": 41.97999954223633,
-  "previous_close": 40.31999969482422,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SAP": {
-  "ticker": "SAP",
-  "company_name": "SAP SE",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 204.4600067138672,
-  "previous_close": 202.1999969482422,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "VRSK": {
-  "ticker": "VRSK",
-  "company_name": "Verisk Analytics, Inc.",
-  "sector": "Industrials",
-  "industry": "Consulting Services",
-  "current_price": 202.52000427246094,
-  "previous_close": 196.75999450683594,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "UBER": {
-  "ticker": "UBER",
-  "company_name": "Uber Technologies, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 64.55999755859375,
-  "previous_close": 65.33999633789062,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "NYT": {
-  "ticker": "NYT",
-  "company_name": "The New York Times Company",
-  "sector": "Communication Services",
-  "industry": "Publishing",
-  "current_price": 72.94999694824219,
-  "previous_close": 71.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AON": {
-  "ticker": "AON",
-  "company_name": "Aon plc",
-  "sector": "Financial Services",
-  "industry": "Insurance Brokers",
-  "current_price": 333.3699951171875,
-  "previous_close": 334.8699951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "PRI": {
-  "ticker": "PRI",
-  "company_name": "Primerica, Inc.",
-  "sector": "Financial Services",
-  "industry": "Insurance - Life",
-  "current_price": 282.0199890136719,
-  "previous_close": 283.5299987792969,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MSFT": {
-  "ticker": "MSFT",
-  "company_name": "Microsoft Corporation",
-  "sector": "Technology",
-  "industry": "Software - Infrastructure",
-  "current_price": 450.0,
-  "previous_close": 467.1099853515625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CRH": {
-  "ticker": "CRH",
-  "company_name": "CRH plc",
-  "sector": "Basic Materials",
-  "industry": "Building Materials",
-  "current_price": 96.06999969482422,
-  "previous_close": 96.44000244140625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "WCN": {
-  "ticker": "WCN",
-  "company_name": "Waste Connections, Inc.",
-  "sector": "Industrials",
-  "industry": "Waste Management",
-  "current_price": 180.69000244140625,
-  "previous_close": 178.02999877929688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AMZN": {
-  "ticker": "AMZN",
-  "company_name": "Amazon.com, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Internet Retail",
-  "current_price": 254.52000427246094,
-  "previous_close": 258.7799987792969,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "META": {
-  "ticker": "META",
-  "company_name": "Meta Platforms, Inc.",
-  "sector": "Communication Services",
-  "industry": "Internet Content & Information",
-  "current_price": 625.7000122070312,
-  "previous_close": 627.510009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "GOOG": {
-  "ticker": "GOOG",
-  "company_name": "Alphabet Inc.",
-  "sector": "Communication Services",
-  "industry": "Internet Content & Information",
-  "current_price": 281.75,
-  "previous_close": 287.739990234375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FCNCA": {
-  "ticker": "FCNCA",
-  "company_name": "First Citizens BancShares, Inc.",
-  "sector": "Financial Services",
-  "industry": "Banks - Regional",
-  "current_price": 2088.409912109375,
-  "previous_close": 2092.070068359375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "COF": {
-  "ticker": "COF",
-  "company_name": "Capital One Financial Corporation",
-  "sector": "Financial Services",
-  "industry": "Credit Services",
-  "current_price": 177.08999633789062,
-  "previous_close": 179.4600067138672,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BAC": {
-  "ticker": "BAC",
-  "company_name": "Bank of America Corporation",
-  "sector": "Financial Services",
-  "industry": "Banks - Diversified",
-  "current_price": 46.79999923706055,
-  "previous_close": 47.4900016784668,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ALLY": {
-  "ticker": "ALLY",
-  "company_name": "Ally Financial Inc.",
-  "sector": "Financial Services",
-  "industry": "Credit Services",
-  "current_price": 36.869998931884766,
-  "previous_close": 36.63999938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "WTKWY": {
-  "ticker": "WTKWY",
-  "company_name": "Wolters Kluwer N.V.",
-  "sector": "Industrials",
-  "industry": "Specialty Business Services",
-  "current_price": 99.25,
-  "previous_close": 95.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "WM": {
-  "ticker": "WM",
-  "company_name": "Waste Management, Inc.",
-  "sector": "Industrials",
-  "industry": "Waste Management",
-  "current_price": 244.4199981689453,
-  "previous_close": 242.1199951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "V": {
-  "ticker": "V",
-  "company_name": "Visa Inc.",
-  "sector": "Financial Services",
-  "industry": "Credit Services",
-  "current_price": 430.9700012207031,
-  "previous_close": 430.3299865722656,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CTAS": {
-  "ticker": "CTAS",
-  "company_name": "Cintas Corporation",
-  "sector": "Industrials",
-  "industry": "Specialty Business Services",
-  "current_price": 222.3800048828125,
-  "previous_close": 218.38999938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "LIN": {
-  "ticker": "LIN",
-  "company_name": "Linde plc",
-  "sector": "Basic Materials",
-  "industry": "Specialty Chemicals",
-  "current_price": 528.9199829101562,
-  "previous_close": 528.1400146484375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ROP": {
-  "ticker": "ROP",
-  "company_name": "Roper Technologies, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 492.57000732421875,
-  "previous_close": 485.5,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ADP": {
-  "ticker": "ADP",
-  "company_name": "Automatic Data Processing, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 320.05999755859375,
-  "previous_close": 315.2099914550781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ROL": {
@@ -366,767 +26,7 @@
   "industry": "Personal Services",
   "current_price": 37.15999984741211,
   "previous_close": 36.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MSI": {
-  "ticker": "MSI",
-  "company_name": "Motorola Solutions, Inc.",
-  "sector": "Technology",
-  "industry": "Communication Equipment",
-  "current_price": 566.969970703125,
-  "previous_close": 565.6699829101562,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SPGI": {
-  "ticker": "SPGI",
-  "company_name": "S&P Global Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 469.1600036621094,
-  "previous_close": 461.07000732421875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "COST": {
-  "ticker": "COST",
-  "company_name": "Costco Wholesale Corporation",
-  "sector": "Consumer Defensive",
-  "industry": "Discount Stores",
-  "current_price": 1105.0400390625,
-  "previous_close": 1095.260009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CPRT": {
-  "ticker": "CPRT",
-  "company_name": "Copart, Inc.",
-  "sector": "Industrials",
-  "industry": "Specialty Business Services",
-  "current_price": 28.3799991607666,
-  "previous_close": 27.770000457763672,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MRSH": {
-  "ticker": "MRSH",
-  "company_name": "Marsh & McLennan Companies, Inc.",
-  "sector": "Financial Services",
-  "industry": "Insurance Brokers",
-  "current_price": 215.27999877929688,
-  "previous_close": 213.47000122070312,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MA": {
-  "ticker": "MA",
-  "company_name": "Mastercard Incorporated",
-  "sector": "Financial Services",
-  "industry": "Credit Services",
-  "current_price": 668.0599975585938,
-  "previous_close": 666.8300170898438,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CME": {
-  "ticker": "CME",
-  "company_name": "CME Group Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 319.42999267578125,
-  "previous_close": 317.0799865722656,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "RSG": {
-  "ticker": "RSG",
-  "company_name": "Republic Services, Inc.",
-  "sector": "Industrials",
-  "industry": "Waste Management",
-  "current_price": 251.3000030517578,
-  "previous_close": 247.1999969482422,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "HESAY": {
-  "ticker": "HESAY",
-  "company_name": "Hermès International Société en commandite par actions",
-  "sector": "Consumer Cyclical",
-  "industry": "Luxury Goods",
-  "current_price": 140.3800048828125,
-  "previous_close": 139.9600067138672,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "VRSN": {
-  "ticker": "VRSN",
-  "company_name": "VeriSign, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Infrastructure",
-  "current_price": 337.4200134277344,
-  "previous_close": 326.5899963378906,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ZTS": {
-  "ticker": "ZTS",
-  "company_name": "Zoetis Inc.",
-  "sector": "Healthcare",
-  "industry": "Drug Manufacturers - Specialty & Generic",
-  "current_price": 81.5,
-  "previous_close": 78.58999633789062,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "KO": {
-  "ticker": "KO",
-  "company_name": "The Coca-Cola Company",
-  "sector": "Consumer Defensive",
-  "industry": "Beverages - Non-Alcoholic",
-  "current_price": 95.72000122070312,
-  "previous_close": 94.8499984741211,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MSCI": {
-  "ticker": "MSCI",
-  "company_name": "MSCI Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 660.719970703125,
-  "previous_close": 656.2100219726562,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MCO": {
-  "ticker": "MCO",
-  "company_name": "Moody's Corporation",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 491.57000732421875,
-  "previous_close": 484.2699890136719,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "INTU": {
-  "ticker": "INTU",
-  "company_name": "Intuit Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 276.6499938964844,
-  "previous_close": 272.510009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "PG": {
-  "ticker": "PG",
-  "company_name": "The Procter & Gamble Company",
-  "sector": "Consumer Defensive",
-  "industry": "Household & Personal Products",
-  "current_price": 175.8800048828125,
-  "previous_close": 175.14999389648438,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "IDXX": {
-  "ticker": "IDXX",
-  "company_name": "IDEXX Laboratories, Inc.",
-  "sector": "Healthcare",
-  "industry": "Diagnostics & Research",
-  "current_price": 721.02001953125,
-  "previous_close": 712.0499877929688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "GVDNY": {
-  "ticker": "GVDNY",
-  "company_name": "Givaudan SA",
-  "sector": "Basic Materials",
-  "industry": "Specialty Chemicals",
-  "current_price": 99.23999786376953,
-  "previous_close": 97.97000122070312,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SYK": {
-  "ticker": "SYK",
-  "company_name": "Stryker Corporation",
-  "sector": "Healthcare",
-  "industry": "Medical Devices",
-  "current_price": 316.2900085449219,
-  "previous_close": 313.6499938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TW": {
-  "ticker": "TW",
-  "company_name": "Tradeweb Markets Inc.",
-  "sector": "Financial Services",
-  "industry": "Capital Markets",
-  "current_price": 131.32000732421875,
-  "previous_close": 131.90499877929688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TMO": {
-  "ticker": "TMO",
-  "company_name": "Thermo Fisher Scientific Inc.",
-  "sector": "Healthcare",
-  "industry": "Diagnostics & Research",
-  "current_price": 705.9199829101562,
-  "previous_close": 694.510009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "VLTO": {
-  "ticker": "VLTO",
-  "company_name": "Veralto Corporation",
-  "sector": "Industrials",
-  "industry": "Pollution & Treatment Controls",
-  "current_price": 120.33000183105469,
-  "previous_close": 119.73999786376953,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SHW": {
-  "ticker": "SHW",
-  "company_name": "The Sherwin-Williams Company",
-  "sector": "Basic Materials",
-  "industry": "Specialty Chemicals",
-  "current_price": 362.5,
-  "previous_close": 360.5199890136719,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "WMT": {
-  "ticker": "WMT",
-  "company_name": "Walmart Inc.",
-  "sector": "Consumer Defensive",
-  "industry": "Discount Stores",
-  "current_price": 126.76000213623047,
-  "previous_close": 126.04000091552734,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FICO": {
-  "ticker": "FICO",
-  "company_name": "Fair Isaac Corporation",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 653.4600219726562,
-  "previous_close": 663.2000122070312,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "VEEV": {
-  "ticker": "VEEV",
-  "company_name": "Veeva Systems Inc.",
-  "sector": "Healthcare",
-  "industry": "Health Information Services",
-  "current_price": 274.7300109863281,
-  "previous_close": 267.4800109863281,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ERIE": {
-  "ticker": "ERIE",
-  "company_name": "Erie Indemnity Company",
-  "sector": "Financial Services",
-  "industry": "Insurance Brokers",
-  "current_price": 277.70001220703125,
-  "previous_close": 275.0299987792969,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CLPBY": {
-  "ticker": "CLPBY",
-  "company_name": "Coloplast A/S",
-  "sector": "Healthcare",
-  "industry": "Medical Instruments & Supplies",
-  "current_price": 7.099999904632568,
-  "previous_close": 7.070000171661377,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ECL": {
-  "ticker": "ECL",
-  "company_name": "Ecolab Inc.",
-  "sector": "Basic Materials",
-  "industry": "Specialty Chemicals",
-  "current_price": 313.3299865722656,
-  "previous_close": 312.29998779296875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "LRLCY": {
-  "ticker": "LRLCY",
-  "company_name": "L'Oréal S.A.",
-  "sector": "Consumer Defensive",
-  "industry": "Household & Personal Products",
-  "current_price": 100.16000366210938,
-  "previous_close": 99.12000274658203,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AJG": {
-  "ticker": "AJG",
-  "company_name": "Arthur J. Gallagher & Co.",
-  "sector": "Financial Services",
-  "industry": "Insurance Brokers",
-  "current_price": 290.7699890136719,
-  "previous_close": 287.7300109863281,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CNI": {
-  "ticker": "CNI",
-  "company_name": "Canadian National Railway Company",
-  "sector": "Industrials",
-  "industry": "Railroads",
-  "current_price": 128.9600067138672,
-  "previous_close": 128.8000030517578,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ICE": {
-  "ticker": "ICE",
-  "company_name": "Intercontinental Exchange, Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 176.49000549316406,
-  "previous_close": 176.66000366210938,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AZO": {
-  "ticker": "AZO",
-  "company_name": "AutoZone, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Auto Parts",
-  "current_price": 3145.989990234375,
-  "previous_close": 3156.610107421875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "DBOEY": {
-  "ticker": "DBOEY",
-  "company_name": "Deutsche Börse AG",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 34.349998474121094,
-  "previous_close": 33.5099983215332,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "WST": {
-  "ticker": "WST",
-  "company_name": "West Pharmaceutical Services, Inc.",
-  "sector": "Healthcare",
-  "industry": "Medical Instruments & Supplies",
-  "current_price": 366.8299865722656,
-  "previous_close": 365.7699890136719,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MCD": {
-  "ticker": "MCD",
-  "company_name": "McDonald's Corporation",
-  "sector": "Consumer Cyclical",
-  "industry": "Restaurants",
-  "current_price": 284.6400146484375,
-  "previous_close": 281.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MTD": {
-  "ticker": "MTD",
-  "company_name": "Mettler-Toledo International Inc.",
-  "sector": "Healthcare",
-  "industry": "Diagnostics & Research",
-  "current_price": 1711.1700439453125,
-  "previous_close": 1697.699951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "DSGX": {
-  "ticker": "DSGX",
-  "company_name": "The Descartes Systems Group Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 88.12000274658203,
-  "previous_close": 88.16999816894531,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ORLY": {
-  "ticker": "ORLY",
-  "company_name": "O'Reilly Automotive, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Auto Parts",
-  "current_price": 91.06999969482422,
-  "previous_close": 90.8499984741211,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "RACE": {
-  "ticker": "RACE",
-  "company_name": "Ferrari N.V.",
-  "sector": "Consumer Cyclical",
-  "industry": "Auto Manufacturers",
-  "current_price": 405.2200012207031,
-  "previous_close": 400.1499938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "NOW": {
-  "ticker": "NOW",
-  "company_name": "ServiceNow, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 84.45999908447266,
-  "previous_close": 87.75,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BRK-B": {
-  "ticker": "BRK-B",
-  "company_name": "Berkshire Hathaway Inc.",
-  "sector": "Financial Services",
-  "industry": "Insurance - Diversified",
-  "current_price": 581.9500122070312,
-  "previous_close": 574.4600219726562,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "DHR": {
-  "ticker": "DHR",
-  "company_name": "Danaher Corporation",
-  "sector": "Healthcare",
-  "industry": "Diagnostics & Research",
-  "current_price": 232.60000610351562,
-  "previous_close": 228.3800048828125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "HEI": {
-  "ticker": "HEI",
-  "company_name": "HEICO Corporation",
-  "sector": "Industrials",
-  "industry": "Aerospace & Defense",
-  "current_price": 366.5199890136719,
-  "previous_close": 366.7099914550781,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SXYAY": {
-  "ticker": "SXYAY",
-  "company_name": "Sika AG",
-  "sector": "Basic Materials",
-  "industry": "Specialty Chemicals",
-  "current_price": 22.850000381469727,
-  "previous_close": 22.979999542236328,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ITW": {
-  "ticker": "ITW",
-  "company_name": "Illinois Tool Works Inc.",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 288.2300109863281,
-  "previous_close": 285.6499938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CDNS": {
-  "ticker": "CDNS",
-  "company_name": "Cadence Design Systems, Inc.",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 292.6199951171875,
-  "previous_close": 306.20001220703125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CHD": {
-  "ticker": "CHD",
-  "company_name": "Church & Dwight Co., Inc.",
-  "sector": "Consumer Defensive",
-  "industry": "Household & Personal Products",
-  "current_price": 114.2699966430664,
-  "previous_close": 113.4800033569336,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ASAZY": {
-  "ticker": "ASAZY",
-  "company_name": "ASSA ABLOY AB (publ)",
-  "sector": "Industrials",
-  "industry": "Security & Protection Services",
-  "current_price": 19.729999542236328,
-  "previous_close": 19.56999969482422,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ETN": {
-  "ticker": "ETN",
-  "company_name": "Eaton Corporation plc",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 342.7799987792969,
-  "previous_close": 356.010009765625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ABT": {
-  "ticker": "ABT",
-  "company_name": "Abbott Laboratories",
-  "sector": "Healthcare",
-  "industry": "Medical Devices",
-  "current_price": 103.80999755859375,
-  "previous_close": 102.11000061035156,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "IT": {
-  "ticker": "IT",
-  "company_name": "Gartner, Inc.",
-  "sector": "Technology",
-  "industry": "Information Technology Services",
-  "current_price": 189.74000549316406,
-  "previous_close": 185.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "NDAQ": {
-  "ticker": "NDAQ",
-  "company_name": "Nasdaq, Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 111.23999786376953,
-  "previous_close": 111.58000183105469,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SBGSY": {
-  "ticker": "SBGSY",
-  "company_name": "Schneider Electric S.E.",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 50.13999938964844,
-  "previous_close": 51.15999984741211,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TT": {
-  "ticker": "TT",
-  "company_name": "Trane Technologies plc",
-  "sector": "Industrials",
-  "industry": "Building Products & Equipment",
-  "current_price": 422.3500061035156,
-  "previous_close": 433.5199890136719,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CB": {
-  "ticker": "CB",
-  "company_name": "Chubb Limited",
-  "sector": "Financial Services",
-  "industry": "Insurance - Property & Casualty",
-  "current_price": 377.2900085449219,
-  "previous_close": 373.8699951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FDS": {
-  "ticker": "FDS",
-  "company_name": "FactSet Research Systems Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 332.05999755859375,
-  "previous_close": 324.19000244140625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FAST": {
-  "ticker": "FAST",
-  "company_name": "Fastenal Company",
-  "sector": "Industrials",
-  "industry": "Industrial Distribution",
-  "current_price": 54.33000183105469,
-  "previous_close": 53.61000061035156,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "PGR": {
-  "ticker": "PGR",
-  "company_name": "The Progressive Corporation",
-  "sector": "Financial Services",
-  "industry": "Insurance - Property & Casualty",
-  "current_price": 229.16000366210938,
-  "previous_close": 228.3699951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "EQIX": {
-  "ticker": "EQIX",
-  "company_name": "Equinix, Inc.",
-  "sector": "Real Estate",
-  "industry": "REIT - Specialty",
-  "current_price": 1014.52001953125,
-  "previous_close": 1016.8400268554688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CL": {
-  "ticker": "CL",
-  "company_name": "Colgate-Palmolive Company",
-  "sector": "Consumer Defensive",
-  "industry": "Household & Personal Products",
-  "current_price": 99.08000183105469,
-  "previous_close": 98.45999908447266,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AME": {
-  "ticker": "AME",
-  "company_name": "AMETEK, Inc.",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 241.52000427246094,
-  "previous_close": 243.08999633789062,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ATLKY": {
-  "ticker": "ATLKY",
-  "company_name": "Atlas Copco AB (publ)",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 18.719999313354492,
-  "previous_close": 19.25,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "NDSN": {
-  "ticker": "NDSN",
-  "company_name": "Nordson Corporation",
-  "sector": "Industrials",
-  "industry": "Specialty Industrial Machinery",
-  "current_price": 336.2300109863281,
-  "previous_close": 338.5899963378906,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TNE.AX": {
-  "ticker": "TNE.AX",
-  "company_name": "Technology One Limited",
-  "sector": "Technology",
-  "industry": "Software - Application",
-  "current_price": 31.5,
-  "previous_close": 31.3799991607666,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AWK": {
-  "ticker": "AWK",
-  "company_name": "American Water Works Company, Inc.",
-  "sector": "Utilities",
-  "industry": "Utilities - Regulated Water",
-  "current_price": 157.0399932861328,
-  "previous_close": 155.27999877929688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "PEP": {
-  "ticker": "PEP",
-  "company_name": "PepsiCo, Inc.",
-  "sector": "Consumer Defensive",
-  "industry": "Beverages - Non-Alcoholic",
-  "current_price": 138.1699981689453,
-  "previous_close": 139.50999450683594,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AXP": {
-  "ticker": "AXP",
-  "company_name": "American Express Company",
-  "sector": "Financial Services",
-  "industry": "Credit Services",
-  "current_price": 309.0400085449219,
-  "previous_close": 313.05999755859375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ESLOY": {
-  "ticker": "ESLOY",
-  "company_name": "EssilorLuxottica Société anonyme",
-  "sector": "Healthcare",
-  "industry": "Medical Instruments & Supplies",
-  "current_price": 92.62000274658203,
-  "previous_close": 91.41999816894531,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TJX": {
-  "ticker": "TJX",
-  "company_name": "The TJX Companies, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Apparel Retail",
-  "current_price": 138.8300018310547,
-  "previous_close": 137.52999877929688,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CP": {
-  "ticker": "CP",
-  "company_name": "Canadian Pacific Kansas City Limited",
-  "sector": "Industrials",
-  "industry": "Railroads",
-  "current_price": 96.12999725341797,
-  "previous_close": 96.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "JNJ": {
-  "ticker": "JNJ",
-  "company_name": "Johnson & Johnson",
-  "sector": "Healthcare",
-  "industry": "Drug Manufacturers - General",
-  "current_price": 268.2900085449219,
-  "previous_close": 264.3800048828125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CBOE": {
-  "ticker": "CBOE",
-  "company_name": "Cboe Global Markets, Inc.",
-  "sector": "Financial Services",
-  "industry": "Financial Data & Stock Exchanges",
-  "current_price": 371.25,
-  "previous_close": 369.7300109863281,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "GWW": {
-  "ticker": "GWW",
-  "company_name": "W.W. Grainger, Inc.",
-  "sector": "Industrials",
-  "industry": "Industrial Distribution",
-  "current_price": 1480.6400146484375,
-  "previous_close": 1448.989990234375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ISRG": {
-  "ticker": "ISRG",
-  "company_name": "Intuitive Surgical, Inc.",
-  "sector": "Healthcare",
-  "industry": "Medical Instruments & Supplies",
-  "current_price": 421.6300048828125,
-  "previous_close": 419.0,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BSX": {
@@ -1136,367 +36,167 @@
   "industry": "Medical Devices",
   "current_price": 44.970001220703125,
   "previous_close": 44.099998474121094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "YUM": {
-  "ticker": "YUM",
-  "company_name": "Yum! Brands, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Restaurants",
-  "current_price": 168.60000610351562,
-  "previous_close": 166.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "LLY": {
-  "ticker": "LLY",
-  "company_name": "Eli Lilly and Company",
-  "sector": "Healthcare",
-  "industry": "Drug Manufacturers - General",
-  "current_price": 1424.0699462890625,
-  "previous_close": 1390.949951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MNST": {
-  "ticker": "MNST",
-  "company_name": "Monster Beverage Corporation",
-  "sector": "Consumer Defensive",
-  "industry": "Beverages - Non-Alcoholic",
-  "current_price": 45.150001525878906,
-  "previous_close": 43.7599983215332,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BKNG": {
-  "ticker": "BKNG",
-  "company_name": "Booking Holdings Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Travel Services",
-  "current_price": 150.5,
-  "previous_close": 147.9199981689453,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "GRMN": {
-  "ticker": "GRMN",
-  "company_name": "Garmin Ltd.",
-  "sector": "Technology",
-  "industry": "Scientific & Technical Instruments",
-  "current_price": 290.0199890136719,
-  "previous_close": 289.2200012207031,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "BLK": {
-  "ticker": "BLK",
-  "company_name": "BlackRock, Inc.",
-  "sector": "Financial Services",
-  "industry": "Asset Management",
-  "current_price": 1144.699951171875,
-  "previous_close": 1158.3599853515625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ODFL": {
-  "ticker": "ODFL",
-  "company_name": "Old Dominion Freight Line, Inc.",
-  "sector": "Industrials",
-  "industry": "Trucking",
-  "current_price": 181.9199981689453,
-  "previous_close": 185.42999267578125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "APH": {
-  "ticker": "APH",
-  "company_name": "Amphenol Corporation",
-  "sector": "Technology",
-  "industry": "Electronic Components",
-  "current_price": 79.33000183105469,
-  "previous_close": 82.08000183105469,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ATO": {
-  "ticker": "ATO",
-  "company_name": "Atmos Energy Corporation",
-  "sector": "Utilities",
-  "industry": "Utilities - Regulated Gas",
-  "current_price": 172.63999938964844,
-  "previous_close": 173.2100067138672,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "DOL.TO": {
-  "ticker": "DOL.TO",
-  "company_name": "Dollarama Inc.",
-  "sector": "Consumer Defensive",
-  "industry": "Discount Stores",
-  "current_price": 224.24000549316406,
-  "previous_close": 222.33999633789062,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "TLC.AX": {
-  "ticker": "TLC.AX",
-  "company_name": "The Lottery Corporation Limited",
-  "sector": "Consumer Cyclical",
-  "industry": "Gambling",
-  "current_price": 5.690000057220459,
-  "previous_close": 5.559999942779541,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "MANH": {
-  "ticker": "MANH",
-  "company_name": "Manhattan Associates, Inc.",
+ "ADSK": {
+  "ticker": "ADSK",
+  "company_name": "Autodesk, Inc.",
   "sector": "Technology",
   "industry": "Software - Application",
-  "current_price": 257.1499938964844,
-  "previous_close": 256.6499938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "current_price": 241.85000610351562,
+  "previous_close": 237.10000610351562,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "UNP": {
-  "ticker": "UNP",
-  "company_name": "Union Pacific Corporation",
-  "sector": "Industrials",
-  "industry": "Railroads",
-  "current_price": 302.239990234375,
-  "previous_close": 301.9599914550781,
-  "last_updated": "2026-12-06 11:15:21",
+ "SYK": {
+  "ticker": "SYK",
+  "company_name": "Stryker Corporation",
+  "sector": "Healthcare",
+  "industry": "Medical Devices",
+  "current_price": 316.2900085449219,
+  "previous_close": 313.6499938964844,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "VCISY": {
-  "ticker": "VCISY",
-  "company_name": "Vinci SA",
-  "sector": "Industrials",
-  "industry": "Engineering & Construction",
-  "current_price": 31.829999923706055,
-  "previous_close": 31.889999389648438,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SGSOY": {
-  "ticker": "SGSOY",
-  "company_name": "SGS SA",
-  "sector": "Industrials",
-  "industry": "Consulting Services",
-  "current_price": 12.270000457763672,
-  "previous_close": 12.199999809265137,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FERG": {
-  "ticker": "FERG",
-  "company_name": "Ferguson Enterprises Inc.",
-  "sector": "Industrials",
-  "industry": "Industrial Distribution",
-  "current_price": 258.8299865722656,
-  "previous_close": 260.6300048828125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ORCL": {
-  "ticker": "ORCL",
-  "company_name": "Oracle Corporation",
+ "MSFT": {
+  "ticker": "MSFT",
+  "company_name": "Microsoft Corporation",
   "sector": "Technology",
   "industry": "Software - Infrastructure",
-  "current_price": 97.5199966430664,
-  "previous_close": 107.69000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "current_price": 450.0,
+  "previous_close": 467.1099853515625,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "PSA": {
-  "ticker": "PSA",
-  "company_name": "Public Storage",
-  "sector": "Real Estate",
-  "industry": "REIT - Industrial",
-  "current_price": 338.20001220703125,
-  "previous_close": 334.9599914550781,
-  "last_updated": "2026-12-06 11:15:21",
+ "MKC": {
+  "ticker": "MKC",
+  "company_name": "McCormick & Company, Incorporated",
+  "sector": "Consumer Defensive",
+  "industry": "Packaged Foods",
+  "current_price": 49.13999938964844,
+  "previous_close": 48.369998931884766,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "HD": {
-  "ticker": "HD",
-  "company_name": "The Home Depot, Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Home Improvement Retail",
-  "current_price": 356.7900085449219,
-  "previous_close": 354.8699951171875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "ASML": {
-  "ticker": "ASML",
-  "company_name": "ASML Holding N.V.",
-  "sector": "Technology",
-  "industry": "Semiconductor Equipment & Materials",
-  "current_price": 1323.3499755859375,
-  "previous_close": 1368.219970703125,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AVGO": {
-  "ticker": "AVGO",
-  "company_name": "Broadcom Inc.",
-  "sector": "Technology",
-  "industry": "Semiconductors",
-  "current_price": 317.17999267578125,
-  "previous_close": 344.0799865722656,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "KYCCF": {
-  "ticker": "KYCCF",
-  "company_name": "Keyence Corporation",
-  "sector": "Technology",
-  "industry": "Scientific & Technical Instruments",
-  "current_price": 98.0,
-  "previous_close": 100.29000091552734,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "SUNB": {
-  "ticker": "SUNB",
-  "company_name": "Sunbelt Rentals Holdings, Inc.",
+ "CPRT": {
+  "ticker": "CPRT",
+  "company_name": "Copart, Inc.",
   "sector": "Industrials",
-  "industry": "Rental & Leasing Services",
-  "current_price": 82.1500015258789,
-  "previous_close": 84.63999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Specialty Business Services",
+  "current_price": 28.3799991607666,
+  "previous_close": 27.770000457763672,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "MLM": {
-  "ticker": "MLM",
-  "company_name": "Martin Marietta Materials, Inc.",
-  "sector": "Basic Materials",
-  "industry": "Building Materials",
-  "current_price": 555.989990234375,
-  "previous_close": 561.1400146484375,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "FTNT": {
-  "ticker": "FTNT",
-  "company_name": "Fortinet, Inc.",
+ "BR": {
+  "ticker": "BR",
+  "company_name": "Broadridge Financial Solutions, Inc.",
   "sector": "Technology",
-  "industry": "Software - Infrastructure",
-  "current_price": 178.25,
-  "previous_close": 164.5800018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Information Technology Services",
+  "current_price": 180.6199951171875,
+  "previous_close": 178.92999267578125,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "HLT": {
-  "ticker": "HLT",
-  "company_name": "Hilton Worldwide Holdings Inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Lodging",
-  "current_price": 369.8399963378906,
-  "previous_close": 368.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+ "CSU.TO": {
+  "ticker": "CSU.TO",
+  "company_name": "Constellation Software Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 3128.239990234375,
+  "previous_close": 3180.35009765625,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "LMT": {
-  "ticker": "LMT",
-  "company_name": "Lockheed Martin Corporation",
+ "BRO": {
+  "ticker": "BRO",
+  "company_name": "Brown & Brown, Inc.",
+  "sector": "Financial Services",
+  "industry": "Insurance Brokers",
+  "current_price": 75.26000213623047,
+  "previous_close": 75.61000061035156,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PEP": {
+  "ticker": "PEP",
+  "company_name": "PepsiCo, Inc.",
+  "sector": "Consumer Defensive",
+  "industry": "Beverages - Non-Alcoholic",
+  "current_price": 138.1699981689453,
+  "previous_close": 139.50999450683594,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "OTIS": {
+  "ticker": "OTIS",
+  "company_name": "Otis Worldwide Corporation",
   "sector": "Industrials",
-  "industry": "Aerospace & Defense",
-  "current_price": 627.1099853515625,
-  "previous_close": 618.280029296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 79.23999786376953,
+  "previous_close": 78.41999816894531,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "EFX": {
-  "ticker": "EFX",
-  "company_name": "Equifax Inc.",
+ "RMD": {
+  "ticker": "RMD",
+  "company_name": "ResMed Inc.",
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "current_price": 239.67999267578125,
+  "previous_close": 235.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ESLOY": {
+  "ticker": "ESLOY",
+  "company_name": "EssilorLuxottica Société anonyme",
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "current_price": 92.62000274658203,
+  "previous_close": 91.41999816894531,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "JKHY": {
+  "ticker": "JKHY",
+  "company_name": "Jack Henry & Associates, Inc.",
+  "sector": "Technology",
+  "industry": "Information Technology Services",
+  "current_price": 174.5399932861328,
+  "previous_close": 172.64999389648438,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "GGG": {
+  "ticker": "GGG",
+  "company_name": "Graco Inc.",
   "sector": "Industrials",
-  "industry": "Consulting Services",
-  "current_price": 178.77000427246094,
-  "previous_close": 177.07000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 72.8499984741211,
+  "previous_close": 72.7699966430664,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "AAPL": {
-  "ticker": "AAPL",
-  "company_name": "Apple Inc.",
+ "TYL": {
+  "ticker": "TYL",
+  "company_name": "Tyler Technologies, Inc.",
   "sector": "Technology",
-  "industry": "Consumer Electronics",
-  "current_price": 345.8699951171875,
-  "previous_close": 346.8500061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Software - Application",
+  "current_price": 426.19000244140625,
+  "previous_close": 418.0,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
- "NVDA": {
-  "ticker": "NVDA",
-  "company_name": "NVIDIA Corporation",
+ "SAP": {
+  "ticker": "SAP",
+  "company_name": "SAP SE",
   "sector": "Technology",
-  "industry": "Semiconductors",
-  "current_price": 138.80999755859375,
-  "previous_close": 150.57000732421875,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "KLAC": {
-  "ticker": "KLAC",
-  "company_name": "KLA Corporation",
-  "sector": "Technology",
-  "industry": "Semiconductor Equipment & Materials",
-  "current_price": 145.64999389648438,
-  "previous_close": 154.2899932861328,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "AMAT": {
-  "ticker": "AMAT",
-  "company_name": "Applied Materials, Inc.",
-  "sector": "Technology",
-  "industry": "Semiconductor Equipment & Materials",
-  "current_price": 321.6000061035156,
-  "previous_close": 344.0799865722656,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "LRCX": {
-  "ticker": "LRCX",
-  "company_name": "Lam Research Corporation",
-  "sector": "Technology",
-  "industry": "Semiconductor Equipment & Materials",
-  "current_price": 196.5,
-  "previous_close": 210.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "LULU": {
-  "ticker": "LULU",
-  "company_name": "lululemon athletica inc.",
-  "sector": "Consumer Cyclical",
-  "industry": "Apparel Retail",
-  "current_price": 102.55999755859375,
-  "previous_close": 103.13999938964844,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "OXY": {
-  "ticker": "OXY",
-  "company_name": "Occidental Petroleum Corporation",
-  "sector": "Energy",
-  "industry": "Oil & Gas E&P",
-  "current_price": 54.560001373291016,
-  "previous_close": 55.0,
-  "last_updated": "2026-12-06 11:15:21",
-  "data_source": "yfinance"
- },
- "CVX": {
-  "ticker": "CVX",
-  "company_name": "Chevron Corporation",
-  "sector": "Energy",
-  "industry": "Oil & Gas Integrated",
-  "current_price": 212.30999755859375,
-  "previous_close": 212.3300018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "industry": "Software - Application",
+  "current_price": 204.4600067138672,
+  "previous_close": 202.1999969482422,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DVA": {
@@ -1506,7 +206,1307 @@
   "industry": "Medical Care Facilities",
   "current_price": 165.50999450683594,
   "previous_close": 162.8000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "UBER": {
+  "ticker": "UBER",
+  "company_name": "Uber Technologies, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 64.55999755859375,
+  "previous_close": 65.33999633789062,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "VRSK": {
+  "ticker": "VRSK",
+  "company_name": "Verisk Analytics, Inc.",
+  "sector": "Industrials",
+  "industry": "Consulting Services",
+  "current_price": 202.52000427246094,
+  "previous_close": 196.75999450683594,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AON": {
+  "ticker": "AON",
+  "company_name": "Aon plc",
+  "sector": "Financial Services",
+  "industry": "Insurance Brokers",
+  "current_price": 333.3699951171875,
+  "previous_close": 334.8699951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PRI": {
+  "ticker": "PRI",
+  "company_name": "Primerica, Inc.",
+  "sector": "Financial Services",
+  "industry": "Insurance - Life",
+  "current_price": 282.0199890136719,
+  "previous_close": 283.5299987792969,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "NYT": {
+  "ticker": "NYT",
+  "company_name": "The New York Times Company",
+  "sector": "Communication Services",
+  "industry": "Publishing",
+  "current_price": 72.94999694824219,
+  "previous_close": 71.86000061035156,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CRH": {
+  "ticker": "CRH",
+  "company_name": "CRH plc",
+  "sector": "Basic Materials",
+  "industry": "Building Materials",
+  "current_price": 96.06999969482422,
+  "previous_close": 96.44000244140625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "WCN": {
+  "ticker": "WCN",
+  "company_name": "Waste Connections, Inc.",
+  "sector": "Industrials",
+  "industry": "Waste Management",
+  "current_price": 180.69000244140625,
+  "previous_close": 178.02999877929688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AMZN": {
+  "ticker": "AMZN",
+  "company_name": "Amazon.com, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Internet Retail",
+  "current_price": 254.52000427246094,
+  "previous_close": 258.7799987792969,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "META": {
+  "ticker": "META",
+  "company_name": "Meta Platforms, Inc.",
+  "sector": "Communication Services",
+  "industry": "Internet Content & Information",
+  "current_price": 625.7000122070312,
+  "previous_close": 627.510009765625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "GOOG": {
+  "ticker": "GOOG",
+  "company_name": "Alphabet Inc.",
+  "sector": "Communication Services",
+  "industry": "Internet Content & Information",
+  "current_price": 281.75,
+  "previous_close": 287.739990234375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "FCNCA": {
+  "ticker": "FCNCA",
+  "company_name": "First Citizens BancShares, Inc.",
+  "sector": "Financial Services",
+  "industry": "Banks - Regional",
+  "current_price": 2088.409912109375,
+  "previous_close": 2092.070068359375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "COF": {
+  "ticker": "COF",
+  "company_name": "Capital One Financial Corporation",
+  "sector": "Financial Services",
+  "industry": "Credit Services",
+  "current_price": 177.08999633789062,
+  "previous_close": 179.4600067138672,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "BAC": {
+  "ticker": "BAC",
+  "company_name": "Bank of America Corporation",
+  "sector": "Financial Services",
+  "industry": "Banks - Diversified",
+  "current_price": 46.79999923706055,
+  "previous_close": 47.4900016784668,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ALLY": {
+  "ticker": "ALLY",
+  "company_name": "Ally Financial Inc.",
+  "sector": "Financial Services",
+  "industry": "Credit Services",
+  "current_price": 36.869998931884766,
+  "previous_close": 36.63999938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "RELX": {
+  "ticker": "RELX",
+  "company_name": "RELX PLC",
+  "sector": "Industrials",
+  "industry": "Specialty Business Services",
+  "current_price": 41.97999954223633,
+  "previous_close": 40.31999969482422,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "WTKWY": {
+  "ticker": "WTKWY",
+  "company_name": "Wolters Kluwer N.V.",
+  "sector": "Industrials",
+  "industry": "Specialty Business Services",
+  "current_price": 99.25,
+  "previous_close": 95.94000244140625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "WM": {
+  "ticker": "WM",
+  "company_name": "Waste Management, Inc.",
+  "sector": "Industrials",
+  "industry": "Waste Management",
+  "current_price": 244.4199981689453,
+  "previous_close": 242.1199951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "V": {
+  "ticker": "V",
+  "company_name": "Visa Inc.",
+  "sector": "Financial Services",
+  "industry": "Credit Services",
+  "current_price": 430.9700012207031,
+  "previous_close": 430.3299865722656,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CTAS": {
+  "ticker": "CTAS",
+  "company_name": "Cintas Corporation",
+  "sector": "Industrials",
+  "industry": "Specialty Business Services",
+  "current_price": 222.3800048828125,
+  "previous_close": 218.38999938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LIN": {
+  "ticker": "LIN",
+  "company_name": "Linde plc",
+  "sector": "Basic Materials",
+  "industry": "Specialty Chemicals",
+  "current_price": 528.9199829101562,
+  "previous_close": 528.1400146484375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ROP": {
+  "ticker": "ROP",
+  "company_name": "Roper Technologies, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 492.57000732421875,
+  "previous_close": 485.5,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ADP": {
+  "ticker": "ADP",
+  "company_name": "Automatic Data Processing, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 320.05999755859375,
+  "previous_close": 315.2099914550781,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MSI": {
+  "ticker": "MSI",
+  "company_name": "Motorola Solutions, Inc.",
+  "sector": "Technology",
+  "industry": "Communication Equipment",
+  "current_price": 566.969970703125,
+  "previous_close": 565.6699829101562,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SPGI": {
+  "ticker": "SPGI",
+  "company_name": "S&P Global Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 469.1600036621094,
+  "previous_close": 461.07000732421875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "COST": {
+  "ticker": "COST",
+  "company_name": "Costco Wholesale Corporation",
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores",
+  "current_price": 1105.0400390625,
+  "previous_close": 1095.260009765625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MRSH": {
+  "ticker": "MRSH",
+  "company_name": "Marsh & McLennan Companies, Inc.",
+  "sector": "Financial Services",
+  "industry": "Insurance Brokers",
+  "current_price": 215.27999877929688,
+  "previous_close": 213.47000122070312,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MA": {
+  "ticker": "MA",
+  "company_name": "Mastercard Incorporated",
+  "sector": "Financial Services",
+  "industry": "Credit Services",
+  "current_price": 668.0599975585938,
+  "previous_close": 666.8300170898438,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CME": {
+  "ticker": "CME",
+  "company_name": "CME Group Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 319.42999267578125,
+  "previous_close": 317.0799865722656,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "RSG": {
+  "ticker": "RSG",
+  "company_name": "Republic Services, Inc.",
+  "sector": "Industrials",
+  "industry": "Waste Management",
+  "current_price": 251.3000030517578,
+  "previous_close": 247.1999969482422,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "HESAY": {
+  "ticker": "HESAY",
+  "company_name": "Hermès International Société en commandite par actions",
+  "sector": "Consumer Cyclical",
+  "industry": "Luxury Goods",
+  "current_price": 140.3800048828125,
+  "previous_close": 139.9600067138672,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "VRSN": {
+  "ticker": "VRSN",
+  "company_name": "VeriSign, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "current_price": 337.4200134277344,
+  "previous_close": 326.5899963378906,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ZTS": {
+  "ticker": "ZTS",
+  "company_name": "Zoetis Inc.",
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - Specialty & Generic",
+  "current_price": 81.5,
+  "previous_close": 78.58999633789062,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "KO": {
+  "ticker": "KO",
+  "company_name": "The Coca-Cola Company",
+  "sector": "Consumer Defensive",
+  "industry": "Beverages - Non-Alcoholic",
+  "current_price": 95.72000122070312,
+  "previous_close": 94.8499984741211,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MSCI": {
+  "ticker": "MSCI",
+  "company_name": "MSCI Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 660.719970703125,
+  "previous_close": 656.2100219726562,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MCO": {
+  "ticker": "MCO",
+  "company_name": "Moody's Corporation",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 491.57000732421875,
+  "previous_close": 484.2699890136719,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "INTU": {
+  "ticker": "INTU",
+  "company_name": "Intuit Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 276.6499938964844,
+  "previous_close": 272.510009765625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PAYX": {
+  "ticker": "PAYX",
+  "company_name": "Paychex, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 116.29000091552734,
+  "previous_close": 115.30000305175781,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PG": {
+  "ticker": "PG",
+  "company_name": "The Procter & Gamble Company",
+  "sector": "Consumer Defensive",
+  "industry": "Household & Personal Products",
+  "current_price": 175.8800048828125,
+  "previous_close": 175.14999389648438,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "IDXX": {
+  "ticker": "IDXX",
+  "company_name": "IDEXX Laboratories, Inc.",
+  "sector": "Healthcare",
+  "industry": "Diagnostics & Research",
+  "current_price": 721.02001953125,
+  "previous_close": 712.0499877929688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "GVDNY": {
+  "ticker": "GVDNY",
+  "company_name": "Givaudan SA",
+  "sector": "Basic Materials",
+  "industry": "Specialty Chemicals",
+  "current_price": 99.23999786376953,
+  "previous_close": 97.97000122070312,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TW": {
+  "ticker": "TW",
+  "company_name": "Tradeweb Markets Inc.",
+  "sector": "Financial Services",
+  "industry": "Capital Markets",
+  "current_price": 131.32000732421875,
+  "previous_close": 131.90499877929688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TMO": {
+  "ticker": "TMO",
+  "company_name": "Thermo Fisher Scientific Inc.",
+  "sector": "Healthcare",
+  "industry": "Diagnostics & Research",
+  "current_price": 705.9199829101562,
+  "previous_close": 694.510009765625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "VLTO": {
+  "ticker": "VLTO",
+  "company_name": "Veralto Corporation",
+  "sector": "Industrials",
+  "industry": "Pollution & Treatment Controls",
+  "current_price": 120.33000183105469,
+  "previous_close": 119.73999786376953,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SHW": {
+  "ticker": "SHW",
+  "company_name": "The Sherwin-Williams Company",
+  "sector": "Basic Materials",
+  "industry": "Specialty Chemicals",
+  "current_price": 362.5,
+  "previous_close": 360.5199890136719,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "WMT": {
+  "ticker": "WMT",
+  "company_name": "Walmart Inc.",
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores",
+  "current_price": 126.76000213623047,
+  "previous_close": 126.04000091552734,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "VEEV": {
+  "ticker": "VEEV",
+  "company_name": "Veeva Systems Inc.",
+  "sector": "Healthcare",
+  "industry": "Health Information Services",
+  "current_price": 274.7300109863281,
+  "previous_close": 267.4800109863281,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ERIE": {
+  "ticker": "ERIE",
+  "company_name": "Erie Indemnity Company",
+  "sector": "Financial Services",
+  "industry": "Insurance Brokers",
+  "current_price": 277.70001220703125,
+  "previous_close": 275.0299987792969,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CLPBY": {
+  "ticker": "CLPBY",
+  "company_name": "Coloplast A/S",
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "current_price": 7.099999904632568,
+  "previous_close": 7.070000171661377,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ECL": {
+  "ticker": "ECL",
+  "company_name": "Ecolab Inc.",
+  "sector": "Basic Materials",
+  "industry": "Specialty Chemicals",
+  "current_price": 313.3299865722656,
+  "previous_close": 312.29998779296875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LRLCY": {
+  "ticker": "LRLCY",
+  "company_name": "L'Oréal S.A.",
+  "sector": "Consumer Defensive",
+  "industry": "Household & Personal Products",
+  "current_price": 100.16000366210938,
+  "previous_close": 99.12000274658203,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AJG": {
+  "ticker": "AJG",
+  "company_name": "Arthur J. Gallagher & Co.",
+  "sector": "Financial Services",
+  "industry": "Insurance Brokers",
+  "current_price": 290.7699890136719,
+  "previous_close": 287.7300109863281,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CNI": {
+  "ticker": "CNI",
+  "company_name": "Canadian National Railway Company",
+  "sector": "Industrials",
+  "industry": "Railroads",
+  "current_price": 128.9600067138672,
+  "previous_close": 128.8000030517578,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ICE": {
+  "ticker": "ICE",
+  "company_name": "Intercontinental Exchange, Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 176.49000549316406,
+  "previous_close": 176.66000366210938,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AZO": {
+  "ticker": "AZO",
+  "company_name": "AutoZone, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Auto Parts",
+  "current_price": 3145.989990234375,
+  "previous_close": 3156.610107421875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "DBOEY": {
+  "ticker": "DBOEY",
+  "company_name": "Deutsche Börse AG",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 34.349998474121094,
+  "previous_close": 33.5099983215332,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "WST": {
+  "ticker": "WST",
+  "company_name": "West Pharmaceutical Services, Inc.",
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "current_price": 366.8299865722656,
+  "previous_close": 365.7699890136719,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MCD": {
+  "ticker": "MCD",
+  "company_name": "McDonald's Corporation",
+  "sector": "Consumer Cyclical",
+  "industry": "Restaurants",
+  "current_price": 284.6400146484375,
+  "previous_close": 281.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MTD": {
+  "ticker": "MTD",
+  "company_name": "Mettler-Toledo International Inc.",
+  "sector": "Healthcare",
+  "industry": "Diagnostics & Research",
+  "current_price": 1711.1700439453125,
+  "previous_close": 1697.699951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "DSGX": {
+  "ticker": "DSGX",
+  "company_name": "The Descartes Systems Group Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 88.12000274658203,
+  "previous_close": 88.16999816894531,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ORLY": {
+  "ticker": "ORLY",
+  "company_name": "O'Reilly Automotive, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Auto Parts",
+  "current_price": 91.06999969482422,
+  "previous_close": 90.8499984741211,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "RACE": {
+  "ticker": "RACE",
+  "company_name": "Ferrari N.V.",
+  "sector": "Consumer Cyclical",
+  "industry": "Auto Manufacturers",
+  "current_price": 405.2200012207031,
+  "previous_close": 400.1499938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "NOW": {
+  "ticker": "NOW",
+  "company_name": "ServiceNow, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 84.45999908447266,
+  "previous_close": 87.75,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "BRK-B": {
+  "ticker": "BRK-B",
+  "company_name": "Berkshire Hathaway Inc.",
+  "sector": "Financial Services",
+  "industry": "Insurance - Diversified",
+  "current_price": 581.9500122070312,
+  "previous_close": 574.4600219726562,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "DHR": {
+  "ticker": "DHR",
+  "company_name": "Danaher Corporation",
+  "sector": "Healthcare",
+  "industry": "Diagnostics & Research",
+  "current_price": 232.60000610351562,
+  "previous_close": 228.3800048828125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "HEI": {
+  "ticker": "HEI",
+  "company_name": "HEICO Corporation",
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense",
+  "current_price": 366.5199890136719,
+  "previous_close": 366.7099914550781,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SXYAY": {
+  "ticker": "SXYAY",
+  "company_name": "Sika AG",
+  "sector": "Basic Materials",
+  "industry": "Specialty Chemicals",
+  "current_price": 22.850000381469727,
+  "previous_close": 22.979999542236328,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ITW": {
+  "ticker": "ITW",
+  "company_name": "Illinois Tool Works Inc.",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 288.2300109863281,
+  "previous_close": 285.6499938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CDNS": {
+  "ticker": "CDNS",
+  "company_name": "Cadence Design Systems, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 292.6199951171875,
+  "previous_close": 306.20001220703125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CHD": {
+  "ticker": "CHD",
+  "company_name": "Church & Dwight Co., Inc.",
+  "sector": "Consumer Defensive",
+  "industry": "Household & Personal Products",
+  "current_price": 114.2699966430664,
+  "previous_close": 113.4800033569336,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ASAZY": {
+  "ticker": "ASAZY",
+  "company_name": "ASSA ABLOY AB (publ)",
+  "sector": "Industrials",
+  "industry": "Security & Protection Services",
+  "current_price": 19.729999542236328,
+  "previous_close": 19.56999969482422,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ETN": {
+  "ticker": "ETN",
+  "company_name": "Eaton Corporation plc",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 342.7799987792969,
+  "previous_close": 356.010009765625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ABT": {
+  "ticker": "ABT",
+  "company_name": "Abbott Laboratories",
+  "sector": "Healthcare",
+  "industry": "Medical Devices",
+  "current_price": 103.80999755859375,
+  "previous_close": 102.11000061035156,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "IT": {
+  "ticker": "IT",
+  "company_name": "Gartner, Inc.",
+  "sector": "Technology",
+  "industry": "Information Technology Services",
+  "current_price": 189.74000549316406,
+  "previous_close": 185.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "NDAQ": {
+  "ticker": "NDAQ",
+  "company_name": "Nasdaq, Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 111.23999786376953,
+  "previous_close": 111.58000183105469,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SBGSY": {
+  "ticker": "SBGSY",
+  "company_name": "Schneider Electric S.E.",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 50.13999938964844,
+  "previous_close": 51.15999984741211,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TT": {
+  "ticker": "TT",
+  "company_name": "Trane Technologies plc",
+  "sector": "Industrials",
+  "industry": "Building Products & Equipment",
+  "current_price": 422.3500061035156,
+  "previous_close": 433.5199890136719,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CB": {
+  "ticker": "CB",
+  "company_name": "Chubb Limited",
+  "sector": "Financial Services",
+  "industry": "Insurance - Property & Casualty",
+  "current_price": 377.2900085449219,
+  "previous_close": 373.8699951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "FDS": {
+  "ticker": "FDS",
+  "company_name": "FactSet Research Systems Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 332.05999755859375,
+  "previous_close": 324.19000244140625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "FAST": {
+  "ticker": "FAST",
+  "company_name": "Fastenal Company",
+  "sector": "Industrials",
+  "industry": "Industrial Distribution",
+  "current_price": 54.33000183105469,
+  "previous_close": 53.61000061035156,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PGR": {
+  "ticker": "PGR",
+  "company_name": "The Progressive Corporation",
+  "sector": "Financial Services",
+  "industry": "Insurance - Property & Casualty",
+  "current_price": 229.16000366210938,
+  "previous_close": 228.3699951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "EQIX": {
+  "ticker": "EQIX",
+  "company_name": "Equinix, Inc.",
+  "sector": "Real Estate",
+  "industry": "REIT - Specialty",
+  "current_price": 1014.52001953125,
+  "previous_close": 1016.8400268554688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CL": {
+  "ticker": "CL",
+  "company_name": "Colgate-Palmolive Company",
+  "sector": "Consumer Defensive",
+  "industry": "Household & Personal Products",
+  "current_price": 99.08000183105469,
+  "previous_close": 98.45999908447266,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AME": {
+  "ticker": "AME",
+  "company_name": "AMETEK, Inc.",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 241.52000427246094,
+  "previous_close": 243.08999633789062,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ATLKY": {
+  "ticker": "ATLKY",
+  "company_name": "Atlas Copco AB (publ)",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 18.719999313354492,
+  "previous_close": 19.25,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "NDSN": {
+  "ticker": "NDSN",
+  "company_name": "Nordson Corporation",
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "current_price": 336.2300109863281,
+  "previous_close": 338.5899963378906,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TNE.AX": {
+  "ticker": "TNE.AX",
+  "company_name": "Technology One Limited",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 31.5,
+  "previous_close": 31.3799991607666,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AWK": {
+  "ticker": "AWK",
+  "company_name": "American Water Works Company, Inc.",
+  "sector": "Utilities",
+  "industry": "Utilities - Regulated Water",
+  "current_price": 157.0399932861328,
+  "previous_close": 155.27999877929688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AXP": {
+  "ticker": "AXP",
+  "company_name": "American Express Company",
+  "sector": "Financial Services",
+  "industry": "Credit Services",
+  "current_price": 309.0400085449219,
+  "previous_close": 313.05999755859375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TJX": {
+  "ticker": "TJX",
+  "company_name": "The TJX Companies, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Apparel Retail",
+  "current_price": 138.8300018310547,
+  "previous_close": 137.52999877929688,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CP": {
+  "ticker": "CP",
+  "company_name": "Canadian Pacific Kansas City Limited",
+  "sector": "Industrials",
+  "industry": "Railroads",
+  "current_price": 96.12999725341797,
+  "previous_close": 96.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "JNJ": {
+  "ticker": "JNJ",
+  "company_name": "Johnson & Johnson",
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General",
+  "current_price": 268.2900085449219,
+  "previous_close": 264.3800048828125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CBOE": {
+  "ticker": "CBOE",
+  "company_name": "Cboe Global Markets, Inc.",
+  "sector": "Financial Services",
+  "industry": "Financial Data & Stock Exchanges",
+  "current_price": 371.25,
+  "previous_close": 369.7300109863281,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "GWW": {
+  "ticker": "GWW",
+  "company_name": "W.W. Grainger, Inc.",
+  "sector": "Industrials",
+  "industry": "Industrial Distribution",
+  "current_price": 1480.6400146484375,
+  "previous_close": 1448.989990234375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ISRG": {
+  "ticker": "ISRG",
+  "company_name": "Intuitive Surgical, Inc.",
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "current_price": 421.6300048828125,
+  "previous_close": 419.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "YUM": {
+  "ticker": "YUM",
+  "company_name": "Yum! Brands, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Restaurants",
+  "current_price": 168.60000610351562,
+  "previous_close": 166.92999267578125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LLY": {
+  "ticker": "LLY",
+  "company_name": "Eli Lilly and Company",
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General",
+  "current_price": 1424.0699462890625,
+  "previous_close": 1390.949951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MNST": {
+  "ticker": "MNST",
+  "company_name": "Monster Beverage Corporation",
+  "sector": "Consumer Defensive",
+  "industry": "Beverages - Non-Alcoholic",
+  "current_price": 45.150001525878906,
+  "previous_close": 43.7599983215332,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "BKNG": {
+  "ticker": "BKNG",
+  "company_name": "Booking Holdings Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Travel Services",
+  "current_price": 150.5,
+  "previous_close": 147.9199981689453,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "GRMN": {
+  "ticker": "GRMN",
+  "company_name": "Garmin Ltd.",
+  "sector": "Technology",
+  "industry": "Scientific & Technical Instruments",
+  "current_price": 290.0199890136719,
+  "previous_close": 289.2200012207031,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "BLK": {
+  "ticker": "BLK",
+  "company_name": "BlackRock, Inc.",
+  "sector": "Financial Services",
+  "industry": "Asset Management",
+  "current_price": 1144.699951171875,
+  "previous_close": 1158.3599853515625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ODFL": {
+  "ticker": "ODFL",
+  "company_name": "Old Dominion Freight Line, Inc.",
+  "sector": "Industrials",
+  "industry": "Trucking",
+  "current_price": 181.9199981689453,
+  "previous_close": 185.42999267578125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "APH": {
+  "ticker": "APH",
+  "company_name": "Amphenol Corporation",
+  "sector": "Technology",
+  "industry": "Electronic Components",
+  "current_price": 79.33000183105469,
+  "previous_close": 82.08000183105469,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ATO": {
+  "ticker": "ATO",
+  "company_name": "Atmos Energy Corporation",
+  "sector": "Utilities",
+  "industry": "Utilities - Regulated Gas",
+  "current_price": 172.63999938964844,
+  "previous_close": 173.2100067138672,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "DOL.TO": {
+  "ticker": "DOL.TO",
+  "company_name": "Dollarama Inc.",
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores",
+  "current_price": 224.24000549316406,
+  "previous_close": 222.33999633789062,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "TLC.AX": {
+  "ticker": "TLC.AX",
+  "company_name": "The Lottery Corporation Limited",
+  "sector": "Consumer Cyclical",
+  "industry": "Gambling",
+  "current_price": 5.690000057220459,
+  "previous_close": 5.559999942779541,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MANH": {
+  "ticker": "MANH",
+  "company_name": "Manhattan Associates, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "current_price": 257.1499938964844,
+  "previous_close": 256.6499938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "UNP": {
+  "ticker": "UNP",
+  "company_name": "Union Pacific Corporation",
+  "sector": "Industrials",
+  "industry": "Railroads",
+  "current_price": 302.239990234375,
+  "previous_close": 301.9599914550781,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "VCISY": {
+  "ticker": "VCISY",
+  "company_name": "Vinci SA",
+  "sector": "Industrials",
+  "industry": "Engineering & Construction",
+  "current_price": 31.829999923706055,
+  "previous_close": 31.889999389648438,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SGSOY": {
+  "ticker": "SGSOY",
+  "company_name": "SGS SA",
+  "sector": "Industrials",
+  "industry": "Consulting Services",
+  "current_price": 12.270000457763672,
+  "previous_close": 12.199999809265137,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "FERG": {
+  "ticker": "FERG",
+  "company_name": "Ferguson Enterprises Inc.",
+  "sector": "Industrials",
+  "industry": "Industrial Distribution",
+  "current_price": 258.8299865722656,
+  "previous_close": 260.6300048828125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ORCL": {
+  "ticker": "ORCL",
+  "company_name": "Oracle Corporation",
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "current_price": 97.5199966430664,
+  "previous_close": 107.69000244140625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "PSA": {
+  "ticker": "PSA",
+  "company_name": "Public Storage",
+  "sector": "Real Estate",
+  "industry": "REIT - Industrial",
+  "current_price": 338.20001220703125,
+  "previous_close": 334.9599914550781,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "HD": {
+  "ticker": "HD",
+  "company_name": "The Home Depot, Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Home Improvement Retail",
+  "current_price": 356.7900085449219,
+  "previous_close": 354.8699951171875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "ASML": {
+  "ticker": "ASML",
+  "company_name": "ASML Holding N.V.",
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "current_price": 1323.3499755859375,
+  "previous_close": 1368.219970703125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AVGO": {
+  "ticker": "AVGO",
+  "company_name": "Broadcom Inc.",
+  "sector": "Technology",
+  "industry": "Semiconductors",
+  "current_price": 317.17999267578125,
+  "previous_close": 344.0799865722656,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "KYCCF": {
+  "ticker": "KYCCF",
+  "company_name": "Keyence Corporation",
+  "sector": "Technology",
+  "industry": "Scientific & Technical Instruments",
+  "current_price": 98.0,
+  "previous_close": 100.29000091552734,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "SUNB": {
+  "ticker": "SUNB",
+  "company_name": "Sunbelt Rentals Holdings, Inc.",
+  "sector": "Industrials",
+  "industry": "Rental & Leasing Services",
+  "current_price": 82.1500015258789,
+  "previous_close": 84.63999938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "MLM": {
+  "ticker": "MLM",
+  "company_name": "Martin Marietta Materials, Inc.",
+  "sector": "Basic Materials",
+  "industry": "Building Materials",
+  "current_price": 555.989990234375,
+  "previous_close": 561.1400146484375,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "FTNT": {
+  "ticker": "FTNT",
+  "company_name": "Fortinet, Inc.",
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "current_price": 178.25,
+  "previous_close": 164.5800018310547,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "HLT": {
+  "ticker": "HLT",
+  "company_name": "Hilton Worldwide Holdings Inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Lodging",
+  "current_price": 369.8399963378906,
+  "previous_close": 368.92999267578125,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LMT": {
+  "ticker": "LMT",
+  "company_name": "Lockheed Martin Corporation",
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense",
+  "current_price": 627.1099853515625,
+  "previous_close": 618.280029296875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "EFX": {
+  "ticker": "EFX",
+  "company_name": "Equifax Inc.",
+  "sector": "Industrials",
+  "industry": "Consulting Services",
+  "current_price": 178.77000427246094,
+  "previous_close": 177.07000732421875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AAPL": {
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "sector": "Technology",
+  "industry": "Consumer Electronics",
+  "current_price": 345.8699951171875,
+  "previous_close": 346.8500061035156,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "NVDA": {
+  "ticker": "NVDA",
+  "company_name": "NVIDIA Corporation",
+  "sector": "Technology",
+  "industry": "Semiconductors",
+  "current_price": 138.80999755859375,
+  "previous_close": 150.57000732421875,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "KLAC": {
+  "ticker": "KLAC",
+  "company_name": "KLA Corporation",
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "current_price": 145.64999389648438,
+  "previous_close": 154.2899932861328,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "AMAT": {
+  "ticker": "AMAT",
+  "company_name": "Applied Materials, Inc.",
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "current_price": 321.6000061035156,
+  "previous_close": 344.0799865722656,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LRCX": {
+  "ticker": "LRCX",
+  "company_name": "Lam Research Corporation",
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "current_price": 196.5,
+  "previous_close": 210.94000244140625,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "LULU": {
+  "ticker": "LULU",
+  "company_name": "lululemon athletica inc.",
+  "sector": "Consumer Cyclical",
+  "industry": "Apparel Retail",
+  "current_price": 102.55999755859375,
+  "previous_close": 103.13999938964844,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "OXY": {
+  "ticker": "OXY",
+  "company_name": "Occidental Petroleum Corporation",
+  "sector": "Energy",
+  "industry": "Oil & Gas E&P",
+  "current_price": 54.560001373291016,
+  "previous_close": 55.0,
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "CVX": {
+  "ticker": "CVX",
+  "company_name": "Chevron Corporation",
+  "sector": "Energy",
+  "industry": "Oil & Gas Integrated",
+  "current_price": 212.30999755859375,
+  "previous_close": 212.3300018310547,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KHC": {
@@ -1516,7 +1516,7 @@
   "industry": "Packaged Foods",
   "current_price": 25.540000915527344,
   "previous_close": 25.450000762939453,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KR": {
@@ -1526,7 +1526,7 @@
   "industry": "Grocery Stores",
   "current_price": 70.30000305175781,
   "previous_close": 67.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "UNH": {
@@ -1536,7 +1536,7 @@
   "industry": "Healthcare Plans",
   "current_price": 362.1600036621094,
   "previous_close": 362.9700012207031,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CHTR": {
@@ -1546,7 +1546,7 @@
   "industry": "Telecom Services",
   "current_price": 150.2899932861328,
   "previous_close": 150.97000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NVR": {
@@ -1556,7 +1556,7 @@
   "industry": "Residential Construction",
   "current_price": 5667.33984375,
   "previous_close": 5646.669921875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "POOL": {
@@ -1566,7 +1566,7 @@
   "industry": "Industrial Distribution",
   "current_price": 219.66000366210938,
   "previous_close": 219.2899932861328,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "STZ": {
@@ -1576,7 +1576,7 @@
   "industry": "Beverages - Brewers",
   "current_price": 147.30999755859375,
   "previous_close": 144.61000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NUE": {
@@ -1586,7 +1586,7 @@
   "industry": "Steel",
   "current_price": 274.1600036621094,
   "previous_close": 262.8999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DPZ": {
@@ -1596,7 +1596,7 @@
   "industry": "Restaurants",
   "current_price": 357.70001220703125,
   "previous_close": 356.4599914550781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LPX": {
@@ -1606,7 +1606,7 @@
   "industry": "Building Products & Equipment",
   "current_price": 80.66999816894531,
   "previous_close": 79.72000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LEN": {
@@ -1616,7 +1616,7 @@
   "industry": "Residential Construction",
   "current_price": 79.66999816894531,
   "previous_close": 78.91999816894531,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BN": {
@@ -1626,7 +1626,7 @@
   "industry": "Asset Management",
   "current_price": 43.279998779296875,
   "previous_close": 43.9900016784668,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "QSR": {
@@ -1636,7 +1636,7 @@
   "industry": "Restaurants",
   "current_price": 80.80999755859375,
   "previous_close": 79.83000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HHH": {
@@ -1646,7 +1646,7 @@
   "industry": "Real Estate - Development",
   "current_price": 77.5199966430664,
   "previous_close": 78.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TEVA": {
@@ -1656,7 +1656,7 @@
   "industry": "Drug Manufacturers - Specialty & Generic",
   "current_price": 40.369998931884766,
   "previous_close": 39.720001220703125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "THC": {
@@ -1666,7 +1666,7 @@
   "industry": "Medical Care Facilities",
   "current_price": 281.20001220703125,
   "previous_close": 273.9700012207031,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GPK": {
@@ -1676,7 +1676,7 @@
   "industry": "Packaging & Containers",
   "current_price": 11.3100004196167,
   "previous_close": 11.369999885559082,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TECK": {
@@ -1686,7 +1686,7 @@
   "industry": "Copper",
   "current_price": 56.7400016784668,
   "previous_close": 57.34000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HRI": {
@@ -1696,7 +1696,7 @@
   "industry": "Rental & Leasing Services",
   "current_price": 152.6699981689453,
   "previous_close": 157.36000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FHN": {
@@ -1706,7 +1706,7 @@
   "industry": "Banks - Regional",
   "current_price": 21.510000228881836,
   "previous_close": 21.459999084472656,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KD": {
@@ -1716,7 +1716,7 @@
   "industry": "Information Technology Services",
   "current_price": 17.610000610351562,
   "previous_close": 17.280000686645508,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "A": {
@@ -1726,7 +1726,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 184.3699951171875,
   "previous_close": 181.72999572753906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ABBV": {
@@ -1736,7 +1736,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 289.54998779296875,
   "previous_close": 285.6000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ABNB": {
@@ -1746,7 +1746,7 @@
   "industry": "Travel Services",
   "current_price": 180.4600067138672,
   "previous_close": 182.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ACGL": {
@@ -1756,7 +1756,7 @@
   "industry": "Insurance - Diversified",
   "current_price": 105.36000061035156,
   "previous_close": 104.36000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ACN": {
@@ -1766,7 +1766,7 @@
   "industry": "Information Technology Services",
   "current_price": 256.6300048828125,
   "previous_close": 249.6999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ADI": {
@@ -1776,7 +1776,7 @@
   "industry": "Semiconductors",
   "current_price": 350.0899963378906,
   "previous_close": 365.8900146484375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ADM": {
@@ -1786,7 +1786,7 @@
   "industry": "Farm Products",
   "current_price": 66.0199966430664,
   "previous_close": 67.2300033569336,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AEE": {
@@ -1796,7 +1796,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 113.76000213623047,
   "previous_close": 114.23999786376953,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AEP": {
@@ -1806,7 +1806,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 129.67999267578125,
   "previous_close": 130.3000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AES": {
@@ -1816,7 +1816,7 @@
   "industry": "Utilities - Diversified",
   "current_price": 15.039999961853027,
   "previous_close": 15.039999961853027,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AFL": {
@@ -1826,7 +1826,7 @@
   "industry": "Insurance - Life",
   "current_price": 123.9000015258789,
   "previous_close": 123.51000213623047,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AIG": {
@@ -1836,7 +1836,7 @@
   "industry": "Insurance - Diversified",
   "current_price": 80.25,
   "previous_close": 79.55999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AIZ": {
@@ -1846,7 +1846,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 315.9700012207031,
   "previous_close": 312.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AKAM": {
@@ -1856,7 +1856,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 108.81999969482422,
   "previous_close": 101.44000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ALB": {
@@ -1866,7 +1866,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 84.76000213623047,
   "previous_close": 85.76000213623047,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ALGN": {
@@ -1876,7 +1876,7 @@
   "industry": "Medical Instruments & Supplies",
   "current_price": 154.8800048828125,
   "previous_close": 154.89999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ALL": {
@@ -1886,7 +1886,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 267.3900146484375,
   "previous_close": 262.8599853515625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ALLE": {
@@ -1896,7 +1896,7 @@
   "industry": "Security & Protection Services",
   "current_price": 192.3699951171875,
   "previous_close": 192.74000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AMCR": {
@@ -1906,7 +1906,7 @@
   "industry": "Packaging & Containers",
   "current_price": 45.380001068115234,
   "previous_close": 44.689998626708984,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AMD": {
@@ -1916,7 +1916,7 @@
   "industry": "Semiconductors",
   "current_price": 451.1400146484375,
   "previous_close": 490.42999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AMGN": {
@@ -1926,7 +1926,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 485.3500061035156,
   "previous_close": 477.5199890136719,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AMP": {
@@ -1936,7 +1936,7 @@
   "industry": "Asset Management",
   "current_price": 497.5299987792969,
   "previous_close": 499.04998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AMT": {
@@ -1946,7 +1946,7 @@
   "industry": "REIT - Specialty",
   "current_price": 187.77999877929688,
   "previous_close": 181.77999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ANET": {
@@ -1956,7 +1956,7 @@
   "industry": "Computer Hardware",
   "current_price": 196.0500030517578,
   "previous_close": 201.14999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AOS": {
@@ -1966,7 +1966,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 66.97000122070312,
   "previous_close": 66.37000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "APA": {
@@ -1976,7 +1976,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 45.36000061035156,
   "previous_close": 45.20000076293945,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "APD": {
@@ -1986,7 +1986,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 318.4800109863281,
   "previous_close": 323.6300048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "APO": {
@@ -1996,7 +1996,7 @@
   "industry": "Asset Management",
   "current_price": 120.51000213623047,
   "previous_close": 124.27999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "APP": {
@@ -2006,7 +2006,7 @@
   "industry": "Advertising Agencies",
   "current_price": 387.489990234375,
   "previous_close": 400.8299865722656,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "APTV": {
@@ -2016,7 +2016,7 @@
   "industry": "Auto Parts",
   "current_price": 37.97999954223633,
   "previous_close": 38.060001373291016,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ARE": {
@@ -2026,7 +2026,7 @@
   "industry": "REIT - Healthcare Facilities",
   "current_price": 39.619998931884766,
   "previous_close": 39.369998931884766,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ARES": {
@@ -2036,7 +2036,7 @@
   "industry": "Asset Management",
   "current_price": 137.75,
   "previous_close": 140.13999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AVY": {
@@ -2046,7 +2046,7 @@
   "industry": "Packaging & Containers",
   "current_price": 186.44000244140625,
   "previous_close": 185.5500030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "AXON": {
@@ -2056,7 +2056,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 367.1400146484375,
   "previous_close": 360.55999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BA": {
@@ -2066,7 +2066,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 169.49000549316406,
   "previous_close": 173.57000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BALL": {
@@ -2076,7 +2076,7 @@
   "industry": "Packaging & Containers",
   "current_price": 66.94999694824219,
   "previous_close": 66.44999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BAX": {
@@ -2086,7 +2086,7 @@
   "industry": "Medical Instruments & Supplies",
   "current_price": 26.56999969482422,
   "previous_close": 25.989999771118164,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BBY": {
@@ -2096,7 +2096,7 @@
   "industry": "Specialty Retail",
   "current_price": 105.61000061035156,
   "previous_close": 104.43000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BDX": {
@@ -2106,7 +2106,7 @@
   "industry": "Medical Instruments & Supplies",
   "current_price": 217.5800018310547,
   "previous_close": 215.1199951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BE": {
@@ -2116,7 +2116,7 @@
   "industry": "Electrical Equipment & Parts",
   "current_price": 215.50999450683594,
   "previous_close": 227.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BEN": {
@@ -2126,7 +2126,7 @@
   "industry": "Asset Management",
   "current_price": 34.13999938964844,
   "previous_close": 34.70000076293945,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BF-B": {
@@ -2136,7 +2136,7 @@
   "industry": "Beverages - Wineries & Distilleries",
   "current_price": 30.450000762939453,
   "previous_close": 29.610000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BG": {
@@ -2146,7 +2146,7 @@
   "industry": "Farm Products",
   "current_price": 91.01000213623047,
   "previous_close": 92.62999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BIIB": {
@@ -2156,7 +2156,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 301.5400085449219,
   "previous_close": 308.25,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BKR": {
@@ -2166,7 +2166,7 @@
   "industry": "Oil & Gas Equipment & Services",
   "current_price": 48.90999984741211,
   "previous_close": 49.40999984741211,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BMY": {
@@ -2176,7 +2176,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 64.87999725341797,
   "previous_close": 63.130001068115234,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BNY": {
@@ -2186,7 +2186,7 @@
   "industry": "Banks - Diversified",
   "current_price": 146.13999938964844,
   "previous_close": 147.99000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BX": {
@@ -2196,7 +2196,7 @@
   "industry": "Asset Management",
   "current_price": 121.87999725341797,
   "previous_close": 124.05000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "BXP": {
@@ -2206,7 +2206,7 @@
   "industry": "REIT - Office",
   "current_price": 62.709999084472656,
   "previous_close": 63.2599983215332,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "C": {
@@ -2216,7 +2216,7 @@
   "industry": "Banks - Diversified",
   "current_price": 116.58999633789062,
   "previous_close": 117.62000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CAH": {
@@ -2226,7 +2226,7 @@
   "industry": "Medical Distribution",
   "current_price": 270.1099853515625,
   "previous_close": 268.2300109863281,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CARR": {
@@ -2236,7 +2236,7 @@
   "industry": "Building Products & Equipment",
   "current_price": 56.040000915527344,
   "previous_close": 56.439998626708984,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CASY": {
@@ -2246,7 +2246,7 @@
   "industry": "Specialty Retail",
   "current_price": 722.52001953125,
   "previous_close": 710.5900268554688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CAT": {
@@ -2256,7 +2256,7 @@
   "industry": "Farm & Heavy Construction Machinery",
   "current_price": 586.4400024414062,
   "previous_close": 596.1099853515625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CBRE": {
@@ -2266,7 +2266,7 @@
   "industry": "Real Estate Services",
   "current_price": 136.0800018310547,
   "previous_close": 135.35000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CCI": {
@@ -2276,7 +2276,7 @@
   "industry": "REIT - Specialty",
   "current_price": 85.9000015258789,
   "previous_close": 82.80000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CCL": {
@@ -2286,7 +2286,7 @@
   "industry": "Travel Services",
   "current_price": 29.020000457763672,
   "previous_close": 29.399999618530273,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CDW": {
@@ -2296,7 +2296,7 @@
   "industry": "Information Technology Services",
   "current_price": 183.99000549316406,
   "previous_close": 181.2100067138672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CEG": {
@@ -2306,7 +2306,7 @@
   "industry": "Utilities - Independent Power Producers",
   "current_price": 248.0500030517578,
   "previous_close": 263.5,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CF": {
@@ -2316,7 +2316,7 @@
   "industry": "Agricultural Inputs",
   "current_price": 120.30999755859375,
   "previous_close": 120.23999786376953,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CFG": {
@@ -2326,7 +2326,7 @@
   "industry": "Banks - Regional",
   "current_price": 59.25,
   "previous_close": 59.9900016784668,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CHRW": {
@@ -2336,7 +2336,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 147.10000610351562,
   "previous_close": 147.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CI": {
@@ -2346,7 +2346,7 @@
   "industry": "Healthcare Plans",
   "current_price": 273.82000732421875,
   "previous_close": 269.2200012207031,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CIEN": {
@@ -2356,7 +2356,7 @@
   "industry": "Communication Equipment",
   "current_price": 278.010009765625,
   "previous_close": 293.3999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CINF": {
@@ -2366,7 +2366,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 188.60000610351562,
   "previous_close": 186.57000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CLX": {
@@ -2376,7 +2376,7 @@
   "industry": "Household & Personal Products",
   "current_price": 112.70999908447266,
   "previous_close": 111.98999786376953,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CMCSA": {
@@ -2386,7 +2386,7 @@
   "industry": "Telecom Services",
   "current_price": 24.450000762939453,
   "previous_close": 24.90999984741211,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CMG": {
@@ -2396,7 +2396,7 @@
   "industry": "Restaurants",
   "current_price": 38.650001525878906,
   "previous_close": 38.599998474121094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CMI": {
@@ -2406,7 +2406,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 444.04998779296875,
   "previous_close": 456.510009765625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CMS": {
@@ -2416,7 +2416,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 71.27999877929688,
   "previous_close": 70.8499984741211,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CNC": {
@@ -2426,7 +2426,7 @@
   "industry": "Healthcare Plans",
   "current_price": 65.2699966430664,
   "previous_close": 64.91000366210938,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CNP": {
@@ -2436,7 +2436,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 41.880001068115234,
   "previous_close": 41.790000915527344,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "COHR": {
@@ -2446,7 +2446,7 @@
   "industry": "Scientific & Technical Instruments",
   "current_price": 244.3000030517578,
   "previous_close": 270.0400085449219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "COIN": {
@@ -2456,7 +2456,7 @@
   "industry": "Financial Data & Stock Exchanges",
   "current_price": 91.31999969482422,
   "previous_close": 97.37999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "COO": {
@@ -2466,7 +2466,7 @@
   "industry": "Medical Instruments & Supplies",
   "current_price": 61.060001373291016,
   "previous_close": 57.779998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "COP": {
@@ -2476,7 +2476,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 137.3300018310547,
   "previous_close": 137.50999450683594,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "COR": {
@@ -2486,7 +2486,7 @@
   "industry": "Medical Distribution",
   "current_price": 358.80999755859375,
   "previous_close": 352.20001220703125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CPAY": {
@@ -2496,7 +2496,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 465.6300048828125,
   "previous_close": 463.54998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CPT": {
@@ -2506,7 +2506,7 @@
   "industry": "REIT - Residential",
   "current_price": 99.45999908447266,
   "previous_close": 98.30000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CRL": {
@@ -2516,7 +2516,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 363.489990234375,
   "previous_close": 359.5400085449219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CRM": {
@@ -2526,7 +2526,7 @@
   "industry": "Software - Application",
   "current_price": 180.22999572753906,
   "previous_close": 182.8800048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CRWD": {
@@ -2536,7 +2536,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 267.30999755859375,
   "previous_close": 271.6199951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CSCO": {
@@ -2546,7 +2546,7 @@
   "industry": "Communication Equipment",
   "current_price": 109.45999908447266,
   "previous_close": 109.05999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CSGP": {
@@ -2556,7 +2556,7 @@
   "industry": "Real Estate Services",
   "current_price": 33.43000030517578,
   "previous_close": 32.560001373291016,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CSX": {
@@ -2566,7 +2566,7 @@
   "industry": "Railroads",
   "current_price": 52.36000061035156,
   "previous_close": 52.68000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CTSH": {
@@ -2576,7 +2576,7 @@
   "industry": "Information Technology Services",
   "current_price": 66.0199966430664,
   "previous_close": 64.69999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CVNA": {
@@ -2586,7 +2586,7 @@
   "industry": "Auto & Truck Dealerships",
   "current_price": 73.18000030517578,
   "previous_close": 71.04000091552734,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "CVS": {
@@ -2596,7 +2596,7 @@
   "industry": "Healthcare Plans",
   "current_price": 86.05000305175781,
   "previous_close": 85.30999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "D": {
@@ -2606,7 +2606,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 69.16999816894531,
   "previous_close": 69.83000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DAL": {
@@ -2616,7 +2616,7 @@
   "industry": "Airlines",
   "current_price": 83.37999725341797,
   "previous_close": 84.0,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DASH": {
@@ -2626,7 +2626,7 @@
   "industry": "Internet Retail",
   "current_price": 171.38999938964844,
   "previous_close": 174.52999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DD": {
@@ -2636,7 +2636,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 160.72000122070312,
   "previous_close": 160.27000427246094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DDOG": {
@@ -2646,7 +2646,7 @@
   "industry": "Software - Application",
   "current_price": 186.5399932861328,
   "previous_close": 190.52999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DE": {
@@ -2656,7 +2656,7 @@
   "industry": "Farm & Heavy Construction Machinery",
   "current_price": 670.1599731445312,
   "previous_close": 665.7899780273438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DECK": {
@@ -2666,7 +2666,7 @@
   "industry": "Footwear & Accessories",
   "current_price": 80.30999755859375,
   "previous_close": 80.9800033569336,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DELL": {
@@ -2676,7 +2676,7 @@
   "industry": "Computer Hardware",
   "current_price": 355.1700134277344,
   "previous_close": 376.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DG": {
@@ -2686,7 +2686,7 @@
   "industry": "Discount Stores",
   "current_price": 138.1699981689453,
   "previous_close": 134.02000427246094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DGX": {
@@ -2696,7 +2696,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 270.3699951171875,
   "previous_close": 264.54998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DHI": {
@@ -2706,7 +2706,7 @@
   "industry": "Residential Construction",
   "current_price": 149.6199951171875,
   "previous_close": 147.10000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DIS": {
@@ -2716,7 +2716,7 @@
   "industry": "Entertainment",
   "current_price": 130.02999877929688,
   "previous_close": 129.9499969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DLR": {
@@ -2726,7 +2726,7 @@
   "industry": "REIT - Specialty",
   "current_price": 169.4199981689453,
   "previous_close": 171.25,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DLTR": {
@@ -2736,7 +2736,7 @@
   "industry": "Discount Stores",
   "current_price": 152.82000732421875,
   "previous_close": 148.39999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DOC": {
@@ -2746,7 +2746,7 @@
   "industry": "REIT - Healthcare Facilities",
   "current_price": 20.700000762939453,
   "previous_close": 20.549999237060547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DOV": {
@@ -2756,7 +2756,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 211.1199951171875,
   "previous_close": 211.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DOW": {
@@ -2766,7 +2766,7 @@
   "industry": "Chemicals",
   "current_price": 29.440000534057617,
   "previous_close": 29.34000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DRI": {
@@ -2776,7 +2776,7 @@
   "industry": "Restaurants",
   "current_price": 243.1300048828125,
   "previous_close": 243.97999572753906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DTE": {
@@ -2786,7 +2786,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 138.05999755859375,
   "previous_close": 138.72999572753906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DUK": {
@@ -2796,7 +2796,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 132.1699981689453,
   "previous_close": 131.35000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DVN": {
@@ -2806,7 +2806,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 43.59000015258789,
   "previous_close": 43.41999816894531,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "DXCM": {
@@ -2816,7 +2816,7 @@
   "industry": "Medical Devices",
   "current_price": 72.5199966430664,
   "previous_close": 71.54000091552734,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EBAY": {
@@ -2826,7 +2826,7 @@
   "industry": "Internet Retail",
   "current_price": 108.01000213623047,
   "previous_close": 107.38999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ECHO": {
@@ -2836,7 +2836,7 @@
   "industry": "Telecom Services",
   "current_price": 90.58999633789062,
   "previous_close": 93.52999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ED": {
@@ -2846,7 +2846,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 121.69000244140625,
   "previous_close": 120.38999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EG": {
@@ -2856,7 +2856,7 @@
   "industry": "Insurance - Reinsurance",
   "current_price": 416.2799987792969,
   "previous_close": 417.1499938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EIX": {
@@ -2866,7 +2866,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 64.37000274658203,
   "previous_close": 64.19999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EL": {
@@ -2876,7 +2876,7 @@
   "industry": "Household & Personal Products",
   "current_price": 114.02999877929688,
   "previous_close": 116.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ELV": {
@@ -2886,7 +2886,7 @@
   "industry": "Healthcare Plans",
   "current_price": 388.9599914550781,
   "previous_close": 387.4700012207031,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EME": {
@@ -2896,7 +2896,7 @@
   "industry": "Engineering & Construction",
   "current_price": 669.8200073242188,
   "previous_close": 691.780029296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EMR": {
@@ -2906,7 +2906,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 166.97999572753906,
   "previous_close": 169.5,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EOG": {
@@ -2916,7 +2916,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 149.91000366210938,
   "previous_close": 149.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EQT": {
@@ -2926,7 +2926,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 50.189998626708984,
   "previous_close": 51.38999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ES": {
@@ -2936,7 +2936,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 72.25,
   "previous_close": 71.87000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ESS": {
@@ -2946,7 +2946,7 @@
   "industry": "REIT - Residential",
   "current_price": 276.45001220703125,
   "previous_close": 274.0400085449219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ETR": {
@@ -2956,7 +2956,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 109.97000122070312,
   "previous_close": 110.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EVRG": {
@@ -2966,7 +2966,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 88.1500015258789,
   "previous_close": 88.26000213623047,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EW": {
@@ -2976,7 +2976,7 @@
   "industry": "Medical Devices",
   "current_price": 107.66999816894531,
   "previous_close": 104.95999908447266,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EXC": {
@@ -2986,7 +2986,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 45.959999084472656,
   "previous_close": 46.2599983215332,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EXE": {
@@ -2996,7 +2996,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 84.69999694824219,
   "previous_close": 86.08999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EXPD": {
@@ -3006,7 +3006,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 206.97000122070312,
   "previous_close": 207.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EXPE": {
@@ -3016,7 +3016,7 @@
   "industry": "Travel Services",
   "current_price": 258.2300109863281,
   "previous_close": 252.9600067138672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "EXR": {
@@ -3026,7 +3026,7 @@
   "industry": "REIT - Industrial",
   "current_price": 161.6300048828125,
   "previous_close": 160.63999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "F": {
@@ -3036,7 +3036,7 @@
   "industry": "Auto Manufacturers",
   "current_price": 11.979999542236328,
   "previous_close": 11.319999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FANG": {
@@ -3046,7 +3046,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 182.3699951171875,
   "previous_close": 181.5,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FCX": {
@@ -3056,7 +3056,7 @@
   "industry": "Copper",
   "current_price": 54.060001373291016,
   "previous_close": 53.81999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FDX": {
@@ -3066,7 +3066,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 324.2799987792969,
   "previous_close": 324.9100036621094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FDXF": {
@@ -3076,7 +3076,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 128.9600067138672,
   "previous_close": 133.0500030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FE": {
@@ -3086,7 +3086,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 47.349998474121094,
   "previous_close": 47.189998626708984,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FFIV": {
@@ -3096,7 +3096,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 395.8999938964844,
   "previous_close": 391.8999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FIS": {
@@ -3106,7 +3106,7 @@
   "industry": "Information Technology Services",
   "current_price": 26.389999389648438,
   "previous_close": 26.1299991607666,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FISV": {
@@ -3116,7 +3116,7 @@
   "industry": "N/A",
   "current_price": 54.0099983215332,
   "previous_close": 55.13999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FITB": {
@@ -3126,7 +3126,7 @@
   "industry": "Banks - Regional",
   "current_price": 49.58000183105469,
   "previous_close": 49.77000045776367,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FIX": {
@@ -3136,7 +3136,7 @@
   "industry": "Engineering & Construction",
   "current_price": 1183.1700439453125,
   "previous_close": 1250.6700439453125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FLEX": {
@@ -3146,7 +3146,7 @@
   "industry": "Electronic Components",
   "current_price": 73.9800033569336,
   "previous_close": 80.13999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FOX": {
@@ -3156,7 +3156,7 @@
   "industry": "Entertainment",
   "current_price": 61.310001373291016,
   "previous_close": 60.13999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FOXA": {
@@ -3166,7 +3166,7 @@
   "industry": "Entertainment",
   "current_price": 68.37000274658203,
   "previous_close": 67.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FRT": {
@@ -3176,7 +3176,7 @@
   "industry": "REIT - Retail",
   "current_price": 113.18000030517578,
   "previous_close": 112.37999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FSLR": {
@@ -3186,7 +3186,7 @@
   "industry": "Solar",
   "current_price": 149.66000366210938,
   "previous_close": 153.22000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "FTV": {
@@ -3196,7 +3196,7 @@
   "industry": "Scientific & Technical Instruments",
   "current_price": 68.43000030517578,
   "previous_close": 68.0,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GD": {
@@ -3206,7 +3206,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 377.1099853515625,
   "previous_close": 374.1700134277344,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GDDY": {
@@ -3216,7 +3216,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 100.62000274658203,
   "previous_close": 98.1500015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GE": {
@@ -3226,7 +3226,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 336.82000732421875,
   "previous_close": 339.5400085449219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GEHC": {
@@ -3236,7 +3236,7 @@
   "industry": "Medical Devices",
   "current_price": 84.08999633789062,
   "previous_close": 82.72000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GEN": {
@@ -3246,7 +3246,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 32.27000045776367,
   "previous_close": 31.31999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GEV": {
@@ -3256,7 +3256,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 785.1699829101562,
   "previous_close": 841.3900146484375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GILD": {
@@ -3266,7 +3266,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 174.9199981689453,
   "previous_close": 171.8000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GIS": {
@@ -3276,7 +3276,7 @@
   "industry": "Packaged Foods",
   "current_price": 33.5099983215332,
   "previous_close": 33.33000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GL": {
@@ -3286,7 +3286,7 @@
   "industry": "Insurance - Life",
   "current_price": 154.41000366210938,
   "previous_close": 154.0500030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GLW": {
@@ -3296,7 +3296,7 @@
   "industry": "Electronic Components",
   "current_price": 112.93000030517578,
   "previous_close": 119.62999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GM": {
@@ -3306,7 +3306,7 @@
   "industry": "Auto Manufacturers",
   "current_price": 84.38999938964844,
   "previous_close": 81.58000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GNRC": {
@@ -3316,7 +3316,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 227.55999755859375,
   "previous_close": 234.77000427246094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GOOGL": {
@@ -3326,7 +3326,7 @@
   "industry": "Internet Content & Information",
   "current_price": 285.3900146484375,
   "previous_close": 291.7099914550781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GPC": {
@@ -3336,7 +3336,7 @@
   "industry": "Auto Parts",
   "current_price": 125.25,
   "previous_close": 122.83999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GPN": {
@@ -3346,7 +3346,7 @@
   "industry": "Specialty Business Services",
   "current_price": 94.56999969482422,
   "previous_close": 95.58999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "GS": {
@@ -3356,7 +3356,7 @@
   "industry": "Capital Markets",
   "current_price": 819.5,
   "previous_close": 842.5700073242188,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HAL": {
@@ -3366,7 +3366,7 @@
   "industry": "Oil & Gas Equipment & Services",
   "current_price": 31.65999984741211,
   "previous_close": 31.56999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HAS": {
@@ -3376,7 +3376,7 @@
   "industry": "Leisure",
   "current_price": 112.62000274658203,
   "previous_close": 111.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HBAN": {
@@ -3386,7 +3386,7 @@
   "industry": "Banks - Regional",
   "current_price": 14.300000190734863,
   "previous_close": 14.34000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HCA": {
@@ -3396,7 +3396,7 @@
   "industry": "Medical Care Facilities",
   "current_price": 470.6300048828125,
   "previous_close": 461.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HIG": {
@@ -3406,7 +3406,7 @@
   "industry": "Insurance - Diversified",
   "current_price": 134.47000122070312,
   "previous_close": 134.14999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HII": {
@@ -3416,7 +3416,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 315.1199951171875,
   "previous_close": 311.0799865722656,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HON": {
@@ -3426,7 +3426,7 @@
   "industry": "Conglomerates",
   "current_price": 232.74000549316406,
   "previous_close": 237.32000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HONA": {
@@ -3436,7 +3436,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 164.9199981689453,
   "previous_close": 172.25999450683594,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HOOD": {
@@ -3446,7 +3446,7 @@
   "industry": "Capital Markets",
   "current_price": 69.05999755859375,
   "previous_close": 73.19999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HPE": {
@@ -3456,7 +3456,7 @@
   "industry": "Communication Equipment",
   "current_price": 46.220001220703125,
   "previous_close": 48.0099983215332,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HPQ": {
@@ -3466,7 +3466,7 @@
   "industry": "Computer Hardware",
   "current_price": 31.5,
   "previous_close": 31.540000915527344,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HRL": {
@@ -3476,7 +3476,7 @@
   "industry": "Packaged Foods",
   "current_price": 20.299999237060547,
   "previous_close": 19.510000228881836,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HSIC": {
@@ -3486,7 +3486,7 @@
   "industry": "Medical Distribution",
   "current_price": 84.75,
   "previous_close": 83.94999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HST": {
@@ -3496,7 +3496,7 @@
   "industry": "REIT - Hotel & Motel",
   "current_price": 25.799999237060547,
   "previous_close": 25.65999984741211,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HSY": {
@@ -3506,7 +3506,7 @@
   "industry": "Confectioners",
   "current_price": 178.55999755859375,
   "previous_close": 176.9600067138672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HUBB": {
@@ -3516,7 +3516,7 @@
   "industry": "Electrical Equipment & Parts",
   "current_price": 442.8500061035156,
   "previous_close": 454.9200134277344,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HUM": {
@@ -3526,7 +3526,7 @@
   "industry": "Healthcare Plans",
   "current_price": 429.6099853515625,
   "previous_close": 431.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "HWM": {
@@ -3536,7 +3536,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 228.63999938964844,
   "previous_close": 231.35000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IBKR": {
@@ -3546,7 +3546,7 @@
   "industry": "Capital Markets",
   "current_price": 75.04000091552734,
   "previous_close": 77.1500015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IBM": {
@@ -3556,7 +3556,7 @@
   "industry": "Information Technology Services",
   "current_price": 270.6099853515625,
   "previous_close": 274.6700134277344,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IEX": {
@@ -3566,7 +3566,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 236.55999755859375,
   "previous_close": 238.72000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IFF": {
@@ -3576,7 +3576,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 85.72000122070312,
   "previous_close": 84.87000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ILMN": {
@@ -3586,7 +3586,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 210.75,
   "previous_close": 217.69000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "INCY": {
@@ -3596,7 +3596,7 @@
   "industry": "Biotechnology",
   "current_price": 120.37000274658203,
   "previous_close": 117.36000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "INTC": {
@@ -3606,7 +3606,7 @@
   "industry": "Semiconductors",
   "current_price": 58.5099983215332,
   "previous_close": 63.060001373291016,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "INVH": {
@@ -3616,7 +3616,7 @@
   "industry": "REIT - Residential",
   "current_price": 27.75,
   "previous_close": 27.549999237060547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IP": {
@@ -3626,7 +3626,7 @@
   "industry": "Packaging & Containers",
   "current_price": 32.72999954223633,
   "previous_close": 32.16999816894531,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IQV": {
@@ -3636,7 +3636,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 265.17999267578125,
   "previous_close": 260.7300109863281,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IR": {
@@ -3646,7 +3646,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 87.87000274658203,
   "previous_close": 88.47000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IRM": {
@@ -3656,7 +3656,7 @@
   "industry": "REIT - Specialty",
   "current_price": 105.55999755859375,
   "previous_close": 106.80999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "IVZ": {
@@ -3666,7 +3666,7 @@
   "industry": "Asset Management",
   "current_price": 29.09000015258789,
   "previous_close": 29.360000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "J": {
@@ -3676,7 +3676,7 @@
   "industry": "Engineering & Construction",
   "current_price": 155.44000244140625,
   "previous_close": 154.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "JBHT": {
@@ -3686,7 +3686,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 237.0399932861328,
   "previous_close": 238.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "JBL": {
@@ -3696,7 +3696,7 @@
   "industry": "Electronic Components",
   "current_price": 245.67999267578125,
   "previous_close": 257.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "JCI": {
@@ -3706,7 +3706,7 @@
   "industry": "Building Products & Equipment",
   "current_price": 144.2899932861328,
   "previous_close": 147.63999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "JPM": {
@@ -3716,7 +3716,7 @@
   "industry": "Banks - Diversified",
   "current_price": 317.8500061035156,
   "previous_close": 320.9100036621094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KDP": {
@@ -3726,7 +3726,7 @@
   "industry": "Beverages - Non-Alcoholic",
   "current_price": 35.15999984741211,
   "previous_close": 34.9900016784668,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KEY": {
@@ -3736,7 +3736,7 @@
   "industry": "Banks - Regional",
   "current_price": 19.219999313354492,
   "previous_close": 19.469999313354492,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KEYS": {
@@ -3746,7 +3746,7 @@
   "industry": "Scientific & Technical Instruments",
   "current_price": 291.739990234375,
   "previous_close": 303.0299987792969,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KIM": {
@@ -3756,7 +3756,7 @@
   "industry": "REIT - Retail",
   "current_price": 25.3799991607666,
   "previous_close": 25.399999618530273,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KKR": {
@@ -3766,7 +3766,7 @@
   "industry": "Asset Management",
   "current_price": 94.7699966430664,
   "previous_close": 96.76000213623047,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KMB": {
@@ -3776,7 +3776,7 @@
   "industry": "Household & Personal Products",
   "current_price": 109.7699966430664,
   "previous_close": 109.55999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "KMI": {
@@ -3786,7 +3786,7 @@
   "industry": "Oil & Gas Midstream",
   "current_price": 33.22999954223633,
   "previous_close": 33.11000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "L": {
@@ -3796,7 +3796,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 109.16999816894531,
   "previous_close": 108.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LDOS": {
@@ -3806,7 +3806,7 @@
   "industry": "Information Technology Services",
   "current_price": 140.6699981689453,
   "previous_close": 140.8300018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LH": {
@@ -3816,7 +3816,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 381.8299865722656,
   "previous_close": 376.57000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LHX": {
@@ -3826,7 +3826,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 270.1499938964844,
   "previous_close": 269.82000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LII": {
@@ -3836,7 +3836,7 @@
   "industry": "Building Products & Equipment",
   "current_price": 368.1400146484375,
   "previous_close": 363.1499938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LITE": {
@@ -3846,7 +3846,7 @@
   "industry": "Communication Equipment",
   "current_price": 577.8699951171875,
   "previous_close": 612.6400146484375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LNT": {
@@ -3856,7 +3856,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 73.58999633789062,
   "previous_close": 73.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LOW": {
@@ -3866,7 +3866,7 @@
   "industry": "Home Improvement Retail",
   "current_price": 239.52999877929688,
   "previous_close": 238.0800018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LUV": {
@@ -3876,7 +3876,7 @@
   "industry": "Airlines",
   "current_price": 47.22999954223633,
   "previous_close": 47.130001068115234,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LVS": {
@@ -3886,7 +3886,7 @@
   "industry": "Resorts & Casinos",
   "current_price": 36.36000061035156,
   "previous_close": 35.59000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LYB": {
@@ -3896,7 +3896,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 55.380001068115234,
   "previous_close": 55.11000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "LYV": {
@@ -3906,7 +3906,7 @@
   "industry": "Entertainment",
   "current_price": 191.64999389648438,
   "previous_close": 189.39999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MAA": {
@@ -3916,7 +3916,7 @@
   "industry": "REIT - Residential",
   "current_price": 118.37999725341797,
   "previous_close": 117.4000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MAR": {
@@ -3926,7 +3926,7 @@
   "industry": "Lodging",
   "current_price": 423.0299987792969,
   "previous_close": 424.04998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MAS": {
@@ -3936,7 +3936,7 @@
   "industry": "Building Products & Equipment",
   "current_price": 87.93000030517578,
   "previous_close": 87.01000213623047,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MCHP": {
@@ -3946,7 +3946,7 @@
   "industry": "Semiconductors",
   "current_price": 62.5,
   "previous_close": 66.83999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MCK": {
@@ -3956,7 +3956,7 @@
   "industry": "Medical Distribution",
   "current_price": 1073.800048828125,
   "previous_close": 1054.8599853515625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MDLZ": {
@@ -3966,7 +3966,7 @@
   "industry": "Confectioners",
   "current_price": 66.52999877929688,
   "previous_close": 66.45999908447266,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MDT": {
@@ -3976,7 +3976,7 @@
   "industry": "Medical Devices",
   "current_price": 94.05999755859375,
   "previous_close": 92.97000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MET": {
@@ -3986,7 +3986,7 @@
   "industry": "Insurance - Life",
   "current_price": 99.52999877929688,
   "previous_close": 99.4800033569336,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MGM": {
@@ -3996,7 +3996,7 @@
   "industry": "Resorts & Casinos",
   "current_price": 32.77000045776367,
   "previous_close": 33.459999084472656,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MMM": {
@@ -4006,7 +4006,7 @@
   "industry": "Conglomerates",
   "current_price": 192.0399932861328,
   "previous_close": 190.97000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MO": {
@@ -4016,7 +4016,7 @@
   "industry": "Tobacco",
   "current_price": 79.27999877929688,
   "previous_close": 77.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MOS": {
@@ -4026,7 +4026,7 @@
   "industry": "Agricultural Inputs",
   "current_price": 21.40999984741211,
   "previous_close": 21.8799991607666,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MPC": {
@@ -4036,7 +4036,7 @@
   "industry": "Oil & Gas Refining & Marketing",
   "current_price": 376.2099914550781,
   "previous_close": 375.7799987792969,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MPWR": {
@@ -4046,7 +4046,7 @@
   "industry": "Semiconductors",
   "current_price": 1339.739990234375,
   "previous_close": 1458.0899658203125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MRK": {
@@ -4056,7 +4056,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 144.55999755859375,
   "previous_close": 142.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MRNA": {
@@ -4066,7 +4066,7 @@
   "industry": "Biotechnology",
   "current_price": 253.33999633789062,
   "previous_close": 245.9600067138672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MRVL": {
@@ -4076,7 +4076,7 @@
   "industry": "Semiconductors",
   "current_price": 151.91000366210938,
   "previous_close": 161.4499969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MS": {
@@ -4086,7 +4086,7 @@
   "industry": "Capital Markets",
   "current_price": 169.89999389648438,
   "previous_close": 173.72999572753906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MTB": {
@@ -4096,7 +4096,7 @@
   "industry": "Banks - Regional",
   "current_price": 206.97999572753906,
   "previous_close": 208.3699951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "MU": {
@@ -4106,7 +4106,7 @@
   "industry": "Semiconductors",
   "current_price": 727.0800170898438,
   "previous_close": 761.0999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NCLH": {
@@ -4116,7 +4116,7 @@
   "industry": "Travel Services",
   "current_price": 18.639999389648438,
   "previous_close": 19.139999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NEE": {
@@ -4126,7 +4126,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 87.44000244140625,
   "previous_close": 87.44000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NEM": {
@@ -4136,7 +4136,7 @@
   "industry": "Gold",
   "current_price": 114.43000030517578,
   "previous_close": 110.83999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NFLX": {
@@ -4146,7 +4146,7 @@
   "industry": "Entertainment",
   "current_price": 57.97999954223633,
   "previous_close": 59.779998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NI": {
@@ -4156,7 +4156,7 @@
   "industry": "Utilities - Regulated Gas",
   "current_price": 44.689998626708984,
   "previous_close": 44.810001373291016,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NKE": {
@@ -4166,7 +4166,7 @@
   "industry": "Footwear & Accessories",
   "current_price": 34.7400016784668,
   "previous_close": 36.06999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NOC": {
@@ -4176,7 +4176,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 586.7999877929688,
   "previous_close": 585.6300048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NRG": {
@@ -4186,7 +4186,7 @@
   "industry": "Utilities - Independent Power Producers",
   "current_price": 99.38999938964844,
   "previous_close": 102.9000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NSC": {
@@ -4196,7 +4196,7 @@
   "industry": "Railroads",
   "current_price": 338.9100036621094,
   "previous_close": 338.20001220703125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NTAP": {
@@ -4206,7 +4206,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 172.4199981689453,
   "previous_close": 175.19000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NTRS": {
@@ -4216,7 +4216,7 @@
   "industry": "Asset Management",
   "current_price": 168.39999389648438,
   "previous_close": 170.3699951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NWS": {
@@ -4226,7 +4226,7 @@
   "industry": "Entertainment",
   "current_price": 29.43000030517578,
   "previous_close": 28.90999984741211,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NWSA": {
@@ -4236,7 +4236,7 @@
   "industry": "Entertainment",
   "current_price": 26.200000762939453,
   "previous_close": 25.829999923706055,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "NXPI": {
@@ -4246,7 +4246,7 @@
   "industry": "Semiconductors",
   "current_price": 268.6000061035156,
   "previous_close": 286.82000732421875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "O": {
@@ -4256,7 +4256,17 @@
   "industry": "REIT - Retail",
   "current_price": 60.25,
   "previous_close": 59.599998474121094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
+  "data_source": "yfinance"
+ },
+ "OKE": {
+  "ticker": "OKE",
+  "company_name": "ONEOK, Inc.",
+  "sector": "Energy",
+  "industry": "Oil & Gas Midstream",
+  "current_price": 92.16000366210938,
+  "previous_close": 90.62999725341797,
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "OKTA": {
@@ -4266,7 +4276,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 228.41000366210938,
   "previous_close": 232.1699981689453,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "OMC": {
@@ -4276,7 +4286,7 @@
   "industry": "Advertising Agencies",
   "current_price": 93.47000122070312,
   "previous_close": 92.2699966430664,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ON": {
@@ -4286,7 +4296,7 @@
   "industry": "Semiconductors",
   "current_price": 66.38999938964844,
   "previous_close": 71.55000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "P": {
@@ -4296,7 +4306,7 @@
   "industry": "Computer Hardware",
   "current_price": 112.41000366210938,
   "previous_close": 119.31999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PANW": {
@@ -4306,7 +4316,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 466.6099853515625,
   "previous_close": 461.9100036621094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PCAR": {
@@ -4316,7 +4326,7 @@
   "industry": "Farm & Heavy Construction Machinery",
   "current_price": 113.69000244140625,
   "previous_close": 113.11000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PCG": {
@@ -4326,7 +4336,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 14.569999694824219,
   "previous_close": 14.640000343322754,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PEG": {
@@ -4336,7 +4346,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 76.26000213623047,
   "previous_close": 76.80000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PFE": {
@@ -4346,7 +4356,7 @@
   "industry": "Drug Manufacturers - General",
   "current_price": 28.860000610351562,
   "previous_close": 28.31999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PFG": {
@@ -4356,7 +4366,7 @@
   "industry": "Asset Management",
   "current_price": 109.7300033569336,
   "previous_close": 109.44999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PH": {
@@ -4366,7 +4376,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 951.0999755859375,
   "previous_close": 960.6500244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PHM": {
@@ -4376,7 +4386,7 @@
   "industry": "Residential Construction",
   "current_price": 128.16000366210938,
   "previous_close": 126.9800033569336,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PKG": {
@@ -4386,7 +4396,7 @@
   "industry": "Packaging & Containers",
   "current_price": 247.32000732421875,
   "previous_close": 245.8699951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PLD": {
@@ -4396,7 +4406,7 @@
   "industry": "REIT - Industrial",
   "current_price": 128.3699951171875,
   "previous_close": 127.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PLTR": {
@@ -4406,7 +4416,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 177.9199981689453,
   "previous_close": 181.77000427246094,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PM": {
@@ -4416,7 +4426,7 @@
   "industry": "Tobacco",
   "current_price": 190.6199951171875,
   "previous_close": 188.0500030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PNC": {
@@ -4426,7 +4436,7 @@
   "industry": "Banks - Regional",
   "current_price": 212.82000732421875,
   "previous_close": 214.3800048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PNR": {
@@ -4436,7 +4446,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 71.19999694824219,
   "previous_close": 70.79000091552734,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PNW": {
@@ -4446,7 +4456,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 105.31999969482422,
   "previous_close": 104.66999816894531,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PODD": {
@@ -4456,7 +4466,7 @@
   "industry": "Medical Devices",
   "current_price": 133.11000061035156,
   "previous_close": 132.1300048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PPG": {
@@ -4466,7 +4476,7 @@
   "industry": "Specialty Chemicals",
   "current_price": 125.44000244140625,
   "previous_close": 124.41000366210938,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PPL": {
@@ -4476,7 +4486,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 35.81999969482422,
   "previous_close": 35.7400016784668,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PRU": {
@@ -4486,7 +4496,7 @@
   "industry": "Insurance - Life",
   "current_price": 119.20999908447266,
   "previous_close": 119.37000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PSX": {
@@ -4496,7 +4506,7 @@
   "industry": "Oil & Gas Refining & Marketing",
   "current_price": 251.8300018310547,
   "previous_close": 251.22999572753906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PTC": {
@@ -4506,7 +4516,7 @@
   "industry": "Software - Application",
   "current_price": 196.5,
   "previous_close": 196.60000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PWR": {
@@ -4516,7 +4526,7 @@
   "industry": "Engineering & Construction",
   "current_price": 654.8499755859375,
   "previous_close": 680.280029296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "PYPL": {
@@ -4526,7 +4536,7 @@
   "industry": "Credit Services",
   "current_price": 57.5099983215332,
   "previous_close": 58.029998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "Q": {
@@ -4536,7 +4546,7 @@
   "industry": "Semiconductor Equipment & Materials",
   "current_price": 115.47000122070312,
   "previous_close": 121.69000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "QCOM": {
@@ -4546,7 +4556,7 @@
   "industry": "Semiconductors",
   "current_price": 161.97000122070312,
   "previous_close": 169.02999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RCL": {
@@ -4556,7 +4566,7 @@
   "industry": "Travel Services",
   "current_price": 329.6199951171875,
   "previous_close": 333.1000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RDDT": {
@@ -4566,7 +4576,7 @@
   "industry": "Internet Content & Information",
   "current_price": 97.38999938964844,
   "previous_close": 97.56999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "REG": {
@@ -4576,7 +4586,7 @@
   "industry": "REIT - Retail",
   "current_price": 76.22000122070312,
   "previous_close": 75.05000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "REGN": {
@@ -4586,7 +4596,7 @@
   "industry": "Biotechnology",
   "current_price": 1018.8400268554688,
   "previous_close": 1001.3699951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RF": {
@@ -4596,7 +4606,7 @@
   "industry": "Banks - Regional",
   "current_price": 26.43000030517578,
   "previous_close": 26.5,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RJF": {
@@ -4606,7 +4616,7 @@
   "industry": "Asset Management",
   "current_price": 161.63999938964844,
   "previous_close": 162.10000610351562,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RL": {
@@ -4616,7 +4626,7 @@
   "industry": "Apparel Manufacturing",
   "current_price": 399.9700012207031,
   "previous_close": 404.55999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ROK": {
@@ -4626,7 +4636,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 402.6199951171875,
   "previous_close": 406.92999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ROST": {
@@ -4636,7 +4646,7 @@
   "industry": "Apparel Retail",
   "current_price": 205.02999877929688,
   "previous_close": 206.80999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RTX": {
@@ -4646,7 +4656,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 206.25999450683594,
   "previous_close": 205.49000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "RVTY": {
@@ -4656,7 +4666,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 157.52999877929688,
   "previous_close": 155.86000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SBAC": {
@@ -4666,7 +4676,7 @@
   "industry": "REIT - Specialty",
   "current_price": 181.6999969482422,
   "previous_close": 173.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SBUX": {
@@ -4676,7 +4686,7 @@
   "industry": "Restaurants",
   "current_price": 109.37000274658203,
   "previous_close": 109.4000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SCHW": {
@@ -4686,7 +4696,7 @@
   "industry": "Capital Markets",
   "current_price": 89.88999938964844,
   "previous_close": 90.52999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SJM": {
@@ -4696,7 +4706,7 @@
   "industry": "Packaged Foods",
   "current_price": 136.16000366210938,
   "previous_close": 132.5800018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SKYD": {
@@ -4706,7 +4716,7 @@
   "industry": "Entertainment",
   "current_price": 6.409999847412109,
   "previous_close": 6.380000114440918,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SLB": {
@@ -4716,7 +4726,7 @@
   "industry": "Oil & Gas Equipment & Services",
   "current_price": 48.43000030517578,
   "previous_close": 49.150001525878906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SMCI": {
@@ -4726,7 +4736,7 @@
   "industry": "Computer Hardware",
   "current_price": 24.530000686645508,
   "previous_close": 25.93000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SNA": {
@@ -4736,7 +4746,7 @@
   "industry": "Tools & Accessories",
   "current_price": 360.8800048828125,
   "previous_close": 357.7200012207031,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SNDK": {
@@ -4746,7 +4756,7 @@
   "industry": "Computer Hardware",
   "current_price": 102.45999908447266,
   "previous_close": 101.12000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SNPS": {
@@ -4756,7 +4766,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 406.45001220703125,
   "previous_close": 425.95001220703125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SO": {
@@ -4766,7 +4776,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 95.81999969482422,
   "previous_close": 96.1500015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SOLV": {
@@ -4776,7 +4786,7 @@
   "industry": "Medical Instruments & Supplies",
   "current_price": 86.69000244140625,
   "previous_close": 85.5,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SPG": {
@@ -4786,7 +4796,7 @@
   "industry": "REIT - Retail",
   "current_price": 232.58999633789062,
   "previous_close": 230.5399932861328,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SRE": {
@@ -4796,7 +4806,7 @@
   "industry": "Utilities - Diversified",
   "current_price": 81.83000183105469,
   "previous_close": 81.80999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "STE": {
@@ -4806,7 +4816,7 @@
   "industry": "Medical Devices",
   "current_price": 260.3599853515625,
   "previous_close": 255.99000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "STLD": {
@@ -4816,7 +4826,7 @@
   "industry": "Steel",
   "current_price": 232.91000366210938,
   "previous_close": 225.0800018310547,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "STT": {
@@ -4826,7 +4836,7 @@
   "industry": "Asset Management",
   "current_price": 163.19000244140625,
   "previous_close": 164.24000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "STX": {
@@ -4836,7 +4846,7 @@
   "industry": "Computer Hardware",
   "current_price": 543.1199951171875,
   "previous_close": 581.6900024414062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SW": {
@@ -4846,7 +4856,7 @@
   "industry": "Packaging & Containers",
   "current_price": 42.02000045776367,
   "previous_close": 42.150001525878906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SWK": {
@@ -4856,7 +4866,7 @@
   "industry": "Tools & Accessories",
   "current_price": 109.58000183105469,
   "previous_close": 109.36000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SWKS": {
@@ -4866,7 +4876,7 @@
   "industry": "Semiconductors",
   "current_price": 81.69000244140625,
   "previous_close": 81.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SYF": {
@@ -4876,7 +4886,7 @@
   "industry": "Credit Services",
   "current_price": 66.01000213623047,
   "previous_close": 66.55000305175781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "SYY": {
@@ -4886,7 +4896,7 @@
   "industry": "Food Distribution",
   "current_price": 83.37999725341797,
   "previous_close": 82.16000366210938,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "T": {
@@ -4896,7 +4906,7 @@
   "industry": "Telecom Services",
   "current_price": 22.899999618530273,
   "previous_close": 22.889999389648438,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TDG": {
@@ -4906,7 +4916,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 1216.8199462890625,
   "previous_close": 1219.1199951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TDY": {
@@ -4916,7 +4926,7 @@
   "industry": "Scientific & Technical Instruments",
   "current_price": 673.7999877929688,
   "previous_close": 683.780029296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TECH": {
@@ -4926,7 +4936,7 @@
   "industry": "Biotechnology",
   "current_price": 72.98999786376953,
   "previous_close": 72.98999786376953,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TEL": {
@@ -4936,7 +4946,7 @@
   "industry": "Electronic Components",
   "current_price": 216.61000061035156,
   "previous_close": 216.41000366210938,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TER": {
@@ -4946,7 +4956,7 @@
   "industry": "Semiconductor Equipment & Materials",
   "current_price": 235.60000610351562,
   "previous_close": 254.9199981689453,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TFC": {
@@ -4956,7 +4966,7 @@
   "industry": "Banks - Regional",
   "current_price": 46.099998474121094,
   "previous_close": 46.400001525878906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TGT": {
@@ -4966,7 +4976,7 @@
   "industry": "Discount Stores",
   "current_price": 176.83999633789062,
   "previous_close": 175.9499969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TKO": {
@@ -4976,7 +4986,7 @@
   "industry": "Entertainment",
   "current_price": 208.3699951171875,
   "previous_close": 203.9600067138672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TMUS": {
@@ -4986,7 +4996,7 @@
   "industry": "Telecom Services",
   "current_price": 168.1699981689453,
   "previous_close": 168.72000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TPL": {
@@ -4996,7 +5006,7 @@
   "industry": "Oil & Gas E&P",
   "current_price": 279.70001220703125,
   "previous_close": 273.8399963378906,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TPR": {
@@ -5006,7 +5016,7 @@
   "industry": "Luxury Goods",
   "current_price": 128.2899932861328,
   "previous_close": 131.94000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TRGP": {
@@ -5016,7 +5026,7 @@
   "industry": "Oil & Gas Midstream",
   "current_price": 312.0899963378906,
   "previous_close": 303.1000061035156,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TRMB": {
@@ -5026,7 +5036,7 @@
   "industry": "Scientific & Technical Instruments",
   "current_price": 54.400001525878906,
   "previous_close": 54.4900016784668,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TROW": {
@@ -5036,7 +5046,7 @@
   "industry": "Asset Management",
   "current_price": 104.37999725341797,
   "previous_close": 104.54000091552734,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TRV": {
@@ -5046,7 +5056,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 407.7200012207031,
   "previous_close": 402.17999267578125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TSCO": {
@@ -5056,7 +5066,7 @@
   "industry": "Specialty Retail",
   "current_price": 37.38999938964844,
   "previous_close": 37.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TSLA": {
@@ -5066,7 +5076,7 @@
   "industry": "Auto Manufacturers",
   "current_price": 410.6499938964844,
   "previous_close": 424.760009765625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TSN": {
@@ -5076,7 +5086,7 @@
   "industry": "Farm Products",
   "current_price": 63.52000045776367,
   "previous_close": 62.68000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TTWO": {
@@ -5086,7 +5096,7 @@
   "industry": "Electronic Gaming & Multimedia",
   "current_price": 232.3800048828125,
   "previous_close": 229.1999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TWLO": {
@@ -5096,7 +5106,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 188.72999572753906,
   "previous_close": 192.27999877929688,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TXN": {
@@ -5106,7 +5116,7 @@
   "industry": "Semiconductors",
   "current_price": 282.19000244140625,
   "previous_close": 294.6300048828125,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "TXT": {
@@ -5116,7 +5126,7 @@
   "industry": "Aerospace & Defense",
   "current_price": 83.29000091552734,
   "previous_close": 83.66999816894531,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "UAL": {
@@ -5126,7 +5136,7 @@
   "industry": "Airlines",
   "current_price": 106.95999908447266,
   "previous_close": 108.94999694824219,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "UDR": {
@@ -5136,7 +5146,7 @@
   "industry": "REIT - Residential",
   "current_price": 37.369998931884766,
   "previous_close": 37.06999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "UHS": {
@@ -5146,7 +5156,7 @@
   "industry": "Medical Care Facilities",
   "current_price": 178.0500030517578,
   "previous_close": 175.6999969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ULTA": {
@@ -5156,7 +5166,7 @@
   "industry": "Specialty Retail",
   "current_price": 673.8900146484375,
   "previous_close": 636.4500122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "UPS": {
@@ -5166,7 +5176,7 @@
   "industry": "Integrated Freight & Logistics",
   "current_price": 119.0999984741211,
   "previous_close": 119.12999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "URI": {
@@ -5176,7 +5186,7 @@
   "industry": "Rental & Leasing Services",
   "current_price": 1137.72998046875,
   "previous_close": 1169.0,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "USB": {
@@ -5186,7 +5196,7 @@
   "industry": "Banks - Regional",
   "current_price": 56.720001220703125,
   "previous_close": 56.939998626708984,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VICI": {
@@ -5196,7 +5206,7 @@
   "industry": "REIT - Diversified",
   "current_price": 24.68000030517578,
   "previous_close": 24.43000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VLO": {
@@ -5206,7 +5216,7 @@
   "industry": "Oil & Gas Refining & Marketing",
   "current_price": 356.3800048828125,
   "previous_close": 356.8599853515625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VMC": {
@@ -5216,7 +5226,7 @@
   "industry": "Building Materials",
   "current_price": 292.1499938964844,
   "previous_close": 290.04998779296875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VMRK": {
@@ -5226,7 +5236,7 @@
   "industry": "REIT - Residential",
   "current_price": 66.38999938964844,
   "previous_close": 65.44000244140625,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VRT": {
@@ -5236,7 +5246,7 @@
   "industry": "Electrical Equipment & Parts",
   "current_price": 191.5399932861328,
   "previous_close": 205.5399932861328,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VRTX": {
@@ -5246,7 +5256,7 @@
   "industry": "Biotechnology",
   "current_price": 547.3400268554688,
   "previous_close": 532.75,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VST": {
@@ -5256,7 +5266,7 @@
   "industry": "Utilities - Independent Power Producers",
   "current_price": 129.0500030517578,
   "previous_close": 133.72000122070312,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VTR": {
@@ -5266,7 +5276,7 @@
   "industry": "REIT - Healthcare Facilities",
   "current_price": 90.73999786376953,
   "previous_close": 88.88999938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VTRS": {
@@ -5276,7 +5286,7 @@
   "industry": "Drug Manufacturers - Specialty & Generic",
   "current_price": 20.459999084472656,
   "previous_close": 19.8700008392334,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VYLR": {
@@ -5286,7 +5296,7 @@
   "industry": "Shell Companies",
   "current_price": 71.0999984741211,
   "previous_close": 71.5199966430664,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "VZ": {
@@ -5296,7 +5306,7 @@
   "industry": "Telecom Services",
   "current_price": 48.45000076293945,
   "previous_close": 47.43000030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WAB": {
@@ -5306,7 +5316,7 @@
   "industry": "Railroads",
   "current_price": 298.6600036621094,
   "previous_close": 301.9599914550781,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WAT": {
@@ -5316,7 +5326,7 @@
   "industry": "Diagnostics & Research",
   "current_price": 486.44000244140625,
   "previous_close": 484.1499938964844,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WDAY": {
@@ -5326,7 +5336,7 @@
   "industry": "Software - Application",
   "current_price": 173.52000427246094,
   "previous_close": 170.5500030517578,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WDC": {
@@ -5336,7 +5346,7 @@
   "industry": "Computer Hardware",
   "current_price": 315.6400146484375,
   "previous_close": 329.7799987792969,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WEC": {
@@ -5346,7 +5356,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 119.31999969482422,
   "previous_close": 119.33000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WELL": {
@@ -5356,7 +5366,7 @@
   "industry": "REIT - Healthcare Facilities",
   "current_price": 254.11000061035156,
   "previous_close": 250.74000549316406,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WFC": {
@@ -5366,7 +5376,7 @@
   "industry": "Banks - Diversified",
   "current_price": 80.58999633789062,
   "previous_close": 81.05999755859375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WMB": {
@@ -5376,7 +5386,7 @@
   "industry": "Oil & Gas Midstream",
   "current_price": 73.0999984741211,
   "previous_close": 73.83000183105469,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WRB": {
@@ -5386,7 +5396,7 @@
   "industry": "Insurance - Property & Casualty",
   "current_price": 76.88999938964844,
   "previous_close": 76.62999725341797,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WSM": {
@@ -5396,7 +5406,7 @@
   "industry": "Specialty Retail",
   "current_price": 193.32000732421875,
   "previous_close": 192.9499969482422,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WTW": {
@@ -5406,7 +5416,7 @@
   "industry": "Insurance Brokers",
   "current_price": 355.6099853515625,
   "previous_close": 353.239990234375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WY": {
@@ -5416,7 +5426,7 @@
   "industry": "REIT - Specialty",
   "current_price": 20.209999084472656,
   "previous_close": 20.770000457763672,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "WYNN": {
@@ -5426,7 +5436,7 @@
   "industry": "Resorts & Casinos",
   "current_price": 82.8499984741211,
   "previous_close": 81.9000015258789,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "XEL": {
@@ -5436,7 +5446,7 @@
   "industry": "Utilities - Regulated Electric",
   "current_price": 81.76000213623047,
   "previous_close": 82.41000366210938,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "XOM": {
@@ -5446,7 +5456,7 @@
   "industry": "Oil & Gas Integrated",
   "current_price": 162.3000030517578,
   "previous_close": 161.3699951171875,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "XYL": {
@@ -5456,7 +5466,7 @@
   "industry": "Specialty Industrial Machinery",
   "current_price": 100.37000274658203,
   "previous_close": 100.12000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "XYZ": {
@@ -5466,7 +5476,7 @@
   "industry": "Software - Infrastructure",
   "current_price": 76.94000244140625,
   "previous_close": 78.12000274658203,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ZBH": {
@@ -5476,7 +5486,7 @@
   "industry": "Medical Devices",
   "current_price": 109.18000030517578,
   "previous_close": 106.08999633789062,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  },
  "ZBRA": {
@@ -5486,7 +5496,7 @@
   "industry": "Communication Equipment",
   "current_price": 332.1499938964844,
   "previous_close": 328.8900146484375,
-  "last_updated": "2026-12-06 11:15:21",
+  "last_updated": "2026-12-06 11:15:09",
   "data_source": "yfinance"
  }
 }

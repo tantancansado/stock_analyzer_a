@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-04T08:21:17",
+  "generated_at": "2026-12-06T11:25:40",
   "positions_checked": 44,
-  "total": 6,
-  "high_count": 6,
+  "total": 7,
+  "high_count": 7,
   "alerts": [
+    {
+      "ticker": "INTU",
+      "company_name": "Intuit Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-11-09",
+      "type": "STOP_BREACHED",
+      "reason": "Precio 275.46 por debajo del stop 314.18",
+      "severity": "HIGH"
+    },
     {
       "ticker": "COF",
       "company_name": "Capital One Financial Corporation",
@@ -28,16 +37,16 @@
       "strategy": "VALUE",
       "signal_date": "2026-11-09",
       "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -4% \u2014 sobrevalorado",
+      "reason": "analyst_upside ahora -7% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {
-      "ticker": "INTU",
-      "company_name": "Intuit Inc.",
+      "ticker": "DPZ",
+      "company_name": "Domino's Pizza, Inc.",
       "strategy": "VALUE",
-      "signal_date": "2026-11-09",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 275.46 por debajo del stop 314.18",
+      "signal_date": "2026-11-10",
+      "type": "THESIS_BROKEN",
+      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {
@@ -50,12 +59,12 @@
       "severity": "HIGH"
     },
     {
-      "ticker": "SAP",
-      "company_name": "SAP SE",
+      "ticker": "PAYX",
+      "company_name": "Paychex, Inc.",
       "strategy": "VALUE",
-      "signal_date": "2026-11-10",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 208.75 por debajo del stop 218.43",
+      "signal_date": "2026-12-01",
+      "type": "THESIS_BROKEN",
+      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
       "severity": "HIGH"
     }
   ]
