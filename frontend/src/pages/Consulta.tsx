@@ -95,12 +95,12 @@ export default function Consulta() {
     <>
       <PageHeader title="¿Y esta?" subtitle="Lo que diría la regla de Value US de cualquier empresa de EE. UU." />
 
-      <form onSubmit={enviar} className="glass rounded-2xl p-3 mb-5 flex flex-wrap items-center gap-2">
+      <form onSubmit={enviar} className="glass rounded-2xl p-3 mb-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
         <label htmlFor="ticker-consulta" className="sr-only">Ticker</label>
         <input id="ticker-consulta" value={texto} onChange={e => setTexto(e.target.value)} placeholder="Ticker, por ejemplo NKE"
                autoCapitalize="characters" autoComplete="off" spellCheck={false}
-               className="flex-1 min-w-[10rem] bg-transparent border border-border/50 rounded-lg px-3 py-2 text-cuerpo font-mono uppercase text-foreground placeholder:normal-case placeholder:font-sans placeholder:text-muted-foreground" />
-        <button type="submit" className="filter-btn active inline-flex items-center gap-1.5" disabled={cargando}>
+               className="w-full sm:flex-1 sm:min-w-[12rem] bg-transparent border border-border/50 rounded-lg px-3 py-2 text-cuerpo font-mono uppercase text-foreground placeholder:normal-case placeholder:font-sans placeholder:text-muted-foreground" />
+        <button type="submit" className="filter-btn active inline-flex items-center justify-center gap-1.5 w-full sm:w-auto" disabled={cargando}>
           {cargando ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}Pasarla por la regla
         </button>
       </form>

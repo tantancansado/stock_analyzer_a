@@ -9,7 +9,7 @@ export default function Calendar() {
   return (
     <PageTabs
       tabs={[
-        { id: 'earnings',  icon: CalendarDays, label: 'Earnings',      content: <EarningsCalendar /> },
+        { id: 'earnings',  icon: CalendarDays, label: 'Resultados',    content: <EarningsCalendar /> },
         { id: 'catalysts', icon: Zap, label: 'Catalizadores', content: <CatalystCalendar /> },
       ]}
     />

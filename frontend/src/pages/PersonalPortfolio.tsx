@@ -1543,7 +1543,7 @@ export default function PersonalPortfolio() {
         <div className="glass rounded-2xl p-12 text-center animate-fade-in-up">
           <Wallet size={40} className="mx-auto text-muted-foreground mb-4" />
           <p className="text-foreground font-semibold mb-1">Sin posiciones todavía</p>
-          <p className="text-cuerpo text-muted-foreground">Añade tus posiciones arriba y el análisis IA se generará automáticamente.</p>
+          <p className="text-cuerpo text-muted-foreground">Añade tus posiciones arriba y verás el peso que les da la app, su precio objetivo y si toca vender.</p>
         </div>
       )}
 

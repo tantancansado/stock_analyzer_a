@@ -13,7 +13,7 @@ import CifrasClave from '../components/CifrasClave'
 
 const CATEGORY_CONFIG = {
   MACRO:          { label: 'Macro', color: '#6366f1', bg: 'bg-indigo-500/15',  border: 'border-indigo-500/30',  text: 'text-indigo-400',  icon: ChartColumn },
-  EARNINGS:       { label: 'Earnings', color: 'var(--success)', bg: 'bg-emerald-500/15', border: 'border-emerald-500/30', text: 'text-emerald-400', icon: TrendingUp },
+  EARNINGS:       { label: 'Resultados', color: 'var(--success)', bg: 'bg-emerald-500/15', border: 'border-emerald-500/30', text: 'text-emerald-400', icon: TrendingUp },
   FDA:            { label: 'FDA', color: 'var(--warn)', bg: 'bg-orange-500/15', border: 'border-orange-500/30', text: 'text-orange-400', icon: Pill },
   OPTIONS_EXPIRY: { label: 'OpEx', color: 'var(--special)', bg: 'bg-purple-500/15',  border: 'border-purple-500/30',  text: 'text-purple-400',  icon: AlarmClock },
   DIVIDEND:       { label: 'Dividendo', color: 'var(--warn)', bg: 'bg-amber-500/15',  border: 'border-amber-500/30',  text: 'text-amber-400',  icon: Banknote },
@@ -266,8 +266,8 @@ export default function CatalystCalendar() {
       <CifrasClave cifras={[
         { etiqueta: 'Total eventos', valor: totalEvents, sub: `${data?.horizon_days ?? 90}d horizonte` },
         { etiqueta: 'Esta semana', valor: thisWeek, sub: 'próximos 7 días', tono: thisWeek > 5 ? 'alarma' : 'aviso' },
-        { etiqueta: 'Alto impacto', valor: highImpact, sub: 'FOMC, earnings clave', tono: 'alarma' },
-        { etiqueta: 'Earnings', valor: earningsCount, sub: 'resultados próximos', tono: 'favor' },
+        { etiqueta: 'Alto impacto', valor: highImpact, sub: 'FOMC, resultados clave', tono: 'alarma' },
+        { etiqueta: 'Resultados', valor: earningsCount, sub: 'presentan pronto', tono: 'favor' },
       ]} />
 
       {/* Filter bar */}
