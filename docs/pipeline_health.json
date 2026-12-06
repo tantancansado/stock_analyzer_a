@@ -1,36 +1,36 @@
 {
   "origen": "github-actions",
-  "run_id": "47289178408",
-  "generated_at": "2026-12-04T08:40:14Z",
-  "pipeline_date": "2026-12-04",
-  "ok_count": 13,
-  "total": 13,
+  "run_id": "47640737491",
+  "generated_at": "2026-12-06T11:36:01Z",
+  "pipeline_date": "2026-12-06",
+  "ok_count": 8,
+  "total": 8,
   "modules": {
     "value_us": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities.csv",
       "columna_requerida": "entry_readiness",
       "columna_poblada": true,
-      "rows": 29,
+      "rows": 28,
       "min_rows": 20
     },
     "value_filtered": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities_filtered.csv",
       "columna_requerida": "entry_readiness, rr_operativo",
       "columna_poblada": true,
-      "rows": 29,
+      "rows": 28,
       "min_rows": 10
     },
     "fundamental": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/fundamental_scores.csv",
@@ -39,61 +39,32 @@
       "rows": 172,
       "min_rows": 50
     },
-    "technical": {
-      "status": "ok",
-      "date": "2026-12-04",
-      "days_ago": 0,
-      "stale_threshold_days": 2,
-      "path": "docs/technical_signals_summary.csv",
-      "columna_requerida": "bias",
-      "columna_poblada": true,
-      "rows": 52,
-      "min_rows": 30
-    },
-    "cerebro": {
-      "status": "ok",
-      "date": "2026-12-04",
-      "days_ago": 0,
-      "stale_threshold_days": 3,
-      "path": "docs/cerebro_briefing.json",
-      "columna_requerida": "sections",
-      "columna_poblada": true
-    },
-    "macro": {
-      "status": "ok",
-      "date": "2026-12-04",
-      "days_ago": 0,
-      "stale_threshold_days": 2,
-      "path": "docs/macro_radar.json",
-      "columna_requerida": "signals",
-      "columna_poblada": true
-    },
     "insiders": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 3,
       "path": "docs/recurring_insiders.csv",
       "columna_requerida": "purchase_count",
       "columna_poblada": true,
-      "rows": 18,
+      "rows": 16,
       "min_rows": 1
     },
     "portfolio": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 4,
       "path": "docs/portfolio_tracker/recommendations.csv",
       "columna_requerida": "signal_date",
       "columna_poblada": true,
-      "rows": 2018,
+      "rows": 2025,
       "min_rows": 1
     },
     "earnings": {
       "status": "ok",
       "date": "2026-11-29",
-      "days_ago": 5,
+      "days_ago": 7,
       "stale_threshold_days": 7,
       "path": "docs/tikr_earnings_data.json",
       "columna_requerida": "data",
@@ -101,38 +72,19 @@
     },
     "theses": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/theses.json"
     },
     "catalysts": {
       "status": "ok",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/catalysts.json",
       "columna_requerida": "events",
       "columna_poblada": true
-    },
-    "economic_cal": {
-      "status": "ok",
-      "date": "2026-12-04",
-      "days_ago": 0,
-      "stale_threshold_days": 7,
-      "path": "docs/economic_calendar.json",
-      "columna_requerida": "events",
-      "columna_poblada": true
-    },
-    "earnings_opts": {
-      "status": "ok",
-      "date": "2026-12-04",
-      "days_ago": 0,
-      "stale_threshold_days": 3,
-      "path": "privado/earnings_options.json",
-      "columna_requerida": "snapshots",
-      "columna_poblada": true,
-      "vacio_explicado": "ninguna posici\u00f3n tiene earnings dentro de 14d (los m\u00e1s pr\u00f3ximos, a 82d)"
     }
   }
 }
