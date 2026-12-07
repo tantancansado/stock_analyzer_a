@@ -215,6 +215,17 @@ _TIMEOUT_SEG = 120.0
 
 _anthropic_client = None
 
+# Por qué el último claude_chat devolvió None (None si fue bien). Deja a quien
+# llama distinguir un fallo transitorio ('timeout'/'api', se arregla solo en la
+# próxima pasada) de uno estructural ('sin_clave'/'sin_presupuesto'/'sin_saldo'/
+# 'cortada_pensando', accionable) y decidir si escalar en vez de adivinar.
+_ULTIMO_MOTIVO_FALLO: str | None = None
+
+
+def motivo_ultimo_fallo() -> str | None:
+    """Clasifica el último None de claude_chat; None si la última llamada fue bien."""
+    return _ULTIMO_MOTIVO_FALLO
+
 
 def _get_anthropic_client():
     global _anthropic_client
@@ -250,6 +261,7 @@ def claude_chat(
     system: str | None = None,
     esencial: bool = False,
     esfuerzo: str | None = None,
+    timeout: float | None = None,
 ) -> str | None:
     """
     Calls Anthropic Messages API. Returns text content or None on failure.
@@ -268,14 +280,17 @@ def claude_chat(
     siguen aceptando `temperature`. Se decide por lista explícita y no por
     "¿pone opus?", porque Sonnet 5 también la rechaza.
     """
+    global _ULTIMO_MOTIVO_FALLO
     client = _get_anthropic_client()
     if client is None:
+        _ULTIMO_MOTIVO_FALLO = 'sin_clave'
         return None
     # Tope de gasto mensual. `esencial` deja pasar el briefing diario aunque
     # quede poco margen: es el único mensaje del día y perderlo se nota.
     from claude_budget import hay_presupuesto, registrar_uso, resumen
     if not hay_presupuesto(coste_estimado=0.05, esencial=esencial):
         logger.warning("claude_chat: sin presupuesto este mes. %s", resumen())
+        _ULTIMO_MOTIVO_FALLO = 'sin_presupuesto'
         return None
     modelo = model.lower()
     sin_sampling = any(m in modelo for m in _SIN_SAMPLING)
@@ -294,14 +309,21 @@ def claude_chat(
             kwargs["temperature"] = temperature
         if system:
             kwargs["system"] = system
-        resp = client.messages.create(**kwargs)
+        # Timeout por llamada: el revisor nocturno hace una generación larga
+        # (lista entera + 16k tokens + pensamiento) para la que 120s se queda
+        # corto; en el paso crítico (ai_pick_verifier) 120s es lo que protege el
+        # job. with_options no muta el cliente compartido, crea una copia.
+        cliente = client.with_options(timeout=timeout) if timeout is not None else client
+        resp = cliente.messages.create(**kwargs)
         registrar_uso(resp, model)
-        if getattr(resp, "stop_reason", None) == "max_tokens":
+        cortada = getattr(resp, "stop_reason", None) == "max_tokens"
+        if cortada:
             logger.warning("claude_chat(%s): respuesta cortada en max_tokens=%s",
                            model, kwargs["max_tokens"])
         # Con adaptive thinking los bloques de pensamiento van primero: se
         # coge el de texto, no content[0].
         text = next((b.text for b in resp.content if getattr(b, "type", None) == "text"), None)
+        _ULTIMO_MOTIVO_FALLO = None if text else ('cortada_pensando' if cortada else 'api')
         return text
     except Exception as exc:
         # Devuelve None, no propaga: quien llama (ai_pick_verifier, cerebro,
@@ -312,6 +334,9 @@ def claude_chat(
         if es_error_de_credito(exc):
             registrar_fallo_credito(str(exc))
             logger.error("claude_chat(%s): SIN SALDO — %s", model, exc)
+            _ULTIMO_MOTIVO_FALLO = 'sin_saldo'
         else:
             logger.warning("claude_chat(%s): %s", model, exc)
+            es_timeout = 'timeout' in type(exc).__name__.lower() or 'timed out' in str(exc).lower()
+            _ULTIMO_MOTIVO_FALLO = 'timeout' if es_timeout else 'api'
         return None

@@ -138,6 +138,63 @@ class TestFailOpen:
         assert 'ANTHROPIC_API_KEY' in caplog.text
 
 
+class TestTimeoutPorLlamada:
+    def test_el_timeout_va_por_with_options_sin_mutar_el_cliente(self):
+        """El 6-dic la API dio timeout al revisor con los 120s del cliente. Una
+        llamada puede pedir más sin tocar el cliente compartido (ai_pick_verifier
+        sigue con sus 120s que protegen el job crítico)."""
+        c = MagicMock()
+        c.with_options.return_value.messages.create.return_value = _resp()
+        with patch.object(g, '_get_anthropic_client', return_value=c), \
+                patch('claude_budget.registrar_uso'):
+            g.claude_chat([{'role': 'user', 'content': 'x'}], model='claude-sonnet-5', timeout=300)
+        c.with_options.assert_called_once_with(timeout=300)
+        c.messages.create.assert_not_called()  # el cliente base no se usa
+
+    def test_sin_timeout_usa_el_cliente_base(self):
+        c = MagicMock()
+        c.messages.create.return_value = _resp()
+        with patch.object(g, '_get_anthropic_client', return_value=c), \
+                patch('claude_budget.registrar_uso'):
+            g.claude_chat([{'role': 'user', 'content': 'x'}], model='claude-sonnet-5')
+        c.with_options.assert_not_called()
+
+
+class TestMotivoUltimoFallo:
+    """El revisor necesita saber POR QUÉ falló para no adivinar entre cuatro
+    causas en la incidencia y para distinguir un parpadeo transitorio."""
+
+    def _llamar_con_fallo(self, exc):
+        c = MagicMock()
+        c.messages.create.side_effect = exc
+        with patch.object(g, '_get_anthropic_client', return_value=c):
+            g.claude_chat([{'role': 'user', 'content': 'x'}], model='claude-sonnet-5')
+        return g.motivo_ultimo_fallo()
+
+    def test_exito_deja_el_motivo_en_none(self):
+        c = MagicMock()
+        c.messages.create.return_value = _resp()
+        with patch.object(g, '_get_anthropic_client', return_value=c), \
+                patch('claude_budget.registrar_uso'):
+            assert g.claude_chat([{'role': 'user', 'content': 'x'}], model='claude-sonnet-5')
+        assert g.motivo_ultimo_fallo() is None
+
+    def test_timeout_se_clasifica_como_transitorio(self):
+        assert self._llamar_con_fallo(
+            RuntimeError('Request to api.anthropic.com timed out after 120s')) == 'timeout'
+
+    def test_otra_caida_de_api_es_api(self):
+        assert self._llamar_con_fallo(RuntimeError('API caída')) == 'api'
+
+    def test_sin_presupuesto_es_estructural(self, monkeypatch):
+        c = MagicMock()
+        with patch.object(g, '_get_anthropic_client', return_value=c), \
+                patch('claude_budget.hay_presupuesto', return_value=False), \
+                patch('claude_budget.resumen', return_value=''):
+            assert g.claude_chat([{'role': 'user', 'content': 'x'}], model='claude-sonnet-5') is None
+        assert g.motivo_ultimo_fallo() == 'sin_presupuesto'
+
+
 class TestModelosActuales:
     def test_apuntan_a_la_generacion_5(self):
         assert g.CLAUDE_SONNET == 'claude-sonnet-5'

@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from datetime import date
 from pathlib import Path
 
@@ -378,19 +379,42 @@ def verificar(hallazgos, entrada: str, tickers: set[str]) -> tuple[list[dict], l
     return validos, descartados
 
 
+TIMEOUT_REVISOR = 300.0  # la generación es grande; con 120s la API dio timeout el 6-dic
+
+# Qué decirle al usuario según por qué falló claude_chat, en vez de adivinar
+# entre cuatro causas. Las dos primeras son transitorias (se arreglan solas).
+_MOTIVO_FALLO = {
+    'timeout': f'la API de Anthropic tardó más de {int(TIMEOUT_REVISOR)}s y se agotó la espera (dos intentos)',
+    'api': 'la API de Anthropic no respondió (caída o error de red)',
+    'sin_saldo': 'la cuenta de Anthropic se quedó sin crédito',
+    'sin_presupuesto': 'se alcanzó el tope de gasto mensual de Claude',
+    'cortada_pensando': 'Claude gastó el espacio pensando y no escribió la respuesta',
+    'sin_clave': 'no había ANTHROPIC_API_KEY en el entorno',
+}
+
+
 def revisar_con_claude(datos: dict, ya_abiertas: list[str]) -> tuple[list[dict], list[str], str | None]:
     """(hallazgos verificados, descartados, motivo si no se pudo preguntar)."""
     if not os.environ.get('ANTHROPIC_API_KEY'):
-        return [], [], 'sin ANTHROPIC_API_KEY'
+        return [], [], _MOTIVO_FALLO['sin_clave']
     from claude_research import MODEL, parse_json
+    import groq_utils
     from groq_utils import claude_chat
     entrada = json.dumps({**datos, 'ya_abiertas': ya_abiertas}, ensure_ascii=False, default=str)
-    # Sin acotar, el 13-nov pensó hasta el tope y no escribió la respuesta.
-    texto = claude_chat([{'role': 'user', 'content': entrada}], model=MODEL, system=SYSTEM,
-                        max_tokens=MAX_TOKENS, esfuerzo='medium')
+    # Sin acotar, el 13-nov pensó hasta el tope y no escribió la respuesta. Un
+    # timeout puntual (como el del 6-dic) se reintenta una vez: es un paso de QA
+    # posterior al pipeline, no corre prisa, y así no abre incidencia por nada.
+    texto = None
+    for intento in range(2):
+        texto = claude_chat([{'role': 'user', 'content': entrada}], model=MODEL, system=SYSTEM,
+                            max_tokens=MAX_TOKENS, esfuerzo='medium', timeout=TIMEOUT_REVISOR)
+        if texto or groq_utils.motivo_ultimo_fallo() not in ('timeout', 'api'):
+            break
+        if intento == 0:
+            time.sleep(5)
     if not texto:
-        return [], [], ('Claude no respondió: presupuesto, crédito, API caída o se quedó sin '
-                        'espacio pensando (el log del paso dice cuál)')
+        cod = groq_utils.motivo_ultimo_fallo()
+        return [], [], _MOTIVO_FALLO.get(cod, 'Claude no respondió (ver el log del paso)')
     respuesta = parse_json(texto)
     if 'hallazgos' not in respuesta:
         return [], [], 'respuesta sin JSON de hallazgos (¿cortada?)'
@@ -465,6 +489,7 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
 
     hoy = date.today().isoformat()
+    fallo_anoche = _claude_fallo_anoche()  # leer ANTES de reescribir el informe
     informe = {'fecha': hoy, 'estado': 'ok', 'hallazgos': [], 'descartados': [],
                'incidencias_nuevas': [], 'avisos': []}
     token, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
@@ -479,7 +504,13 @@ def main(argv=None) -> int:
             con_ia, informe['descartados'], motivo = revisar_con_claude(datos, list(conocidas.values()))
             if motivo:
                 informe['avisos'].append(f'sin revisión de Claude: {motivo}')
-                if os.environ.get('ANTHROPIC_API_KEY'):
+                import groq_utils
+                transitorio = groq_utils.motivo_ultimo_fallo() in ('timeout', 'api')
+                # Un parpadeo de la API se arregla solo en la pasada de mañana:
+                # no abre incidencia la primera noche (si no, reaparece cada noche
+                # floja y toca cerrarla a mano). Dos noches seguidas ya no es
+                # transitorio y sí se escala. Lo estructural se escala siempre.
+                if os.environ.get('ANTHROPIC_API_KEY') and (not transitorio or fallo_anoche):
                     con_ia.append(_sobre_si_mismo('sin_claude', 'el revisor no pudo preguntar a Claude',
                                                   motivo))
         hallazgos = deterministas + con_ia
@@ -499,6 +530,17 @@ def main(argv=None) -> int:
     finally:
         INFORME.write_text(json.dumps(informe, ensure_ascii=False, indent=2, default=str))
     return 0
+
+
+def _claude_fallo_anoche() -> bool:
+    """¿El informe anterior ya avisó de que no se pudo preguntar a Claude? Dos
+    noches seguidas no es un parpadeo de la API: ahí sí se escala. docs/revisor.json
+    se commitea, así que este estado sobrevive entre ejecuciones de CI."""
+    try:
+        prev = json.loads(INFORME.read_text())
+        return any('sin revisión de Claude' in str(a) for a in prev.get('avisos', []))
+    except Exception:
+        return False
 
 
 def _sobre_si_mismo(clave: str, titulo_: str, motivo: str) -> dict:

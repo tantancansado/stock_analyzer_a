@@ -97,6 +97,31 @@ class TestNoPuedeInventarse:
         monkeypatch.setattr(groq_utils, 'claude_chat', lambda *a, **k: None)
         assert rv.revisar_con_claude({'lista_value_us': []}, [])[2]
 
+    def test_el_motivo_es_el_real_no_las_cuatro_causas(self, monkeypatch):
+        """El 6-dic la incidencia decía 'presupuesto, crédito, API caída o se
+        quedó sin espacio pensando': cuatro a la vez. Ahora dice la de verdad."""
+        import groq_utils
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'x')
+        monkeypatch.setattr(groq_utils, 'claude_chat', lambda *a, **k: None)
+        monkeypatch.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'sin_saldo')
+        motivo = rv.revisar_con_claude({'lista_value_us': []}, [])[2]
+        assert 'crédito' in motivo and 'presupuesto' not in motivo
+
+    def test_reintenta_una_vez_ante_un_timeout_transitorio(self, monkeypatch):
+        import groq_utils
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'x')
+        monkeypatch.setattr(rv.time, 'sleep', lambda *_: None)
+        monkeypatch.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'timeout')
+        llamadas = []
+
+        def chat(*a, **k):
+            llamadas.append(1)
+            return None if len(llamadas) == 1 else json.dumps({'hallazgos': []})
+
+        monkeypatch.setattr(groq_utils, 'claude_chat', chat)
+        _, _, motivo = rv.revisar_con_claude({'lista_value_us': []}, [])
+        assert len(llamadas) == 2 and motivo is None
+
 
 class _GitHub:
     def __init__(self, conocidas=None, falla=False):
@@ -164,6 +189,44 @@ class TestIncidencias:
         monkeypatch.setattr(rv, 'hechos', lambda hoy: ({'lista_value_us': []}, muchos))
         rv.main(['--sin-ia'])
         assert len(gh['actual'].abiertas) == rv.MAX_NUEVAS
+
+
+class TestFalloTransitorioDeClaude:
+    """Un timeout puntual de la API no debe abrir incidencia (reaparecería cada
+    noche floja y habría que cerrarla a mano); dos noches seguidas sí."""
+
+    @pytest.fixture
+    def entorno_ia(self, entorno, monkeypatch):
+        import groq_utils
+        gh, informe = entorno
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'x')
+        monkeypatch.setattr(rv, 'hechos', lambda hoy: ({'lista_value_us': []}, []))
+        monkeypatch.setattr(groq_utils, 'claude_chat', lambda *a, **k: None)
+        monkeypatch.setattr(rv.time, 'sleep', lambda *_: None)
+        return gh, informe, monkeypatch, groq_utils
+
+    def test_un_timeout_la_primera_noche_no_abre_incidencia(self, entorno_ia):
+        gh, informe, mp, groq_utils = entorno_ia
+        mp.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'timeout')
+        rv.main([])
+        assert gh['actual'].abiertas == []
+        avisos = json.loads(informe.read_text())['avisos']
+        assert any('sin revisión de Claude' in a for a in avisos)
+
+    def test_dos_noches_seguidas_si_abre_incidencia(self, entorno_ia):
+        gh, informe, mp, groq_utils = entorno_ia
+        informe.write_text(json.dumps({'avisos': ['sin revisión de Claude: la API tardó']}))
+        mp.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'timeout')
+        rv.main([])
+        assert gh['actual'].abiertas
+        assert gh['actual'].abiertas[0][0] == 'el revisor no pudo preguntar a Claude'
+
+    def test_un_fallo_estructural_abre_a_la_primera(self, entorno_ia):
+        gh, _, mp, groq_utils = entorno_ia
+        mp.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'sin_presupuesto')
+        rv.main([])
+        assert gh['actual'].abiertas
+        assert gh['actual'].abiertas[0][0] == 'el revisor no pudo preguntar a Claude'
 
 
 class TestSoloLoPublico:
