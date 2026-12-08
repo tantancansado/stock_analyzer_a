@@ -1,6 +1,6 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-06T11:22:55+00:00",
+  "validated_at": "2026-12-08T11:26:23+00:00",
   "total": 180,
   "preguntados_hoy": 28,
   "results": {
@@ -1373,284 +1373,284 @@
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
     "MSFT": {
-      "data_quality": "RELIABLE",
+      "data_quality": "MIXED",
       "thesis_verdict": "WATCH",
-      "reasoning": "Los datos de FCF son consistentes y cuentan con suficiente historial, pero la proyección de precios implica un upside extremadamente alto que no está justificado por los múltiplos y el crecimiento esperado. La señal de caída del FCF y la alta valoración hacen prudente esperar una mejor entrada.",
+      "reasoning": "Los datos de FCF histórico son consistentes y cubren más de tres años, pero la caída sostenida en los últimos tres ejercicios y la gran divergencia con las proyecciones forward generan incertidumbre. La valoración basada en múltiplos extremos (EV/FCF >100) y el alto upside parecen sobreoptimistas dadas las señales de deterioro del flujo de caja.",
       "confidence": 78,
-      "score_adjustment": 2,
-      "oe_ai_verdict": "RELIABLE/WATCH (+2)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "97a9b9588266f46e"
+      "score_adjustment": 0,
+      "oe_ai_verdict": "MIXED/WATCH (0)",
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "19bbe0d7df49f776"
     },
     "CSU.TO": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre están bien documentados y cuentan con al menos tres años de historial, sin banderas rojas evidentes. Sin embargo, el modelo muestra un upside negativo del -16.4% y un margen de seguridad de -19.6%, indicando que el precio actual está por encima del valor razonable, por lo que la tesis HOLD no se justifica.",
+      "reasoning": "Los flujos de caja libre son consistentes y cuentan con varios años de historial, pero el modelo muestra un precio objetivo por debajo del precio actual, con un upside negativo del -16.3% y margen de seguridad negativo, lo que indica sobrevaloración.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "a2f1a86dbc78de68"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "ae15410d3b34db37"
     },
     "BRO": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo indica un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, lo que confirma que la acción está sobrevalorada.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "96f0b761ea8d945b"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "8d0b12d734aa5285"
     },
     "TYL": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando una sobrevaloración significativa.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de 259.78 frente al actual 426.19, lo que implica un downside del 39% y un margen de seguridad negativo, confirmando la sobrevaloración.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "77cc73ff73bd3ddc"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "83d888cc6b2fd39f"
     },
     "AON": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio, pero el modelo muestra un precio objetivo de 221.65 frente al precio actual de 348.43, indicando un downside del 36 % y un margen de seguridad negativo, lo que confirma la sobrevaloración implícita.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio, pero el precio objetivo calculado está muy por debajo del precio actual, indicando un margen de seguridad negativo y poca upside. La valoración muestra que la acción está sobrevalorada según los supuestos.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "5258bfbbdff5934d"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "ff3caa67cdef4f05"
     },
     "SAP": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre históricos son consistentes y el número de años es suficiente; sin embargo, el modelo muestra un precio objetivo por debajo del actual y un margen de seguridad negativo, indicando que la acción está sobrevalorada según los supuestos.",
-      "confidence": 92,
+      "reasoning": "Los flujos de caja libre presentan historial sólido y proyecciones razonables, pero el precio objetivo calculado está muy por debajo del precio actual, generando un upside negativo y un margen de seguridad negativo, lo que confirma la sobrevaloración implícita.",
+      "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "1b55cf72f5364c9d"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "8ad4072765265658"
     },
     "VRSK": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando un margen de seguridad negativo y una sobrevaloración evidente.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando un margen de seguridad negativo y una sobrevaloración clara.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "7a85fbad76cd0283"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "12e65790f68df0d7"
     },
     "MKC": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial cubre más de tres años; sin embargo, el modelo muestra un precio objetivo de 29.54 frente al precio actual de 49.66, lo que implica un downside del 40 % y un margen de seguridad negativo, confirmando la tesis de sobrevaloración.",
-      "confidence": 87,
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente, pero el modelo muestra un precio objetivo de 28.99 frente al actual 49.14, lo que implica un downside del 41% y un margen de seguridad negativo, confirmando la sobrevaloración.",
+      "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "9b646647b8e49aa5"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "a57f4a4f26620f70"
     },
     "WCN": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio; sin embargo, el modelo indica un precio objetivo de compra muy por debajo del precio actual, lo que implica una caída del 45% y un margen de seguridad negativo, confirmando la tesis de sobrevaloración.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando una sobrevaloración significativa.",
       "confidence": 88,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "33e9173c8d7ca5ea"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "9fbfc61d58589538"
     },
     "BR": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un upside negativo, lo que confirma que la acción está sobrevalorada.",
       "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "2a7f278fd37a78b9"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "11f846435ca26b6a"
     },
     "OTIS": {
       "data_quality": "MIXED",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes, pero el ROIC del 97.9% y el ROE negativo son incoherentes y señalan problemas de calidad de los datos; además la valoración muestra un gran descuento respecto al precio actual, lo que refuerza la sobrevaloración implícita.",
+      "reasoning": "Los flujos de caja libre son consistentes pero el ROIC del 97.9% y el ROE negativo indican posibles errores o distorsiones en los datos, lo que reduce la fiabilidad del modelo. Además, la valoración muestra un precio objetivo muy por debajo del actual, confirmando la sobrevaloración.",
       "confidence": 78,
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "34a9980efb9401a4"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "8891549bd45b4223"
     },
     "JKHY": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
-      "confidence": 85,
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo indica un precio objetivo de compra de 106.21 frente al precio actual de 174.54, lo que implica un upside negativo del 39 % y un margen de seguridad muy bajo, confirmando la tesis de sobrevaloración.",
+      "confidence": 88,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "af51acaa7a1c3d4f"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "c476751223bad62c"
     },
     "COF": {
       "data_quality": "UNRELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Capital One es una entidad financiera donde el flujo de caja libre no captura adecuadamente la generación de valor; los datos de FCF presentados son atípicos para un banco y carecen de consistencia con su modelo de negocio. Además, las red flags (FCF decreciente, ROIC bajo y dilución) refuerzan la falta de fiabilidad del modelo.",
+      "reasoning": "Capital One es una entidad financiera donde el flujo de caja libre no captura adecuadamente la generación de valor; además los datos presentados muestran inconsistencias y red flags importantes. Por ello el modelo basado en Owner Earnings no es fiable y la conclusión de sobrevaloración se mantiene.",
       "confidence": 85,
       "score_adjustment": -10,
       "oe_ai_verdict": "UNRELIABLE/AVOID (-10)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "7d1ed44385d4186d"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "ae09b36784c61f0b"
     },
     "DVA": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre presentan una caída sostenida y el modelo muestra un precio objetivo por debajo del actual, con un upside negativo del -11.5% y margen de seguridad negativo. Estos indicadores indican sobrevaloración y riesgo de deterioro.",
+      "reasoning": "Los flujos de caja libre son consistentes y cuentan con al menos tres años de historial, pero el modelo muestra un precio objetivo inferior al actual y un margen de seguridad negativo, indicando sobrevaloración. Además, la caída del FCF en los últimos años refuerza la perspectiva negativa.",
       "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "90ad70ebbf23bb83"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "2b228cda520b9394"
     },
     "UBER": {
       "data_quality": "MIXED",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre presentan alta volatilidad y la proyección forward carece de consenso sólido; además, la dilución accionarial del 9.2% anual erosiona el valor por acción. La valoración muestra un precio objetivo por debajo del actual y un margen de seguridad negativo, lo que respalda la tesis de sobrevaloración.",
+      "reasoning": "Los flujos de caja libre históricos son volátiles y solo positivos a partir de 2022, mientras que las proyecciones forward carecen de consenso y asumen un crecimiento muy alto. Además, la dilución anual del 9.2% erosiona el valor por acción, lo que refuerza la conclusión de sobrevaloración.",
       "confidence": 78,
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "529c74c0426788fb"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "450d1d6289e5361d"
     },
     "FCNCA": {
       "data_quality": "UNRELIABLE",
       "thesis_verdict": "INSUFFICIENT",
-      "reasoning": "Los flujos de caja libre son muy volátiles, con un año negativo y una caída reciente; además el ROIC está por debajo del costo de capital y el modelo no contempla adecuadamente la naturaleza bancaria, por lo que los datos no son fiables para un valuation basado en Owner Earnings. La tesis implícita no puede evaluarse con la información disponible.",
+      "reasoning": "Los bancos presentan flujos de caja libre volátiles y negativos en años recientes, y la caída reciente del FCF junto a un ROIC inferior al costo de capital hacen que el modelo Owner Earnings sea poco fiable para esta acción. Además, la falta de datos de proyección y métricas clave impide validar la tesis implícita.",
       "confidence": 85,
       "score_adjustment": 0,
       "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "ef8e493c089bf777"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "b36646c2e6851480"
     },
     "BAC": {
       "data_quality": "UNRELIABLE",
       "thesis_verdict": "INSUFFICIENT",
-      "reasoning": "Los flujos de caja libres presentan gran volatilidad y varios años negativos, no hay proyecciones de consenso y el ROIC es muy bajo respecto al costo de capital, lo que hace que el modelo basado en Owner Earnings sea poco fiable para un banco.",
+      "reasoning": "Los flujos de caja libres del banco son extremadamente volátiles y presentan varios años negativos, además no existe consenso de FCF futuro y la métrica EV/FCF no está disponible, lo que hace que el modelo basado en Owner Earnings sea poco fiable para una entidad financiera.",
       "confidence": 85,
       "score_adjustment": 0,
       "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "c278279abb56ec18"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "83d20ad2ca840913"
     },
     "NYT": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando que la acción está sobrevalorada según los supuestos.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial cubre varios años; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
       "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "079a972a16384b65"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "9bfd4647c4ad595d"
     },
     "ALLY": {
       "data_quality": "UNRELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Ally es una entidad financiera donde el flujo de caja libre es volátil y presenta valores negativos recientes, lo que dificulta una valoración fiable basada en FCF. Además, los supuestos de EV/FCF y el target de retorno no son apropiados para un banco, por lo que la conclusión de sobrevaloración carece de base sólida.",
-      "confidence": 92,
+      "reasoning": "Ally Financial es una entidad financiera donde el flujo de caja libre es volátil y a menudo negativo, y el modelo de Owner Earnings no captura adecuadamente la generación de ingresos por intereses ni los requerimientos regulatorios. Además, los supuestos de EV/FCF y el target de retorno del 15% son poco realistas para un banco, lo que invalida la valoración presentada.",
+      "confidence": 85,
       "score_adjustment": -10,
       "oe_ai_verdict": "UNRELIABLE/AVOID (-10)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "b9fccb4d4fcef4eb"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "570828a565b66cb1"
     },
     "GOOG": {
       "data_quality": "MIXED",
-      "thesis_verdict": "WATCH",
-      "reasoning": "Los datos históricos de FCF son consistentes, pero las proyecciones forward muestran aumentos muy bruscos y un rendimiento negativo, lo que genera dudas sobre su fiabilidad. La tesis HOLD no se justifica claramente dado el upside negativo y la falta de margen de seguridad.",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libres históricos son consistentes, pero las proyecciones forward muestran un crecimiento implausible (más del 90% en un año) y un rendimiento negativo, lo que indica incertidumbre en los supuestos. Además, el modelo muestra un upside negativo y margen de seguridad negativo, lo que no respalda la tesis de HOLD.",
       "confidence": 78,
-      "score_adjustment": 0,
-      "oe_ai_verdict": "MIXED/WATCH (0)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "5d303c9ad519b07b"
+      "score_adjustment": -5,
+      "oe_ai_verdict": "MIXED/AVOID (-5)",
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "5781102d2a4db448"
     },
     "GGG": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente, pero el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando que la acción está sobrevalorada.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente, pero el modelo muestra un precio objetivo de compra muy por debajo del precio actual, generando un upside negativo del -37,4% y un margen de seguridad negativo, lo que confirma la sobrevaloración implícita.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "a680b15ba00fac8e"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "38afcc3e0397d277"
     },
     "AMZN": {
       "data_quality": "MIXED",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre históricos son volátiles y presentan valores negativos recientes; las proyecciones forward son extremadamente altas y no cuentan con consenso, lo que sugiere sobreestimación. Además, el modelo muestra un upside negativo y margen de seguridad negativo, indicando sobrevaloración.",
+      "reasoning": "Los flujos de caja libres proyectados son extremadamente altos y poco realistas para Amazon, lo que indica incertidumbre en los supuestos; además, la caída del FCF reciente y la baja conversión FCF/EBITDA generan dudas sobre la sostenibilidad. La tesis de HOLD no se sostiene con estos riesgos y la falta de margen de seguridad.",
       "confidence": 78,
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "f9b037bb4ac5cb9b"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "0f7ca4575fb7e70c"
     },
     "META": {
-      "data_quality": "UNRELIABLE",
+      "data_quality": "MIXED",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre proyectados son extremadamente volátiles y poco realistas (más del doble en 2026 y caída drástica en 2029), sin consenso claro, lo que compromete la fiabilidad del modelo. Además, la valoración muestra un upside negativo y margen de seguridad negativo, indicando sobrevaloración.",
-      "confidence": 80,
-      "score_adjustment": -10,
-      "oe_ai_verdict": "UNRELIABLE/AVOID (-10)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "fcd595ba5a3c5ebd"
+      "reasoning": "Los flujos de caja libre históricos son consistentes, pero las proyecciones forward son extremadamente volátiles (crecimiento explosivo hasta 2028 y caída brusca en 2029) y carecen de consenso, lo que genera incertidumbre. Además, el modelo muestra un upside negativo y margen de seguridad negativo, apoyando la conclusión de sobrevaloración.",
+      "confidence": 85,
+      "score_adjustment": -5,
+      "oe_ai_verdict": "MIXED/AVOID (-5)",
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "c992773239f44c5e"
     },
     "RMD": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial supera los 3 años, aunque muestra caída reciente. El modelo indica un precio objetivo muy por debajo del actual, con margen de seguridad negativo, lo que respalda la tesis de sobrevaloración.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial supera los 3 años, aunque muestra caída reciente. El modelo indica un precio objetivo de compra de 129 $, muy por debajo del precio actual (239 $), lo que implica un margen de seguridad negativo y una sobrevaloración clara.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "ba0542731161c657"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "99a54cd52694c3e7"
     },
     "ADSK": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre presentan historial suficiente y los supuestos son coherentes, pero el modelo indica un precio objetivo por debajo del actual con un margen de seguridad negativo, lo que confirma la sobrevaloración.",
-      "confidence": 85,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "7b86fb993c5d2e5c"
-    },
-    "CRH": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "El modelo muestra un upside negativo (-2.6%) y margen de seguridad también negativo, indicando que el precio actual está por encima del valor implícito. Además, la red flag de conversión FCF/EBITDA baja sugiere debilidad en la generación de efectivo.",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio, pero el precio objetivo calculado está muy por debajo del precio actual, generando un upside negativo y un margen de seguridad negativo, lo que confirma la sobrevaloración implícita.",
       "confidence": 88,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "fe8e74b65a95323d"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "a3fe9ba781cee63e"
+    },
+    "CRH": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "WATCH",
+      "reasoning": "Los datos de FCF son consistentes y el histórico es suficiente, pero el modelo muestra un upside negativo y margen de seguridad bajo, lo que indica que el precio está cerca o ligeramente por encima del valor justo.",
+      "confidence": 78,
+      "score_adjustment": 2,
+      "oe_ai_verdict": "RELIABLE/WATCH (+2)",
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "6dd561405ec913e0"
     },
     "ADBE": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es amplio; sin embargo, el modelo muestra un precio objetivo de compra de 115 frente al actual 234, indicando una sobrevaloración significativa. La gran brecha de upside negativa y margen de seguridad negativo respaldan la conclusión de sobrevaloración.",
-      "confidence": 85,
+      "reasoning": "Los flujos de caja libre presentan una tendencia creciente y los supuestos son coherentes con la historia de la compañía, por lo que los datos son fiables. Sin embargo, el modelo muestra un precio objetivo de 105,80 frente al precio actual de 218,60, lo que implica un downside del 51,6% y un margen de seguridad negativo, confirmando que la acción está sobrevalorada.",
+      "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "863457fe13ed16c0"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "5cc501f31591b206"
     },
     "PRI": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual, generando un upside negativo y un margen de seguridad desfavorable, lo que confirma la tesis de sobrevaloración.",
-      "confidence": 92,
+      "reasoning": "Los flujos de caja libre históricos son consistentes y el número de años es suficiente, pero el modelo muestra un precio objetivo muy por debajo del precio actual y una caída del 34% en upside, indicando sobrevaloración. Además, el FCF proyectado disminuye, lo que refuerza la conclusión de sobrevaloración.",
+      "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-06T11:20:39+00:00",
-      "huella": "2584f5723f568236"
+      "validated_at": "2026-12-08T11:24:06+00:00",
+      "huella": "219f1184b2f2970c"
     }
   }
 }

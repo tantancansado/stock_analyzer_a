@@ -33,9 +33,9 @@
 "ADBE": {
 "bpa": 20.94,
 "bpa_anio": 2025,
-"bpa_ntm": 26.8197,
-"crec_analistas_hasta": 2029,
-"crec_analistas_pct": 3.9,
+"bpa_ntm": 26.818,
+"crec_analistas_hasta": null,
+"crec_analistas_pct": null,
 "deuda_neta_ebitda": 0.01,
 "mediana": 40.99,
 "meses": 120,
@@ -63,7 +63,7 @@
 "ADSK": {
 "bpa": 10.43,
 "bpa_anio": 2025,
-"bpa_ntm": 13.6233,
+"bpa_ntm": 13.622,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": -0.12,
@@ -93,19 +93,21 @@
 "ALLY": {
 "bpa": 3.81,
 "bpa_anio": 2025,
-"bpa_ntm": 5.8464,
+"bpa_ntm": 5.8248,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "mediana": 10.6,
 "meses": 120,
 "mu": 2.31787,
 "sd": 0.38531,
-"tendencia_pct": 23.3
+"tendencia_pct": 23.3,
+"ventas_anual_anio": 2025,
+"ventas_anual_pct": -9.3
 },
 "AMAT": {
 "bpa": 9.42,
 "bpa_anio": 2025,
-"bpa_ntm": 19.2806,
+"bpa_ntm": 19.2809,
 "crec_analistas_hasta": 2030,
 "crec_analistas_pct": 18.2,
 "deuda_neta_ebitda": -0.17,
@@ -165,7 +167,7 @@
 "APH": {
 "bpa": 1.67,
 "bpa_anio": 2025,
-"bpa_ntm": 3.4867,
+"bpa_ntm": 3.5107,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 0.65,
@@ -198,9 +200,9 @@
 "ATO": {
 "bpa": 8.46,
 "bpa_anio": 2026,
-"bpa_ntm": 9.1151,
+"bpa_ntm": 9.1279,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 7.8,
+"crec_analistas_pct": 7.7,
 "deuda_neta_ebitda": 3.94,
 "mediana": 22.75,
 "meses": 120,
@@ -213,9 +215,9 @@
 "AVGO": {
 "bpa": 6.82,
 "bpa_anio": 2025,
-"bpa_ntm": 17.3779,
+"bpa_ntm": 17.34,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 47.1,
+"crec_analistas_pct": 45.3,
 "deuda_neta_ebitda": 1.42,
 "mediana": 20.9,
 "meses": 120,
@@ -245,7 +247,7 @@
 "bpa_anio": 2025,
 "bpa_ntm": 19.3925,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 14.9,
+"crec_analistas_pct": 14.2,
 "mediana": 17.35,
 "meses": 120,
 "mu": 2.95515,
@@ -257,9 +259,9 @@
 "AZO": {
 "bpa": 150.91,
 "bpa_anio": 2026,
-"bpa_ntm": 169.8663,
+"bpa_ntm": 169.388,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 14.5,
+"crec_analistas_pct": 14.6,
 "deuda_neta_ebitda": 2.63,
 "mediana": 20.82,
 "meses": 120,
@@ -272,23 +274,21 @@
 "BAC": {
 "bpa": 3.81,
 "bpa_anio": 2025,
-"bpa_ntm": 4.9736,
+"bpa_ntm": 4.9537,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "mediana": 13.48,
 "meses": 120,
 "mu": 2.59183,
 "sd": 0.30398,
-"tendencia_pct": 8.6,
-"ventas_anual_anio": 2025,
-"ventas_anual_pct": 6.4
+"tendencia_pct": 8.6
 },
 "BKNG": {
 "bpa": 9.12,
 "bpa_anio": 2025,
-"bpa_ntm": 11.7222,
+"bpa_ntm": 11.743,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 16.3,
+"crec_analistas_pct": 16.2,
 "deuda_neta_ebitda": 0.17,
 "mediana": 25.79,
 "meses": 120,
@@ -361,7 +361,7 @@
 "BRO": {
 "bpa": 4.26,
 "bpa_anio": 2025,
-"bpa_ntm": 4.6528,
+"bpa_ntm": 4.6905,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 3.33,
@@ -401,7 +401,7 @@
 "sd": 0.20176,
 "tendencia_pct": -11.1,
 "ventas_anual_anio": 2025,
-"ventas_anual_pct": 6.6
+"ventas_anual_pct": 6.5
 },
 "CBOE": {
 "bpa": 10.67,
@@ -466,9 +466,9 @@
 "CL": {
 "bpa": 3.69,
 "bpa_anio": 2025,
-"bpa_ntm": 3.9946,
+"bpa_ntm": 3.9913,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 5.7,
+"crec_analistas_pct": 5.8,
 "deuda_neta_ebitda": 1.42,
 "mediana": 25.06,
 "meses": 120,
@@ -487,7 +487,7 @@
 "CME": {
 "bpa": 11.2,
 "bpa_anio": 2025,
-"bpa_ntm": 12.9533,
+"bpa_ntm": 12.9592,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": -0.17,
@@ -522,9 +522,9 @@
 "COST": {
 "bpa": 20.56,
 "bpa_anio": 2026,
-"bpa_ntm": 22.7846,
+"bpa_ntm": 22.7864,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 9.6,
+"crec_analistas_pct": 9.5,
 "deuda_neta_ebitda": -0.76,
 "mediana": 42.19,
 "meses": 120,
@@ -543,7 +543,7 @@
 "CPRT": {
 "bpa": 1.58,
 "bpa_anio": 2026,
-"bpa_ntm": 1.603,
+"bpa_ntm": 1.5924,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": -2.32,
@@ -579,9 +579,9 @@
 "CTAS": {
 "bpa": 4.9,
 "bpa_anio": 2026,
-"bpa_ntm": 5.7008,
+"bpa_ntm": 5.7002,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 11.6,
+"crec_analistas_pct": 11.5,
 "deuda_neta_ebitda": 0.78,
 "mediana": 40.22,
 "meses": 120,
@@ -594,9 +594,9 @@
 "CVX": {
 "bpa": 7.29,
 "bpa_anio": 2025,
-"bpa_ntm": 18.9607,
+"bpa_ntm": 18.989,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": -10.6,
+"crec_analistas_pct": -8.9,
 "deuda_neta_ebitda": 1.07,
 "mediana": 14.79,
 "meses": 120,
@@ -615,7 +615,7 @@
 "DHR": {
 "bpa": 7.8,
 "bpa_anio": 2025,
-"bpa_ntm": 9.0935,
+"bpa_ntm": 9.0941,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 11.2,
 "deuda_neta_ebitda": 1.85,
@@ -630,7 +630,7 @@
 "DOL.TO": {
 "bpa": 4.7,
 "bpa_anio": 2025,
-"bpa_ntm": 5.3448,
+"bpa_ntm": 5.3548,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 2.32,
@@ -645,7 +645,7 @@
 "DPZ": {
 "bpa": 17.57,
 "bpa_anio": 2025,
-"bpa_ntm": 20.4817,
+"bpa_ntm": 20.483,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 7.9,
 "deuda_neta_ebitda": 4.45,
@@ -660,7 +660,7 @@
 "DSGX": {
 "bpa": 2.85,
 "bpa_anio": 2025,
-"bpa_ntm": 2.97,
+"bpa_ntm": 3.405,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": -1.12,
@@ -756,7 +756,7 @@
 "ETN": {
 "bpa": 12.07,
 "bpa_anio": 2025,
-"bpa_ntm": 16.0494,
+"bpa_ntm": 16.0284,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 17.5,
 "deuda_neta_ebitda": 1.5,
@@ -771,7 +771,7 @@
 "FAST": {
 "bpa": 1.09,
 "bpa_anio": 2025,
-"bpa_ntm": 1.3863,
+"bpa_ntm": 1.3898,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 7.8,
 "deuda_neta_ebitda": 0.08,
@@ -786,7 +786,7 @@
 "FCNCA": {
 "bpa": 177.88,
 "bpa_anio": 2025,
-"bpa_ntm": 209.1513,
+"bpa_ntm": 212.674,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "mediana": 12.29,
@@ -800,9 +800,9 @@
 "FDS": {
 "bpa": 17.83,
 "bpa_anio": 2026,
-"bpa_ntm": 19.6198,
-"crec_analistas_hasta": 2029,
-"crec_analistas_pct": 11.4,
+"bpa_ntm": 19.627,
+"crec_analistas_hasta": 2030,
+"crec_analistas_pct": 11.2,
 "deuda_neta_ebitda": 1.34,
 "mediana": 28.75,
 "meses": 120,
@@ -830,7 +830,7 @@
 "FHN": {
 "bpa": 1.89,
 "bpa_anio": 2025,
-"bpa_ntm": 2.2532,
+"bpa_ntm": 2.2587,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "mediana": 12.15,
@@ -891,7 +891,7 @@
 "bpa_anio": 2025,
 "bpa_ntm": 14.0048,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 18.9,
+"crec_analistas_pct": 18.4,
 "deuda_neta_ebitda": -0.39,
 "mediana": 29.69,
 "meses": 120,
@@ -904,7 +904,7 @@
 "GPK": {
 "bpa": 1.8,
 "bpa_anio": 2025,
-"bpa_ntm": 0.9002,
+"bpa_ntm": 0.8999,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 3.67,
@@ -940,9 +940,9 @@
 "GWW": {
 "bpa": 39.48,
 "bpa_anio": 2025,
-"bpa_ntm": 51.0604,
+"bpa_ntm": 51.0588,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 9.8,
+"crec_analistas_pct": 9.1,
 "deuda_neta_ebitda": 0.74,
 "mediana": 25.13,
 "meses": 120,
@@ -955,9 +955,9 @@
 "HD": {
 "bpa": 14.69,
 "bpa_anio": 2025,
-"bpa_ntm": 15.4508,
+"bpa_ntm": 15.436,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 7.5,
+"crec_analistas_pct": 7.6,
 "deuda_neta_ebitda": 2.35,
 "mediana": 24.22,
 "meses": 120,
@@ -1002,7 +1002,7 @@
 "HLT": {
 "bpa": 8.11,
 "bpa_anio": 2025,
-"bpa_ntm": 10.0578,
+"bpa_ntm": 10.0504,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 4.16,
@@ -1017,7 +1017,7 @@
 "HRI": {
 "bpa": 7.61,
 "bpa_anio": 2025,
-"bpa_ntm": 11.7668,
+"bpa_ntm": 11.7968,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 9.46,
@@ -1032,7 +1032,7 @@
 "ICE": {
 "bpa": 6.95,
 "bpa_anio": 2025,
-"bpa_ntm": 8.5844,
+"bpa_ntm": 8.5843,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 12.7,
 "deuda_neta_ebitda": 3.11,
@@ -1062,7 +1062,7 @@
 "INTU": {
 "bpa": 23.83,
 "bpa_anio": 2026,
-"bpa_ntm": 23.4915,
+"bpa_ntm": 23.4876,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 11.5,
 "deuda_neta_ebitda": 0.17,
@@ -1122,7 +1122,7 @@
 "JKHY": {
 "bpa": 6.52,
 "bpa_anio": 2026,
-"bpa_ntm": 7.4494,
+"bpa_ntm": 7.4627,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 9.8,
 "deuda_neta_ebitda": 0.09,
@@ -1137,9 +1137,9 @@
 "JNJ": {
 "bpa": 10.79,
 "bpa_anio": 2025,
-"bpa_ntm": 11.1427,
+"bpa_ntm": 10.2624,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 15.4,
+"crec_analistas_pct": 15.8,
 "deuda_neta_ebitda": 0.86,
 "mediana": 17.82,
 "meses": 120,
@@ -1163,7 +1163,7 @@
 "KHC": {
 "bpa": 2.6,
 "bpa_anio": 2025,
-"bpa_ntm": 1.9583,
+"bpa_ntm": 1.9578,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 10.0,
 "deuda_neta_ebitda": 2.89,
@@ -1178,7 +1178,7 @@
 "KLAC": {
 "bpa": 3.7,
 "bpa_anio": 2026,
-"bpa_ntm": 6.2181,
+"bpa_ntm": 6.2191,
 "crec_analistas_hasta": 2030,
 "crec_analistas_pct": 16.2,
 "deuda_neta_ebitda": 0.2,
@@ -1193,7 +1193,7 @@
 "KO": {
 "bpa": 3.0,
 "bpa_anio": 2025,
-"bpa_ntm": 3.4775,
+"bpa_ntm": 3.4704,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 7.2,
 "deuda_neta_ebitda": 1.95,
@@ -1208,9 +1208,9 @@
 "KR": {
 "bpa": 4.85,
 "bpa_anio": 2025,
-"bpa_ntm": 5.3619,
+"bpa_ntm": 5.4429,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 8.2,
+"crec_analistas_pct": 8.8,
 "deuda_neta_ebitda": 2.38,
 "mediana": 12.95,
 "meses": 120,
@@ -1259,7 +1259,7 @@
 "LLY": {
 "bpa": 24.21,
 "bpa_anio": 2025,
-"bpa_ntm": 46.9425,
+"bpa_ntm": 46.9373,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 13.6,
 "deuda_neta_ebitda": 1.14,
@@ -1304,7 +1304,7 @@
 "LRCX": {
 "bpa": 5.69,
 "bpa_anio": 2026,
-"bpa_ntm": 10.2818,
+"bpa_ntm": 10.2803,
 "crec_analistas_hasta": 2030,
 "crec_analistas_pct": 18.6,
 "deuda_neta_ebitda": -0.17,
@@ -1325,9 +1325,9 @@
 "LULU": {
 "bpa": 13.26,
 "bpa_anio": 2025,
-"bpa_ntm": 8.4013,
+"bpa_ntm": 8.3372,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 19.3,
+"crec_analistas_pct": 20.2,
 "deuda_neta_ebitda": -0.0,
 "mediana": 38.52,
 "meses": 120,
@@ -1340,7 +1340,7 @@
 "MA": {
 "bpa": 17.01,
 "bpa_anio": 2025,
-"bpa_ntm": 22.2514,
+"bpa_ntm": 22.256,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 15.8,
 "deuda_neta_ebitda": 0.42,
@@ -1370,7 +1370,7 @@
 "MCD": {
 "bpa": 12.2,
 "bpa_anio": 2025,
-"bpa_ntm": 13.3019,
+"bpa_ntm": 13.3112,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 5.5,
 "deuda_neta_ebitda": 3.33,
@@ -1385,9 +1385,9 @@
 "MCO": {
 "bpa": 14.94,
 "bpa_anio": 2025,
-"bpa_ntm": 17.9658,
+"bpa_ntm": 17.9893,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 13.4,
+"crec_analistas_pct": 12.4,
 "deuda_neta_ebitda": 1.3,
 "mediana": 32.22,
 "meses": 120,
@@ -1445,7 +1445,7 @@
 "MNST": {
 "bpa": 0.99,
 "bpa_anio": 2025,
-"bpa_ntm": 1.2617,
+"bpa_ntm": 1.2629,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 14.7,
 "deuda_neta_ebitda": -1.01,
@@ -1475,9 +1475,9 @@
 "MSCI": {
 "bpa": 17.28,
 "bpa_anio": 2025,
-"bpa_ntm": 21.6699,
+"bpa_ntm": 21.6412,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 11.3,
+"crec_analistas_pct": 11.4,
 "deuda_neta_ebitda": 3.14,
 "mediana": 42.36,
 "meses": 120,
@@ -1490,9 +1490,9 @@
 "MSFT": {
 "bpa": 16.78,
 "bpa_anio": 2026,
-"bpa_ntm": 20.7559,
+"bpa_ntm": 20.7728,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 21.7,
+"crec_analistas_pct": 21.6,
 "deuda_neta_ebitda": 0.26,
 "mediana": 34.11,
 "meses": 120,
@@ -1565,9 +1565,9 @@
 "NOW": {
 "bpa": 3.51,
 "bpa_anio": 2025,
-"bpa_ntm": 4.541,
+"bpa_ntm": 4.5249,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 20.0,
+"crec_analistas_pct": 19.9,
 "deuda_neta_ebitda": -2.65,
 "mediana": 66.17,
 "meses": 44,
@@ -1580,7 +1580,7 @@
 "NUE": {
 "bpa": 7.71,
 "bpa_anio": 2025,
-"bpa_ntm": 26.8786,
+"bpa_ntm": 26.8732,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 1.09,
@@ -1595,7 +1595,7 @@
 "NVDA": {
 "bpa": 4.77,
 "bpa_anio": 2025,
-"bpa_ntm": 14.5001,
+"bpa_ntm": 14.4693,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 22.2,
 "deuda_neta_ebitda": -0.38,
@@ -1640,9 +1640,9 @@
 "ODFL": {
 "bpa": 4.84,
 "bpa_anio": 2025,
-"bpa_ntm": 6.6255,
-"crec_analistas_hasta": 2029,
-"crec_analistas_pct": 9.8,
+"bpa_ntm": 6.6362,
+"crec_analistas_hasta": null,
+"crec_analistas_pct": null,
 "deuda_neta_ebitda": 0.01,
 "mediana": 33.02,
 "meses": 120,
@@ -1655,7 +1655,7 @@
 "ORCL": {
 "bpa": 7.45,
 "bpa_anio": 2026,
-"bpa_ntm": 8.5365,
+"bpa_ntm": 8.5364,
 "crec_analistas_hasta": 2030,
 "crec_analistas_pct": 37.9,
 "deuda_neta_ebitda": 4.07,
@@ -1670,7 +1670,7 @@
 "ORLY": {
 "bpa": 2.97,
 "bpa_anio": 2025,
-"bpa_ntm": 3.5649,
+"bpa_ntm": 3.5635,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 9.6,
 "deuda_neta_ebitda": 1.8,
@@ -1687,7 +1687,7 @@
 "bpa_anio": 2025,
 "bpa_ntm": 4.3868,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 10.7,
+"crec_analistas_pct": 11.4,
 "deuda_neta_ebitda": 2.69,
 "mediana": 26.72,
 "meses": 80,
@@ -1700,9 +1700,9 @@
 "OXY": {
 "bpa": 2.21,
 "bpa_anio": 2025,
-"bpa_ntm": 6.0121,
+"bpa_ntm": 6.0772,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": -5.8,
+"crec_analistas_pct": -7.9,
 "deuda_neta_ebitda": 1.76,
 "mediana": 12.84,
 "meses": 120,
@@ -1715,7 +1715,7 @@
 "PAYX": {
 "bpa": 5.5,
 "bpa_anio": 2026,
-"bpa_ntm": 6.0467,
+"bpa_ntm": 6.0466,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 7.2,
 "deuda_neta_ebitda": 1.15,
@@ -1730,7 +1730,7 @@
 "PEP": {
 "bpa": 8.14,
 "bpa_anio": 2025,
-"bpa_ntm": 8.4716,
+"bpa_ntm": 8.4673,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 4.6,
 "deuda_neta_ebitda": 2.2,
@@ -1745,9 +1745,9 @@
 "PG": {
 "bpa": 6.88,
 "bpa_anio": 2026,
-"bpa_ntm": 7.0832,
+"bpa_ntm": 7.0892,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 5.2,
+"crec_analistas_pct": 5.3,
 "deuda_neta_ebitda": 1.0,
 "mediana": 25.06,
 "meses": 120,
@@ -1760,7 +1760,7 @@
 "PGR": {
 "bpa": 18.25,
 "bpa_anio": 2025,
-"bpa_ntm": 15.8781,
+"bpa_ntm": 15.8177,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 0.47,
@@ -1770,7 +1770,7 @@
 "sd": 0.43447,
 "tendencia_pct": 98.0,
 "ventas_anual_anio": 2025,
-"ventas_anual_pct": 15.8
+"ventas_anual_pct": 16.3
 },
 "POOL": {
 "bpa": 10.73,
@@ -1800,7 +1800,7 @@
 "sd": 0.19284,
 "tendencia_pct": 4.5,
 "ventas_anual_anio": 2025,
-"ventas_anual_pct": 3.2
+"ventas_anual_pct": 8.0
 },
 "PSA": {
 "bpa": 10.23,
@@ -1815,12 +1815,12 @@
 "sd": 0.18906,
 "tendencia_pct": -20.1,
 "ventas_anual_anio": 2025,
-"ventas_anual_pct": 2.1
+"ventas_anual_pct": 2.5
 },
 "QSR": {
 "bpa": 3.69,
 "bpa_anio": 2025,
-"bpa_ntm": 4.2932,
+"bpa_ntm": 4.2912,
 "crec_analistas_hasta": null,
 "crec_analistas_pct": null,
 "deuda_neta_ebitda": 5.19,
@@ -1847,9 +1847,9 @@
 "RMD": {
 "bpa": 11.08,
 "bpa_anio": 2026,
-"bpa_ntm": 12.296,
+"bpa_ntm": 12.3045,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 8.8,
+"crec_analistas_pct": 8.9,
 "deuda_neta_ebitda": -0.3,
 "mediana": 33.67,
 "meses": 120,
@@ -1864,7 +1864,7 @@
 "bpa_anio": 2025,
 "bpa_ntm": 1.2045,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 11.2,
+"crec_analistas_pct": 10.8,
 "deuda_neta_ebitda": 0.92,
 "mediana": 56.72,
 "meses": 120,
@@ -1940,9 +1940,9 @@
 "SPGI": {
 "bpa": 17.83,
 "bpa_anio": 2025,
-"bpa_ntm": 19.3963,
+"bpa_ntm": 19.3655,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 12.2,
+"crec_analistas_pct": 11.7,
 "deuda_neta_ebitda": 1.54,
 "mediana": 29.41,
 "meses": 120,
@@ -1955,9 +1955,9 @@
 "STZ": {
 "bpa": 11.64,
 "bpa_anio": 2026,
-"bpa_ntm": 11.9098,
+"bpa_ntm": 11.9125,
 "crec_analistas_hasta": 2030,
-"crec_analistas_pct": 6.5,
+"crec_analistas_pct": 6.6,
 "deuda_neta_ebitda": 3.11,
 "mediana": 22.39,
 "meses": 120,
@@ -1972,7 +1972,7 @@
 "bpa_anio": 2026,
 "bpa_ntm": 4.37,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 13.9,
+"crec_analistas_pct": 13.7,
 "deuda_neta_ebitda": 3.38,
 "motivo": "solo 8 meses de PER utilizable",
 "ventas_anual_anio": 2026,
@@ -1987,7 +1987,7 @@
 "SYK": {
 "bpa": 13.63,
 "bpa_anio": 2025,
-"bpa_ntm": 15.9841,
+"bpa_ntm": 15.9629,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 9.6,
 "deuda_neta_ebitda": 1.71,
@@ -2047,7 +2047,7 @@
 "TLC.AX": {
 "bpa": 0.16,
 "bpa_anio": 2026,
-"bpa_ntm": 0.162,
+"bpa_ntm": 0.1622,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 9.0,
 "deuda_neta_ebitda": 2.83,
@@ -2062,7 +2062,7 @@
 "TMO": {
 "bpa": 22.87,
 "bpa_anio": 2025,
-"bpa_ntm": 26.9181,
+"bpa_ntm": 26.9514,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 10.7,
 "deuda_neta_ebitda": 2.64,
@@ -2092,7 +2092,7 @@
 "TT": {
 "bpa": 13.06,
 "bpa_anio": 2025,
-"bpa_ntm": 17.1645,
+"bpa_ntm": 17.1603,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 15.3,
 "deuda_neta_ebitda": 0.82,
@@ -2136,9 +2136,9 @@
 "UBER": {
 "bpa": 2.45,
 "bpa_anio": 2025,
-"bpa_ntm": 4.077,
+"bpa_ntm": 4.0736,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 23.4,
+"crec_analistas_pct": 23.5,
 "deuda_neta_ebitda": 0.01,
 "mediana": 27.41,
 "meses": 46,
@@ -2151,9 +2151,9 @@
 "UNH": {
 "bpa": 16.35,
 "bpa_anio": 2025,
-"bpa_ntm": 22.6943,
+"bpa_ntm": 22.6904,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 16.5,
+"crec_analistas_pct": 15.9,
 "deuda_neta_ebitda": 2.29,
 "mediana": 22.88,
 "meses": 120,
@@ -2181,9 +2181,9 @@
 "V": {
 "bpa": 13.23,
 "bpa_anio": 2026,
-"bpa_ntm": 15.0349,
+"bpa_ntm": 15.0293,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 13.9,
+"crec_analistas_pct": 14.0,
 "deuda_neta_ebitda": 0.28,
 "mediana": 34.46,
 "meses": 120,
@@ -2202,9 +2202,9 @@
 "VEEV": {
 "bpa": 8.1,
 "bpa_anio": 2025,
-"bpa_ntm": 9.6452,
+"bpa_ntm": 9.9285,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 12.3,
+"crec_analistas_pct": 12.2,
 "deuda_neta_ebitda": -6.45,
 "mediana": 46.25,
 "meses": 80,
@@ -2328,7 +2328,7 @@
 "YUM": {
 "bpa": 6.05,
 "bpa_anio": 2025,
-"bpa_ntm": 6.4155,
+"bpa_ntm": 6.4172,
 "crec_analistas_hasta": 2029,
 "crec_analistas_pct": 6.8,
 "deuda_neta_ebitda": 4.13,
@@ -2343,9 +2343,9 @@
 "ZTS": {
 "bpa": 6.41,
 "bpa_anio": 2025,
-"bpa_ntm": 6.1903,
+"bpa_ntm": 6.1811,
 "crec_analistas_hasta": 2029,
-"crec_analistas_pct": 9.8,
+"crec_analistas_pct": 9.1,
 "deuda_neta_ebitda": 1.68,
 "mediana": 35.39,
 "meses": 120,
@@ -2356,5 +2356,5 @@
 "ventas_anual_pct": 2.3
 }
 },
-"generated_at": "2026-12-06T11:07:48+00:00"
+"generated_at": "2026-12-08T11:14:39+00:00"
 }

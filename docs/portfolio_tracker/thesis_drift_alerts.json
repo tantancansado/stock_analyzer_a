@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T11:25:40",
+  "generated_at": "2026-12-08T11:29:22",
   "positions_checked": 44,
-  "total": 7,
-  "high_count": 7,
+  "total": 6,
+  "high_count": 6,
   "alerts": [
     {
       "ticker": "INTU",
@@ -37,7 +37,7 @@
       "strategy": "VALUE",
       "signal_date": "2026-11-09",
       "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -7% \u2014 sobrevalorado",
+      "reason": "analyst_upside ahora -8% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {
@@ -46,7 +46,7 @@
       "strategy": "VALUE",
       "signal_date": "2026-11-10",
       "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
+      "reason": "analyst_upside ahora -2% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {
@@ -56,15 +56,6 @@
       "signal_date": "2026-11-10",
       "type": "STOP_BREACHED",
       "reason": "Precio 96.25 por debajo del stop 98.62",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "PAYX",
-      "company_name": "Paychex, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
       "severity": "HIGH"
     }
   ]
