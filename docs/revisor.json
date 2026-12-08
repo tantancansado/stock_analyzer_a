@@ -1,30 +1,11 @@
 {
   "fecha": "2026-12-08",
   "estado": "ok",
-  "hallazgos": [
-    {
-      "clave": "texto_contradice_datos:MSFT",
-      "ticker": "MSFT",
-      "tipo": "texto_contradice_datos",
-      "titulo": "El briefing da una causa de la caída distinta a la de la propia ficha",
-      "por_que": "El resumen why_cheap de la ficha atribuye el desplome a un informe sobre el estancamiento de los ingresos de OpenAI, pero el briefing publicado dice que fue 'un informe sobre posibles problemas de capacidad', una causa diferente no respaldada por los datos de la ficha.",
-      "cita": "la acción cayó con fuerza a comienzos de diciembre de 2026 por un informe de que los ingresos de OpenAI se estancaron cerca de 50.000 millones",
-      "donde_mirar": "why_cheap_resumen de MSFT vs texto del briefing_publicado"
-    },
-    {
-      "clave": "lista_incumple_su_regla:MSFT",
-      "ticker": "MSFT",
-      "tipo": "lista_incumple_su_regla",
-      "titulo": "MSFT entra en PRIORIDAD pero no figura en cambios_desde_ayer",
-      "por_que": "value_mantiene es false (no venía de PRIORIDAD) y hoy aparece en el briefing como compra en PRIORIDAD, por lo que debería figurar en 'entran' de cambios_desde_ayer, igual que se señala para ADBE y ADSK, pero la lista está vacía.",
-      "cita": "\"cambios_desde_ayer\": {\"entran\": [], \"salen\": [], \"cambian\": []}",
-      "donde_mirar": "comparación value_grupo de hoy vs ayer para MSFT"
-    }
+  "hallazgos": [],
+  "descartados": [
+    "MKC: Crecimiento de ventas trimestral incoherente con el anual y con el propio resumen (la cita no está en los datos)",
+    "TYL: El resumen cita un PER de 52x que no coincide con el PER normalizado de la ficha (la cita no está en los datos)"
   ],
-  "descartados": [],
-  "incidencias_nuevas": [
-    52,
-    53
-  ],
+  "incidencias_nuevas": [],
   "avisos": []
 }
