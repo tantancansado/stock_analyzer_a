@@ -1,15 +1,15 @@
 {
   "origen": "github-actions",
-  "run_id": "47640737491",
-  "generated_at": "2026-12-06T11:36:01Z",
-  "pipeline_date": "2026-12-06",
+  "run_id": "48045175206",
+  "generated_at": "2026-12-08T11:36:02Z",
+  "pipeline_date": "2026-12-08",
   "ok_count": 8,
   "total": 8,
   "modules": {
     "value_us": {
       "status": "ok",
       "date": "2026-12-06",
-      "days_ago": 0,
+      "days_ago": 2,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities.csv",
       "columna_requerida": "entry_readiness",
@@ -20,7 +20,7 @@
     "value_filtered": {
       "status": "ok",
       "date": "2026-12-06",
-      "days_ago": 0,
+      "days_ago": 2,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities_filtered.csv",
       "columna_requerida": "entry_readiness, rr_operativo",
@@ -30,7 +30,7 @@
     },
     "fundamental": {
       "status": "ok",
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/fundamental_scores.csv",
@@ -41,30 +41,30 @@
     },
     "insiders": {
       "status": "ok",
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "days_ago": 0,
       "stale_threshold_days": 3,
       "path": "docs/recurring_insiders.csv",
       "columna_requerida": "purchase_count",
       "columna_poblada": true,
-      "rows": 16,
+      "rows": 15,
       "min_rows": 1
     },
     "portfolio": {
       "status": "ok",
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "days_ago": 0,
       "stale_threshold_days": 4,
       "path": "docs/portfolio_tracker/recommendations.csv",
       "columna_requerida": "signal_date",
       "columna_poblada": true,
-      "rows": 2025,
+      "rows": 2029,
       "min_rows": 1
     },
     "earnings": {
       "status": "ok",
-      "date": "2026-11-29",
-      "days_ago": 7,
+      "date": "2026-12-06",
+      "days_ago": 2,
       "stale_threshold_days": 7,
       "path": "docs/tikr_earnings_data.json",
       "columna_requerida": "data",
@@ -72,14 +72,14 @@
     },
     "theses": {
       "status": "ok",
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/theses.json"
     },
     "catalysts": {
       "status": "ok",
-      "date": "2026-12-06",
+      "date": "2026-12-08",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/catalysts.json",
