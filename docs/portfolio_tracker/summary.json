@@ -2,16 +2,16 @@
   "total_signals": 163,
   "unique_tickers": 87,
   "date_range": "2026-04-08 to 2026-12-08",
-  "active_signals": 67,
-  "completed_signals": 96,
+  "active_signals": 43,
+  "completed_signals": 120,
   "overall": {
     "90d": {
-      "count": 75,
-      "win_rate": 68.0,
-      "ci_low": 56.8,
-      "ci_high": 77.5,
-      "avg_return": 4.0,
-      "median_return": 4.67,
+      "count": 76,
+      "win_rate": 68.4,
+      "ci_low": 57.3,
+      "ci_high": 77.8,
+      "avg_return": 3.99,
+      "median_return": 4.58,
       "best": 24.67,
       "worst": -27.96
     },
@@ -166,12 +166,12 @@
   "value_strategy": {
     "count": 163,
     "90d": {
-      "count": 75,
-      "win_rate": 68.0,
-      "ci_low": 56.8,
-      "ci_high": 77.5,
-      "avg_return": 4.0,
-      "median_return": 4.67,
+      "count": 76,
+      "win_rate": 68.4,
+      "ci_low": 57.3,
+      "ci_high": 77.8,
+      "avg_return": 3.99,
+      "median_return": 4.58,
       "best": 24.67,
       "worst": -27.96,
       "basis": "clean_period"
@@ -232,14 +232,14 @@
     "count": 188,
     "subyacente": {
       "90d": {
-        "count": 87,
-        "win_rate": 40.2,
-        "ci_low": 30.6,
-        "ci_high": 50.7,
-        "avg_return": -4.34,
+        "count": 93,
+        "win_rate": 39.8,
+        "ci_low": 30.4,
+        "ci_high": 49.9,
+        "avg_return": -4.13,
         "median_return": -5.19,
-        "best": 13.35,
-        "worst": -22.78
+        "best": 19.56,
+        "worst": -25.98
       },
       "180d": {
         "count": 0,
@@ -254,14 +254,14 @@
     },
     "contrato": {
       "90d": {
-        "count": 48,
-        "win_rate": 25.0,
-        "ci_low": 14.9,
-        "ci_high": 38.8,
-        "avg_return": -18.42,
+        "count": 50,
+        "win_rate": 24.0,
+        "ci_low": 14.3,
+        "ci_high": 37.4,
+        "avg_return": -19.35,
         "median_return": -19.57,
         "best": 41.39,
-        "worst": -67.03
+        "worst": -67.37
       },
       "180d": {
         "count": 0,
@@ -274,16 +274,16 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 110,
+    "edad_max_dias": 111,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
   },
   "sector_performance": {
     "Technology": {
-      "count": 10,
-      "avg_30d": -1.66,
-      "win_rate_30d": 40.0
+      "count": 18,
+      "avg_30d": -4.0,
+      "win_rate_30d": 33.3
     },
     "Consumer Cyclical": {
       "count": 5,
@@ -291,37 +291,42 @@
       "win_rate_30d": 60.0
     },
     "Financial Services": {
-      "count": 41,
-      "avg_30d": 2.3,
-      "win_rate_30d": 63.4
+      "count": 47,
+      "avg_30d": 1.71,
+      "win_rate_30d": 61.7
     },
     "Communication Services": {
-      "count": 6,
-      "avg_30d": -7.22,
-      "win_rate_30d": 33.3
+      "count": 8,
+      "avg_30d": -4.55,
+      "win_rate_30d": 37.5
     },
     "Healthcare": {
-      "count": 12,
-      "avg_30d": 2.09,
-      "win_rate_30d": 75.0
+      "count": 13,
+      "avg_30d": 2.13,
+      "win_rate_30d": 76.9
     },
     "Industrials": {
-      "count": 15,
-      "avg_30d": 0.43,
-      "win_rate_30d": 46.7
+      "count": 19,
+      "avg_30d": 1.02,
+      "win_rate_30d": 52.6
     },
     "Consumer Defensive": {
-      "count": 4,
-      "avg_30d": 1.9,
-      "win_rate_30d": 50.0
+      "count": 5,
+      "avg_30d": 0.83,
+      "win_rate_30d": 40.0
     },
     "Energy": {
       "count": 3,
       "avg_30d": 3.41,
       "win_rate_30d": 66.7
+    },
+    "Basic Materials": {
+      "count": 2,
+      "avg_30d": 4.0,
+      "win_rate_30d": 100.0
     }
   },
-  "score_correlation": 0.056,
+  "score_correlation": -0.096,
   "top_performers": [
     {
       "ticker": "BBY",
@@ -417,7 +422,7 @@
       "signal_price": 36.87,
       "sector": "Financial Services",
       "value_score": 40.8,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-15"
     },
     {
@@ -428,7 +433,7 @@
       "signal_price": 625.7,
       "sector": "Communication Services",
       "value_score": 44.6,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-15"
     },
     {
@@ -439,7 +444,7 @@
       "signal_price": 282.02,
       "sector": "Financial Services",
       "value_score": 48.3,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-15"
     },
     {
@@ -450,7 +455,7 @@
       "signal_price": 254.52,
       "sector": "Consumer Cyclical",
       "value_score": 45.3,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-13"
     },
     {
@@ -461,7 +466,7 @@
       "signal_price": 165.51,
       "sector": "Healthcare",
       "value_score": 50.2,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-13"
     },
     {
@@ -472,7 +477,7 @@
       "signal_price": 204.46,
       "sector": "Technology",
       "value_score": 50.5,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-13"
     },
     {
@@ -483,19 +488,8 @@
       "signal_price": 450.0,
       "sector": "Technology",
       "value_score": 87.8,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-13"
-    },
-    {
-      "ticker": "BAC",
-      "company_name": "Bank of America Corporation",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-04",
-      "signal_price": 47.49,
-      "sector": "Financial Services",
-      "value_score": 41.5,
-      "days_active": 4,
-      "first_result_date": "2026-12-11"
     },
     {
       "ticker": "ABT",
@@ -505,7 +499,7 @@
       "signal_price": 102.11,
       "sector": "Healthcare",
       "value_score": 49.3,
-      "days_active": 4,
+      "days_active": 5,
       "first_result_date": "2026-12-11"
     },
     {
@@ -516,8 +510,30 @@
       "signal_price": 196.76,
       "sector": "Industrials",
       "value_score": 49.9,
-      "days_active": 4,
+      "days_active": 5,
       "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "BAC",
+      "company_name": "Bank of America Corporation",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 47.49,
+      "sector": "Financial Services",
+      "value_score": 41.5,
+      "days_active": 5,
+      "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "GOOG",
+      "company_name": "Alphabet Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-02",
+      "signal_price": 288.49,
+      "sector": "Communication Services",
+      "value_score": 42.7,
+      "days_active": 7,
+      "first_result_date": "2026-12-09"
     },
     {
       "ticker": "CRH",
@@ -527,18 +543,7 @@
       "signal_price": 93.86,
       "sector": "Basic Materials",
       "value_score": 47.6,
-      "days_active": 6,
-      "first_result_date": "2026-12-09"
-    },
-    {
-      "ticker": "MKC",
-      "company_name": "McCormick & Company, Incorporated",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "signal_price": 48.06,
-      "sector": "Consumer Defensive",
-      "value_score": 58.4,
-      "days_active": 6,
+      "days_active": 7,
       "first_result_date": "2026-12-09"
     },
     {
@@ -549,7 +554,7 @@
       "signal_price": 420.85,
       "sector": "Technology",
       "value_score": 50.9,
-      "days_active": 6,
+      "days_active": 7,
       "first_result_date": "2026-12-09"
     },
     {
@@ -560,77 +565,77 @@
       "signal_price": 3257.36,
       "sector": "Technology",
       "value_score": 53.6,
-      "days_active": 6,
+      "days_active": 7,
       "first_result_date": "2026-12-09"
     },
     {
-      "ticker": "GOOG",
-      "company_name": "Alphabet Inc.",
+      "ticker": "MKC",
+      "company_name": "McCormick & Company, Incorporated",
       "strategy": "VALUE",
       "signal_date": "2026-12-02",
-      "signal_price": 288.49,
-      "sector": "Communication Services",
-      "value_score": 42.7,
-      "days_active": 6,
+      "signal_price": 48.06,
+      "sector": "Consumer Defensive",
+      "value_score": 58.4,
+      "days_active": 7,
       "first_result_date": "2026-12-09"
     },
     {
-      "ticker": "NYT",
-      "company_name": "The New York Times Company",
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 71.65,
-      "sector": "Communication Services",
-      "value_score": 48.7,
-      "days_active": 7,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "UBER",
-      "company_name": "Uber Technologies, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 65.84,
+      "signal_price": 177.83,
       "sector": "Technology",
-      "value_score": 59.4,
-      "days_active": 7,
+      "value_score": 50.5,
+      "days_active": 8,
       "first_result_date": "2026-12-08"
     },
     {
-      "ticker": "BR",
-      "company_name": "Broadridge Financial Solutions, Inc.",
+      "ticker": "BRO",
+      "company_name": "Brown & Brown, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 184.7,
+      "signal_price": 75.5,
+      "sector": "Financial Services",
+      "value_score": 93.2,
+      "days_active": 8,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "PAYX",
+      "company_name": "Paychex, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 115.3,
       "sector": "Technology",
-      "value_score": 54.3,
-      "days_active": 7,
+      "value_score": 92.2,
+      "days_active": 8,
       "first_result_date": "2026-12-08"
     },
     {
-      "ticker": "GGG",
-      "company_name": "Graco Inc.",
+      "ticker": "MSFT",
+      "company_name": "Microsoft Corporation",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 71.19,
-      "sector": "Industrials",
-      "value_score": 51.6,
-      "days_active": 7,
+      "signal_price": 487.2,
+      "sector": "Technology",
+      "value_score": 45.0,
+      "days_active": 8,
       "first_result_date": "2026-12-08"
     },
     {
-      "ticker": "RELX",
-      "company_name": "RELX PLC",
+      "ticker": "AON",
+      "company_name": "Aon plc",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 40.03,
-      "sector": "Industrials",
-      "value_score": 50.9,
-      "days_active": 7,
+      "signal_price": 342.36,
+      "sector": "Financial Services",
+      "value_score": 47.0,
+      "days_active": 8,
       "first_result_date": "2026-12-08"
     }
   ],
-  "avg_max_drawdown": -2.8,
+  "avg_max_drawdown": -2.84,
   "alpha": {
     "365d": {
       "count": 0,
@@ -649,38 +654,38 @@
       "worst_alpha": -35.2
     },
     "90d": {
-      "count": 75,
-      "avg_alpha": 1.78,
-      "avg_signal_return": 4.0,
-      "avg_benchmark_return": 2.22,
-      "positive_alpha_rate": 54.7,
+      "count": 76,
+      "avg_alpha": 1.85,
+      "avg_signal_return": 3.99,
+      "avg_benchmark_return": 2.13,
+      "positive_alpha_rate": 55.3,
       "best_alpha": 25.49,
       "worst_alpha": -38.85
     },
     "30d": {
-      "count": 96,
-      "avg_alpha": -0.86,
-      "avg_signal_return": 0.8,
-      "avg_benchmark_return": 1.67,
-      "positive_alpha_rate": 52.1,
+      "count": 120,
+      "avg_alpha": -0.3,
+      "avg_signal_return": 0.29,
+      "avg_benchmark_return": 0.59,
+      "positive_alpha_rate": 55.8,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 137,
-      "avg_alpha": 0.4,
-      "avg_signal_return": 0.11,
-      "avg_benchmark_return": -0.29,
-      "positive_alpha_rate": 52.6,
+      "count": 138,
+      "avg_alpha": 0.37,
+      "avg_signal_return": 0.1,
+      "avg_benchmark_return": -0.28,
+      "positive_alpha_rate": 52.2,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     },
     "7d": {
-      "count": 148,
+      "count": 153,
       "avg_alpha": 0.6,
-      "avg_signal_return": 0.4,
-      "avg_benchmark_return": -0.2,
-      "positive_alpha_rate": 54.1,
+      "avg_signal_return": 0.35,
+      "avg_benchmark_return": -0.26,
+      "positive_alpha_rate": 54.2,
       "best_alpha": 13.81,
       "worst_alpha": -12.04
     }
@@ -712,23 +717,23 @@
       "worst_alpha": -51.85
     },
     "30d": {
-      "count": 96,
-      "avg_alpha": -0.86,
-      "avg_signal_return": 0.8,
-      "avg_benchmark_return": 1.67,
-      "positive_alpha_rate": 52.1,
+      "count": 120,
+      "avg_alpha": -0.3,
+      "avg_signal_return": 0.29,
+      "avg_benchmark_return": 0.59,
+      "positive_alpha_rate": 55.8,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 137,
-      "avg_alpha": 0.4,
-      "avg_signal_return": 0.11,
-      "avg_benchmark_return": -0.29,
-      "positive_alpha_rate": 52.6,
+      "count": 138,
+      "avg_alpha": 0.37,
+      "avg_signal_return": 0.1,
+      "avg_benchmark_return": -0.28,
+      "positive_alpha_rate": 52.2,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-08T23:11:58.628737"
+  "generated_at": "2026-12-09T23:05:02.275829"
 }
