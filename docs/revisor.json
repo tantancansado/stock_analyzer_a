@@ -1,11 +1,22 @@
 {
-  "fecha": "2026-12-08",
+  "fecha": "2026-12-09",
   "estado": "ok",
-  "hallazgos": [],
-  "descartados": [
-    "MKC: Crecimiento de ventas trimestral incoherente con el anual y con el propio resumen (la cita no está en los datos)",
-    "TYL: El resumen cita un PER de 52x que no coincide con el PER normalizado de la ficha (la cita no está en los datos)"
+  "hallazgos": [
+    {
+      "clave": "datos_que_se_contradicen:ADBE",
+      "ticker": "ADBE",
+      "tipo": "datos_que_se_contradicen",
+      "titulo": "La fecha de resultados coincide con la fecha del informe pero dice que faltan 3 días",
+      "por_que": "earnings_date es igual a la fecha de publicación del informe (2026-12-09), por lo que days_to_earnings debería ser 0, no 3; el briefing repite el dato erróneo.",
+      "cita": "\"days_to_earnings\": 3.0, \"earnings_date\": \"2026-12-09\"",
+      "donde_mirar": "ficha ADBE / briefing (\"Presenta resultados en 3 días\")"
+    }
   ],
-  "incidencias_nuevas": [],
+  "descartados": [
+    "TYL: El resumen dice PER 52x pero la ficha da 37,7 (la cita no está en los datos)"
+  ],
+  "incidencias_nuevas": [
+    54
+  ],
   "avisos": []
 }
