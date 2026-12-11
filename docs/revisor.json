@@ -1,22 +1,23 @@
 {
-  "fecha": "2026-12-09",
+  "fecha": "2026-12-11",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "datos_que_se_contradicen:ADBE",
-      "ticker": "ADBE",
-      "tipo": "datos_que_se_contradicen",
-      "titulo": "La fecha de resultados coincide con la fecha del informe pero dice que faltan 3 días",
-      "por_que": "earnings_date es igual a la fecha de publicación del informe (2026-12-09), por lo que days_to_earnings debería ser 0, no 3; el briefing repite el dato erróneo.",
-      "cita": "\"days_to_earnings\": 3.0, \"earnings_date\": \"2026-12-09\"",
-      "donde_mirar": "ficha ADBE / briefing (\"Presenta resultados en 3 días\")"
+      "clave": "lista_incumple_su_regla:OTIS",
+      "ticker": "OTIS",
+      "tipo": "lista_incumple_su_regla",
+      "titulo": "OTIS sale de la lista pero no se trata como salida de PRIORIDAD",
+      "por_que": "cambios_desde_ayer indica que OTIS 'sale' junto con ADBE, pero el briefing solo anuncia la salida de ADBE de Prioridad y OTIS tampoco figura en 'fueron_prioridad_y_hoy_no' con su motivo de venta, como si nunca hubiera sido Prioridad.",
+      "cita": "\"salen\": [\"ADBE\", \"OTIS\"]",
+      "donde_mirar": "cambios_desde_ayer / fueron_prioridad_y_hoy_no / briefing_publicado"
     }
   ],
   "descartados": [
-    "TYL: El resumen dice PER 52x pero la ficha da 37,7 (la cita no está en los datos)"
+    "MKC: Ventas del trimestre muy por encima del crecimiento anual sin explicación (la cita no está en los datos)",
+    "COF: Salto de 27 puntos entre el crecimiento trimestral y el anual de ventas (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [
-    54
+    56
   ],
   "avisos": []
 }
