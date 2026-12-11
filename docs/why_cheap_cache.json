@@ -43,17 +43,17 @@
  },
  "BR": {
   "veredicto": "CICLICO",
-  "resumen": "según sus cuentas, operating income cayó -8% en Q1 FY2027 (sep 2026) por normalización de ingresos event-driven y presión de márgenes (tasas bajas, costos postales). Recurring revenue sigue creciendo fuerte (11%), guidance reafirmada.",
+  "resumen": "Broadridge experimenta presión de márgenes (down 90 bps en Q3) y volatilidad en closed sales, pero recurring revenues siguen creciendo 6-11% constant currency. El 8 de diciembre elevó guidance para FY2027-2029.",
   "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000035/ex991prredividend11-2026.htm",
    "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000022/ex991earningsrelease4q2026.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000030/ex991earningsrelease1q2027.htm",
-   "https://finance.yahoo.com/markets/stocks/articles/broadridge-financial-solutions-inc-br-210356805.html"
+   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000013/ex991earningsrelease3q2026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000013/br-20260430.htm",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-broadridge-q3-2026-beats-expectations-stock-dips-93CH-4649910"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-02",
-  "fecha": "2026-11-27",
+  "fecha": "2026-12-11",
   "criterio": 3
  },
  "WKL.AS": {
@@ -108,18 +108,18 @@
   "criterio": 3
  },
  "OTIS": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Presión de márgenes en Q2-Q3 2026 por inversiones de transformación digital y debilidad en China/Nuevo Equipamiento. Guidance de crecimiento moderado (bajo-mid single digit) versus expectativa de múltiplo más alto, combinado con ciclo de tasas y rotación sectorial en mercado macro.",
-  "confianza": 72,
+  "veredicto": "DETERIORO",
+  "resumen": "Presión de márgenes de servicios por desafíos de productividad y retención de clientes, con guidance recortada dos veces consecutivas desde Q2.",
+  "confianza": 78,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/1781335/000178133526000004/a2025-12x318xkerexhibit99.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000110/a2026-06x308xkerexhibit99.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000072/a2026-03x318xkerexhibit99.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000124/a2026-09x308xkerexhibit99.htm"
+   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000124/a2026-09x308xkerexhibit99.htm",
+   "https://www.gurufocus.com/news/9146888/otis-worldwide-corp-reports-q3-2026-earnings-eps-of-108-beats-estimates-revenue-of-391-billion-strikes-targets",
+   "https://public.com/stocks/otis/earnings",
+   "https://6ix.com/news/otis-reports-third-quarter-2026-results"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-11-27",
+  "fecha": "2026-12-11",
   "criterio": 3
  },
  "IDXX": {
@@ -473,18 +473,18 @@
   "fecha": "2026-11-06"
  },
  "ADBE": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Desde mayo de 2026 Adobe ha batido estimaciones de ingresos y BPA trimestre tras trimestre y ha elevado su guidance, pero la acción ha caído por el miedo del mercado a que herramientas de IA generativa (Claude Design, Canva, Midjourney, Sora) erosionen su negocio de software creativo…",
-  "confianza": 68,
+  "veredicto": "DETERIORO",
+  "resumen": "Su negocio principal, Creative Cloud, ha dejado de crecer y Adobe guía su crecimiento prácticamente plano para FY2027 por la competencia de herramientas de IA generativa (Figma, Canva y otras), con el ARR total guiado a crecer solo ~3% frente al 9.5% de FY2026.",
+  "confianza": 65,
   "fuentes": [
-   "https://beinsure.com/news/adobe-stock-price-forecast-ai-deals-new-risks/",
-   "https://www.tikr.com/blog/adobe-stock-2026-outlook-q2-earnings-on-june-11-and-a-25-billion-buyback-in-place",
-   "https://roboforex.com/beginners/analytics/forex-forecast/stocks/stocks-forecast-adobe-adbe/",
-   "https://www.tradingpedia.com/2026/10/12/analyst-double-downgrade-sends-adobe-shares-lower/"
+   "https://finance.yahoo.com/news/adobe-stock-drops-26-wall-112203636.html",
+   "https://finance.yahoo.com/markets/stocks/articles/adobe-drops-29-ytd-buy-171300479.html",
+   "https://www.benzinga.com/trading-ideas/movers/26/12/64007728/adobe-stock-falls-ahead-of-earnings-traders-position-for-big-move",
+   "https://finance.yahoo.com/markets/stocks/articles/adobe-drops-27-discounted-stock-143000258.html"
   ],
   "modelo": "claude-sonnet-5",
-  "resultados": "2026-12-09",
-  "fecha": "2026-11-26",
+  "resultados": "",
+  "fecha": "2026-12-11",
   "criterio": 3
  },
  "BSX": {

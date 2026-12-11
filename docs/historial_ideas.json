@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09",
+ "generado": "2026-12-11",
  "ideas": [
   {
    "ticker": "INTU",
@@ -7,12 +7,12 @@
    "entrada": "2026-11-09",
    "precio_entrada": 341.5,
    "salida": null,
-   "precio_salida": 284.44,
+   "precio_salida": 279.31,
    "motivo_salida": null,
    "abierta": true,
-   "dias": 30,
-   "resultado_pct": -16.71,
-   "sp500_pct": -3.71,
+   "dias": 32,
+   "resultado_pct": -18.21,
+   "sp500_pct": -6.54,
    "puede_doblar": true
   },
   {
@@ -76,13 +76,13 @@
    "empresa": "Adobe Inc.",
    "entrada": "2026-11-12",
    "precio_entrada": 237.6,
-   "salida": null,
-   "precio_salida": 208.1,
-   "motivo_salida": null,
-   "abierta": true,
-   "dias": 27,
-   "resultado_pct": -12.42,
-   "sp500_pct": -4.28,
+   "salida": "2026-12-11",
+   "precio_salida": 204.01,
+   "motivo_salida": "las noticias dicen que la caída es deterioro del negocio",
+   "abierta": false,
+   "dias": 29,
+   "resultado_pct": -14.14,
+   "sp500_pct": -7.08,
    "puede_doblar": false
   },
   {
@@ -105,12 +105,12 @@
    "entrada": "2026-11-20",
    "precio_entrada": 243.45,
    "salida": null,
-   "precio_salida": 237.44,
+   "precio_salida": 230.95,
    "motivo_salida": null,
    "abierta": true,
-   "dias": 19,
-   "resultado_pct": -2.47,
-   "sp500_pct": 5.07,
+   "dias": 21,
+   "resultado_pct": -5.13,
+   "sp500_pct": 1.98,
    "puede_doblar": false
   },
   {
@@ -161,22 +161,22 @@
    "entrada": "2026-12-06",
    "precio_entrada": 450.0,
    "salida": null,
-   "precio_salida": 457.89,
+   "precio_salida": 441.6,
    "motivo_salida": null,
    "abierta": true,
-   "dias": 3,
-   "resultado_pct": 1.75,
-   "sp500_pct": -0.46,
+   "dias": 5,
+   "resultado_pct": -1.87,
+   "sp500_pct": -3.38,
    "puede_doblar": false
   }
  ],
  "resumen": {
   "ideas": 12,
-  "cerradas": 8,
-  "abiertas": 4,
+  "cerradas": 9,
+  "abiertas": 3,
   "ganadoras": 8,
   "le_ganan_al_sp500": 7,
-  "resultado_medio_pct": 3.19,
-  "sp500_medio_pct": 0.19
+  "resultado_medio_pct": 1.27,
+  "sp500_medio_pct": -0.62
  }
 }

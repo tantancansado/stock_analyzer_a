@@ -2,8 +2,8 @@
   "total_signals": 163,
   "unique_tickers": 87,
   "date_range": "2026-04-08 to 2026-12-08",
-  "active_signals": 43,
-  "completed_signals": 120,
+  "active_signals": 39,
+  "completed_signals": 124,
   "overall": {
     "90d": {
       "count": 76,
@@ -196,7 +196,7 @@
     }
   },
   "momentum_strategy": {
-    "count": 34
+    "count": 35
   },
   "bounce_strategies": {
     "BOUNCE_BROAD": {
@@ -232,14 +232,14 @@
     "count": 188,
     "subyacente": {
       "90d": {
-        "count": 93,
-        "win_rate": 39.8,
-        "ci_low": 30.4,
+        "count": 102,
+        "win_rate": 40.2,
+        "ci_low": 31.2,
         "ci_high": 49.9,
-        "avg_return": -4.13,
-        "median_return": -5.19,
+        "avg_return": -3.79,
+        "median_return": -5.16,
         "best": 19.56,
-        "worst": -25.98
+        "worst": -27.26
       },
       "180d": {
         "count": 0,
@@ -274,21 +274,21 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 111,
+    "edad_max_dias": 113,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
   },
   "sector_performance": {
     "Technology": {
-      "count": 18,
-      "avg_30d": -4.0,
-      "win_rate_30d": 33.3
+      "count": 19,
+      "avg_30d": -4.64,
+      "win_rate_30d": 31.6
     },
     "Consumer Cyclical": {
-      "count": 5,
-      "avg_30d": -1.37,
-      "win_rate_30d": 60.0
+      "count": 6,
+      "avg_30d": 0.44,
+      "win_rate_30d": 66.7
     },
     "Financial Services": {
       "count": 47,
@@ -301,9 +301,9 @@
       "win_rate_30d": 37.5
     },
     "Healthcare": {
-      "count": 13,
-      "avg_30d": 2.13,
-      "win_rate_30d": 76.9
+      "count": 14,
+      "avg_30d": 0.92,
+      "win_rate_30d": 71.4
     },
     "Industrials": {
       "count": 19,
@@ -311,9 +311,9 @@
       "win_rate_30d": 52.6
     },
     "Consumer Defensive": {
-      "count": 5,
-      "avg_30d": 0.83,
-      "win_rate_30d": 40.0
+      "count": 6,
+      "avg_30d": 0.77,
+      "win_rate_30d": 50.0
     },
     "Energy": {
       "count": 3,
@@ -422,7 +422,7 @@
       "signal_price": 36.87,
       "sector": "Financial Services",
       "value_score": 40.8,
-      "days_active": 1,
+      "days_active": 3,
       "first_result_date": "2026-12-15"
     },
     {
@@ -433,7 +433,7 @@
       "signal_price": 625.7,
       "sector": "Communication Services",
       "value_score": 44.6,
-      "days_active": 1,
+      "days_active": 3,
       "first_result_date": "2026-12-15"
     },
     {
@@ -444,7 +444,7 @@
       "signal_price": 282.02,
       "sector": "Financial Services",
       "value_score": 48.3,
-      "days_active": 1,
+      "days_active": 3,
       "first_result_date": "2026-12-15"
     },
     {
@@ -455,7 +455,7 @@
       "signal_price": 254.52,
       "sector": "Consumer Cyclical",
       "value_score": 45.3,
-      "days_active": 3,
+      "days_active": 5,
       "first_result_date": "2026-12-13"
     },
     {
@@ -466,7 +466,7 @@
       "signal_price": 165.51,
       "sector": "Healthcare",
       "value_score": 50.2,
-      "days_active": 3,
+      "days_active": 5,
       "first_result_date": "2026-12-13"
     },
     {
@@ -477,7 +477,7 @@
       "signal_price": 204.46,
       "sector": "Technology",
       "value_score": 50.5,
-      "days_active": 3,
+      "days_active": 5,
       "first_result_date": "2026-12-13"
     },
     {
@@ -488,19 +488,8 @@
       "signal_price": 450.0,
       "sector": "Technology",
       "value_score": 87.8,
-      "days_active": 3,
-      "first_result_date": "2026-12-13"
-    },
-    {
-      "ticker": "ABT",
-      "company_name": "Abbott Laboratories",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-04",
-      "signal_price": 102.11,
-      "sector": "Healthcare",
-      "value_score": 49.3,
       "days_active": 5,
-      "first_result_date": "2026-12-11"
+      "first_result_date": "2026-12-13"
     },
     {
       "ticker": "VRSK",
@@ -510,7 +499,18 @@
       "signal_price": 196.76,
       "sector": "Industrials",
       "value_score": 49.9,
-      "days_active": 5,
+      "days_active": 7,
+      "first_result_date": "2026-12-11"
+    },
+    {
+      "ticker": "ABT",
+      "company_name": "Abbott Laboratories",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-04",
+      "signal_price": 102.11,
+      "sector": "Healthcare",
+      "value_score": 49.3,
+      "days_active": 7,
       "first_result_date": "2026-12-11"
     },
     {
@@ -521,7 +521,7 @@
       "signal_price": 47.49,
       "sector": "Financial Services",
       "value_score": 41.5,
-      "days_active": 5,
+      "days_active": 7,
       "first_result_date": "2026-12-11"
     },
     {
@@ -532,7 +532,7 @@
       "signal_price": 288.49,
       "sector": "Communication Services",
       "value_score": 42.7,
-      "days_active": 7,
+      "days_active": 9,
       "first_result_date": "2026-12-09"
     },
     {
@@ -543,7 +543,7 @@
       "signal_price": 93.86,
       "sector": "Basic Materials",
       "value_score": 47.6,
-      "days_active": 7,
+      "days_active": 9,
       "first_result_date": "2026-12-09"
     },
     {
@@ -554,7 +554,7 @@
       "signal_price": 420.85,
       "sector": "Technology",
       "value_score": 50.9,
-      "days_active": 7,
+      "days_active": 9,
       "first_result_date": "2026-12-09"
     },
     {
@@ -565,7 +565,7 @@
       "signal_price": 3257.36,
       "sector": "Technology",
       "value_score": 53.6,
-      "days_active": 7,
+      "days_active": 9,
       "first_result_date": "2026-12-09"
     },
     {
@@ -576,18 +576,18 @@
       "signal_price": 48.06,
       "sector": "Consumer Defensive",
       "value_score": 58.4,
-      "days_active": 7,
+      "days_active": 9,
       "first_result_date": "2026-12-09"
     },
     {
-      "ticker": "JKHY",
-      "company_name": "Jack Henry & Associates, Inc.",
+      "ticker": "AON",
+      "company_name": "Aon plc",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 177.83,
-      "sector": "Technology",
-      "value_score": 50.5,
-      "days_active": 8,
+      "signal_price": 342.36,
+      "sector": "Financial Services",
+      "value_score": 47.0,
+      "days_active": 10,
       "first_result_date": "2026-12-08"
     },
     {
@@ -598,7 +598,7 @@
       "signal_price": 75.5,
       "sector": "Financial Services",
       "value_score": 93.2,
-      "days_active": 8,
+      "days_active": 10,
       "first_result_date": "2026-12-08"
     },
     {
@@ -609,7 +609,7 @@
       "signal_price": 115.3,
       "sector": "Technology",
       "value_score": 92.2,
-      "days_active": 8,
+      "days_active": 10,
       "first_result_date": "2026-12-08"
     },
     {
@@ -620,22 +620,22 @@
       "signal_price": 487.2,
       "sector": "Technology",
       "value_score": 45.0,
-      "days_active": 8,
+      "days_active": 10,
       "first_result_date": "2026-12-08"
     },
     {
-      "ticker": "AON",
-      "company_name": "Aon plc",
+      "ticker": "UBER",
+      "company_name": "Uber Technologies, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-01",
-      "signal_price": 342.36,
-      "sector": "Financial Services",
-      "value_score": 47.0,
-      "days_active": 8,
+      "signal_price": 65.84,
+      "sector": "Technology",
+      "value_score": 59.4,
+      "days_active": 10,
       "first_result_date": "2026-12-08"
     }
   ],
-  "avg_max_drawdown": -2.84,
+  "avg_max_drawdown": -2.8,
   "alpha": {
     "365d": {
       "count": 0,
@@ -663,11 +663,11 @@
       "worst_alpha": -38.85
     },
     "30d": {
-      "count": 120,
-      "avg_alpha": -0.3,
-      "avg_signal_return": 0.29,
-      "avg_benchmark_return": 0.59,
-      "positive_alpha_rate": 55.8,
+      "count": 124,
+      "avg_alpha": -0.26,
+      "avg_signal_return": 0.11,
+      "avg_benchmark_return": 0.37,
+      "positive_alpha_rate": 55.6,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
@@ -717,11 +717,11 @@
       "worst_alpha": -51.85
     },
     "30d": {
-      "count": 120,
-      "avg_alpha": -0.3,
-      "avg_signal_return": 0.29,
-      "avg_benchmark_return": 0.59,
-      "positive_alpha_rate": 55.8,
+      "count": 124,
+      "avg_alpha": -0.26,
+      "avg_signal_return": 0.11,
+      "avg_benchmark_return": 0.37,
+      "positive_alpha_rate": 55.6,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
@@ -735,5 +735,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-09T23:05:02.275829"
+  "generated_at": "2026-12-11T00:51:45.242129"
 }
