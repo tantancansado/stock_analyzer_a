@@ -1,23 +1,22 @@
 {
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-12",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "lista_incumple_su_regla:OTIS",
-      "ticker": "OTIS",
-      "tipo": "lista_incumple_su_regla",
-      "titulo": "OTIS sale de la lista pero no se trata como salida de PRIORIDAD",
-      "por_que": "cambios_desde_ayer indica que OTIS 'sale' junto con ADBE, pero el briefing solo anuncia la salida de ADBE de Prioridad y OTIS tampoco figura en 'fueron_prioridad_y_hoy_no' con su motivo de venta, como si nunca hubiera sido Prioridad.",
-      "cita": "\"salen\": [\"ADBE\", \"OTIS\"]",
-      "donde_mirar": "cambios_desde_ayer / fueron_prioridad_y_hoy_no / briefing_publicado"
+      "clave": "datos_que_se_contradicen:SAP",
+      "ticker": "SAP",
+      "tipo": "datos_que_se_contradicen",
+      "titulo": "SAP tiene un target_price_pe calculado pese a decir que no hay historia de PER",
+      "por_que": "value_falta afirma explícitamente 'sin historia de PER con que compararla' y la ficha no trae per_norm, per_z ni per_mediana_10a, pero sí aparece un target_price_pe de 314,59, un dato que solo puede salir de comparar el PER actual con un histórico.",
+      "cita": "\"target_price_pe\": 314.59",
+      "donde_mirar": "Cálculo de objetivo por PER y texto value_falta de SAP"
     }
   ],
   "descartados": [
-    "MKC: Ventas del trimestre muy por encima del crecimiento anual sin explicación (la cita no está en los datos)",
-    "COF: Salto de 27 puntos entre el crecimiento trimestral y el anual de ventas (la cita no está en los datos)"
+    "MKC: rev_growth_yoy de McCormick (+17,4%) no cuadra con ventas_anual_pct (+1,7%) ni con el propio resumen (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [
-    56
+    57
   ],
   "avisos": []
 }
