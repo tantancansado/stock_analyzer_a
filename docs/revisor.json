@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-12",
+  "fecha": "2026-12-15",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "datos_que_se_contradicen:SAP",
-      "ticker": "SAP",
-      "tipo": "datos_que_se_contradicen",
-      "titulo": "SAP tiene un target_price_pe calculado pese a decir que no hay historia de PER",
-      "por_que": "value_falta afirma explícitamente 'sin historia de PER con que compararla' y la ficha no trae per_norm, per_z ni per_mediana_10a, pero sí aparece un target_price_pe de 314,59, un dato que solo puede salir de comparar el PER actual con un histórico.",
-      "cita": "\"target_price_pe\": 314.59",
-      "donde_mirar": "Cálculo de objetivo por PER y texto value_falta de SAP"
+      "clave": "texto_contradice_datos:9ee3fc4abe",
+      "ticker": null,
+      "tipo": "texto_contradice_datos",
+      "titulo": "El briefing dice que no hay movimientos en Prioridad el mismo día que anuncia dos entradas",
+      "por_que": "El bloque 'Hoy se puede comprar con dinero nuevo' presenta a ADSK y MSFT como nuevas incorporaciones (con su recorrido y motivo de caída), pero el cierre del briefing afirma que no hubo cambios en Prioridad respecto a ayer, algo que contradice el propio encabezado de la sección.",
+      "cita": "\"Sin novedades de tesis rotas ni movimientos en Prioridad respecto a ayer.\"",
+      "donde_mirar": "Texto final del briefing_publicado, frente a la sección 'Hoy se puede comprar con dinero nuevo'"
     }
   ],
   "descartados": [
-    "MKC: rev_growth_yoy de McCormick (+17,4%) no cuadra con ventas_anual_pct (+1,7%) ni con el propio resumen (la cita no está en los datos)"
+    "BR: El resumen de Broadridge no explica una caída de BPA del -42,7% (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [
-    57
+    58
   ],
   "avisos": []
 }
