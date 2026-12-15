@@ -12,18 +12,18 @@
   "fecha": "2026-11-02"
  },
  "ADSK": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "En el Q3 fiscal 2027 (publicado el 24 de noviembre de 2026) Autodesk superó expectativas de ingresos y BPA y elevó su guía de BPA para el año, aunque recortó ligeramente la guía de ingresos por un dólar más fuerte…",
-  "confianza": 70,
+  "veredicto": "EVENTO",
+  "resumen": "En su informe del tercer trimestre (24 nov 2026) Autodesk superó expectativas y elevó su guía de ingresos, pero las acciones cayeron porque el margen operativo se mantuvo plano y el flujo de caja libre no mejoró, al absorber los costes de la adquisición de MaintainX.",
+  "confianza": 65,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000769397/000076939726000041/q127pressrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000769397/000076939726000059/q227pressrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000769397/000076939726000061/adsk-20260731.htm"
+   "https://es.investing.com/news/transcripts/informe-de-resultados-autodesk-inc-supera-estimaciones-del-tercer-trimestre-de-2026-y-sus-acciones-caen-en-el-mercado-fuera-de-horario-93CH-3942798",
+   "https://microsofters.com/software/windows-11/windows-11-kb5135566-novedades-fallos-diciembre-2026",
+   "https://es.investing.com/news/transcripts/autodesk-en-la-conferencia-tecnologica-de-ubs-crecimiento-estable-y-apuesta-por-la-ia-93CH-3948805",
+   "https://bitfinanzas.com/resultados-autodesk-ingresos-suscripciones/"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-25",
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-15",
   "criterio": 3
  },
  "SAP": {
@@ -68,30 +68,6 @@
   ],
   "fecha": "2026-11-06"
  },
- "AZN.L": {
-  "veredicto": "EVENTO",
-  "resumen": "<cite index=\"4-8\">En abril 2026, el comité asesor de la FDA votó en contra de recomendar camizestrant, el fármaco candidato de cáncer de mama de AstraZeneca</cite>. <cite index=\"15-7\">Los medicamentos oncológicos crecen a ritmo de doble dígito, pero los antiguos fármacos cardiacos y renales se contr",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.gurufocus.com/news/8998776/astrazeneca-azn-faces-significant-drop-hits-lowest-level-since-2025?mobile=true",
-   "https://www.gurufocus.com/news/9102507/astrazeneca-plc-azn-stock-down-12-now-undervalued-gf-score-78100",
-   "https://www.gurufocus.com/news/8952424/astrazeneca-plc-azn-shares-fall-57-what-gf-score-of-82-tells-investors",
-   "https://finance.yahoo.com/markets/stocks/articles/astrazeneca-stock-down-7-3-140700148.html"
-  ],
-  "fecha": "2026-10-28"
- },
- "AMS.MC": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Caída por rotación de múltiplos y temor a desintermediación por IA en reservas aéreas (inicio 2026-presente), no por deterioro operativo. Guidance reiterada.",
-  "confianza": 78,
-  "fuentes": [
-   "https://theofficer.es/las-acciones-de-amadeus-it-group-bajan-152-y-cierran-en-5302-euros/",
-   "https://theofficer.es/las-acciones-de-amadeus-it-group-bajan-212-y-cierran-en-5254-euros/",
-   "https://theofficer.es/las-acciones-de-amadeus-it-group-ceden-065-y-cierran-en-5176-euros/",
-   "https://theofficer.es/las-acciones-de-amadeus-it-group-bajan-131-y-cierran-en-5108-euros/"
-  ],
-  "fecha": "2026-10-28"
- },
  "DPZ": {
   "veredicto": "DETERIORO",
   "resumen": "El negocio pierde velocidad de crecimiento de comps: de 5.2% a 0.3% en EE.UU. en un año. La dirección ha cortado guidance de expansion de tiendas. El crecimiento de ganancias se sostiene solo por subidas de precios a franquicias, no por demanda.",
@@ -122,42 +98,6 @@
   "fecha": "2026-12-11",
   "criterio": 3
  },
- "IDXX": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Caída post-rally de +63.6% en 2025. Negocio funciona bien (+10-14% crecimiento) pero múltiplos se reprician porque el mercado esperaba mayor momentum; headwind de visitas veterinarias (-2%) en US genera temor pero guidance se mantiene fuerte.",
-  "confianza": 85,
-  "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/874716/000087471626000066/idxx2025arsa.pdf",
-   "https://www.sec.gov/Archives/edgar/data/874716/000087471625000037/idxx-20241231.htm",
-   "https://www.animalshealth.es/empresas/idexx-desploma-mas-30-por-ciento-desde-maximos-2025",
-   "https://www.sec.gov/Archives/edgar/data/874716/000110465926008904/tm264623d1_ex99-1.htm"
-  ],
-  "fecha": "2026-10-29"
- },
- "RMV.L": {
-  "veredicto": "EVENTO",
-  "resumen": "Anuncio de inversión acelerada en IA (nov 2025) + demanda por prácticas anticompetitivas (nov 2025); operativo sigue sólido. Guidance reducida ahora por ciclo new homes, no por deterioro.",
-  "confianza": 72,
-  "fuentes": [
-   "https://thewatchlister.substack.com/p/rightmove-rmv-la-fortaleza-digital",
-   "https://www.investing.com/equities/rightmove-earnings",
-   "https://en.wikipedia.org/wiki/Rightmove",
-   "https://mx.investing.com/news/earnings/ganancias-2025-de-rightmove-suben-9-acciones-saltan-con-recompra-de-90-millones-3503954"
-  ],
-  "fecha": "2026-10-30"
- },
- "MC.PA": {
-  "veredicto": "CICLICO",
-  "resumen": "Debilidad en demanda de lujo, particularmente en China y Japón desde Q3 2024, sin deterioro estructural del negocio: márgenes sostienen, no hay corte de guidance, management mantiene estrategia. Ciclo bajista del sector, no deterioro corporativo.",
-  "confianza": 72,
-  "fuentes": [
-   "https://wwd.com/business-news/financial/lvmh-q3-2024-revenues-drop-1236684473/",
-   "https://quartr.com/companies/lvmh-mo-t-hennessy-louis-vuitton-soci-t-europ-enne_4196",
-   "https://www.fashiondive.com/news/LVMH-q3-2024-earnings-down-luxury/730030/",
-   "https://www.sec.gov/Archives/edgar/data/202058/000020205824000166/exhibit991q3cy24earnings.htm"
-  ],
-  "fecha": "2026-10-30"
- },
  "EXPN.L": {
   "veredicto": "SENTIMIENTO",
   "resumen": "Resultados operativos fuertes (+28.8% BPA, +14.1% EBIT) con guidance reafirmada. Caída por no incrementar guidance pese a buenos números: decepción de mercado sobre crecimiento futuro, no deterioro real.",
@@ -172,17 +112,17 @@
  },
  "UBER": {
   "veredicto": "EVENTO",
-  "resumen": "Guidance de EPS para 2026 redujo significativamente por debajo de consenso (71.2% miss), cambios en modelo de negocio impactaron ingresos -8pp, y presión en ARPU (-3.6% YoY) por inversión en supply driver en mercados internacionales. Reporte 4 noviembre 2026.",
+  "resumen": "Q3 mostró operaciones sólidas (Bookings +20%, Op Income +30%) pero guidance decepciona por segunda vez consecutiva. Pérdida puntual de $476M por revaluación de inversiones presionó GAAP EPS.",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm",
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000019/uberq126earningspressrelea.htm",
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000027/uberq226earningspressrelea.htm",
-   "https://finance.yahoo.com/markets/stocks/articles/uber-nyse-uber-q3-2026-144945405.html"
+   "https://www.tradingview.com/news/stockstory:dcf1bc44d094b:0-uber-s-nyse-uber-q3-2026-earnings-results-revenue-in-line-with-expectations/"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-03",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-15",
   "criterio": 3
  },
  "DVA": {
@@ -242,54 +182,6 @@
   ],
   "fecha": "2026-11-06"
  },
- "MCO": {
-  "veredicto": "EVENTO",
-  "resumen": "<cite index=\"3-2,3-3\">Moody's reportó Q3 2026 con ajustados EPS de $4.14 vs. estimado de $4.25 (-2.51%) y revenue de $2.02B vs. $2.08B esperado (-2.63%)</cite>. <cite index=\"16-1\">Enfrenta comparación difícil en Q4 con caída esperada de mid-teens en emisión por fortaleza del año anterior</cite>.",
-  "confianza": 75,
-  "fuentes": [
-   "https://www.marketscreener.com/quote/stock/MOODY-S-CORPORATION-16724/",
-   "https://www.cnn.com/markets/stocks/MCO",
-   "https://www.google.com/finance/quote/MCO:NYSE",
-   "https://www.investing.com/equities/moodys-corp"
-  ],
-  "fecha": "2026-10-28"
- },
- "6383.T": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Caída post-rally de 71% YTD tras alcanzar máximos a septiembre 2025. Fundamentals sólidos (margen +5.8pp, BPA +34% H1 2025, guidance alzada), pero valoración a 25x PE con presión macro genera rotación y corrección técnica.",
-  "confianza": 78,
-  "fuentes": [
-   "https://es.tradingview.com/symbols/TSE-6383/",
-   "https://finance.yahoo.com/quote/6383.T/news/",
-   "https://finance.yahoo.com/quote/6383.T/chart/",
-   "https://stockanalysis.com/quote/tyo/6383/"
-  ],
-  "fecha": "2026-10-28"
- },
- "SPGI": {
-  "veredicto": "EVENTO",
-  "resumen": "Resultados sólidos el 27 de octubre (+20% EPS, guidance subida), pero anuncio de revisión estratégica de Capital IQ genera incertidumbre sobre potencial separación de negocio de datos. El mercado castiga el riesgo temporal, no deterioro real.",
-  "confianza": 75,
-  "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000064040/000006404026000053/spgi3q2026-earningsrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000064040/000006404026000019/spgi1q2026-earningsrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000064040/000006404026000024/spgi-20260331.htm",
-   "https://www.gurufocus.com/news/9144333/sp-global-inc-spgi-reports-q3-2026-earnings-eps-of-445-beats-estimates-of-350-revenue-of-3678-billion-exceeds-expectations"
-  ],
-  "fecha": "2026-10-29"
- },
- "MONC.MI": {
-  "veredicto": "DETERIORO",
-  "resumen": "Desaceleración progresiva desde H1 2025. Q3 2026 muestra marca Moncler plana (-1% principal), tras crecer 6% en 9M. Consumo chino débil y presión turística estructural sin catalizar.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.bolsamania.com/noticias/resultados-anuncios/moncler-gana-6267-millones-2025-dispara-acelerar-ventas-cuarto-trimestre--21772204.html",
-   "https://quartr.com/events/moncler-monc-q3-2025_oqeYZyIe",
-   "https://quartr.com/events/moncler-s-p-a-monc-h2-2024_oqeYZevd",
-   "https://es.investing.com/news/company-news/moncler-presenta-resultados-2025-ingresos-del-t4-se-aceleran-con-stone-island-subiendo-16-93CH-3523744"
-  ],
-  "fecha": "2026-10-29"
- },
  "TYL": {
   "veredicto": "SENTIMIENTO",
   "resumen": "Miss de ingresos <1% en Q3 2026 (28 oct) y recorte marginal de guidance $10M por timing de deals, con markets reaccionando a valuación cara (PER 52x) a pesar de operativos fuertes (+19.5%), SaaS acelerado (+21.2%) y cash flow récord.",
@@ -304,30 +196,6 @@
   "resultados": "2027-02-10",
   "fecha": "2026-11-18",
   "criterio": 3
- },
- "RELX": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "<cite index=\"4-8\">Inversores preocupados de que grandes modelos de lenguaje podrían hacer commodities la investigación legal y contenido científico</cite>, a pesar de <cite index=\"17-5,17-6\">7% crecimiento en ingresos (primeros nueve meses 2026) y reafirmación de guidance en octubre 22</cite>.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.morningstar.com/stocks/xnys/relx/quote",
-   "https://stockanalysis.com/stocks/relx/history/",
-   "https://uk.finance.yahoo.com/news/relx-shares-fall-upbeat-trading-084700368.html",
-   "https://walnutinvest.com/stocks/relx"
-  ],
-  "fecha": "2026-10-30"
- },
- "AMZN": {
-  "veredicto": "EVENTO",
-  "resumen": "Amazon reportó margen operativo récord (+61% operativo, +29,6% según tus datos) pero falló levemente en BPA ($1,89 vs. $1,97) el 29 de octubre 2026. El mercado castiga el incumplimiento del EPS y la quema masiva de caja libre ($210,7B capex anual vs. $7,7B FCF), no deterioro de negocio.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.tikr.com/es/blog/amazon-has-fallen-21-from-its-highs-is-amzn-finally-cheap-enough-to-buy-in-2026",
-   "https://es.benzinga.com/news/usa/stocks/acciones-amazon-caidas-2026-potencial-recuperacion/",
-   "https://www.tikr.com/es/blog/amazon-has-fallen-13-from-its-high-is-2026-the-turning-point",
-   "https://es.tradingview.com/symbols/NASDAQ-AMZN/"
-  ],
-  "fecha": "2026-10-30"
  },
  "7741.T": {
   "veredicto": "SENTIMIENTO",
@@ -366,18 +234,18 @@
   "fecha": "2026-11-02"
  },
  "RMD": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "ResMed reportó Q1 FY27 (septiembre) con revenue +6% y non-GAAP EPS +14%, márgenes en expansión. Guidance mantenida.",
-  "confianza": 70,
+  "veredicto": "EVENTO",
+  "resumen": "ResMed beat earnings en Q1 FY27 pero mantuvo guidance FY27 anterior (5-7% revenue, EPS $12-12.25), decepcionando al mercado el 30 de octubre 2026. La compañía discontinuó su línea Astral de ventiladores por cuestiones de seguridad.",
+  "confianza": 78,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/943819/000119312526029326/d80310dex991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526197192/d146862dex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/943819/000119312526029326/d80310dex991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526337962/d158732dex991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000943819/000094381926000089/rmd-20260930.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-15",
   "criterio": 3
  },
  "ALLY": {
@@ -531,22 +399,22 @@
  },
  "GGG": {
   "veredicto": "CICLICO",
-  "resumen": "Según sus cuentas, operativo -1.7% y BPA -11.7% en Q3 2026. Las ventas crecen 8% con backlog fuerte, pero márgenes se comprimen 180 bps por mezcla desfavorable y presión de costos plana; integración de Valco Melton (completada agosto 2026) y cautela macroeconómica.",
+  "resumen": "Según sus cuentas, resultado operativo bajó 1.7% y BPA cayó 11.7% en Q3 2026 vs Q3 2025, impulsado por mezcla de productos y canales desfavorable que redujo el margen operativo ajustado 180 pb.",
   "confianza": 72,
   "fuentes": [
-   "https://www.gurufocus.com/news/9137380/graco-inc-ggg-reports-record-q3-sales-reinforcing-dividend-sustainability",
-   "https://www.gurufocus.com/news/9138395/graco-inc-ggg-q3-2026-earnings-call-highlights-record-q3-sales-of-586-million-backlog-climbs-18",
-   "https://finance.yahoo.com/markets/stocks/articles/graco-inc-ggg-q3-2026-010555152.html",
-   "https://www.benzinga.com/news/26/10/62533647/graco-q3-2026-earnings-call-transcript"
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000123/ggg07222026exhibit991q2.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000145/ggg-20260925.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000145/ggg10212026exhibit991q3.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000123/ggg-20260626.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-15",
   "criterio": 3
  },
  "MKC": {
   "veredicto": "EVENTO",
-  "resumen": "Cargos especiales de $0.50/acción en Q3 2026 (impairment en proyecto de Malasia y costos de integración) explican caída de BPA reportado a $0.36. Volumen plano vs crecimiento de precios puro; guidance de volumen 2026 ajustada a plano. Según sus cuentas: ajustado +1% BPA, operativo +22.5%.",
+  "resumen": "McCormick tuvo un Q3 2026 con cargos especiales no recurrentes ($0.50/acción) que deprimieron el BPA reportado -56.7%, aunque el BPA ajustado subió +1.2%. Guidance de inflación de costos elevada (6%-7%) y debilidad de volúmenes en Américas, pero operaciones y guidance reafirmadas.",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000274/mkc-20260531.htm",
@@ -556,7 +424,7 @@
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-21",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-15",
   "criterio": 3
  },
  "ESLOY": {

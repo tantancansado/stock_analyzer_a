@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12",
+ "generado": "2026-12-15",
  "desde": "2021-01",
  "empresas": 147,
  "operaciones": [
@@ -400,16 +400,6 @@
    "meses": 6,
    "resultado_pct": 19.54,
    "sp500_pct": 14.51,
-   "motivo": "su PER ya no estaba barato contra su historia",
-   "abierta": false
-  },
-  {
-   "ticker": "COF",
-   "entra": "2023-03",
-   "sale": "2023-12",
-   "meses": 10,
-   "resultado_pct": 22.39,
-   "sp500_pct": 21.77,
    "motivo": "su PER ya no estaba barato contra su historia",
    "abierta": false
   },
@@ -996,21 +986,21 @@
  ],
  "resumen": {
   "todas": {
-   "operaciones": 85,
-   "le_ganan_al_sp500": 58,
-   "ganadoras": 72,
-   "frente_al_sp500_mediana": 4.2,
+   "operaciones": 84,
+   "le_ganan_al_sp500": 57,
+   "ganadoras": 71,
+   "frente_al_sp500_mediana": 4.3,
    "frente_al_sp500_media": 5.1,
-   "resultado_mediana": 11.3,
+   "resultado_mediana": 11.1,
    "meses_mediana": 3.0
   },
   "2021-23": {
-   "operaciones": 48,
-   "le_ganan_al_sp500": 36,
-   "ganadoras": 42,
-   "frente_al_sp500_mediana": 4.7,
-   "frente_al_sp500_media": 6.1,
-   "resultado_mediana": 14.1,
+   "operaciones": 47,
+   "le_ganan_al_sp500": 35,
+   "ganadoras": 41,
+   "frente_al_sp500_mediana": 4.9,
+   "frente_al_sp500_media": 6.2,
+   "resultado_mediana": 12.8,
    "meses_mediana": 2.0
   },
   "2024-26": {
@@ -1269,406 +1259,406 @@
   },
   {
    "mes": "2023-03",
-   "app": 134.73,
+   "app": 136.11,
    "sp500": 113.19,
    "universo": 128.31,
-   "app_neto": 131.18,
-   "invertido": 81.5,
-   "ideas": 10
-  },
-  {
-   "mes": "2023-04",
-   "app": 135.63,
-   "sp500": 115.0,
-   "universo": 130.78,
-   "app_neto": 132.06,
-   "invertido": 63.5,
-   "ideas": 8
-  },
-  {
-   "mes": "2023-05",
-   "app": 133.32,
-   "sp500": 115.53,
-   "universo": 129.69,
-   "app_neto": 129.81,
-   "invertido": 69.5,
-   "ideas": 8
-  },
-  {
-   "mes": "2023-06",
-   "app": 144.84,
-   "sp500": 123.01,
-   "universo": 139.92,
-   "app_neto": 141.02,
-   "invertido": 76.0,
+   "app_neto": 132.52,
+   "invertido": 75.0,
    "ideas": 9
   },
   {
-   "mes": "2023-07",
-   "app": 150.19,
-   "sp500": 127.04,
-   "universo": 143.91,
-   "app_neto": 146.23,
-   "invertido": 66.0,
-   "ideas": 8
-  },
-  {
-   "mes": "2023-08",
-   "app": 148.56,
-   "sp500": 124.97,
-   "universo": 143.34,
-   "app_neto": 144.64,
-   "invertido": 60.0,
+   "mes": "2023-04",
+   "app": 137.05,
+   "sp500": 115.0,
+   "universo": 130.78,
+   "app_neto": 133.44,
+   "invertido": 57.0,
    "ideas": 7
   },
   {
-   "mes": "2023-09",
-   "app": 141.37,
-   "sp500": 119.05,
-   "universo": 136.83,
-   "app_neto": 137.64,
-   "invertido": 49.5,
-   "ideas": 6
-  },
-  {
-   "mes": "2023-10",
-   "app": 136.72,
-   "sp500": 116.46,
-   "universo": 133.19,
-   "app_neto": 133.12,
-   "invertido": 61.5,
-   "ideas": 7
-  },
-  {
-   "mes": "2023-11",
-   "app": 149.63,
-   "sp500": 127.1,
-   "universo": 147.56,
-   "app_neto": 145.68,
+   "mes": "2023-05",
+   "app": 134.02,
+   "sp500": 115.53,
+   "universo": 129.69,
+   "app_neto": 130.49,
    "invertido": 63.0,
    "ideas": 7
   },
   {
-   "mes": "2023-12",
-   "app": 162.52,
-   "sp500": 132.9,
-   "universo": 155.53,
-   "app_neto": 154.68,
-   "invertido": 61.5,
+   "mes": "2023-06",
+   "app": 145.58,
+   "sp500": 123.01,
+   "universo": 139.92,
+   "app_neto": 141.74,
+   "invertido": 69.5,
+   "ideas": 8
+  },
+  {
+   "mes": "2023-07",
+   "app": 150.56,
+   "sp500": 127.04,
+   "universo": 143.91,
+   "app_neto": 146.59,
+   "invertido": 59.0,
    "ideas": 7
   },
   {
+   "mes": "2023-08",
+   "app": 150.03,
+   "sp500": 124.97,
+   "universo": 143.34,
+   "app_neto": 146.07,
+   "invertido": 53.0,
+   "ideas": 6
+  },
+  {
+   "mes": "2023-09",
+   "app": 142.81,
+   "sp500": 119.05,
+   "universo": 136.83,
+   "app_neto": 139.05,
+   "invertido": 42.5,
+   "ideas": 5
+  },
+  {
+   "mes": "2023-10",
+   "app": 137.66,
+   "sp500": 116.46,
+   "universo": 133.19,
+   "app_neto": 134.03,
+   "invertido": 54.5,
+   "ideas": 6
+  },
+  {
+   "mes": "2023-11",
+   "app": 150.34,
+   "sp500": 127.1,
+   "universo": 147.56,
+   "app_neto": 146.38,
+   "invertido": 55.5,
+   "ideas": 6
+  },
+  {
+   "mes": "2023-12",
+   "app": 161.76,
+   "sp500": 132.9,
+   "universo": 155.53,
+   "app_neto": 153.94,
+   "invertido": 54.0,
+   "ideas": 6
+  },
+  {
    "mes": "2024-01",
-   "app": 162.36,
+   "app": 161.61,
    "sp500": 135.02,
    "universo": 159.04,
-   "app_neto": 154.53,
+   "app_neto": 153.79,
    "invertido": 54.0,
    "ideas": 6
   },
   {
    "mes": "2024-02",
-   "app": 169.54,
+   "app": 168.76,
    "sp500": 142.07,
    "universo": 167.57,
-   "app_neto": 161.37,
+   "app_neto": 160.6,
    "invertido": 25.5,
    "ideas": 3
   },
   {
    "mes": "2024-03",
-   "app": 175.81,
+   "app": 175.0,
    "sp500": 146.71,
    "universo": 172.5,
-   "app_neto": 167.34,
+   "app_neto": 166.54,
    "invertido": 18.0,
    "ideas": 2
   },
   {
    "mes": "2024-04",
-   "app": 170.74,
+   "app": 169.95,
    "sp500": 140.8,
    "universo": 163.81,
-   "app_neto": 162.51,
+   "app_neto": 161.73,
    "invertido": 29.0,
    "ideas": 3
   },
   {
    "mes": "2024-05",
-   "app": 177.5,
+   "app": 176.68,
    "sp500": 147.92,
    "universo": 168.73,
-   "app_neto": 168.95,
+   "app_neto": 168.14,
    "invertido": 29.0,
    "ideas": 3
   },
   {
    "mes": "2024-06",
-   "app": 180.86,
+   "app": 180.02,
    "sp500": 153.14,
    "universo": 171.84,
-   "app_neto": 172.14,
+   "app_neto": 171.32,
    "invertido": 20.0,
    "ideas": 2
   },
   {
    "mes": "2024-07",
-   "app": 187.89,
+   "app": 187.02,
    "sp500": 154.99,
    "universo": 180.01,
-   "app_neto": 178.83,
+   "app_neto": 177.97,
    "invertido": 20.0,
    "ideas": 2
   },
   {
    "mes": "2024-08",
-   "app": 192.65,
+   "app": 191.76,
    "sp500": 158.61,
    "universo": 185.96,
-   "app_neto": 183.36,
+   "app_neto": 182.49,
    "invertido": 28.5,
    "ideas": 3
   },
   {
    "mes": "2024-09",
-   "app": 195.86,
+   "app": 194.95,
    "sp500": 161.94,
    "universo": 189.18,
-   "app_neto": 186.42,
+   "app_neto": 185.52,
    "invertido": 28.5,
    "ideas": 3
   },
   {
    "mes": "2024-10",
-   "app": 199.14,
+   "app": 198.21,
    "sp500": 160.5,
    "universo": 186.39,
-   "app_neto": 189.54,
+   "app_neto": 188.63,
    "invertido": 28.5,
    "ideas": 3
   },
   {
    "mes": "2024-11",
-   "app": 210.55,
+   "app": 209.58,
    "sp500": 170.07,
    "universo": 199.44,
-   "app_neto": 200.4,
+   "app_neto": 199.44,
    "invertido": 20.0,
    "ideas": 2
   },
   {
    "mes": "2024-12",
-   "app": 205.91,
+   "app": 204.95,
    "sp500": 165.98,
    "universo": 187.94,
-   "app_neto": 190.88,
+   "app_neto": 190.33,
    "invertido": 0.0,
    "ideas": 0
   },
   {
    "mes": "2025-01",
-   "app": 212.51,
+   "app": 211.53,
    "sp500": 170.44,
    "universo": 194.53,
-   "app_neto": 197.0,
+   "app_neto": 196.43,
    "invertido": 8.0,
    "ideas": 1
   },
   {
    "mes": "2025-02",
-   "app": 211.13,
+   "app": 210.15,
    "sp500": 168.27,
    "universo": 194.77,
-   "app_neto": 195.72,
+   "app_neto": 195.15,
    "invertido": 0.0,
    "ideas": 0
   },
   {
    "mes": "2025-03",
-   "app": 205.01,
+   "app": 204.05,
    "sp500": 158.9,
    "universo": 188.76,
-   "app_neto": 190.04,
+   "app_neto": 189.49,
    "invertido": 18.5,
    "ideas": 2
   },
   {
    "mes": "2025-04",
-   "app": 204.66,
+   "app": 203.72,
    "sp500": 157.52,
    "universo": 187.67,
-   "app_neto": 189.72,
+   "app_neto": 189.18,
    "invertido": 18.0,
    "ideas": 2
   },
   {
    "mes": "2025-05",
-   "app": 217.04,
+   "app": 216.04,
    "sp500": 167.42,
    "universo": 195.34,
-   "app_neto": 201.2,
+   "app_neto": 200.62,
    "invertido": 48.5,
    "ideas": 6
   },
   {
    "mes": "2025-06",
-   "app": 225.66,
+   "app": 224.61,
    "sp500": 176.02,
    "universo": 198.76,
-   "app_neto": 209.18,
+   "app_neto": 208.58,
    "invertido": 34.5,
    "ideas": 4
   },
   {
    "mes": "2025-07",
-   "app": 226.3,
+   "app": 225.25,
    "sp500": 180.07,
    "universo": 196.9,
-   "app_neto": 209.78,
+   "app_neto": 209.18,
    "invertido": 34.0,
    "ideas": 4
   },
   {
    "mes": "2025-08",
-   "app": 235.74,
+   "app": 234.65,
    "sp500": 183.77,
    "universo": 201.06,
-   "app_neto": 218.53,
+   "app_neto": 217.9,
    "invertido": 72.5,
    "ideas": 8
   },
   {
    "mes": "2025-09",
-   "app": 239.43,
+   "app": 238.32,
    "sp500": 190.32,
    "universo": 200.73,
-   "app_neto": 221.95,
+   "app_neto": 221.31,
    "invertido": 46.0,
    "ideas": 5
   },
   {
    "mes": "2025-10",
-   "app": 236.71,
+   "app": 235.61,
    "sp500": 194.85,
    "universo": 196.49,
-   "app_neto": 219.43,
+   "app_neto": 218.8,
    "invertido": 66.0,
    "ideas": 7
   },
   {
    "mes": "2025-11",
-   "app": 238.56,
+   "app": 237.46,
    "sp500": 195.23,
    "universo": 199.46,
-   "app_neto": 221.15,
+   "app_neto": 220.51,
    "invertido": 100.0,
    "ideas": 11
   },
   {
    "mes": "2025-12",
-   "app": 247.74,
+   "app": 246.59,
    "sp500": 195.39,
    "universo": 199.16,
-   "app_neto": 226.21,
+   "app_neto": 225.56,
    "invertido": 100.0,
    "ideas": 12
   },
   {
    "mes": "2026-01",
-   "app": 233.33,
+   "app": 232.25,
    "sp500": 198.27,
    "universo": 200.22,
-   "app_neto": 213.05,
+   "app_neto": 212.44,
    "invertido": 83.0,
    "ideas": 9
   },
   {
    "mes": "2026-02",
-   "app": 230.72,
+   "app": 229.65,
    "sp500": 196.55,
    "universo": 201.89,
-   "app_neto": 210.67,
+   "app_neto": 210.06,
    "invertido": 97.0,
    "ideas": 11
   },
   {
    "mes": "2026-03",
-   "app": 222.41,
+   "app": 221.38,
    "sp500": 186.85,
    "universo": 188.53,
-   "app_neto": 203.08,
+   "app_neto": 202.5,
    "invertido": 100.0,
    "ideas": 12
   },
   {
    "mes": "2026-04",
-   "app": 222.72,
+   "app": 221.68,
    "sp500": 206.48,
    "universo": 195.29,
-   "app_neto": 203.36,
+   "app_neto": 202.77,
    "invertido": 100.0,
    "ideas": 12
   },
   {
    "mes": "2026-05",
-   "app": 229.47,
+   "app": 228.41,
    "sp500": 217.34,
    "universo": 194.97,
-   "app_neto": 209.53,
+   "app_neto": 208.92,
    "invertido": 100.0,
    "ideas": 11
   },
   {
    "mes": "2026-06",
-   "app": 226.23,
+   "app": 225.18,
    "sp500": 215.11,
    "universo": 196.91,
-   "app_neto": 206.56,
+   "app_neto": 205.97,
    "invertido": 100.0,
    "ideas": 13
   },
   {
    "mes": "2026-07",
-   "app": 252.92,
+   "app": 251.74,
    "sp500": 215.18,
    "universo": 205.39,
-   "app_neto": 230.94,
+   "app_neto": 230.27,
    "invertido": 100.0,
    "ideas": 12
   },
   {
    "mes": "2026-08",
-   "app": 267.85,
+   "app": 266.61,
    "sp500": 220.95,
    "universo": 210.14,
-   "app_neto": 244.57,
+   "app_neto": 243.86,
    "invertido": 90.5,
    "ideas": 10
   },
   {
    "mes": "2026-09",
-   "app": 243.98,
+   "app": 242.85,
    "sp500": 220.22,
    "universo": 197.01,
-   "app_neto": 222.78,
+   "app_neto": 222.14,
    "invertido": 76.5,
    "ideas": 9
   },
   {
    "mes": "2026-10",
-   "app": 270.51,
+   "app": 269.25,
    "sp500": 218.22,
    "universo": 213.71,
-   "app_neto": 247.0,
+   "app_neto": 246.29,
    "invertido": 79.0,
    "ideas": 9
   },
   {
    "mes": "2026-11",
-   "app": 270.67,
+   "app": 269.42,
    "sp500": 211.64,
    "universo": 216.63,
-   "app_neto": 247.15,
+   "app_neto": 246.44,
    "invertido": 66.5,
    "ideas": 8
   }
@@ -1676,8 +1666,8 @@
  "resumen_cartera": {
   "todo": {
    "app": {
-    "total_pct": 170.7,
-    "anual_pct": 18.3,
+    "total_pct": 169.4,
+    "anual_pct": 18.2,
     "peor_caida_pct": -19.8
    },
    "sp500": {
@@ -1691,7 +1681,7 @@
     "peor_caida_pct": -21.7
    },
    "app_neto": {
-    "total_pct": 147.1,
+    "total_pct": 146.4,
     "anual_pct": 16.5,
     "peor_caida_pct": -19.8
    },
@@ -1699,8 +1689,8 @@
   },
   "2021-23": {
    "app": {
-    "total_pct": 62.5,
-    "anual_pct": 17.6,
+    "total_pct": 61.8,
+    "anual_pct": 17.4,
     "peor_caida_pct": -19.8
    },
    "sp500": {
@@ -1714,15 +1704,15 @@
     "peor_caida_pct": -21.7
    },
    "app_neto": {
-    "total_pct": 54.7,
-    "anual_pct": 15.6,
+    "total_pct": 53.9,
+    "anual_pct": 15.5,
     "peor_caida_pct": -19.8
    },
    "meses": 36
   },
   "2024-26": {
    "app": {
-    "total_pct": 66.5,
+    "total_pct": 66.6,
     "anual_pct": 19.1,
     "peor_caida_pct": -10.2
    },
@@ -1737,8 +1727,8 @@
     "peor_caida_pct": -6.6
    },
    "app_neto": {
-    "total_pct": 59.8,
-    "anual_pct": 17.4,
+    "total_pct": 60.1,
+    "anual_pct": 17.5,
     "peor_caida_pct": -10.2
    },
    "meses": 35
@@ -1766,7 +1756,7 @@
    },
    "meses": 12
   },
-  "invertido_medio_pct": 51.9,
+  "invertido_medio_pct": 50.9,
   "meses_sin_ideas": 8
  }
 }

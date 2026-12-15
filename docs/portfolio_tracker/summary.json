@@ -2,8 +2,8 @@
   "total_signals": 163,
   "unique_tickers": 87,
   "date_range": "2026-04-08 to 2026-12-08",
-  "active_signals": 39,
-  "completed_signals": 124,
+  "active_signals": 35,
+  "completed_signals": 128,
   "overall": {
     "90d": {
       "count": 76,
@@ -254,12 +254,12 @@
     },
     "contrato": {
       "90d": {
-        "count": 50,
-        "win_rate": 24.0,
-        "ci_low": 14.3,
-        "ci_high": 37.4,
-        "avg_return": -19.35,
-        "median_return": -19.57,
+        "count": 52,
+        "win_rate": 23.1,
+        "ci_low": 13.7,
+        "ci_high": 36.1,
+        "avg_return": -19.71,
+        "median_return": -20.52,
         "best": 41.39,
         "worst": -67.37
       },
@@ -274,21 +274,21 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 114,
+    "edad_max_dias": 117,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
   },
   "sector_performance": {
     "Technology": {
-      "count": 19,
-      "avg_30d": -4.64,
-      "win_rate_30d": 31.6
+      "count": 21,
+      "avg_30d": -5.47,
+      "win_rate_30d": 28.6
     },
     "Consumer Cyclical": {
-      "count": 6,
-      "avg_30d": 0.44,
-      "win_rate_30d": 66.7
+      "count": 7,
+      "avg_30d": -0.38,
+      "win_rate_30d": 57.1
     },
     "Financial Services": {
       "count": 47,
@@ -306,9 +306,9 @@
       "win_rate_30d": 71.4
     },
     "Industrials": {
-      "count": 19,
-      "avg_30d": 1.02,
-      "win_rate_30d": 52.6
+      "count": 20,
+      "avg_30d": 1.11,
+      "win_rate_30d": 55.0
     },
     "Consumer Defensive": {
       "count": 6,
@@ -326,7 +326,7 @@
       "win_rate_30d": 100.0
     }
   },
-  "score_correlation": -0.096,
+  "score_correlation": -0.149,
   "top_performers": [
     {
       "ticker": "BBY",
@@ -422,7 +422,7 @@
       "signal_price": 36.87,
       "sector": "Financial Services",
       "value_score": 40.8,
-      "days_active": 4,
+      "days_active": 7,
       "first_result_date": "2026-12-15"
     },
     {
@@ -433,7 +433,7 @@
       "signal_price": 625.7,
       "sector": "Communication Services",
       "value_score": 44.6,
-      "days_active": 4,
+      "days_active": 7,
       "first_result_date": "2026-12-15"
     },
     {
@@ -444,7 +444,7 @@
       "signal_price": 282.02,
       "sector": "Financial Services",
       "value_score": 48.3,
-      "days_active": 4,
+      "days_active": 7,
       "first_result_date": "2026-12-15"
     },
     {
@@ -455,7 +455,7 @@
       "signal_price": 254.52,
       "sector": "Consumer Cyclical",
       "value_score": 45.3,
-      "days_active": 6,
+      "days_active": 9,
       "first_result_date": "2026-12-13"
     },
     {
@@ -466,7 +466,7 @@
       "signal_price": 165.51,
       "sector": "Healthcare",
       "value_score": 50.2,
-      "days_active": 6,
+      "days_active": 9,
       "first_result_date": "2026-12-13"
     },
     {
@@ -477,7 +477,7 @@
       "signal_price": 204.46,
       "sector": "Technology",
       "value_score": 50.5,
-      "days_active": 6,
+      "days_active": 9,
       "first_result_date": "2026-12-13"
     },
     {
@@ -488,19 +488,8 @@
       "signal_price": 450.0,
       "sector": "Technology",
       "value_score": 87.8,
-      "days_active": 6,
+      "days_active": 9,
       "first_result_date": "2026-12-13"
-    },
-    {
-      "ticker": "VRSK",
-      "company_name": "Verisk Analytics, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-04",
-      "signal_price": 196.76,
-      "sector": "Industrials",
-      "value_score": 49.9,
-      "days_active": 8,
-      "first_result_date": "2026-12-11"
     },
     {
       "ticker": "ABT",
@@ -510,7 +499,7 @@
       "signal_price": 102.11,
       "sector": "Healthcare",
       "value_score": 49.3,
-      "days_active": 8,
+      "days_active": 11,
       "first_result_date": "2026-12-11"
     },
     {
@@ -521,40 +510,29 @@
       "signal_price": 47.49,
       "sector": "Financial Services",
       "value_score": 41.5,
-      "days_active": 8,
+      "days_active": 11,
       "first_result_date": "2026-12-11"
     },
     {
-      "ticker": "GOOG",
-      "company_name": "Alphabet Inc.",
+      "ticker": "VRSK",
+      "company_name": "Verisk Analytics, Inc.",
       "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "signal_price": 288.49,
-      "sector": "Communication Services",
-      "value_score": 42.7,
-      "days_active": 10,
-      "first_result_date": "2026-12-09"
+      "signal_date": "2026-12-04",
+      "signal_price": 196.76,
+      "sector": "Industrials",
+      "value_score": 49.9,
+      "days_active": 11,
+      "first_result_date": "2026-12-11"
     },
     {
-      "ticker": "CRH",
-      "company_name": "CRH plc",
+      "ticker": "MKC",
+      "company_name": "McCormick & Company, Incorporated",
       "strategy": "VALUE",
       "signal_date": "2026-12-02",
-      "signal_price": 93.86,
-      "sector": "Basic Materials",
-      "value_score": 47.6,
-      "days_active": 10,
-      "first_result_date": "2026-12-09"
-    },
-    {
-      "ticker": "TYL",
-      "company_name": "Tyler Technologies, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "signal_price": 420.85,
-      "sector": "Technology",
-      "value_score": 50.9,
-      "days_active": 10,
+      "signal_price": 48.06,
+      "sector": "Consumer Defensive",
+      "value_score": 58.4,
+      "days_active": 13,
       "first_result_date": "2026-12-09"
     },
     {
@@ -565,19 +543,85 @@
       "signal_price": 3257.36,
       "sector": "Technology",
       "value_score": 53.6,
-      "days_active": 10,
+      "days_active": 13,
       "first_result_date": "2026-12-09"
     },
     {
-      "ticker": "MKC",
-      "company_name": "McCormick & Company, Incorporated",
+      "ticker": "TYL",
+      "company_name": "Tyler Technologies, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-02",
-      "signal_price": 48.06,
-      "sector": "Consumer Defensive",
-      "value_score": 58.4,
-      "days_active": 10,
+      "signal_price": 420.85,
+      "sector": "Technology",
+      "value_score": 50.9,
+      "days_active": 13,
       "first_result_date": "2026-12-09"
+    },
+    {
+      "ticker": "CRH",
+      "company_name": "CRH plc",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-02",
+      "signal_price": 93.86,
+      "sector": "Basic Materials",
+      "value_score": 47.6,
+      "days_active": 13,
+      "first_result_date": "2026-12-09"
+    },
+    {
+      "ticker": "GOOG",
+      "company_name": "Alphabet Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-02",
+      "signal_price": 288.49,
+      "sector": "Communication Services",
+      "value_score": 42.7,
+      "days_active": 13,
+      "first_result_date": "2026-12-09"
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 71.19,
+      "sector": "Industrials",
+      "value_score": 51.6,
+      "days_active": 14,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "RELX",
+      "company_name": "RELX PLC",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 40.03,
+      "sector": "Industrials",
+      "value_score": 50.9,
+      "days_active": 14,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 177.83,
+      "sector": "Technology",
+      "value_score": 50.5,
+      "days_active": 14,
+      "first_result_date": "2026-12-08"
+    },
+    {
+      "ticker": "BR",
+      "company_name": "Broadridge Financial Solutions, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "signal_price": 184.7,
+      "sector": "Technology",
+      "value_score": 54.3,
+      "days_active": 14,
+      "first_result_date": "2026-12-08"
     },
     {
       "ticker": "AON",
@@ -587,55 +631,11 @@
       "signal_price": 342.36,
       "sector": "Financial Services",
       "value_score": 47.0,
-      "days_active": 11,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "BRO",
-      "company_name": "Brown & Brown, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 75.5,
-      "sector": "Financial Services",
-      "value_score": 93.2,
-      "days_active": 11,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "PAYX",
-      "company_name": "Paychex, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 115.3,
-      "sector": "Technology",
-      "value_score": 92.2,
-      "days_active": 11,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "MSFT",
-      "company_name": "Microsoft Corporation",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 487.2,
-      "sector": "Technology",
-      "value_score": 45.0,
-      "days_active": 11,
-      "first_result_date": "2026-12-08"
-    },
-    {
-      "ticker": "UBER",
-      "company_name": "Uber Technologies, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "signal_price": 65.84,
-      "sector": "Technology",
-      "value_score": 59.4,
-      "days_active": 11,
+      "days_active": 14,
       "first_result_date": "2026-12-08"
     }
   ],
-  "avg_max_drawdown": -2.8,
+  "avg_max_drawdown": -2.87,
   "alpha": {
     "365d": {
       "count": 0,
@@ -663,29 +663,29 @@
       "worst_alpha": -38.85
     },
     "30d": {
-      "count": 124,
-      "avg_alpha": -0.26,
-      "avg_signal_return": 0.11,
-      "avg_benchmark_return": 0.37,
-      "positive_alpha_rate": 55.6,
+      "count": 128,
+      "avg_alpha": -0.24,
+      "avg_signal_return": -0.12,
+      "avg_benchmark_return": 0.12,
+      "positive_alpha_rate": 55.5,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 138,
-      "avg_alpha": 0.37,
-      "avg_signal_return": 0.1,
-      "avg_benchmark_return": -0.28,
-      "positive_alpha_rate": 52.2,
+      "count": 148,
+      "avg_alpha": 0.38,
+      "avg_signal_return": -0.29,
+      "avg_benchmark_return": -0.67,
+      "positive_alpha_rate": 52.0,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     },
     "7d": {
-      "count": 153,
-      "avg_alpha": 0.6,
-      "avg_signal_return": 0.35,
-      "avg_benchmark_return": -0.26,
-      "positive_alpha_rate": 54.2,
+      "count": 163,
+      "avg_alpha": 0.7,
+      "avg_signal_return": 0.24,
+      "avg_benchmark_return": -0.46,
+      "positive_alpha_rate": 54.0,
       "best_alpha": 13.81,
       "worst_alpha": -12.04
     }
@@ -717,23 +717,23 @@
       "worst_alpha": -51.85
     },
     "30d": {
-      "count": 124,
-      "avg_alpha": -0.26,
-      "avg_signal_return": 0.11,
-      "avg_benchmark_return": 0.37,
-      "positive_alpha_rate": 55.6,
+      "count": 128,
+      "avg_alpha": -0.24,
+      "avg_signal_return": -0.12,
+      "avg_benchmark_return": 0.12,
+      "positive_alpha_rate": 55.5,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 138,
-      "avg_alpha": 0.37,
-      "avg_signal_return": 0.1,
-      "avg_benchmark_return": -0.28,
-      "positive_alpha_rate": 52.2,
+      "count": 148,
+      "avg_alpha": 0.38,
+      "avg_signal_return": -0.29,
+      "avg_benchmark_return": -0.67,
+      "positive_alpha_rate": 52.0,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-12T01:02:17.996865"
+  "generated_at": "2026-12-15T20:07:05.044534"
 }
