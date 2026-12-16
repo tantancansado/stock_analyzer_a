@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-16",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "texto_contradice_datos:9ee3fc4abe",
+      "clave": "texto_contradice_datos:92a7b1683f",
       "ticker": null,
       "tipo": "texto_contradice_datos",
-      "titulo": "El briefing dice que no hay movimientos en Prioridad el mismo día que anuncia dos entradas",
-      "por_que": "El bloque 'Hoy se puede comprar con dinero nuevo' presenta a ADSK y MSFT como nuevas incorporaciones (con su recorrido y motivo de caída), pero el cierre del briefing afirma que no hubo cambios en Prioridad respecto a ayer, algo que contradice el propio encabezado de la sección.",
-      "cita": "\"Sin novedades de tesis rotas ni movimientos en Prioridad respecto a ayer.\"",
-      "donde_mirar": "Texto final del briefing_publicado, frente a la sección 'Hoy se puede comprar con dinero nuevo'"
+      "titulo": "El briefing dice que hay 23 OBSERVAR cuando la lista trae 24",
+      "por_que": "El texto afirma 'las cinco más baratas de las 23 que hay en Observar', pero contando los registros con value_grupo OBSERVAR en la lista (MKC, BR, CSU.TO, BRO, RMD, JKHY, GGG, TYL, SAP, DVA, UBER, VRSK, AON, PRI, NYT, CRH, WCN, AMZN, META, GOOG, FCNCA, COF, BAC, ALLY) salen 24, no 23.",
+      "cita": "las cinco más baratas de las 23 que hay en Observar",
+      "donde_mirar": "Generador del briefing / contador de OBSERVAR"
     }
   ],
   "descartados": [
-    "BR: El resumen de Broadridge no explica una caída de BPA del -42,7% (la cita no está en los datos)"
+    "MKC: ventas_anual_pct y rev_growth_yoy de McCormick no cuadran entre sí (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [
-    58
+    59
   ],
   "avisos": []
 }
