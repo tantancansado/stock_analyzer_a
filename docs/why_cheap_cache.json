@@ -1,16 +1,4 @@
 {
- "ULVR.L": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Unilever reportó Q3 2026 fuerte (5.2% ventas, guidance mejorada) el 28 de octubre, pero el mercado castigó la acción por presiones de inflación, márgenes ajustados y debilidad en mercados desarrollados pese a resultados positivos.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.investing.com/equities/unilever-ord-historical-data",
-   "https://es.tradingview.com/symbols/LSE-ULVR/",
-   "https://stocksreport.ai/products/unilever-plc-ulvr-informe-de-actividad-operativa",
-   "https://www.marketscreener.com/quote/stock/UNILEVER-PLC-9590186/quotes/"
-  ],
-  "fecha": "2026-11-02"
- },
  "ADSK": {
   "veredicto": "EVENTO",
   "resumen": "En su informe del tercer trimestre (24 nov 2026) Autodesk superó expectativas y elevó su guía de ingresos, pero las acciones cayeron porque el margen operativo se mantuvo plano y el flujo de caja libre no mejoró, al absorber los costes de la adquisición de MaintainX.",
@@ -142,17 +130,17 @@
  },
  "FICO": {
   "veredicto": "DETERIORO",
-  "resumen": "El regulador FHFA abrió el mercado hipotecario a VantageScore como alternativa en la misma red de precios de Fannie Mae y Freddie Mac, rompiendo el monopolio histórico de FICO en el scoring hipotecario y presionando su poder de fijación de precios.",
+  "resumen": "La FHFA abrió el mercado hipotecario (que suponía la mayor parte del negocio de scoring de FICO) a VantageScore, poniendo fin a la exclusividad de FICO Score en los préstamos de Fannie Mae y Freddie Mac.",
   "confianza": 75,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/814547/000119312526102450/d92566dex991.htm",
-   "https://seekingalpha.com/news/4657132-fair-isaac-stock-slumps-after-holding-pricing-for-preferred-lenders",
-   "https://finance.yahoo.com/markets/stocks/articles/fico-stock-tumbles-us-moves-212713252.html",
-   "https://www.rttnews.com/3694866/fair-isaac-stock-drops-22-on-fhfa-s-structural-changes-about-mortgage-pricing.aspx"
+   "https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000042/fico-20260930.htm",
+   "https://finance.yahoo.com/markets/stocks/article/fair-isaac-stock-plunges-20-after-fannie-and-freddie-open-door-to-fico-credit-score-rival-142841650.html",
+   "https://www.sec.gov/Archives/edgar/data/814547/000119312526024429/d35169dars.pdf",
+   "https://rollingout.com/2026/09/30/fair-isaac-fico-stock-mortgage-rule/"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-11-26",
+  "fecha": "2026-12-17",
   "criterio": 3
  },
  "WTKWY": {
@@ -196,42 +184,6 @@
   "resultados": "2027-02-10",
   "fecha": "2026-11-18",
   "criterio": 3
- },
- "7741.T": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Máximo en abril 2026 a ¥30,400; caída por rotación/múltiplos después de ejecución excelente (op +17-27% en últimos quarters, BPA +27%). Fundamentales intactos: guidance superada, márgenes estables, inversión en capacidad.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.tradingview.com/symbols/TSE-7741/",
-   "https://stockanalysis.com/quote/tyo/7741/history/",
-   "https://www.stockopedia.com/share-prices/hoya-TYO:7741/",
-   "https://www.cnbc.com/quotes/7741.T-JP"
-  ],
-  "fecha": "2026-11-02"
- },
- "TT": {
-  "veredicto": "EVENTO",
-  "resumen": "Caída post-earnings (29 oct 2026): beat de revenue/EPS pero márgenes comprimidos (-40bps) y guidance EPS reafirmada sin cambios pese a mejor outlook de revenue. Presión de costos en operaciones internacionales.",
-  "confianza": 87,
-  "fuentes": [
-   "https://www.investing.com/equities/trane-technologies-plc",
-   "https://www.gurufocus.com/news/9160121/is-trane-technologies-plc-tt-a-bargain-after-49-drop-gf-value-says-undervalued",
-   "https://www.gurufocus.com/news/9151814/trane-technologies-tt-shares-drop-despite-q3-beat-highlighting-valuation-and-margin-concerns",
-   "https://www.gurufocus.com/news/9153001/trane-technologies-plc-tt-stock-down-39-now-undervalued-gf-score-92100"
-  ],
-  "fecha": "2026-11-02"
- },
- "FTNT": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "<cite index=\"9-3,9-5\">Fortinet publicó resultados mejores de lo esperado en Q3 2026 con ingresos de $2.08B vs. consenso de $2.06B</cite>, <cite index=\"9-6\">elevando guidance de 2026 por tercera vez</cite>. <cite index=\"16-5\">Sin embargo, recortó guidance de ingresos por servicios para el año fiscal ",
-  "confianza": 82,
-  "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000040/ftntq3-2024ex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000006/ftntq4-2023ex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000034/ftntq2-2024ex991corrected.htm",
-   "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000032/ftntq2-2024ex991.htm"
-  ],
-  "fecha": "2026-11-02"
  },
  "RMD": {
   "veredicto": "EVENTO",
@@ -292,18 +244,18 @@
   "fecha": "2026-11-04"
  },
  "INTU": {
-  "veredicto": "CICLICO",
-  "resumen": "Desde mayo de 2026 Intuit ha encadenado varios recortes de guidance (de +14% a 8-9% de crecimiento de ingresos para FY27) ligados a una desaceleración de Credit Karma por tipos de interés altos y cambios en el comportamiento del consumidor, mientras el negocio núcleo (Enterprise Suite +41%, operativ",
-  "confianza": 55,
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Las acciones cayeron tras el informe del primer trimestre fiscal 2027 (20 de noviembre de 2026), cuando Intuit recortó su previsión de crecimiento de ingresos a 8-9% desde 9-10% (sobre todo por Credit Karma) pese a resultados trimestrales sólidos…",
+  "confianza": 60,
   "fuentes": [
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-intuit-beats-q4-2026-estimates-but-shares-fall-on-softer-outlook-93CH-4875996",
-   "https://www.gurufocus.com/news/9210948/intuit-intu-reports-q1-results-revises-outlook-shares-drop-12",
-   "https://www.cnbc.com/2026/05/20/intuit-intu-q3-earnings-report-2026-company-cutting-17percent-of-staff.html",
-   "https://www.gurufocus.com/news/9210945/intuit-intu-q1-earnings-beat-estimates-shares-fall-amid-modest-revenue-outlook"
+   "https://finance.yahoo.com/markets/stocks/articles/intuit-stock-down-58-date-163600932.html",
+   "https://investors.intuit.com/stock-data/historical-data",
+   "https://news.jkn.co.kr/editions/english/post/1143665",
+   "https://finance.yahoo.com/technology/ai/articles/intuit-stock-plunged-59-ytd-123002293.html"
   ],
   "modelo": "claude-sonnet-5",
-  "resultados": "",
-  "fecha": "2026-11-20",
+  "resultados": "2027-02-25",
+  "fecha": "2026-12-17",
   "criterio": 3
  },
  "ODFL": {
@@ -357,32 +309,32 @@
  },
  "BSX": {
   "veredicto": "DETERIORO",
-  "resumen": "Boston Scientific ha perdido cuota de mercado en electrofisiología (FARAPULSE) y en WATCHMAN frente a nuevas tecnologías de competidores, y la propia empresa espera que esa erosión continúe hasta el lanzamiento de un nuevo producto en 2028",
-  "confianza": 80,
+  "resumen": "Pérdida de cuota y presión de precios sostenida en sus dos franquicias de mayor crecimiento (Watchman y electrofisiología), agravada por recortes de precio en China, según reconoce la propia compañía",
+  "confianza": 72,
   "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0000885725/000088572526000066/earningsrelease_live.htm",
    "https://www.sec.gov/Archives/edgar/data/0000885725/000088572526000051/q22026earningsrelease.htm",
-   "https://www.investing.com/news/company-news/boston-scientific-q3-2026-slides-growth-slows-amid-cyber-disruption-93CH-4979529",
-   "https://finance.yahoo.com/healthcare/articles/bsx-q3-results-reset-growth-135500158.html",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-boston-scientific-q3-2026-profit-miss-sends-shares-lower-93CH-4979466"
+   "https://www.sec.gov/Archives/edgar/data/885725/000088572526000006/q42025earningsrelease.htm",
+   "https://www.webull.com/news/15828181475222528"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-10",
-  "fecha": "2026-11-30",
+  "fecha": "2026-12-17",
   "criterio": 3
  },
  "BRO": {
   "veredicto": "CICLICO",
-  "resumen": "En el 3T2026 (26 oct) el crecimiento orgánico se frenó a 1.2% y el margen EBITDAC ajustado cayó 200 puntos básicos, sobre todo por menor ingreso por inversiones y por el ablandamiento de precios en el mercado de seguros (Specialty Distribution con guidance de caída orgánica del 2-4% en el 4T)…",
-  "confianza": 65,
+  "resumen": "El 26-27 de octubre de 2026 Brown & Brown reportó resultados del Q3 2026 con crecimiento orgánico débil (1.2%) y compresión de margen EBITDAC ajustado de 200pb a 34.6%, lo que provocó una caída de la acción de ~4-5%, pero sin guidance retirada ni deterioro estructural identificado.",
+  "confianza": 70,
   "fuentes": [
+   "https://in.investing.com/news/stock-market-news/brown--brown-q3-2026-slides-growth-continues-amid-margin-pressure-93CH-5657296",
+   "https://www.investing.com/news/transcripts/earnings-call-transcript-brown--brown-q3-2026-profit-miss-weighs-on-shares-93CH-4975862",
    "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526432142/bro-ex99_1.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526182375/bro-ex99_1.htm",
-   "https://www.gurufocus.com/news/9145324/brown-brown-inc-bro-q3-2026-earnings-call-highlights-revenue-up-74-to-17-billion-as-accession-synergies-accelerate",
-   "https://investwithcolby.substack.com/p/brown-and-brown-bro-q3-2026-earnings"
+   "https://www.webull.com/news/15822550562123776"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-25",
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-17",
   "criterio": 3
  },
  "PGR": {
@@ -635,6 +587,21 @@
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-03-08",
   "fecha": "2026-12-06",
+  "criterio": 3
+ },
+ "IT": {
+  "veredicto": "CICLICO",
+  "resumen": "En el 3T2026 (nov. 2026) Gartner superó estimaciones de BPA e ingresos y subió el guidance por cuarto trimestre consecutivo, pero el crecimiento de contract value sigue en niveles bajos de un dígito (2.5%) y la retención de cartera bajó de 99% a 97%…",
+  "confianza": 60,
+  "fuentes": [
+   "https://www.gurufocus.com/news/9167172/gartner-it-shares-drop-over-13-despite-strong-q3-results-and-raised-guidance",
+   "https://finance.yahoo.com/markets/stocks/articles/why-gartner-down-11-5-153014809.html",
+   "https://in.investing.com/news/stock-market-news/why-is-gartner-stock-sliding-today-93CH-5674877",
+   "https://www.chartmill.com/news/IT/Chartmill-57562-Gartner-NYSEIT-Slides-After-Q3-Revenue-Miss-Overshadows-EPS-Beat"
+  ],
+  "modelo": "claude-sonnet-5",
+  "resultados": "2027-02-02",
+  "fecha": "2026-12-17",
   "criterio": 3
  }
 }

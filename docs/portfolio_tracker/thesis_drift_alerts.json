@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T06:25:16",
-  "positions_checked": 30,
-  "total": 7,
+  "generated_at": "2026-12-17T19:07:51",
+  "positions_checked": 38,
+  "total": 6,
   "high_count": 6,
   "alerts": [
     {
@@ -23,15 +23,6 @@
       "severity": "HIGH"
     },
     {
-      "ticker": "GOOG",
-      "company_name": "Alphabet Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 261.96 por debajo del stop 265.41",
-      "severity": "HIGH"
-    },
-    {
       "ticker": "CSU.TO",
       "company_name": "Constellation Software Inc.",
       "strategy": "VALUE",
@@ -41,21 +32,21 @@
       "severity": "HIGH"
     },
     {
-      "ticker": "CSU.TO",
-      "company_name": "Constellation Software Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "type": "FUND_DETERIORATING",
-      "reason": "fundamental_score cay\u00f3 11pts (71\u219260) desde la recomendaci\u00f3n",
-      "severity": "MEDIUM"
-    },
-    {
       "ticker": "CRH",
       "company_name": "CRH plc",
       "strategy": "VALUE",
       "signal_date": "2026-12-02",
       "type": "STOP_BREACHED",
       "reason": "Precio 84.31 por debajo del stop 86.35",
+      "severity": "HIGH"
+    },
+    {
+      "ticker": "GOOG",
+      "company_name": "Alphabet Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-02",
+      "type": "STOP_BREACHED",
+      "reason": "Precio 261.96 por debajo del stop 265.41",
       "severity": "HIGH"
     },
     {
