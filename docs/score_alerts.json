@@ -1,10 +1,81 @@
 {
   "generated_at": "2026-12-17",
-  "alerts": [],
+  "alerts": [
+    {
+      "type": "SCORE_UP",
+      "ticker": "BRO",
+      "company_name": "Brown & Brown, Inc.",
+      "sector": "Financial Services",
+      "score_today": 94.8,
+      "score_prev": 53.3,
+      "delta": 41.5,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "SCORE_UP",
+      "ticker": "CRH",
+      "company_name": "CRH plc",
+      "sector": "Basic Materials",
+      "score_today": 52.3,
+      "score_prev": 46.5,
+      "delta": 5.8,
+      "grade": "OBSERVAR"
+    },
+    {
+      "type": "NEW_ENTRY",
+      "ticker": "INTU",
+      "company_name": "Intuit Inc.",
+      "sector": "Technology",
+      "score_today": 100.0,
+      "score_prev": null,
+      "delta": null,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "NEW_ENTRY",
+      "ticker": "IT",
+      "company_name": "Gartner, Inc.",
+      "sector": "Technology",
+      "score_today": 98.2,
+      "score_prev": null,
+      "delta": null,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "NEW_ENTRY",
+      "ticker": "PAYX",
+      "company_name": "Paychex, Inc.",
+      "sector": "Technology",
+      "score_today": 93.7,
+      "score_prev": null,
+      "delta": null,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "NEW_ENTRY",
+      "ticker": "SYK",
+      "company_name": "Stryker Corporation",
+      "sector": "Healthcare",
+      "score_today": 91.2,
+      "score_prev": null,
+      "delta": null,
+      "grade": "PRIORIDAD"
+    },
+    {
+      "type": "NEW_ENTRY",
+      "ticker": "FDS",
+      "company_name": "FactSet Research Systems Inc.",
+      "sector": "Financial Services",
+      "score_today": 55.0,
+      "score_prev": null,
+      "delta": null,
+      "grade": "OBSERVAR"
+    }
+  ],
   "counts": {
-    "new_entries": 0,
+    "new_entries": 5,
     "exited": 0,
-    "score_up": 0,
+    "score_up": 2,
     "score_down": 0
   }
 }

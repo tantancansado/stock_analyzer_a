@@ -110,6 +110,42 @@
    "salida": null,
    "precio_salida": null,
    "motivo": null
+  },
+  {
+   "ticker": "IT",
+   "entrada": "2026-12-17",
+   "precio_entrada": 166.54,
+   "peso_pct": 5.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "BRO",
+   "entrada": "2026-12-17",
+   "precio_entrada": 71.245,
+   "peso_pct": 9.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "PAYX",
+   "entrada": "2026-12-17",
+   "precio_entrada": 108.71,
+   "peso_pct": 9.5,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
+  },
+  {
+   "ticker": "SYK",
+   "entrada": "2026-12-17",
+   "precio_entrada": 291.75,
+   "peso_pct": 9.0,
+   "salida": null,
+   "precio_salida": null,
+   "motivo": null
   }
  ],
  "serie": [
@@ -274,6 +310,12 @@
    "valor": 91.77,
    "sp500": 92.488,
    "en_ideas_pct": 11.4
+  },
+  {
+   "fecha": "2026-12-17",
+   "valor": 94.198,
+   "sp500": 95.195,
+   "en_ideas_pct": 43.9
   }
  ],
  "posiciones": [
@@ -281,26 +323,50 @@
    "ticker": "INTU",
    "entrada": "2026-11-09",
    "peso_hoy_pct": 2.6,
-   "resultado_pct": -20.97
+   "resultado_pct": -19.81
   },
   {
    "ticker": "MSFT",
    "entrada": "2026-12-06",
-   "peso_hoy_pct": 8.8,
-   "resultado_pct": -6.16
+   "peso_hoy_pct": 8.9,
+   "resultado_pct": -2.27
+  },
+  {
+   "ticker": "IT",
+   "entrada": "2026-12-17",
+   "peso_hoy_pct": 5.0,
+   "resultado_pct": 0.09
+  },
+  {
+   "ticker": "BRO",
+   "entrada": "2026-12-17",
+   "peso_hoy_pct": 9.0,
+   "resultado_pct": 0.13
+  },
+  {
+   "ticker": "PAYX",
+   "entrada": "2026-12-17",
+   "peso_hoy_pct": 9.5,
+   "resultado_pct": -0.4
+  },
+  {
+   "ticker": "SYK",
+   "entrada": "2026-12-17",
+   "peso_hoy_pct": 9.0,
+   "resultado_pct": -0.46
   }
  ],
  "realizado": {
-  "2026": -1.843
+  "2026": -2.985
  },
  "criterio": {
   "texto": "A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos estimados, y su ventaja dentro del rango de lo que daba la simulación en 12 meses.",
   "fijado_el": "2026-12-03",
   "juzgar_el": "2027-11-09",
-  "dias_en_vivo": 37,
-  "dias_que_faltan": 328,
-  "valor_tras_impuestos": 91.77,
-  "ventaja_tras_impuestos_pts": -0.72,
+  "dias_en_vivo": 38,
+  "dias_que_faltan": 327,
+  "valor_tras_impuestos": 94.2,
+  "ventaja_tras_impuestos_pts": -1.0,
   "rango_simulacion_12m_pts": [
    -5.3,
    17.8
