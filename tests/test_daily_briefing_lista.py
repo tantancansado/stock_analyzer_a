@@ -369,3 +369,29 @@ def test_vigilala_de_cerca_contradice_a_la_casa():
     assert db.contradice_a_la_casa('Paychex: así que vigílala de cerca aunque el veredicto no cambia.')
     assert db.contradice_a_la_casa('vigila de cerca a Paychex')
     assert db.contradice_a_la_casa('Paychex sigue siendo Prioridad sin motivo de venta.') is None
+
+
+def test_el_resumen_de_la_causa_no_se_corta_a_media_frase():
+    """MSFT, 8-dic-2026: cortado a 180 caracteres acababa en «por un informe de que l»
+    y la IA puso otra causa."""
+    from daily_briefing import _frases_enteras
+    r = ('Según sus cuentas, el negocio sigue fuerte (resultado operativo +21%, BPA +32%, Azure +48%), '
+         'pero la acción cayó con fuerza a comienzos de diciembre de 2026 por un informe de que los ingresos '
+         'de OpenAI se estancaron cerca de 50.000 millones. ' + 'Otra frase que sobra. ' * 40)
+    corto = _frases_enteras(r)
+    assert 'OpenAI se estancaron cerca de 50.000 millones.' in corto
+    assert corto.endswith('.') and len(corto) <= 450
+
+
+def test_se_quitan_las_frases_de_que_no_hay_movimiento():
+    from daily_briefing import sin_frases_de_nada
+    t = ('<b>Compra hoy:</b> Autodesk y Microsoft.\n\nA BR le falta crecer. '
+         'Sin novedades de tesis rotas ni movimientos en Prioridad respecto a ayer.')
+    assert sin_frases_de_nada(t) == '<b>Compra hoy:</b> Autodesk y Microsoft.\n\nA BR le falta crecer.'
+
+
+def test_la_cuenta_de_observar_tiene_que_cuadrar():
+    from daily_briefing import cuenta_que_no_cuadra
+    f = {'vigilar_total': 24}
+    assert cuenta_que_no_cuadra('las cinco más baratas de las 23 que hay en Observar', f)
+    assert cuenta_que_no_cuadra('las cinco más baratas de las 24 en Observar', f) is None

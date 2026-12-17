@@ -261,3 +261,12 @@ class TestEuropaApagada:
     def test_encendida_sigue_vigilando_que_no_venga_vacia(self, tmp_path, monkeypatch, capsys):
         salida = self._ejecutar(tmp_path, monkeypatch, capsys, 'on')
         assert 'european_value_opportunities.csv está vacío' in salida
+
+
+def test_la_lista_congelada_se_detecta():
+    """8 al 17-dic-2026: la lista de Value US se quedó en la del 6-dic."""
+    from coherence_check import lista_de_otro_calculo
+    fichas = [{'analyzed_at': '2026-12-17T06:07:30'}]
+    assert lista_de_otro_calculo([{'score_timestamp': '2026-12-06 11:07:48'}], fichas)
+    assert lista_de_otro_calculo([{'score_timestamp': '2026-12-17 06:20:00'}], fichas) == []
+    assert lista_de_otro_calculo([], fichas) == []

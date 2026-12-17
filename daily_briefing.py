@@ -325,7 +325,7 @@ def gather_facts() -> dict:
             'rs_6m': _f(r.get('relative_strength_6m')),
             'timing': r.get('entry_readiness'),
             'por_que_cae': r.get('why_cheap') or '',
-            'por_que_cae_detalle': (r.get('why_cheap_resumen') or '')[:180],
+            'por_que_cae_detalle': _frases_enteras(r.get('why_cheap_resumen') or ''),
             'dias_a_resultados': _f(r.get('days_to_earnings')),
             'objetivo_por_pe_pct': _f(r.get('target_price_pe_upside_pct')),
             'objetivo_dcf_pct': _f(r.get('target_price_dcf_upside_pct')),
@@ -512,7 +512,7 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    "recorrido_de_nuestros_modelos_pct".
    "bajo_su_maximo_del_ultimo_anio_pct" es cuánto está por debajo de su máximo del
    año, no lo que cayó por la causa: no los juntes en una cifra. De
-   "por_que_cae_detalle" cuenta la causa, no sus números, y si trae un matiz en contra
+   "por_que_cae_detalle" cuenta la causa con lo que dice, sin añadir otra, no sus números, y si trae un matiz en contra
    («aunque recortó la guía de ingresos») no lo quites: «subió la guía» a secas, con la de
    ingresos recortada, es contar la mitad (revisor, 4-dic-2026, ADSK).
 3. Qué vigilar: las de "vigilar", del grupo Observar: baratas a las que les falta
@@ -578,6 +578,50 @@ _CONTRADICE = re.compile(
     r'|\besperar?\s+a\s+(?:ver|que|los resultados|el trimestre|la reacción)'
     r'|\ben (?:las )?caídas\b'
     r'|\bsoportes?\b|medias?\s+móvil', re.I)
+
+
+def _frases_enteras(texto: str, tope: int = 450) -> str:
+    """El resumen hasta la última frase que quepa en `tope`, nunca a media frase.
+
+    Con un corte fijo de 180 caracteres el de MSFT (8-dic-2026) acababa en «cayó con
+    fuerza por un informe de que l», justo en la causa, y la IA la completó con otra
+    («problemas de capacidad»). Si la primera frase ya no cabe, va entera."""
+    texto = ' '.join(str(texto).split())
+    if len(texto) <= tope:
+        return texto
+    frases = re.split(r'(?<=[.;])\s+', texto)
+    salida = frases[0]
+    for f in frases[1:]:
+        if len(salida) + 1 + len(f) > tope:
+            break
+        salida += ' ' + f
+    return salida
+
+
+# «Que no haya movimiento no es noticia» (regla 4 del encargo) y aun así el 15-dic
+# cerró con «Sin novedades de tesis rotas ni movimientos en Prioridad respecto a ayer»
+# justo debajo de las compras del día, y se leyó como una contradicción. Esas
+# frases se quitan antes de mandar: no dicen nada que el mensaje no diga ya.
+_FRASE_DE_NADA = re.compile(
+    r'[^.\n]*\b(?:sin novedades|sin movimientos|ni movimientos|no hay movimientos|ningún movimiento)\b[^.\n]*\.?[ \t]*',
+    re.IGNORECASE)
+
+
+def sin_frases_de_nada(texto: str) -> str:
+    limpio = _FRASE_DE_NADA.sub('', texto or '')
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(l.rstrip() for l in limpio.split('\n'))).strip()
+
+
+# El 16-dic: «las cinco más baratas de las 23 que hay en Observar» con 24 en la lista.
+_CUENTA_OBSERVAR = re.compile(r'(\d+)\s+(?:que hay\s+|que están\s+)?en Observar', re.IGNORECASE)
+
+
+def cuenta_que_no_cuadra(texto: str, facts: dict) -> str | None:
+    total = facts.get('vigilar_total')
+    for m in _CUENTA_OBSERVAR.finditer(texto or ''):
+        if total is not None and int(m.group(1)) != int(total):
+            return f'«{m.group(0)}» con {total} en Observar'
+    return None
 
 
 def contradice_a_la_casa(texto: str) -> str | None:
@@ -656,7 +700,9 @@ def build_message(facts: dict) -> str | None:
         if not texto:
             continue
         redactado = True
-        motivo = contradice_a_la_casa(texto) or cifra_que_no_esta(texto, facts)
+        texto = sin_frases_de_nada(texto)
+        motivo = (contradice_a_la_casa(texto) or cifra_que_no_esta(texto, facts)
+                  or cuenta_que_no_cuadra(texto, facts))
         if not motivo:
             return texto
         print(f'  ⚠️  el briefing de {nombre} no vale ({motivo}): no se manda')

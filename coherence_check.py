@@ -201,6 +201,24 @@ def filtrada_no_sale_de_la_lista(value: list[dict], filtrada: list[dict]) -> lis
     return malos
 
 
+def lista_de_otro_calculo(value: list[dict], fichas: list[dict]) -> list[str]:
+    """La lista de Value US tiene que salir del mismo cálculo que las fichas.
+
+    Del 8 al 17-dic-2026 el integrador no encontró ninguna (Yahoo dejó de dar
+    «Total Revenue» y todas suspendían la puerta por «sin dato de ventas»), no
+    escribió nada y la app siguió enseñando la lista del 6-dic: precios de once
+    días antes y «presenta resultados en 81 días» cuando eran 70. Todo en verde.
+    """
+    def dia(filas, col):
+        fechas = {str(r.get(col) or '')[:10] for r in filas if r.get(col)}
+        return max(fechas) if fechas else None
+    lista, calculo = dia(value, 'score_timestamp'), dia(fichas, 'analyzed_at')
+    if lista and calculo and lista < calculo:
+        return [f'la lista de Value US es del {lista} y las fichas del {calculo}: '
+                'el integrador no la ha reescrito']
+    return []
+
+
 def ratios_imposibles(value: list[dict]) -> list[str]:
     """FCF yield de dos dígitos altos = divisa sin convertir (caso ATLKY).
 
@@ -742,6 +760,7 @@ def run() -> int:
         ('badge ENTRY contra el timing de la ficha (EU)', entry_verdicts_vs_timing(value_eu, verdicts)),
         ('badge ENTRY contra la valoración propia (US)',  entry_verdicts_vs_valoracion(value, verdicts)),
         ('badge ENTRY contra la valoración propia (EU)',  entry_verdicts_vs_valoracion(value_eu, verdicts)),
+        ('la lista de Value US es del cálculo de hoy', lista_de_otro_calculo(value, _rows('fundamental_scores.csv'))),
         ('Value US cumple su propia regla',          value_us_incumple_su_regla(value)),
         ('Value US tiene historia del PER',          value_us_sin_historia_de_per(value)),
         ('lo publicado sale de la lista del día',    filtrada_no_sale_de_la_lista(value, _rows('value_opportunities_filtered.csv'))),

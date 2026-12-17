@@ -77,6 +77,15 @@ def test_sin_historia_dice_el_per_de_hoy():
     assert _nota(f).loc['X', 'value_falta'] == 'PER 27 hoy, sin historia de PER con que compararla (solo 20 meses)'
 
 
+def test_sin_historia_por_la_divisa_dice_por_que():
+    """SAP, 12-dic-2026: «sin historia de PER» junto a un objetivo por P/E (de Yahoo)
+    parecía una contradicción. La historia se omite a propósito por la divisa."""
+    f = _fila(z=float('nan'))
+    f.update(per_norm=31.2, per_sin_dato_motivo='cotiza y presenta cuentas en divisas distintas')
+    assert _nota(f).loc['X', 'value_falta'] == ('PER 31 hoy, sin historia de PER con que compararla: '
+                                                'cotiza y presenta cuentas en divisas distintas')
+
+
 def test_con_historia_corta_dice_cuantos_años():
     """UBER, 46 meses: «de mediana en 10 años» sería mentira."""
     f = _fila(z=0.28)

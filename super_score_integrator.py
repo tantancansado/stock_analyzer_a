@@ -1550,7 +1550,9 @@ Note:
     if not value_df.empty:
         integrator.save_results(value_df, filename='value_opportunities', score_column='value_score')
     else:
-        print("⚠️  No value opportunities to save")
+        # Sin ninguna, el fichero de ayer se queda y la app lo enseña como de hoy (8 al
+        # 17-dic-2026). Se dice en rojo; coherence_check abre la incidencia.
+        print("::error::Value US sin ninguna empresa: docs/value_opportunities.csv se queda con la lista anterior")
     estado = getattr(integrator, 'estado_value', None)
     if estado is not None and not estado.empty:
         estado.to_csv('docs/value_estado.csv', index=False)

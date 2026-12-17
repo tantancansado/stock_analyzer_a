@@ -336,8 +336,13 @@ def nota_value(df, ayer: set | None = None, veredictos: dict | None = None):
             partes.append(f'ventas anuales {a:+.1f} %, le falta crecer al {CRECIMIENTO_QUE_JUSTIFICA:.0f} %'.replace('.', ','))
         if zeta != zeta:
             meses = re.search(r'solo (\d+) meses', str(motivo_per))
+            # Con la divisa distinta la historia se omite a propósito (el BPA de TIKR de
+            # fuera no tiene base fija), y decirlo sin más contradecía al objetivo por
+            # P/E de la ficha, que sale de Yahoo (SAP, 12-dic-2026).
+            divisa = 'divisas distintas' in str(motivo_per)
             partes.append((f'PER {p:.0f} hoy, ' if p == p else '') + 'sin historia de PER con que compararla'
-                          + (f' (solo {meses.group(1)} meses)' if meses else ''))
+                          + (f' (solo {meses.group(1)} meses)' if meses else '')
+                          + (': cotiza y presenta cuentas en divisas distintas' if divisa else ''))
         elif zeta >= PER_BAJO_SU_MEDIA:
             partes.append(f'PER {p:.0f} frente a {h:.0f} de mediana en {anios_de_historia(meses)}: '
                           'aún no está barata frente a su historia'
