@@ -93,3 +93,14 @@ def test_las_dos_listas_lo_aplican_antes_del_corte():
         bloque = bloque_de_codigo((RAIZ / fichero).read_text(), desde)
         assert 'motivo_fuera_de_value(' in bloque
         assert bloque.index('motivo_fuera_de_value(') < bloque.index("['value_score'] >= VALUE_SCORE_MIN]")
+
+
+def test_la_divergencia_dice_su_nombre():
+    """NOW, 17-dic: triangulado +67 % pero analistas +90 frente a DCF +44. Decía «solo le ve +67%»."""
+    import pandas as pd
+    from value_bands import motivo_fuera_de_value
+    df = pd.DataFrame([{'ticker': 'NOW', 'upside_triangulated_pct': 67.3, 'upside_divergence': 'ALTA',
+                        'upside_divergence_pts': 46.1, 'analyst_upside_pct': 90.3, 'rev_growth_yoy': 20.5}])
+    assert motivo_fuera_de_value(df).iloc[0] == (
+        'los analistas le ven +90%, 46 puntos más que nuestros modelos (+44%): '
+        'no hay valoración propia que lo respalde')

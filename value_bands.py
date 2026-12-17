@@ -220,6 +220,17 @@ def motivo_fuera_de_value(df):
     motivo[sin_margen & tri.isna()] = 'sin valoración propia que la respalde'
     motivo[sin_margen & tri.notna()] = [
         f'nuestra valoración solo le ve {int(round(v)):+d}%' for v in tri[sin_margen & tri.notna()]]
+    # Con el triangulado por encima del mínimo, lo que la deja fuera es la
+    # divergencia: «solo le ve +67 %» (NOW, 17-dic) no se entendía.
+    an = (pd.to_numeric(df['analyst_upside_pct'], errors='coerce')
+          if 'analyst_upside_pct' in df.columns else pd.Series(float('nan'), index=df.index))
+    gap = (pd.to_numeric(df['upside_divergence_pts'], errors='coerce')
+           if 'upside_divergence_pts' in df.columns else pd.Series(float('nan'), index=df.index))
+    diverge = sin_margen & (tri >= UPSIDE_MIN) & an.notna() & gap.notna()
+    motivo[diverge] = [
+        f'los analistas le ven {int(round(a)):+d}%, {int(round(g))} puntos más que nuestros modelos '
+        f'({int(round(a - g)):+d}%): no hay valoración propia que lo respalde'
+        for a, g in zip(an[diverge], gap[diverge])]
 
     crece = (pd.to_numeric(df['rev_growth_yoy'], errors='coerce')
              if 'rev_growth_yoy' in df.columns else pd.Series(float('nan'), index=df.index))
