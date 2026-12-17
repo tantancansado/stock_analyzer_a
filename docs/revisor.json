@@ -1,22 +1,20 @@
 {
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "texto_contradice_datos:92a7b1683f",
-      "ticker": null,
-      "tipo": "texto_contradice_datos",
-      "titulo": "El briefing dice que hay 23 OBSERVAR cuando la lista trae 24",
-      "por_que": "El texto afirma 'las cinco más baratas de las 23 que hay en Observar', pero contando los registros con value_grupo OBSERVAR en la lista (MKC, BR, CSU.TO, BRO, RMD, JKHY, GGG, TYL, SAP, DVA, UBER, VRSK, AON, PRI, NYT, CRH, WCN, AMZN, META, GOOG, FCNCA, COF, BAC, ALLY) salen 24, no 23.",
-      "cita": "las cinco más baratas de las 23 que hay en Observar",
-      "donde_mirar": "Generador del briefing / contador de OBSERVAR"
+      "clave": "dato_imposible:ADSK",
+      "ticker": "ADSK",
+      "tipo": "dato_imposible",
+      "titulo": "days_to_earnings no cuadra con la fecha de resultados (y es un patrón repetido en toda la lista)",
+      "por_que": "Del 17-dic-2026 al 25-feb-2027 hay 70 días naturales, pero el dato dice 81 (11 días de más). El mismo desfase de +11 días aparece en MSFT (días=52, fecha 27-ene-2027, deberían ser 41), en DVA (57 vs 46 reales) y en COF (44 vs 33 reales), lo que apunta a un error sistemático de cálculo de la fecha de referencia, no a casos sueltos.",
+      "cita": "\"days_to_earnings\": 81.0, \"earnings_date\": \"2027-02-25\"",
+      "donde_mirar": "Cálculo de días hasta el próximo informe de resultados (ficha de cada valor)"
     }
   ],
-  "descartados": [
-    "MKC: ventas_anual_pct y rev_growth_yoy de McCormick no cuadran entre sí (la cita no está en los datos)"
-  ],
+  "descartados": [],
   "incidencias_nuevas": [
-    59
+    60
   ],
   "avisos": []
 }

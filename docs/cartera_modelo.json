@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16",
+ "generado": "2026-12-17",
  "inicio": "2026-11-09",
  "base_oro_pct": 20.0,
  "operaciones": [
@@ -268,6 +268,12 @@
    "valor": 91.283,
    "sp500": 91.481,
    "en_ideas_pct": 11.5
+  },
+  {
+   "fecha": "2026-12-16",
+   "valor": 91.77,
+   "sp500": 92.488,
+   "en_ideas_pct": 11.4
   }
  ],
  "posiciones": [
@@ -275,7 +281,7 @@
    "ticker": "INTU",
    "entrada": "2026-11-09",
    "peso_hoy_pct": 2.6,
-   "resultado_pct": -20.06
+   "resultado_pct": -20.97
   },
   {
    "ticker": "MSFT",
@@ -291,10 +297,10 @@
   "texto": "A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos estimados, y su ventaja dentro del rango de lo que daba la simulación en 12 meses.",
   "fijado_el": "2026-12-03",
   "juzgar_el": "2027-11-09",
-  "dias_en_vivo": 36,
-  "dias_que_faltan": 329,
-  "valor_tras_impuestos": 91.28,
-  "ventaja_tras_impuestos_pts": -0.2,
+  "dias_en_vivo": 37,
+  "dias_que_faltan": 328,
+  "valor_tras_impuestos": 91.77,
+  "ventaja_tras_impuestos_pts": -0.72,
   "rango_simulacion_12m_pts": [
    -5.3,
    17.8
