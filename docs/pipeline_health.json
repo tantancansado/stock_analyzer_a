@@ -1,31 +1,31 @@
 {
   "origen": "github-actions",
-  "run_id": "49988160063",
-  "generated_at": "2026-12-17T06:31:05Z",
+  "run_id": "50127922763",
+  "generated_at": "2026-12-17T19:17:44Z",
   "pipeline_date": "2026-12-17",
-  "ok_count": 5,
+  "ok_count": 8,
   "total": 8,
   "modules": {
     "value_us": {
-      "status": "stale",
-      "date": "2026-12-06",
-      "days_ago": 11,
+      "status": "ok",
+      "date": "2026-12-17",
+      "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities.csv",
       "columna_requerida": "entry_readiness",
       "columna_poblada": true,
-      "rows": 26,
+      "rows": 37,
       "min_rows": 20
     },
     "value_filtered": {
-      "status": "stale",
-      "date": "2026-12-06",
-      "days_ago": 11,
+      "status": "ok",
+      "date": "2026-12-17",
+      "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities_filtered.csv",
       "columna_requerida": "entry_readiness, rr_operativo",
       "columna_poblada": true,
-      "rows": 25,
+      "rows": 37,
       "min_rows": 10
     },
     "fundamental": {
@@ -51,14 +51,14 @@
       "min_rows": 1
     },
     "portfolio": {
-      "status": "stale",
-      "date": "2026-12-12",
-      "days_ago": 5,
+      "status": "ok",
+      "date": "2026-12-17",
+      "days_ago": 0,
       "stale_threshold_days": 4,
       "path": "docs/portfolio_tracker/recommendations.csv",
       "columna_requerida": "signal_date",
       "columna_poblada": true,
-      "rows": 2031,
+      "rows": 2046,
       "min_rows": 1
     },
     "earnings": {
