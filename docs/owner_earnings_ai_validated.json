@@ -1,8 +1,8 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-16T00:11:11+00:00",
+  "validated_at": "2026-12-17T06:22:29+00:00",
   "total": 180,
-  "preguntados_hoy": 0,
+  "preguntados_hoy": 1,
   "results": {
     "RSG": {
       "data_quality": "RELIABLE",
@@ -971,16 +971,6 @@
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "DVA": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los datos de FCF son consistentes y cuentan con al menos tres años históricos, pero la tendencia a la baja y la proyección que aún no supera el precio actual generan un upside negativo y margen de seguridad negativo, lo que indica sobrevaloración.",
-      "confidence": 85,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-15T20:01:52+00:00",
-      "huella": "0fa2d9179537248f"
-    },
     "GPK": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
@@ -1651,6 +1641,16 @@
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
+    },
+    "DVA": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre son consistentes y cuentan con al menos tres años de historial, pero la tendencia a la baja y el precio objetivo por debajo del actual indican sobrevaloración. Además, el margen de seguridad negativo refuerza la recomendación de evitar la posición.",
+      "confidence": 85,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2026-12-17T06:22:28+00:00",
+      "huella": "d3d92127100668e2"
     }
   }
 }
