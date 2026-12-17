@@ -218,7 +218,8 @@ def analizar_tesis_value(ticker: str, precio: float | None = None) -> dict:
     r = {'ticker': ticker, 'deterioro': None, 'motivo': None}
     try:
         tk = yf.Ticker(ticker)
-        q = tk.quarterly_income_stmt
+        from financial_cross_check import con_ventas
+        q = con_ventas(tk.quarterly_income_stmt)
         hay_q = q is not None and not q.empty
         if hay_q:
             q = q.reindex(sorted(q.columns), axis=1)
@@ -235,7 +236,7 @@ def analizar_tesis_value(ticker: str, precio: float | None = None) -> dict:
             # no trae trimestrales y sin este respaldo se quedaban sin criterio
             # 9 de 19 candidatas. El ejercicio cerrado es más viejo que un
             # trimestre, pero responde la misma pregunta y se marca como tal.
-            a = tk.income_stmt
+            a = con_ventas(tk.income_stmt)
             rev_a, op_a = _fila(a, 'Total Revenue'), _fila(a, 'Operating Income')
             rev0, rev1 = _par_interanual(rev_a)
             op0, op1 = _par_interanual(op_a)

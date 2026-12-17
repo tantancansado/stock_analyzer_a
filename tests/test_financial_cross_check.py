@@ -290,3 +290,19 @@ class TestFlujoYCapexDelMismoPeriodo:
                          {'2025-12-31': (164.7e9, -91.4e9)})
         info, _ = derive_from_statements(st, {'operatingCashflow': 179.55e9})
         assert dcf_aplicable(info)[0] is False
+
+
+def test_con_ventas_usa_operating_revenue_si_yahoo_no_da_total_revenue():
+    """7-dic-2026: Yahoo dejó de dar «Total Revenue» y las 172 empresas se quedaron
+    sin crecimiento de ventas; la puerta echaba a 51 por «sin dato de ventas»."""
+    import pandas as pd
+    from financial_cross_check import con_ventas, mismo_periodo_hace
+    fechas = pd.to_datetime(['2026-09-30', '2026-06-30', '2025-09-30'])
+    q = pd.DataFrame([[110.0, 105.0, 100.0], [20.0, 19.0, 18.0]],
+                     index=['Operating Revenue', 'Operating Income'], columns=fechas)
+    r = con_ventas(q)
+    assert mismo_periodo_hace(r.loc['Total Revenue']) == (110.0, 100.0)
+    assert 'Total Revenue' not in q.index                       # no muta la entrada
+    viejo = q.rename(index={'Operating Revenue': 'Total Revenue'})
+    assert con_ventas(viejo) is viejo                           # si ya está, no se toca
+    assert con_ventas(None) is None and con_ventas(pd.DataFrame()).empty

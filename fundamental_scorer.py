@@ -25,7 +25,7 @@ from typing import Dict, List, Optional
 
 from currency_normalizer import normalize_info
 from value_bands import PER_ANCLA_MAX, PER_ANCLA_MIN, UPSIDE_ALTO, UPSIDE_PE_ABSURDO
-from financial_cross_check import (derive_from_statements, check_coherence, mismo_periodo_hace,
+from financial_cross_check import (con_ventas, derive_from_statements, check_coherence, mismo_periodo_hace,
                                    tramo_seguido, ultimos_seguidos)
 
 try:
@@ -503,7 +503,7 @@ def dcf_aplicable(info: Dict) -> tuple[bool, Optional[str]]:
 def margen_operativo_12m(stock) -> Optional[float]:
     """Resultado operativo sobre ventas de los últimos cuatro trimestres, o None."""
     try:
-        q = stock.quarterly_income_stmt
+        q = con_ventas(stock.quarterly_income_stmt)
         if not isinstance(q, pd.DataFrame) or 'Operating Income' not in q.index or 'Total Revenue' not in q.index:
             return None
         op = ultimos_seguidos(q.loc['Operating Income'], 4)
@@ -874,7 +874,7 @@ class FundamentalScorer:
             Dict with quarterly financials reported before as_of_date (if specified)
         """
         try:
-            quarterly_financials = stock.quarterly_financials
+            quarterly_financials = con_ventas(stock.quarterly_financials)
             quarterly_balance_sheet = stock.quarterly_balance_sheet
             # Ver la nota de `_get_quarterly_earnings`: en Europa se reporta
             # semestral y yfinance no trae trimestrales para 36 de las 58 del
@@ -885,7 +885,7 @@ class FundamentalScorer:
             if (quarterly_financials is None
                     or getattr(quarterly_financials, 'empty', True)
                     or getattr(quarterly_financials, 'shape', (0, 0))[1] < 5):
-                anual = stock.financials
+                anual = con_ventas(stock.financials)
                 if anual is not None and not getattr(anual, 'empty', True):
                     quarterly_financials, periodo = anual, 'anual'
             if quarterly_balance_sheet is None or getattr(quarterly_balance_sheet, 'empty', True):
@@ -1823,8 +1823,8 @@ class FundamentalScorer:
             cl_y2  = _val(bs,  ['Current Liabilities', 'Total Current Liabilities'], 1)
             sh_y1  = _val(bs,  ['Ordinary Shares Number', 'Common Stock', 'Share Issued'])
             sh_y2  = _val(bs,  ['Ordinary Shares Number', 'Common Stock', 'Share Issued'], 1)
-            rev_y1 = _val(fin, ['Total Revenue', 'Revenue', 'TotalRevenue'])
-            rev_y2 = _val(fin, ['Total Revenue', 'Revenue', 'TotalRevenue'], 1)
+            rev_y1 = _val(fin, ['Total Revenue', 'Operating Revenue', 'Revenue', 'TotalRevenue'])
+            rev_y2 = _val(fin, ['Total Revenue', 'Operating Revenue', 'Revenue', 'TotalRevenue'], 1)
             gp_y1  = _val(fin, ['Gross Profit', 'GrossProfit'])
             gp_y2  = _val(fin, ['Gross Profit', 'GrossProfit'], 1)
 

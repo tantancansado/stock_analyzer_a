@@ -43,6 +43,22 @@ SHARES_PRICE_TOLERANCE = 0.05
 # de `check_coherence`, que detectaba el problema sin actuar.
 TOLERANCIA_FCF = 0.25
 
+def con_ventas(estado):
+    """Los estados de yfinance con la fila «Total Revenue», aunque Yahoo ya no la dé.
+
+    Desde el 7-dic-2026 Yahoo trae las ventas solo como «Operating Revenue», en los
+    estados trimestrales y en los anuales, y todo lo que buscaba «Total Revenue» se
+    quedó sin ventas: el 8-dic, las 172 empresas del universo sin crecimiento
+    trimestral, y la puerta de Value US echaba a 51 por «sin dato de ventas». Se
+    añade la fila con lo que haya en vez de tocar cada búsqueda. No muta la entrada.
+    """
+    if (not isinstance(estado, pd.DataFrame) or estado.empty or 'Total Revenue' in estado.index
+            or 'Operating Revenue' not in estado.index):
+        return estado
+    fila = estado.loc[['Operating Revenue']].rename(index={'Operating Revenue': 'Total Revenue'})
+    return pd.concat([estado, fila])
+
+
 # Filas de los estados financieros por campo de `info`
 STATEMENT_ROWS = {
     'freeCashflow':      ('cashflow', 'Free Cash Flow'),
@@ -268,7 +284,7 @@ def crecimiento_ingresos_3y(stock) -> float | None:
     Tres años suaviza el ciclo sin llegar a describir otra empresa.
     """
     try:
-        fin = stock.income_stmt
+        fin = con_ventas(stock.income_stmt)
     except Exception:
         return None
     if fin is None or getattr(fin, 'empty', True) or 'Total Revenue' not in fin.index:
@@ -609,7 +625,7 @@ def peso_del_margen_de_intereses(stock) -> float | None:
                     return float(v.iloc[0])
         return None
 
-    ingresos = _fila('Total Revenue')
+    ingresos = _fila('Total Revenue', 'Operating Revenue')
     intereses = _fila('Net Interest Income', 'Total Interest Income', 'Interest Income')
     if not ingresos or ingresos <= 0 or intereses is None:
         return None
@@ -710,7 +726,7 @@ def derive_from_statements(stock, info: dict, fields: list[str] | None = None,
         stmt_name, row = STATEMENT_ROWS[field]
         if stmt_name not in cache:
             try:
-                cache[stmt_name] = getattr(stock, stmt_name)
+                cache[stmt_name] = con_ventas(getattr(stock, stmt_name))
             except Exception:
                 cache[stmt_name] = None
         val = _latest(cache[stmt_name], row)

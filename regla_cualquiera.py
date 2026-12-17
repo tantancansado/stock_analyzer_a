@@ -159,7 +159,8 @@ def veredicto(ticker: str) -> dict:
     financiero = 6000 <= int(ficha.get('sic') or 0) <= 6799
     i = ingredientes(td, mes, cierres, precio, hoy, financiero)
     try:
-        q = yt.quarterly_income_stmt
+        from financial_cross_check import con_ventas
+        q = con_ventas(yt.quarterly_income_stmt)
         trimestre = trimestre_yoy(q.loc['Total Revenue']) if q is not None and 'Total Revenue' in q.index else None
     except Exception:
         trimestre = None

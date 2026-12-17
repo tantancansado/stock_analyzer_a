@@ -71,7 +71,8 @@ def _valor_en_fuente(ticker: str, campo: str) -> float | None:
         return (float(c.iloc[-1]) / maximo - 1) * 100 if len(c) else None
 
     if campo == 'rev_growth_yoy':
-        qf = t.quarterly_financials
+        from financial_cross_check import con_ventas
+        qf = con_ventas(t.quarterly_financials)
         if qf is None or qf.empty or 'Total Revenue' not in qf.index:
             return None
         # Mismo criterio que fundamental_scorer: el trimestre del año anterior
