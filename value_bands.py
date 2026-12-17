@@ -161,7 +161,32 @@ RECORTE_CONSENSO = -5.0
 PER_ANCLA_MIN, PER_ANCLA_MAX = 8.0, 45.0
 # Tope de sensatez del objetivo por P/E. No es una banda de inversión: es el
 # punto a partir del cual el número dice más del dato que de la empresa.
+#
+# Desde el 17-dic-2026 solo se aplica donde nació: el BPA de yfinance que no
+# cuadra (MKC, en el scorer, donde TIKR no llega) y las empresas cuya cotización y
+# cuyas cuentas van en divisas distintas (`divisa_distinta`). En las de dólar con
+# cuentas en dólar dejaba sin valoración propia a lo más barato frente a su propia
+# historia: INTU a 11 veces beneficios con 40 de mediana daba +252 % por P/E y
+# +205 % por DCF, y quedaba fuera «sin valoración propia» junto con ADBE, FICO,
+# ISRG, NOW y otras 15. El usuario: «quita filtros absurdos». Medido antes con la
+# simulación (2021-26): sin los topes, ideas cerradas +6,3 y +5,0 de mediana
+# contra el S&P (antes +5,0 y +4,2), cartera 17,9 y 18,7 % al año (17,2 y 18,3),
+# misma peor caída; peor solo en las abiertas (10 en vez de 8, media -17,7).
 UPSIDE_PE_ABSURDO = 150.0
+
+
+def divisa_distinta(df):
+    """Serie booleana: la cotización y las cuentas van en divisas distintas (ADR y
+    bolsas de fuera). Ahí un modelo propio disparado suele ser la divisa o el ratio
+    del ADR mal puestos (ATLKY +570 %, VCISY +214 %), no una ganga. Sin las columnas,
+    se da por misma divisa."""
+    import pandas as pd
+    if 'price_currency' not in df.columns or 'financial_currency' not in df.columns:
+        return pd.Series(False, index=df.index)
+    p = df['price_currency'].astype(str).str.upper().str.strip()
+    f = df['financial_currency'].astype(str).str.upper().str.strip()
+    hay = df['price_currency'].notna() & df['financial_currency'].notna()
+    return hay & (p != f)
 
 
 def _detalle(raw) -> dict:
@@ -401,7 +426,7 @@ def recorrido_propio(df):
     """Lo que nuestros modelos (DCF y P/E) le ven a cada fila, en %. Sin el analista.
 
     Mediana de los dos que haya; NaN si se contradicen en el signo o si alguno delira
-    (fuera de ±MODEL_UPSIDE_SANE_MAX, divisa rota), igual que la triangulación.
+    con la divisa distinta (fuera de ±MODEL_UPSIDE_SANE_MAX), igual que la triangulación.
     """
     import numpy as np
     import pandas as pd
@@ -409,7 +434,8 @@ def recorrido_propio(df):
     nan = pd.Series(float('nan'), index=df.index)
     dcf = pd.to_numeric(df['target_price_dcf_upside_pct'], errors='coerce') if 'target_price_dcf_upside_pct' in df.columns else nan
     pe = pd.to_numeric(df['target_price_pe_upside_pct'], errors='coerce') if 'target_price_pe_upside_pct' in df.columns else nan
-    roto = ((dcf.abs() > MODEL_UPSIDE_SANE_MAX) | (pe.abs() > MODEL_UPSIDE_SANE_MAX)).fillna(False)
+    roto = (((dcf.abs() > MODEL_UPSIDE_SANE_MAX) | (pe.abs() > MODEL_UPSIDE_SANE_MAX)).fillna(False)
+            & divisa_distinta(df))
     contradicen = dcf.notna() & pe.notna() & (np.sign(dcf) != np.sign(pe))
     return pd.concat([dcf, pe], axis=1).median(axis=1, skipna=True).where(~(roto | contradicen))
 

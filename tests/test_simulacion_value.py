@@ -22,10 +22,11 @@ def test_sin_haber_entrado_el_umbral_de_salida_no_basta():
     assert not clasificar(_panel([{'z': -0.9}]))['prio'].iloc[0]
 
 
-def test_un_modelo_que_delira_se_descarta_y_queda_el_otro():
-    """ADBE: el P/E le daba +283 % y el scorer no lo publica; su recorrido es el del DCF."""
+def test_un_modelo_muy_alto_cuenta():
+    """17-dic-2026: el universo de la simulación es de misma divisa, y ahí un P/E de
+    +283 % (ADBE) es lo barata que está. Recorrido, la mediana de los dos."""
     p = clasificar(_panel([{'pe_up': 283.0, 'dcf_up': 120.0}]))
-    assert p['recorrido'].iloc[0] == 120.0 and p['puerta'].iloc[0]
+    assert p['recorrido'].iloc[0] == 201.5 and p['puerta'].iloc[0]
 
 
 def test_modelos_que_se_contradicen_no_dan_recorrido():

@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from value_bands import PER_ANCLA_MAX, PER_ANCLA_MIN, UPSIDE_PE_ABSURDO
+from value_bands import PER_ANCLA_MAX, PER_ANCLA_MIN, UPSIDE_PE_ABSURDO, divisa_distinta
 
 DOCS = Path('docs')
 TIKR = DOCS / 'tikr_earnings_data.json'
@@ -315,6 +315,7 @@ def reescribir_objetivo_pe(fund: pd.DataFrame, bandas: dict) -> tuple[pd.DataFra
             salida[c] = None
         salida[c] = salida[c].astype(object)
     n = 0
+    fuera = divisa_distinta(salida)
     for i, r in salida.iterrows():
         b = bandas.get(str(r.get('ticker') or '').upper()) or {}
         precio = pd.to_numeric(r.get('current_price'), errors='coerce')
@@ -325,7 +326,8 @@ def reescribir_objetivo_pe(fund: pd.DataFrame, bandas: dict) -> tuple[pd.DataFra
             continue    # múltiplo de burbuja: tampoco ancla aquí. Queda lo que hubiera
         objetivo = round(b['bpa'] * mediana, 2)
         subida = round((objetivo / float(precio) - 1) * 100, 1)
-        if abs(subida) > UPSIDE_PE_ABSURDO:
+        # Solo con la divisa distinta: en el BPA de TIKR de fuera no hay base fija.
+        if fuera[i] and abs(subida) > UPSIDE_PE_ABSURDO:
             continue
         for c, v in (('target_price_pe', objetivo), ('target_price_pe_upside_pct', subida),
                      ('pe_ancla', 'múltiplo propio normalizado (TIKR)'), ('pe_ancla_n', b.get('meses')),

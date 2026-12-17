@@ -32,8 +32,19 @@ class TestCheckRow:
         assert check_row(_ok_row(fcf_yield_pct=44.76))['ok'] is False
 
     def test_broken_dcf_blocked(self):
-        # ATLKY daba +568.9% de upside por DCF
-        assert check_row(_ok_row(target_price_dcf_upside_pct=568.9))['ok'] is False
+        # ATLKY daba +568.9% de upside por DCF: cotiza en dólares y presenta en coronas
+        assert check_row(_ok_row(target_price_dcf_upside_pct=568.9,
+                                 price_currency='USD', financial_currency='SEK'))['ok'] is False
+
+    def test_modelo_alto_con_misma_divisa_no_se_bloquea(self):
+        # 17-dic-2026: INTU a 11 veces beneficios, con 40 de mediana, daba +205 % por
+        # DCF y +252 % por P/E. Con cotización y cuentas en dólares es lo barata que
+        # está, no un dato roto.
+        fila = _ok_row(target_price_dcf_upside_pct=205.5, target_price_pe_upside_pct=352.0,
+                       price_currency='USD', financial_currency='USD')
+        assert check_row(fila)['ok'] is True
+        # El suelo sigue: -99 % no es una valoración en ninguna divisa.
+        assert check_row({**fila, 'target_price_dcf_upside_pct': -99.0})['ok'] is False
 
     def test_missing_price_blocked(self):
         assert check_row(_ok_row(current_price=None))['ok'] is False

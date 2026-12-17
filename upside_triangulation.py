@@ -15,8 +15,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-# Un upside de modelo propio fuera de ±200% es un dato roto (divisa sin
-# convertir en ADR), no una valoración: se descarta al triangular.
+# Un upside de modelo propio fuera de ±200% en una empresa con la cotización y las
+# cuentas en divisas distintas es un dato roto (divisa o ratio del ADR), no una
+# valoración: se descarta al triangular. En las de misma divisa ya no (17-dic-2026,
+# ver `value_bands.UPSIDE_PE_ABSURDO`): ahí es lo barata que está.
 MODEL_UPSIDE_SANE_MAX = 200.0
 
 # Dos modelos del MISMO signo pero muy separados siguen siendo una valoración
@@ -65,7 +67,9 @@ def add_upside_triangulation(df: pd.DataFrame) -> pd.DataFrame:
     # los dos modelos delira, el otro viene del mismo precio contaminado: se
     # invalidan los dos para ese ticker y se queda sin veredicto de credibilidad,
     # en vez de penalizarlo con el modelo roto que sobrevivió al rango.
-    _broken = ((_dcf.abs() > MODEL_UPSIDE_SANE_MAX) | (_pe.abs() > MODEL_UPSIDE_SANE_MAX)).fillna(False)
+    from value_bands import divisa_distinta
+    _broken = (((_dcf.abs() > MODEL_UPSIDE_SANE_MAX) | (_pe.abs() > MODEL_UPSIDE_SANE_MAX)).fillna(False)
+               & divisa_distinta(df))
     if _broken.any():
         _bt = df.loc[_broken, 'ticker'].tolist() if 'ticker' in df.columns else []
         print(f"   ⚠️  Modelos propios fuera de rango (divisa rota?) — sin triangular: {_bt[:12]}")

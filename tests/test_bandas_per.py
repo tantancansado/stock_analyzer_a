@@ -134,9 +134,19 @@ class TestObjetivoPe:
         r, n = bp.reescribir_objetivo_pe(self._fund(), {'AAA': {**self.BANDA, 'mediana': 51.0}})
         assert n == 0 and r.at[0, 'target_price_pe'] == 999.0
 
-    def test_un_objetivo_absurdo_no_se_publica(self):
-        r, n = bp.reescribir_objetivo_pe(self._fund(precio=30.0), {'AAA': self.BANDA})
+    def test_un_objetivo_disparado_no_se_publica_con_la_divisa_distinta(self):
+        f = self._fund(precio=30.0)
+        f['price_currency'], f['financial_currency'] = 'USD', 'SEK'
+        r, n = bp.reescribir_objetivo_pe(f, {'AAA': self.BANDA})
         assert n == 0
+
+    def test_con_la_misma_divisa_un_objetivo_alto_se_publica(self):
+        # 17-dic-2026: INTU a 11 veces beneficios con 40 de mediana es lo barata que
+        # está, no un dato roto.
+        f = self._fund(precio=30.0)
+        f['price_currency'] = f['financial_currency'] = 'USD'
+        r, n = bp.reescribir_objetivo_pe(f, {'AAA': self.BANDA})
+        assert n == 1 and r.at[0, 'target_price_pe_upside_pct'] > bp.UPSIDE_PE_ABSURDO
 
     def test_no_muta_la_entrada(self):
         f = self._fund()

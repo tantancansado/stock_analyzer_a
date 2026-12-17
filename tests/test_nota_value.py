@@ -360,12 +360,19 @@ def test_sin_tendencia_del_beneficio_no_se_presume_sana():
     (120.0, 110.0, 115.0),          # mediana de los dos
     (130.0, None, 130.0),           # el que haya
     (150.0, -20.0, None),           # se contradicen: no estima nada
-    (250.0, 110.0, None),           # uno delira (divisa rota): fuera los dos
+    (250.0, 110.0, 180.0),          # misma divisa: muy barata, no delira (17-dic-2026)
 ])
 def test_recorrido_propio_sin_el_analista(dcf, pe, esperado):
     from value_bands import recorrido_propio
     v = recorrido_propio(pd.DataFrame([{'target_price_dcf_upside_pct': dcf, 'target_price_pe_upside_pct': pe}])).iloc[0]
     assert (v != v) if esperado is None else v == esperado
+
+
+def test_recorrido_propio_con_la_divisa_distinta_descarta_el_que_delira():
+    from value_bands import recorrido_propio
+    v = recorrido_propio(pd.DataFrame([{'target_price_dcf_upside_pct': 250.0, 'target_price_pe_upside_pct': 110.0,
+                                        'price_currency': 'USD', 'financial_currency': 'SEK'}])).iloc[0]
+    assert v != v
 
 
 def test_por_debajo_de_doblar_no_cambia_nada():

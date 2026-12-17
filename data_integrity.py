@@ -124,6 +124,14 @@ def _num(v):
         return None
 
 
+_MODELOS_PROPIOS = ('target_price_dcf_upside_pct', 'target_price_pe_upside_pct')
+
+
+def _divisa_distinta(row: dict) -> bool:
+    p, f = _texto(row.get('price_currency')).upper(), _texto(row.get('financial_currency')).upper()
+    return bool(p and f and p != f)
+
+
 def check_row(row: dict, require_value_fields: bool = True) -> dict:
     """Valida una fila. Devuelve {'ok', 'blocking', 'issues': [...]}.
 
@@ -139,6 +147,12 @@ def check_row(row: dict, require_value_fields: bool = True) -> dict:
             # En un banco o un REIT este número no mide caja libre, así que
             # salirse del rango no prueba que esté mal convertido. Bloquear
             # por eso echa de la lista a una empresa por su sector.
+            continue
+        if field in _MODELOS_PROPIOS and val > hi and not _divisa_distinta(row):
+            # Con la cotización y las cuentas en la misma divisa, un modelo propio
+            # muy alto es lo barata que está, no un dato roto (17-dic-2026, ver
+            # `value_bands.UPSIDE_PE_ABSURDO`): INTU daba +205 % de DCF a 11 veces
+            # beneficios. El techo sigue para ADR y bolsas de fuera.
             continue
         if val < lo or val > hi:
             issues.append({

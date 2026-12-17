@@ -101,6 +101,8 @@ def test_broken_currency_models_are_discarded():
         # apuntan ahora al mismo lado.
         'target_price_dcf_upside_pct': [569.9, -10.0],
         'target_price_pe_upside_pct': [-72.2, -72.2],
+        'price_currency': ['USD', 'USD'],
+        'financial_currency': ['SEK', 'USD'],
     })
     out = add_upside_triangulation(df).set_index('ticker')
 
@@ -252,3 +254,19 @@ class TestSinHistoricoNoHayTiming:
         fuente = inspect.getsource(tf.compute_technical_signals)
         assert 'len(close) < 220' in fuente, \
             '220 = lo que necesitan la MA200 (200) y su pendiente a 4 semanas (21)'
+
+
+def test_modelos_altos_con_misma_divisa_triangulan():
+    """17-dic-2026: con la cotización y las cuentas en la misma divisa, un modelo
+    propio por encima de +200 % es lo barata que está (INTU: DCF +205,5, P/E +252,
+    analistas +32) y cuenta como valoración propia."""
+    from super_score_integrator import add_upside_triangulation
+    from value_bands import recorrido_propio, respaldo_propio
+    df = pd.DataFrame({'ticker': ['INTU'], 'analyst_upside_pct': [32.0],
+                       'target_price_dcf_upside_pct': [205.5], 'target_price_pe_upside_pct': [252.0],
+                       'price_currency': ['USD'], 'financial_currency': ['USD']})
+    out = add_upside_triangulation(df)
+    assert out.loc[0, 'upside_triangulated_pct'] == 205.5
+    assert out.loc[0, 'upside_divergence'] == ''
+    assert bool(respaldo_propio(out).iloc[0])
+    assert recorrido_propio(out).iloc[0] > 200

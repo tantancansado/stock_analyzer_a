@@ -29,7 +29,6 @@ DOCS = Path('docs')
 SALIDA = DOCS / 'simulacion_value.json'
 DESDE = '2021-01-01'            # TIKR trae las ventas desde 2019: el primer año con crecimiento conocido
 MULTIPLO_FCF = 21.8             # fundamental_scorer: el DCF es un múltiplo de la caja libre
-CORDURA = 200.0                 # upside_triangulation.MODEL_UPSIDE_SANE_MAX
 CORTE_PERIODOS = '2024-01-01'
 
 
@@ -61,9 +60,9 @@ def fila_del_mes(td: dict, cierres: pd.Series, mes_fiscal: int, hoy: pd.Timestam
 def clasificar(panel: pd.DataFrame) -> pd.DataFrame:
     """Añade puerta, entra (cumple la entrada) y prio (en Prioridad, con la histéresis de hoy)."""
     p = panel.sort_values(['ticker', 'mes']).reset_index(drop=True).copy()
-    # Un modelo que delira se descarta y queda el otro, como en producción: el scorer no
-    # publica el objetivo por P/E de ADBE (+204 %) y su recorrido sale solo del DCF.
-    pe, dcf = p['pe_up'].where(p['pe_up'].abs() <= CORDURA), p['dcf_up'].where(p['dcf_up'].abs() <= CORDURA)
+    # Sin tope de cordura: el universo es de misma divisa (ver `main`), y ahí un modelo
+    # muy alto es lo barata que está, no un dato roto (17-dic-2026).
+    pe, dcf = p['pe_up'], p['dcf_up']
     contradicen = pe.notna() & dcf.notna() & (np.sign(pe) != np.sign(dcf))
     p['recorrido'] = pd.concat([pe, dcf], axis=1).median(axis=1).where(~contradicen)
     p['pico'] = p['tend'] > BENEFICIO_DE_PICO

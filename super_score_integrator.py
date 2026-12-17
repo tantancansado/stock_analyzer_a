@@ -42,8 +42,9 @@ from float_filter import FloatFilter
 # Rate limit delay between yfinance API calls (seconds)
 YFINANCE_RATE_DELAY = 0.5
 
-# Un upside de modelo propio fuera de ±200% es un dato roto (divisa sin
-# convertir en ADR), no una valoración: se descarta al triangular.
+# Un upside de modelo propio fuera de ±200% con la cotización y las cuentas en
+# divisas distintas es un dato roto (ADR), no una valoración: se descarta al
+# triangular. En las de misma divisa no (17-dic-2026).
 # add_upside_triangulation vive en upside_triangulation.py — reexportada aquí
 # (no duplicada) para no romper nada que ya la importe de este módulo. Se
 # extrajo el 5-ago-2026 porque european_value_scanner.py también la necesita y
@@ -285,6 +286,10 @@ class SuperScoreIntegrator:
             'pe_ancla', 'pe_ancla_n', 'pe_ancla_dispersion', 'pe_ancla_fragil',
             'pe_ancla_excluidos', 'pe_sin_ancla_motivo', 'pe_eps_usado', 'pe_eps_motivo',
             'dcf_no_aplicable', 'coste_capital_pct',
+            # En qué divisa cotiza y en cuál presenta cuentas: con las dos iguales,
+            # un modelo propio muy alto es lo barata que está; con dos distintas,
+            # suele ser la divisa o el ratio del ADR (`value_bands.divisa_distinta`).
+            'price_currency', 'financial_currency',
             # Qué campos vienen de una IA y de qué fuente: trazabilidad.
             'ai_filled_fields', 'ai_sources', 'ai_descartados',
             'per_share_no_fiable', 'acciones_efectivas',
