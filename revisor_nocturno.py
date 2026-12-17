@@ -82,7 +82,9 @@ Reglas de la casa (son correctas; no las discutas):
   su tendencia (value_dobla). El resto de la puerta es OBSERVAR, y value_falta dice qué le falta.
 - La que ayer era PRIORIDAD se queda en PRIORIDAD (value_mantiene = True) mientras no tenga motivo de
   venta: se entra con el PER a -1σ y se sale a -0,75σ. Una PRIORIDAD con per_z entre -1 y -0,75 y
-  value_mantiene es la regla funcionando, no un hallazgo.
+  value_mantiene es la regla funcionando, no un hallazgo. value_mantiene = True marca SOLO a las que siguen
+  gracias a ese margen de salida; False no dice que sea nueva, dice que hoy entraría por sí misma (per_z por
+  debajo de -1). Si es nueva o venía de antes lo dice "cambios_desde_ayer", no ese campo.
 - Para ENTRAR en PRIORIDAD el objetivo de los analistas tiene que estar al menos un 5 % sobre el precio
   (analyst_upside_pct >= 5); para quedarse basta con que no baje de 0. Una PRIORIDAD con value_mantiene y
   el consenso entre 0 y 5 % es la regla; una OBSERVAR a la que solo le falta eso, también.
