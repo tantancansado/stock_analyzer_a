@@ -1,252 +1,44 @@
 {
-  "fecha": "2026-12-17",
-  "texto": "<b>Comprables hoy:</b>\n<b>INTU</b> (5,5%): cayó al recortar la previsión de ingresos, sobre todo por Credit Karma, pese a resultados trimestrales sólidos; recorrido 213,7% (hasta 229,2% si dobla), 59,4% bajo su máximo del año.\n<b>IT</b> (Gartner, 5%): subió el guidance por cuarto trimestre seguido, pero el crecimiento de contratos y la retención de clientes flojean; aquí el beneficio crece más que el negocio, no lo tomes como señal de calidad; recorrido 153,8% (hasta 178,9% si dobla), 34,9% bajo máximo.\n<b>BRO</b> (9%): cayó por un Q3 con crecimiento orgánico débil y márgenes más ajustados, sin guidance retirada ni deterioro estructural; sus ventas se frenan (+9,7% el trimestre frente a +22,5% el año); recorrido 40%, 12,7% bajo máximo.\n<b>PAYX</b> (9,5%): presenta resultados en 4 días; moderó la guía de ingresos por un frenazo en Management Solutions compensado con más PEO; sus ventas también se frenan (+5,9% vs +16,5%); recorrido 41,3%, 15,1% bajo máximo.\n<b>SYK</b> (9%): recortó el guidance de crecimiento orgánico tras debilitarse el mercado de caderas y rodillas en EEUU, con un deterioro contable no monetario en su unidad de Peripheral Vascular; recorrido 23,9%, 25,1% bajo máximo.\n<b>MSFT</b> (8,5%): el negocio sigue fuerte, pero cayó con fuerza por un informe sobre el estancamiento de los ingresos de OpenAI y la caída generalizada de valores de IA; recorrido 36,9%, 21,1% bajo máximo.\n\n<b>ADSK</b> sigue en Prioridad pero sin dinero nuevo: ya hay dos del mismo sector (INTU y PAYX) con mejor nota. Si la tienes, se mantiene.\n\nA vigilar, las cinco más baratas de las 30 en Observar: a MKC, FDS, JKHY y BR les falta crecer más en ventas; a CSU.TO, historia de PER con que compararla.",
-  "hechos": {
-    "fecha": "2026-12-17",
-    "total_lista": 37,
-    "datos_incompletos": [],
-    "picks_nuevos": [],
-    "picks_que_se_van": [],
-    "comprables": [
-      {
-        "ticker": "INTU",
-        "empresa": "Intuit Inc.",
-        "score": 100.0,
-        "precio": 275.515,
-        "fcf_yield": 12.41,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Las acciones cayeron tras el informe del primer trimestre fiscal 2027 (20 de noviembre de 2026), cuando Intuit recortó su previsión de crecimiento de ingresos a 8-9% desde 9-10% (sobre todo por Credit Karma) pese a resultados trimestrales sólidos…",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -3.69,
-        "ventas_ultimo_anio_pct": 13.9,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "puede_doblar": true,
-        "recorrido_de_nuestros_modelos_pct": 229.2,
-        "potencial_pct": 213.7,
-        "bajo_su_maximo_del_ultimo_anio_pct": -59.4,
-        "peso_pct": 5.5
-      },
-      {
-        "ticker": "IT",
-        "empresa": "Gartner, Inc.",
-        "score": 98.2,
-        "precio": 166.54,
-        "fcf_yield": 12.33,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "En el 3T2026 (nov. 2026) Gartner superó estimaciones de BPA e ingresos y subió el guidance por cuarto trimestre consecutivo, pero el crecimiento de contract value sigue en niveles bajos de un dígito (2.5%) y la retención de cartera bajó de 99% a 97%…",
-        "beneficio_respaldado_por_negocio": false,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -2.46,
-        "ventas_ultimo_anio_pct": 5.0,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "puede_doblar": true,
-        "recorrido_de_nuestros_modelos_pct": 178.9,
-        "potencial_pct": 153.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -34.9,
-        "peso_pct": 5.0
-      },
-      {
-        "ticker": "BRO",
-        "empresa": "Brown & Brown, Inc.",
-        "score": 94.8,
-        "precio": 71.245,
-        "fcf_yield": 6.29,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "El 26-27 de octubre de 2026 Brown & Brown reportó resultados del Q3 2026 con crecimiento orgánico débil (1.2%) y compresión de margen EBITDAC ajustado de 200pb a 34.6%, lo que provocó una caída de la acción de ~4-5%, pero sin guidance retirada ni deterioro estructural identificado.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -2.22,
-        "ventas_ultimo_anio_pct": 22.5,
-        "avisos": "sus ventas se frenan: +9,7 % el último trimestre frente a +22,5 % el último año",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 40.0,
-        "bajo_su_maximo_del_ultimo_anio_pct": -12.7,
-        "peso_pct": 9.0
-      },
-      {
-        "ticker": "PAYX",
-        "empresa": "Paychex, Inc.",
-        "score": 93.7,
-        "precio": 108.71,
-        "fcf_yield": 5.21,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Según sus cuentas, el primer trimestre fiscal 2027 (agosto 2026) mostró BPA diluido +14% y márgenes operativos en expansión, pero Stifel (1 dic 2026) señaló que la guía de ingresos se ha moderado a +4-6% por una desaceleración en Management Solutions compensada por mayor crecimiento en PEO…",
-        "dias_a_resultados": 4.0,
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -2.16,
-        "ventas_ultimo_anio_pct": 16.5,
-        "avisos": "sus ventas se frenan: +5,9 % el último trimestre frente a +16,5 % el último año",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 41.3,
-        "bajo_su_maximo_del_ultimo_anio_pct": -15.1,
-        "peso_pct": 9.5
-      },
-      {
-        "ticker": "SYK",
-        "empresa": "Stryker Corporation",
-        "score": 91.2,
-        "precio": 291.75,
-        "fcf_yield": 4.12,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "En el 3T26 (publicado el 29-oct-2026) Stryker recortó el guidance de crecimiento orgánico del año (de 8.3-9.3% a 6.5-7.0%) tras un debilitamiento del mercado de caderas y rodillas en EE.UU., y registró un impairment no monetario de 293M$ en su unidad de Peripheral Vascular ligado a Inari.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.8,
-        "ventas_ultimo_anio_pct": 11.2,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 23.9,
-        "bajo_su_maximo_del_ultimo_anio_pct": -25.1,
-        "peso_pct": 9.0
-      },
-      {
-        "ticker": "MSFT",
-        "empresa": "Microsoft Corporation",
-        "score": 88.5,
-        "precio": 440.89,
-        "fcf_yield": 1.83,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Según sus cuentas, el negocio sigue fuerte (resultado operativo +21%, BPA +32%, Azure +48%), pero la acción cayó con fuerza a comienzos de diciembre de 2026 por un informe de que los ingresos de OpenAI se estancaron cerca de 50.000 millones, una caída generalizada de valores de IA…",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "PRIORIDAD",
-        "per_contra_su_historia_sigma": -1.28,
-        "ventas_ultimo_anio_pct": 17.8,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 36.9,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.1,
-        "peso_pct": 8.5
-      }
-    ],
-    "prioridad_sin_dinero_nuevo": [
-      {
-        "ticker": "ADSK",
-        "empresa": "Autodesk, Inc.",
-        "por_que": "Ya hay 2 del mismo tipo de negocio (Software - Application), INTU y PAYX, con mejor nota: como mucho 2 por tema para no hacer una sola apuesta."
-      }
-    ],
-    "vigilar": [
-      {
-        "ticker": "MKC",
-        "empresa": "McCormick & Company, Incorpora",
-        "score": 59.0,
-        "precio": 46.98,
-        "fcf_yield": 7.32,
-        "por_que_cae": "EVENTO",
-        "por_que_cae_detalle": "McCormick tuvo un Q3 2026 con cargos especiales no recurrentes ($0.50/acción) que deprimieron el BPA reportado -56.7%, aunque el BPA ajustado subió +1.2%. Guidance de inflación de costos elevada (6%-7%) y debilidad de volúmenes en Américas, pero operaciones y guidance reafirmadas.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.95,
-        "ventas_ultimo_anio_pct": 1.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 80.7,
-        "bajo_su_maximo_del_ultimo_anio_pct": -35.1
-      },
-      {
-        "ticker": "CSU.TO",
-        "empresa": "Constellation Software Inc.",
-        "score": 56.1,
-        "precio": 2811.595,
-        "fcf_yield": 6.43,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Según sus cuentas, Q3 mostró crecimiento de ingresos +19% pero earnings apenas +1%, con crecimiento orgánico de solo 2% (impulsado por M&A) y desaceleración en recurring revenue a 4%. Healthcare en EE.UU. declinó 10%.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": null,
-        "ventas_ultimo_anio_pct": 15.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 78.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -21.1
-      },
-      {
-        "ticker": "FDS",
-        "empresa": "FactSet Research Systems Inc.",
-        "score": 55.0,
-        "precio": 299.75,
-        "fcf_yield": 6.69,
-        "por_que_cae": "",
-        "por_que_cae_detalle": "",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.98,
-        "ventas_ultimo_anio_pct": 6.7,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 71.0,
-        "bajo_su_maximo_del_ultimo_anio_pct": -13.9
-      },
-      {
-        "ticker": "JKHY",
-        "empresa": "Jack Henry & Associates, Inc.",
-        "score": 54.6,
-        "precio": 150.23,
-        "fcf_yield": 5.04,
-        "por_que_cae": "SENTIMIENTO",
-        "por_que_cae_detalle": "Earnings beat del 18% el 5 de mayo con guidance elevada, pero management advirtió sobre presión de márgenes futura y desaceleración de crecimiento en H2. Rotación hacia growth por preocupación macro más que por deterioro operacional.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -2.48,
-        "ventas_ultimo_anio_pct": 7.1,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 41.4,
-        "bajo_su_maximo_del_ultimo_anio_pct": -22.3
-      },
-      {
-        "ticker": "BR",
-        "empresa": "Broadridge Financial Solutions",
-        "score": 53.6,
-        "precio": 189.45,
-        "fcf_yield": 6.05,
-        "por_que_cae": "CICLICO",
-        "por_que_cae_detalle": "Broadridge experimenta presión de márgenes (down 90 bps en Q3) y volatilidad en closed sales, pero recurring revenues siguen creciendo 6-11% constant currency. El 8 de diciembre elevó guidance para FY2027-2029.",
-        "beneficio_respaldado_por_negocio": true,
-        "grupo": "OBSERVAR",
-        "per_contra_su_historia_sigma": -1.81,
-        "ventas_ultimo_anio_pct": 8.5,
-        "avisos": "",
-        "en_revision": false,
-        "se_mantiene": false,
-        "potencial_pct": 39.8,
-        "bajo_su_maximo_del_ultimo_anio_pct": -18.0
-      }
-    ],
-    "lo_que_les_falta": [
-      {
-        "falta": "crecer al 10 % en ventas",
-        "tickers": [
-          "MKC",
-          "FDS",
-          "JKHY",
-          "BR"
-        ]
-      },
-      {
-        "falta": "historia de PER con que compararla",
-        "tickers": [
-          "CSU.TO"
-        ]
-      }
-    ],
-    "vigilar_total": 30,
-    "tesis_rotas": [],
-    "rotas_son_tuyas": true,
-    "mercado": null
-  }
+  "date": "2026-12-18",
+  "timestamp": "2026-12-18T05:56:50.651729",
+  "narrative": "",
+  "macro_regime": "DESCONOCIDO",
+  "picks_count": 8,
+  "top_picks": [
+    {
+      "ticker": "INTU",
+      "sector": "Technology",
+      "value_score": 100.0,
+      "analyst_upside_pct": 30.0,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "BRO",
+      "sector": "Financial Services",
+      "value_score": 94.8,
+      "analyst_upside_pct": 6.9,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "PAYX",
+      "sector": "Technology",
+      "value_score": 93.9,
+      "analyst_upside_pct": 8.9,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "ADSK",
+      "sector": "Technology",
+      "value_score": 92.1,
+      "analyst_upside_pct": 40.5,
+      "conviction_grade": null
+    },
+    {
+      "ticker": "SYK",
+      "sector": "Healthcare",
+      "value_score": 91.2,
+      "analyst_upside_pct": 16.4,
+      "conviction_grade": null
+    }
+  ]
 }

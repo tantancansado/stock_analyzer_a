@@ -1,10 +1,17 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 45,
-      "publicadas": 45,
-      "excluidos": []
+      "candidatas": 41,
+      "publicadas": 40,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 53.1
+        }
+      ]
     }
   },
-  "generated_at": "2026-12-17T18:57:50Z"
+  "generated_at": "2026-12-18T05:51:59Z"
 }
