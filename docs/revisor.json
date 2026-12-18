@@ -1,20 +1,42 @@
 {
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-18",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "texto_contradice_datos:ADSK",
-      "ticker": "ADSK",
-      "tipo": "texto_contradice_datos",
-      "titulo": "El briefing trata a Autodesk como una PRIORIDAD de ayer, pero el dato dice que es nueva",
-      "por_que": "El texto dice \"ADSK sigue en Prioridad... Si la tienes, se mantiene\", lo que implica que ya estaba en PRIORIDAD el día anterior (por eso no recibe dinero nuevo). Pero su ficha trae value_mantiene en false, que según la regla de la casa marca precisamente lo contrario: que no venía ya de PRIORIDAD. Si de verdad es una entrada nueva, debería figurar en 'entran' del cambios_desde_ayer (no figura) y no se le debería aplicar la frase \"sigue\"; si de verdad viene de ayer, value_mantiene debería ser true.",
-      "cita": "value_mantiene\": false",
-      "donde_mirar": "Campo value_mantiene de ADSK vs. la frase 'ADSK sigue en Prioridad pero sin dinero nuevo' del briefing_publicado"
+      "clave": "vaiven:LEN:target_price_dcf",
+      "ticker": "LEN",
+      "tipo": "cambio_sin_motivo",
+      "titulo": "target_price_dcf va y vuelve",
+      "por_que": "2026-12-16: 34.69 · 2026-12-17: 44.66 · 2026-12-18: 34.69. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
+      "cita": "target_price_dcf: 44.66",
+      "donde_mirar": "el cálculo de ese campo y su fuente"
+    },
+    {
+      "clave": "vaiven:PSA:target_price_dcf",
+      "ticker": "PSA",
+      "tipo": "cambio_sin_motivo",
+      "titulo": "target_price_dcf va y vuelve",
+      "por_que": "2026-12-16: 233.28 · 2026-12-17: 334.29 · 2026-12-18: 233.28. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
+      "cita": "target_price_dcf: 334.29",
+      "donde_mirar": "el cálculo de ese campo y su fuente"
+    },
+    {
+      "clave": "revisor:sin_claude",
+      "ticker": null,
+      "tipo": "otro",
+      "titulo": "el revisor no pudo preguntar a Claude",
+      "por_que": "Claude gastó el espacio pensando y no escribió la respuesta",
+      "cita": "Claude gastó el espacio pensando y no escribió la respuesta",
+      "donde_mirar": "el paso «Revisor nocturno» del workflow y docs/revisor.json"
     }
   ],
   "descartados": [],
   "incidencias_nuevas": [
-    61
+    62,
+    63,
+    64
   ],
-  "avisos": []
+  "avisos": [
+    "sin revisión de Claude: Claude gastó el espacio pensando y no escribió la respuesta"
+  ]
 }
