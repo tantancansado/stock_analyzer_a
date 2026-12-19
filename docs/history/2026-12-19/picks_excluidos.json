@@ -1,0 +1,29 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 39,
+      "publicadas": 36,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 52.8
+        },
+        {
+          "ticker": "DVA",
+          "paso": "verificador_ia",
+          "motivo": "upside_triangulated_pct (36.9%) se iguala exactamente a analyst_upside_pct, pero con DCF 117.2% y P/E 7.1% disponibles, la mediana de {36.9, 117.2, 7.1} debería ser ~36.9%, lo que coincide. Sin embargo, la dispersión extrema (110.1 pts) entre DCF (117.2%) y P/E (7.1%) sin que modelos_acuerdo sea CONTRADICEN es incoherente. Estos dos modelos no solo están dispersos: están en desacuerdo radical (una ve 10x upside, otra ve casi nada). El campo modelos_acuerdo debería reflejar esto como CONTRADICEN, no DISPERSOS. Con modelos que se contradicen tan severamente, la recomendación se invalida: no hay forma de decidir entre ellos, y upside_requiere_verificacion es true, pero la ficha no revela que el desacuerdo es fundamental.",
+          "score": 50.6
+        },
+        {
+          "ticker": "ESLOY",
+          "paso": "verificador_ia",
+          "motivo": "peg_ratio (18.04) es absurdamente alto (>18x) con rev_growth_yoy de 7.5%. Un PEG de 18 indicaría que el múltiplo es 18 veces el crecimiento, lo que es extremo incluso para valores caros. Verificar si hay error de escala (posiblemente es 1.804 y se agregó un cero, o está en unidades diferentes). Esto invalida la coherencia de la valoración. · price_currency es USD pero financial_currency es EUR, creando ambigüedad sobre si los múltiplos (PEG, P/E yield) están calculados en la escala correcta o si hay un descalce de cambio no contabilizado.",
+          "score": 53.1
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-19T05:41:50Z"
+}

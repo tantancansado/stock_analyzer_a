@@ -1,42 +1,8 @@
 {
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-19",
   "estado": "ok",
-  "hallazgos": [
-    {
-      "clave": "vaiven:LEN:target_price_dcf",
-      "ticker": "LEN",
-      "tipo": "cambio_sin_motivo",
-      "titulo": "target_price_dcf va y vuelve",
-      "por_que": "2026-12-16: 34.69 · 2026-12-17: 44.66 · 2026-12-18: 34.69. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
-      "cita": "target_price_dcf: 44.66",
-      "donde_mirar": "el cálculo de ese campo y su fuente"
-    },
-    {
-      "clave": "vaiven:PSA:target_price_dcf",
-      "ticker": "PSA",
-      "tipo": "cambio_sin_motivo",
-      "titulo": "target_price_dcf va y vuelve",
-      "por_que": "2026-12-16: 233.28 · 2026-12-17: 334.29 · 2026-12-18: 233.28. Un dato que vuelve al día siguiente no es la empresa: alguna fuente devuelve cosas distintas según el día.",
-      "cita": "target_price_dcf: 334.29",
-      "donde_mirar": "el cálculo de ese campo y su fuente"
-    },
-    {
-      "clave": "revisor:sin_claude",
-      "ticker": null,
-      "tipo": "otro",
-      "titulo": "el revisor no pudo preguntar a Claude",
-      "por_que": "Claude gastó el espacio pensando y no escribió la respuesta",
-      "cita": "Claude gastó el espacio pensando y no escribió la respuesta",
-      "donde_mirar": "el paso «Revisor nocturno» del workflow y docs/revisor.json"
-    }
-  ],
+  "hallazgos": [],
   "descartados": [],
-  "incidencias_nuevas": [
-    62,
-    63,
-    64
-  ],
-  "avisos": [
-    "sin revisión de Claude: Claude gastó el espacio pensando y no escribió la respuesta"
-  ]
+  "incidencias_nuevas": [],
+  "avisos": []
 }
