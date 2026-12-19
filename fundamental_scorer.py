@@ -238,6 +238,46 @@ def beta_con_memoria(info: Dict, anterior: Optional[tuple], hoy) -> tuple[Dict, 
     return info, {}
 
 
+def _ultimo_periodo_con_ventas(estado):
+    """Fecha del último periodo con ventas del estado, o None."""
+    if not isinstance(estado, pd.DataFrame) or 'Total Revenue' not in estado.index:
+        return None
+    s = pd.to_numeric(estado.loc['Total Revenue'], errors='coerce').dropna()
+    fechas = pd.to_datetime(pd.Index(s.index).astype(str), errors='coerce', format='mixed').dropna()
+    return fechas.max().date() if len(fechas) else None
+
+
+# Desde el 7-dic-2026 Yahoo alterna entre dos versiones de las cuentas: la que trae
+# «Total Revenue», que cuadra con la SEC, y la que solo trae «Operating Revenue»,
+# que a veces lleva el año anterior distinto. Gartner, 17 y 18-dic: con la primera,
+# 1.505 contra 1.524 M$ (-1,3 %, lo que dice la SEC); con la segunda, contra 1.469
+# (+2,4 %), y entró en Prioridad un día para salir al siguiente. Ese día cambió el
+# crecimiento de 33 de las 172. La segunda no pisa lo que dio la primera para el
+# mismo trimestre; si trae un trimestre nuevo, manda el dato nuevo.
+VENTAS_VALIDAS_DIAS = 120
+
+
+def ventas_con_memoria(crec, fuente: str, trimestre, anterior: Optional[tuple], hoy) -> Dict:
+    """Las columnas de ventas que publicar.
+
+    `crec`, `fuente` y `trimestre` son los de hoy (fuente: 'Total Revenue' u
+    'Operating Revenue'; trimestre: fecha del último periodo con ventas).
+    `anterior` es (crecimiento, fuente, trimestre, fecha) de la última ficha.
+    """
+    hoy_dato = {'rev_growth_yoy': crec, 'ventas_fuente': fuente,
+                'ventas_trimestre': trimestre.isoformat() if trimestre else None,
+                'ventas_fecha': hoy.isoformat()}
+    if fuente != 'Operating Revenue' or not anterior:
+        return hoy_dato
+    c_ant, f_ant, t_ant, fecha_ant = anterior
+    if (f_ant == 'Total Revenue' and c_ant is not None and not pd.isna(c_ant) and t_ant and fecha_ant
+            and 0 <= (hoy - fecha_ant).days <= VENTAS_VALIDAS_DIAS
+            and (trimestre is None or t_ant >= trimestre)):
+        return {'rev_growth_yoy': float(c_ant), 'ventas_fuente': f_ant,
+                'ventas_trimestre': t_ant.isoformat(), 'ventas_fecha': fecha_ant.isoformat()}
+    return hoy_dato
+
+
 def crecimiento_sostenible(info: Dict) -> Optional[float]:
     """La tasa que se puede proyectar cinco años, no la del último trimestre.
 
@@ -561,6 +601,25 @@ class FundamentalScorer:
                     pass
         return self._betas.get(ticker)
 
+    def _ventas_anterior(self, ticker: str) -> Optional[tuple]:
+        """(crecimiento, fuente, trimestre, fecha) de la última ficha; en modo histórico, nada."""
+        if self.as_of_date:
+            return None
+        if getattr(self, '_ventas', None) is None:
+            self._ventas = {}
+            try:
+                prev = pd.read_csv('docs/fundamental_scores.csv', usecols=[
+                    'ticker', 'rev_growth_yoy', 'ventas_fuente', 'ventas_trimestre', 'ventas_fecha'])
+            except (FileNotFoundError, ValueError):
+                prev = pd.DataFrame()
+            for t, c, f, tr, fe in prev.dropna().itertuples(index=False):
+                try:
+                    self._ventas[t] = (float(c), str(f), datetime.strptime(str(tr)[:10], '%Y-%m-%d').date(),
+                                       datetime.strptime(str(fe)[:10], '%Y-%m-%d').date())
+                except ValueError:
+                    pass
+        return self._ventas.get(ticker)
+
     def score_ticker(self, ticker: str) -> Dict:
         """
         Análisis fundamental completo con scoring
@@ -615,6 +674,15 @@ class FundamentalScorer:
             growth_score = self._calculate_growth_acceleration_score(
                 quarterly_earnings, financials
             )
+            ventas_meta = ventas_con_memoria(
+                growth_score.get('rev_growth_yoy'), financials.get('ventas_de', 'Total Revenue'),
+                _ultimo_periodo_con_ventas(financials.get('quarterly_financials')),
+                self._ventas_anterior(ticker), self.as_of_date_dt.date())
+            if ventas_meta['rev_growth_yoy'] != growth_score.get('rev_growth_yoy'):
+                print(f"   ↩️  ventas: {growth_score.get('rev_growth_yoy')} solo con «Operating Revenue»; "
+                      f"se queda {ventas_meta['rev_growth_yoy']} del {ventas_meta['ventas_fecha']}")
+                growth_score['rev_growth_yoy'] = ventas_meta['rev_growth_yoy']
+                growth_score.setdefault('details', {})['revenue_growth_yoy'] = ventas_meta['rev_growth_yoy']
 
             rs_score = self._calculate_relative_strength_score(
                 price_history, ticker
@@ -760,6 +828,7 @@ class FundamentalScorer:
 
                 # Target Prices (analyst consensus + fundamental-based)
                 **beta_meta,
+                **{k: v for k, v in ventas_meta.items() if k != 'rev_growth_yoy'},
                 **self._calculate_target_prices(info, ticker, stock),
 
                 # Value Quality Metrics (FCF, dividends, buybacks, revisions, earnings cal)
@@ -874,7 +943,8 @@ class FundamentalScorer:
             Dict with quarterly financials reported before as_of_date (if specified)
         """
         try:
-            quarterly_financials = con_ventas(stock.quarterly_financials)
+            crudo = stock.quarterly_financials
+            quarterly_financials = con_ventas(crudo)
             quarterly_balance_sheet = stock.quarterly_balance_sheet
             # Ver la nota de `_get_quarterly_earnings`: en Europa se reporta
             # semestral y yfinance no trae trimestrales para 36 de las 58 del
@@ -885,9 +955,10 @@ class FundamentalScorer:
             if (quarterly_financials is None
                     or getattr(quarterly_financials, 'empty', True)
                     or getattr(quarterly_financials, 'shape', (0, 0))[1] < 5):
-                anual = con_ventas(stock.financials)
+                crudo_anual = stock.financials
+                anual = con_ventas(crudo_anual)
                 if anual is not None and not getattr(anual, 'empty', True):
-                    quarterly_financials, periodo = anual, 'anual'
+                    quarterly_financials, periodo, crudo = anual, 'anual', crudo_anual
             if quarterly_balance_sheet is None or getattr(quarterly_balance_sheet, 'empty', True):
                 quarterly_balance_sheet = stock.balance_sheet
 
@@ -907,6 +978,9 @@ class FundamentalScorer:
                 'quarterly_financials': quarterly_financials,
                 'quarterly_balance_sheet': quarterly_balance_sheet,
                 'periodo': periodo,
+                'ventas_de': ('Operating Revenue' if isinstance(crudo, pd.DataFrame)
+                              and 'Total Revenue' not in crudo.index
+                              and 'Operating Revenue' in crudo.index else 'Total Revenue'),
             }
         except:
             return {
