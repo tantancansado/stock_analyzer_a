@@ -2,16 +2,16 @@
   "total_signals": 177,
   "unique_tickers": 91,
   "date_range": "2026-04-08 to 2026-12-17",
-  "active_signals": 46,
-  "completed_signals": 131,
+  "active_signals": 45,
+  "completed_signals": 132,
   "overall": {
     "90d": {
-      "count": 79,
-      "win_rate": 67.1,
-      "ci_low": 56.1,
-      "ci_high": 76.4,
+      "count": 80,
+      "win_rate": 67.5,
+      "ci_low": 56.6,
+      "ci_high": 76.8,
       "avg_return": 3.56,
-      "median_return": 3.98,
+      "median_return": 3.77,
       "best": 24.67,
       "worst": -27.96
     },
@@ -166,12 +166,12 @@
   "value_strategy": {
     "count": 177,
     "90d": {
-      "count": 79,
-      "win_rate": 67.1,
-      "ci_low": 56.1,
-      "ci_high": 76.4,
+      "count": 80,
+      "win_rate": 67.5,
+      "ci_low": 56.6,
+      "ci_high": 76.8,
       "avg_return": 3.56,
-      "median_return": 3.98,
+      "median_return": 3.77,
       "best": 24.67,
       "worst": -27.96,
       "basis": "clean_period"
@@ -232,13 +232,13 @@
     "count": 188,
     "subyacente": {
       "90d": {
-        "count": 110,
-        "win_rate": 40.0,
-        "ci_low": 31.3,
-        "ci_high": 49.3,
-        "avg_return": -3.72,
-        "median_return": -5.16,
-        "best": 19.56,
+        "count": 120,
+        "win_rate": 40.8,
+        "ci_low": 32.5,
+        "ci_high": 49.8,
+        "avg_return": -3.3,
+        "median_return": -4.92,
+        "best": 21.04,
         "worst": -27.26
       },
       "180d": {
@@ -254,12 +254,12 @@
     },
     "contrato": {
       "90d": {
-        "count": 56,
-        "win_rate": 23.2,
-        "ci_low": 14.1,
-        "ci_high": 35.8,
-        "avg_return": -19.46,
-        "median_return": -20.52,
+        "count": 61,
+        "win_rate": 23.0,
+        "ci_low": 14.2,
+        "ci_high": 34.9,
+        "avg_return": -20.03,
+        "median_return": -21.41,
         "best": 41.39,
         "worst": -67.37
       },
@@ -274,16 +274,16 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 120,
+    "edad_max_dias": 121,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
   },
   "sector_performance": {
     "Technology": {
-      "count": 21,
-      "avg_30d": -5.47,
-      "win_rate_30d": 28.6
+      "count": 22,
+      "avg_30d": -5.39,
+      "win_rate_30d": 27.3
     },
     "Consumer Cyclical": {
       "count": 7,
@@ -422,7 +422,7 @@
       "signal_price": 1087.37,
       "sector": "Financial Services",
       "value_score": 40.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -433,7 +433,7 @@
       "signal_price": 11.81,
       "sector": "Industrials",
       "value_score": 52.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -444,7 +444,7 @@
       "signal_price": 166.54,
       "sector": "Technology",
       "value_score": 98.2,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -455,7 +455,7 @@
       "signal_price": 71.245,
       "sector": "Financial Services",
       "value_score": 94.8,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -466,7 +466,7 @@
       "signal_price": 108.71,
       "sector": "Technology",
       "value_score": 93.7,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -477,7 +477,7 @@
       "signal_price": 450.09,
       "sector": "Technology",
       "value_score": 52.5,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -488,7 +488,7 @@
       "signal_price": 237.83,
       "sector": "Healthcare",
       "value_score": 52.1,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -499,7 +499,7 @@
       "signal_price": 291.75,
       "sector": "Healthcare",
       "value_score": 91.2,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -510,7 +510,7 @@
       "signal_price": 162.27,
       "sector": "Utilities",
       "value_score": 50.4,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -521,7 +521,7 @@
       "signal_price": 170.03,
       "sector": "Industrials",
       "value_score": 48.9,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -532,7 +532,7 @@
       "signal_price": 205.8775,
       "sector": "Financial Services",
       "value_score": 46.5,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -543,7 +543,7 @@
       "signal_price": 77.38,
       "sector": "Consumer Cyclical",
       "value_score": 46.2,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -554,7 +554,7 @@
       "signal_price": 1949.235,
       "sector": "Financial Services",
       "value_score": 44.2,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -565,7 +565,7 @@
       "signal_price": 169.1301,
       "sector": "Financial Services",
       "value_score": 42.8,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-24"
     },
     {
@@ -576,7 +576,7 @@
       "signal_price": 36.87,
       "sector": "Financial Services",
       "value_score": 40.8,
-      "days_active": 10,
+      "days_active": 11,
       "first_result_date": "2026-12-15"
     },
     {
@@ -587,7 +587,7 @@
       "signal_price": 625.7,
       "sector": "Communication Services",
       "value_score": 44.6,
-      "days_active": 10,
+      "days_active": 11,
       "first_result_date": "2026-12-15"
     },
     {
@@ -598,7 +598,7 @@
       "signal_price": 282.02,
       "sector": "Financial Services",
       "value_score": 48.3,
-      "days_active": 10,
+      "days_active": 11,
       "first_result_date": "2026-12-15"
     },
     {
@@ -609,7 +609,7 @@
       "signal_price": 254.52,
       "sector": "Consumer Cyclical",
       "value_score": 45.3,
-      "days_active": 12,
+      "days_active": 13,
       "first_result_date": "2026-12-13"
     },
     {
@@ -620,7 +620,7 @@
       "signal_price": 165.51,
       "sector": "Healthcare",
       "value_score": 50.2,
-      "days_active": 12,
+      "days_active": 13,
       "first_result_date": "2026-12-13"
     },
     {
@@ -631,7 +631,7 @@
       "signal_price": 204.46,
       "sector": "Technology",
       "value_score": 50.5,
-      "days_active": 12,
+      "days_active": 13,
       "first_result_date": "2026-12-13"
     }
   ],
@@ -654,29 +654,29 @@
       "worst_alpha": -35.2
     },
     "90d": {
-      "count": 79,
-      "avg_alpha": 1.74,
+      "count": 80,
+      "avg_alpha": 1.83,
       "avg_signal_return": 3.56,
-      "avg_benchmark_return": 1.83,
-      "positive_alpha_rate": 54.4,
+      "avg_benchmark_return": 1.73,
+      "positive_alpha_rate": 55.0,
       "best_alpha": 25.49,
       "worst_alpha": -38.85
     },
     "30d": {
-      "count": 131,
-      "avg_alpha": -0.22,
-      "avg_signal_return": -0.24,
+      "count": 132,
+      "avg_alpha": -0.24,
+      "avg_signal_return": -0.26,
       "avg_benchmark_return": -0.02,
-      "positive_alpha_rate": 55.0,
+      "positive_alpha_rate": 54.5,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 153,
-      "avg_alpha": 0.29,
-      "avg_signal_return": -0.55,
-      "avg_benchmark_return": -0.84,
-      "positive_alpha_rate": 51.6,
+      "count": 156,
+      "avg_alpha": 0.31,
+      "avg_signal_return": -0.5,
+      "avg_benchmark_return": -0.82,
+      "positive_alpha_rate": 51.9,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     },
@@ -717,23 +717,23 @@
       "worst_alpha": -51.85
     },
     "30d": {
-      "count": 131,
-      "avg_alpha": -0.22,
-      "avg_signal_return": -0.24,
+      "count": 132,
+      "avg_alpha": -0.24,
+      "avg_signal_return": -0.26,
       "avg_benchmark_return": -0.02,
-      "positive_alpha_rate": 55.0,
+      "positive_alpha_rate": 54.5,
       "best_alpha": 30.44,
       "worst_alpha": -21.52
     },
     "14d": {
-      "count": 153,
-      "avg_alpha": 0.29,
-      "avg_signal_return": -0.55,
-      "avg_benchmark_return": -0.84,
-      "positive_alpha_rate": 51.6,
+      "count": 156,
+      "avg_alpha": 0.31,
+      "avg_signal_return": -0.5,
+      "avg_benchmark_return": -0.82,
+      "positive_alpha_rate": 51.9,
       "best_alpha": 13.42,
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-18T05:58:02.479200"
+  "generated_at": "2026-12-19T05:48:41.683960"
 }

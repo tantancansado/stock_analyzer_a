@@ -15,18 +15,18 @@
   "criterio": 3
  },
  "SAP": {
-  "veredicto": "EVENTO",
-  "resumen": "SAP cayó 35-47% en junio 2026 por demanda antitrust de Celonis (juicio 7-dic-2026) e investigación regulatoria UE, con preocupación por márgenes y retracción en Oriente Medio.",
-  "confianza": 72,
+  "veredicto": "SENTIMIENTO",
+  "resumen": "SAP reportó Q3 fuerte (revenue +12%, operating profit +18%, cloud backlog +26%) el 21 de octubre, pero el stock ya había subido 50% previamente. La caída refleja realización de ganancias post-rally.",
+  "confianza": 70,
   "fuentes": [
    "https://news.sap.com/2026/10/sap-announces-q3-2026-results/",
-   "https://au.investing.com/news/stock-market-news/sap-q3-2026-slides-cloud-growth-accelerates-ai-drives-results-93CH-4705981",
-   "https://finance.yahoo.com/technology/articles/sap-quarterly-statement-q3-2026-200500270.html",
+   "https://finviz.com/news/405805/sap-quarterly-statement-q3-2026",
+   "https://ca.investing.com/news/stock-market-news/sap-q3-2026-slides-cloud-growth-accelerates-ai-drives-results-93CH-4894841",
    "https://www.morningstar.com/news/pr-newswire/20261021ln78132/sap-quarterly-statement-q3-2026"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-19",
   "criterio": 3
  },
  "BR": {
@@ -160,17 +160,17 @@
  },
  "TYL": {
   "veredicto": "SENTIMIENTO",
-  "resumen": "Miss de ingresos <1% en Q3 2026 (28 oct) y recorte marginal de guidance $10M por timing de deals, con markets reaccionando a valuación cara (PER 52x) a pesar de operativos fuertes (+19.5%), SaaS acelerado (+21.2%) y cash flow récord.",
-  "confianza": 72,
+  "resumen": "Tyler mantiene crecimiento: Q3 2026 mostró SaaS +21%, márgenes +150bps, cash flow récord. La caída es rotación de mercado (miedo a IA) y compresión de múltiplos (de 40x a 25x earnings), no deterioro del negocio. Guidance se mantuvo en octubre.",
+  "confianza": 78,
   "fuentes": [
-   "https://es.investing.com/news/insider-trading-news/el-director-ejecutivo-de-tyler-technologies-inc-vende-acciones-por-128-millones-de-dolares-93CH-3933188",
-   "https://es.investing.com/news/company-news/tyler-technologies-en-el-cuarto-trimestre-de-2025-crecimiento-solido-de-ingresos-recurrentes-pese-a-resultados-por-debajo-de-lo-esperado-93CH-3514734",
-   "https://www.investing.com/equities/tyler-technologies-inc-earnings",
-   "https://www.marketbeat.com/instant-alerts/earnings-tyler-technologies-nyse-tyl-announces-earnings-results-beats-estimates-by-004-eps-2026-10-28/"
+   "https://www.gurufocus.com/news/9206224/tyler-technologies-inc-tyl-stock-down-39-now-undervalued-gf-score-94100",
+   "https://www.gurufocus.com/news/8958747/tyler-technologies-inc-tyl-shares-fall-41-what-gf-score-of-81-tells-investors",
+   "https://www.gurufocus.com/news/9258173/is-tyler-technologies-inc-tyl-a-bargain-after-31-drop-gf-value-says-undervalued",
+   "https://www.aaii.com/investingideas/article/491534-why-tyler-technologies-inc8217s-tyl-stock-is-down-658"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-10",
-  "fecha": "2026-11-18",
+  "fecha": "2026-12-19",
   "criterio": 3
  },
  "RMD": {
@@ -188,13 +188,6 @@
   "fecha": "2026-12-15",
   "criterio": 3
  },
- "UNH": {
-  "veredicto": "SIN_DATOS",
-  "resumen": "",
-  "confianza": 0,
-  "fuentes": [],
-  "fecha": "2026-11-04"
- },
  "INTU": {
   "veredicto": "SENTIMIENTO",
   "resumen": "Las acciones cayeron tras el informe del primer trimestre fiscal 2027 (20 de noviembre de 2026), cuando Intuit recortó su previsión de crecimiento de ingresos a 8-9% desde 9-10% (sobre todo por Credit Karma) pese a resultados trimestrales sólidos…",
@@ -209,13 +202,6 @@
   "resultados": "2027-02-25",
   "fecha": "2026-12-17",
   "criterio": 3
- },
- "ODFL": {
-  "veredicto": "SIN_DATOS",
-  "resumen": "",
-  "confianza": 0,
-  "fuentes": [],
-  "fecha": "2026-11-04"
  },
  "GOOG": {
   "veredicto": "EVENTO",
@@ -569,6 +555,51 @@
   "modelo": "claude-haiku-4-5",
   "resultados": "",
   "fecha": "2026-12-18",
+  "criterio": 3
+ },
+ "PRI": {
+  "veredicto": "CICLICO",
+  "resumen": "Presiones en seguro de vida (márgenes caen, nuevas licencias -14%, políticas emitidas -8-10%) compensadas por récord en ventas de inversiones. La clase media golpeada por economía desfavorable. Cambios de liderazgo anunciados 15-dic.",
+  "confianza": 65,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0001475922/000119312526447427/pri-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001475922/000119312526335260/pri-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001475922/000119312526209032/pri-ex99_1.htm",
+   "https://www.sec.gov/Archives/edgar/data/1475922/000119312526046650/pri-ex99_1.htm"
+  ],
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-02-10",
+  "fecha": "2026-12-19",
+  "criterio": 3
+ },
+ "AON": {
+  "veredicto": "EVENTO",
+  "resumen": "Negocio operativo crece (Q3: +6.4% op, +3.9% BPA según sus cuentas). Cierre de adquisición USI el 16/nov con $395M sinergias estimadas; guidance actualizada el 8/dic con impacto de USI. Caída probablemente por temores temporales a integración e impacto en apalancamiento.",
+  "confianza": 65,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0000315293/000162828026029322/aon-20260331.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000315293/000162828026067879/aon-20260930.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000315293/000162828026050367/ex991prq22026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000315293/000162828026029093/ex991prq12026.htm"
+  ],
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-01-29",
+  "fecha": "2026-12-19",
+  "criterio": 3
+ },
+ "ATO": {
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Resultados sólidos (BPA +13.8%, Op +18.1%) con guidance 2027 constructiva. Morgan Stanley bajó price target el 15/dic por preocupaciones sobre valuación y sostenibilidad del dividend relativo al cash flow, no por deterioro operacional.",
+  "confianza": 72,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/731802/000073180226000011/ato20260203exhibit991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000731802/000073180226000086/ato20260506exhibit991.htm",
+   "https://finance.yahoo.com/markets/stocks/articles/atmos-energy-q4-earnings-beat-171500265.html?.tsrc=rss",
+   "https://wtop.com/national/2026/11/atmos-fiscal-q4-earnings-snapshot"
+  ],
+  "modelo": "claude-haiku-4-5",
+  "resultados": "2027-02-03",
+  "fecha": "2026-12-19",
   "criterio": 3
  }
 }
