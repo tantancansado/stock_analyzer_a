@@ -44,18 +44,6 @@
   "fecha": "2026-12-11",
   "criterio": 3
  },
- "WKL.AS": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Caída por revaluación de riesgo IA y ajuste de múltiplos (WACC +310 bps), no por deterioro operativo. Ingresos +7% org, FCF +10%, márgenes 27.5% - fundamentales sólidos.",
-  "confianza": 75,
-  "fuentes": [
-   "https://finance.yahoo.com/news/wolters-kluwer-full-2024-earnings-043023672.html",
-   "https://assets.contenthub.wolterskluwer.com/api/public/content/3118646-2026-02-25-wolters-kluwer-2025-full-year-results-7391945524?v=2c966da9",
-   "https://assets.contenthub.wolterskluwer.com/api/public/content/2621178-2025-02-26-wolters-kluwer-2024-full-year-results-910a3f1b88?v=acc4926f",
-   "https://assets.contenthub.wolterskluwer.com/api/public/content/2889175-2025-07-30-wolters-kluwer-2025-half-year-results-859cfb3b56?v=8876f75e"
-  ],
-  "fecha": "2026-11-06"
- },
  "DPZ": {
   "veredicto": "DETERIORO",
   "resumen": "El negocio pierde velocidad de crecimiento de comps: de 5.2% a 0.3% en EE.UU. en un año. La dirección ha cortado guidance de expansion de tiendas. El crecimiento de ganancias se sostiene solo por subidas de precios a franquicias, no por demanda.",
@@ -103,17 +91,17 @@
  },
  "DVA": {
   "veredicto": "EVENTO",
-  "resumen": "Según sus cuentas, BPA +48.3% y resultado operativo +11.6% en Q3 2026. Pero guidance de ingresos operativos 2026 se estrechó (límite superior bajó de $2.35 a $2.25B) por inversiones en tecnología más caras de lo esperado que presionan márgenes trimestrales.",
+  "resumen": "Q3 2026 beat en ganancias pero guidance narrowed por costos de tecnología más altos y headwinds de ACA en mix comercial. El margen se contrajo 30 bps.",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000132/dva93026ex991.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000060/dva33126ex991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000105/dva63026ex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000927066/000092706626000060/dva33126ex991.htm",
    "https://www.sec.gov/Archives/edgar/data/927066/000092706626000004/dva-123125ex991.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-01",
-  "fecha": "2026-12-06",
+  "fecha": "2026-12-22",
   "criterio": 3
  },
  "FICO": {
@@ -145,18 +133,6 @@
   "resultados": "",
   "fecha": "2026-11-19",
   "criterio": 3
- },
- "PGHN.SW": {
-  "veredicto": "EVENTO",
-  "resumen": "Goldman Sachs degradó a PGHN en junio 2025 por retrasos en acuerdos (Techem) y riesgos de comisiones 2025-26; junio-julio: campaña de vendedores en corto amplificó caída. Negocio 2024 creció (profit +12%, márgenes 63.6%), pero guidance 2025 advierte comisiones menores.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.investing.com/equities/partners-group-earnings",
-   "https://en.wikipedia.org/wiki/Partners_Group",
-   "https://es.tradingview.com/symbols/SIX-PGHN/",
-   "https://mx.investing.com/news/stock-market-news/goldman-sachs-degrada-a-partners-group-por-riesgos-en-ganancias-y-reduce-precio-objetivo-3182612"
-  ],
-  "fecha": "2026-11-06"
  },
  "TYL": {
   "veredicto": "SENTIMIENTO",
@@ -217,18 +193,6 @@
   "resultados": "2027-02-03",
   "fecha": "2026-12-16",
   "criterio": 3
- },
- "DG.PA": {
-  "veredicto": "EVENTO",
-  "resumen": "Incertidumbre sobre aumento de impuesto francés TEITLD a autopistas (parlamento en revisión, octubre 2026), combinada con ruido político. Negocio confirma guidance de crecimiento pero mercado castiga exposición France y descontaba peor outcome regulatorio.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.rankia.com/foros/bolsa/temas/4678244-analisis-vinci-sa-dg-pa",
-   "https://www.stockopedia.com/share-prices/vinci-sa-EPA:DG/",
-   "https://stockanalysis.com/quote/epa/DG/history/",
-   "https://eulerpool.com/stock/Vinci-Stock-FR0000125486"
-  ],
-  "fecha": "2026-11-06"
  },
  "ADBE": {
   "veredicto": "DETERIORO",
@@ -334,17 +298,17 @@
  },
  "SYK": {
   "veredicto": "CICLICO",
-  "resumen": "En el 3T26 (publicado el 29-oct-2026) Stryker recortó el guidance de crecimiento orgánico del año (de 8.3-9.3% a 6.5-7.0%) tras un debilitamiento del mercado de caderas y rodillas en EE.UU., y registró un impairment no monetario de 293M$ en su unidad de Peripheral Vascular ligado a Inari.",
+  "resumen": "Según sus cuentas, Stryker reportó en Q3 2026 ventas orgánicas +7.7% y BPA ajustado +10.3%, pero recortó su guidance de EPS a $14.80-$14.90 por una desaceleración del mercado de caderas y rodillas y restricciones de suministro en vascular periférico…",
   "confianza": 70,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000059/sykex991earningsq32026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000025/sykex991earningsq12026.htm",
    "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000048/sykex991earningsq22026.htm",
-   "https://www.gurufocus.com/news/9152592/stryker-corp-reports-q3-2026-earnings-gaap-eps-of-196-and-revenue-of-65-billion-miss-estimates",
-   "https://sec-api.io/insights/stryker-syk-q3-2026-earnings-sec-filing-analysis"
+   "https://www.sec.gov/Archives/edgar/data/0000310764/000031076426000059/sykex991earningsq32026.htm",
+   "https://www.sec.gov/Archives/edgar/data/310764/000031076426000006/sykex991earningsq42025.htm"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-12-06",
+  "fecha": "2026-12-22",
   "criterio": 3
  },
  "COF": {
@@ -394,17 +358,17 @@
  },
  "BAC": {
   "veredicto": "EVENTO",
-  "resumen": "Q3 2026 mostró miss en ganancias e ingresos (-1.82%/-1.9% vs. previsión) con cargo regulatorio de $1.2B por AML, tras dos trimestres excepcionales (Q1-Q2 +25-34% EPS). Según sus cuentas, BPA interanual -16.8%. Sin evidencia de recorte de guidance ni deterioro en NII, depósitos o préstamos.",
-  "confianza": 62,
+  "resumen": "Q3 2026: trimestre débil por fallo en ingresos de trading (down 5% combinado vs. guidance de flat) y cargo regulatorio de $1.2B por AML. Negocio fundamental (depósitos +2%, préstamos +7%, NII +8%) sigue creciendo pero resultó en BPA -16.8%. Guidance de 8%+ para 2027 reafirmada.",
+  "confianza": 72,
   "fuentes": [
-   "https://es.tradingview.com/news/prnewswire:8f5267556541b:0/",
+   "https://www.sec.gov/Archives/edgar/data/0000070858/000007085826000481/bac09302026ex992.htm",
    "https://www.investing.com/equities/bank-of-america-earnings",
-   "https://es-us.finanzas.yahoo.com/noticias/bank-of-america-sorprende-mercado-171313843.html",
-   "https://www.sec.gov/Archives/edgar/data/0000070858/000007085826000353/bac06302026ex992.htm"
+   "https://www.cnbc.com/2026/10/14/bank-of-america-bac-q3-2026-earnings.html",
+   "https://markets.financialcontent.com/stocks/article/stockstory-2026-10-15-bac-q3-deep-dive-regulatory-costs-and-trading-slowdown-weigh-on-results"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-15",
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-22",
   "criterio": 3
  },
  "FCNCA": {
@@ -483,18 +447,18 @@
   "criterio": 3
  },
  "MSFT": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Según sus cuentas, el negocio sigue fuerte (resultado operativo +21%, BPA +32%, Azure +48%), pero la acción cayó con fuerza a comienzos de diciembre de 2026 por un informe de que los ingresos de OpenAI se estancaron cerca de 50.000 millones, una caída generalizada de valores de IA…",
-  "confianza": 68,
+  "veredicto": "EVENTO",
+  "resumen": "Desde diciembre de 2026 la caída de MSFT se explica por preocupaciones de sentimiento y hechos puntuales: nuevas reglas de la UE sobre Azure como 'gatekeeper', advertencias sobre riesgos de IA/ciberseguridad…",
+  "confianza": 70,
   "fuentes": [
+   "https://www.gurufocus.com/news/9248974/microsoft-msft-stock-falls-nearly-4-on-cybersecurity-fears-and-eu-cloud-rules",
    "https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-4-2026/",
-   "https://cryptobriefing.com/microsoft-stock-drops-openai-revenue-stall/",
-   "https://www.fool.com/investing/2026/12/05/microsoft-stock-just-lost-usd320-billion-in-a-week-more-than-nvidia-here-s-what-investors-should-do/",
-   "https://api.finexus.net/api/news/earnings/133261/html"
+   "https://www.gurufocus.com/news/9248205/microsoft-msft-shares-drop-37-on-analyst-warning-over-outage-and-ai-win-rates",
+   "https://www.heygotrade.com/en/news/microsoft-msft-stock-news-december-15-2026/"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-12-06",
+  "fecha": "2026-12-22",
   "criterio": 3
  },
  "CPRT": {
