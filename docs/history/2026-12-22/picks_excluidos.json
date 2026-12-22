@@ -1,0 +1,23 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 35,
+      "publicadas": 33,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 52.7
+        },
+        {
+          "ticker": "ESLOY",
+          "paso": "verificador_ia",
+          "motivo": "peg_ratio (18.06) es absurdo para un crecimiento de 7.5% YoY. PEG debería estar entre 2.5-3.5, no 18. Esto sugiere un error de unidad/escala o un dato corrupto. Per_norm no se proporciona, por lo que no se puede verificar si el P/E está fuera de rango. · price_currency es USD pero financial_currency es EUR. Sin type de cambio EUR/USD aplicado, los múltiplos (per_norm, per_z, etc.) no se pueden verificar como coherentes. Per_mediana_10a y per_norm están ausentes para EUR, que complica la evaluación.",
+          "score": 53.1
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-22T07:08:05Z"
+}
