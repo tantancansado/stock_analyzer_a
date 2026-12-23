@@ -1,0 +1,23 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 36,
+      "publicadas": 34,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 53.4
+        },
+        {
+          "ticker": "DVA",
+          "paso": "verificador_ia",
+          "motivo": "upside_triangulated_pct (37.0%) coincide exactamente con analyst_upside_pct, pero target_price_dcf_upside_pct es 121.0% y target_price_pe_upside_pct es solo 7.2%. Con modelos_dispersion_pts de 113.8 (extremo), la mediana de tres valoraciones (analyst 37%, DCF 121%, P/E 7.2%) no puede ser idéntica a una sola de ellas. El cálculo de upside_triangulated_pct es incorrecto o no está documentado el criterio de exclusión. · La dispersión de 113.8 puntos entre DCF y P/E sugiere un desacuerdo fundamental sobre la valoración del negocio, que no está sendo resuelto de forma coherente.",
+          "score": 50.6
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-23T06:30:11Z"
+}
