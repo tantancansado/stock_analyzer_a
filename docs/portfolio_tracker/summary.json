@@ -1,8 +1,8 @@
 {
-  "total_signals": 177,
+  "total_signals": 182,
   "unique_tickers": 91,
-  "date_range": "2026-04-08 to 2026-12-17",
-  "active_signals": 40,
+  "date_range": "2026-04-08 to 2026-12-23",
+  "active_signals": 45,
   "completed_signals": 137,
   "overall": {
     "90d": {
@@ -164,7 +164,7 @@
     }
   },
   "value_strategy": {
-    "count": 177,
+    "count": 182,
     "90d": {
       "count": 81,
       "win_rate": 67.9,
@@ -274,7 +274,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 124,
+    "edad_max_dias": 125,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -415,15 +415,59 @@
   "performers_horizon": "180d",
   "recent_signals": [
     {
-      "ticker": "BLK",
-      "company_name": "BlackRock, Inc.",
+      "ticker": "UBER",
+      "company_name": "Uber Technologies, Inc.",
       "strategy": "VALUE",
-      "signal_date": "2026-12-17",
-      "signal_price": 1087.37,
+      "signal_date": "2026-12-23",
+      "signal_price": 60.92,
+      "sector": "Technology",
+      "value_score": 50.0,
+      "days_active": 0,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "RELX",
+      "company_name": "RELX PLC",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 42.49,
+      "sector": "Industrials",
+      "value_score": 50.0,
+      "days_active": 0,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "AON",
+      "company_name": "Aon plc",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 323.09,
       "sector": "Financial Services",
-      "value_score": 40.0,
-      "days_active": 5,
-      "first_result_date": "2026-12-24"
+      "value_score": 50.1,
+      "days_active": 0,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 70.08,
+      "sector": "Industrials",
+      "value_score": 52.1,
+      "days_active": 0,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "BR",
+      "company_name": "Broadridge Financial Solutions, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 196.72,
+      "sector": "Technology",
+      "value_score": 52.6,
+      "days_active": 0,
+      "first_result_date": "2026-12-30"
     },
     {
       "ticker": "SGSOY",
@@ -433,7 +477,7 @@
       "signal_price": 11.81,
       "sector": "Industrials",
       "value_score": 52.0,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -444,7 +488,7 @@
       "signal_price": 166.54,
       "sector": "Technology",
       "value_score": 98.2,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -455,7 +499,7 @@
       "signal_price": 71.245,
       "sector": "Financial Services",
       "value_score": 94.8,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -466,7 +510,7 @@
       "signal_price": 108.71,
       "sector": "Technology",
       "value_score": 93.7,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -477,7 +521,7 @@
       "signal_price": 291.75,
       "sector": "Healthcare",
       "value_score": 91.2,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -488,7 +532,7 @@
       "signal_price": 450.09,
       "sector": "Technology",
       "value_score": 52.5,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -499,18 +543,7 @@
       "signal_price": 237.83,
       "sector": "Healthcare",
       "value_score": 52.1,
-      "days_active": 5,
-      "first_result_date": "2026-12-24"
-    },
-    {
-      "ticker": "ATO",
-      "company_name": "Atmos Energy Corporation",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-17",
-      "signal_price": 162.27,
-      "sector": "Utilities",
-      "value_score": 50.4,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -521,7 +554,18 @@
       "signal_price": 170.03,
       "sector": "Industrials",
       "value_score": 48.9,
-      "days_active": 5,
+      "days_active": 6,
+      "first_result_date": "2026-12-24"
+    },
+    {
+      "ticker": "ATO",
+      "company_name": "Atmos Energy Corporation",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-17",
+      "signal_price": 162.27,
+      "sector": "Utilities",
+      "value_score": 50.4,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -532,7 +576,7 @@
       "signal_price": 205.8775,
       "sector": "Financial Services",
       "value_score": 46.5,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -543,7 +587,7 @@
       "signal_price": 77.38,
       "sector": "Consumer Cyclical",
       "value_score": 46.2,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -554,7 +598,7 @@
       "signal_price": 1949.235,
       "sector": "Financial Services",
       "value_score": 44.2,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
@@ -565,30 +609,19 @@
       "signal_price": 169.1301,
       "sector": "Financial Services",
       "value_score": 42.8,
-      "days_active": 5,
+      "days_active": 6,
       "first_result_date": "2026-12-24"
     },
     {
-      "ticker": "ALLY",
-      "company_name": "Ally Financial Inc.",
+      "ticker": "BLK",
+      "company_name": "BlackRock, Inc.",
       "strategy": "VALUE",
-      "signal_date": "2026-12-08",
-      "signal_price": 36.87,
+      "signal_date": "2026-12-17",
+      "signal_price": 1087.37,
       "sector": "Financial Services",
-      "value_score": 40.8,
-      "days_active": 14,
-      "first_result_date": "2026-12-15"
-    },
-    {
-      "ticker": "META",
-      "company_name": "Meta Platforms, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-08",
-      "signal_price": 625.7,
-      "sector": "Communication Services",
-      "value_score": 44.6,
-      "days_active": 14,
-      "first_result_date": "2026-12-15"
+      "value_score": 40.0,
+      "days_active": 6,
+      "first_result_date": "2026-12-24"
     },
     {
       "ticker": "PRI",
@@ -598,41 +631,8 @@
       "signal_price": 282.02,
       "sector": "Financial Services",
       "value_score": 48.3,
-      "days_active": 14,
+      "days_active": 15,
       "first_result_date": "2026-12-15"
-    },
-    {
-      "ticker": "DVA",
-      "company_name": "DaVita Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-06",
-      "signal_price": 165.51,
-      "sector": "Healthcare",
-      "value_score": 50.2,
-      "days_active": 16,
-      "first_result_date": "2026-12-13"
-    },
-    {
-      "ticker": "AMZN",
-      "company_name": "Amazon.com, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-06",
-      "signal_price": 254.52,
-      "sector": "Consumer Cyclical",
-      "value_score": 45.3,
-      "days_active": 16,
-      "first_result_date": "2026-12-13"
-    },
-    {
-      "ticker": "SAP",
-      "company_name": "SAP SE",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-06",
-      "signal_price": 204.46,
-      "sector": "Technology",
-      "value_score": 50.5,
-      "days_active": 16,
-      "first_result_date": "2026-12-13"
     }
   ],
   "avg_max_drawdown": -2.87,
@@ -735,5 +735,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-22T07:15:50.820568"
+  "generated_at": "2026-12-23T06:34:33.419192"
 }

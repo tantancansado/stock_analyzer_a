@@ -1,23 +1,23 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 35,
-      "publicadas": 33,
+      "candidatas": 36,
+      "publicadas": 34,
       "excluidos": [
         {
           "ticker": "ERIE",
           "paso": "rangos_imposibles",
           "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
-          "score": 52.7
+          "score": 53.4
         },
         {
-          "ticker": "ESLOY",
+          "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "peg_ratio (18.06) es absurdo para un crecimiento de 7.5% YoY. PEG debería estar entre 2.5-3.5, no 18. Esto sugiere un error de unidad/escala o un dato corrupto. Per_norm no se proporciona, por lo que no se puede verificar si el P/E está fuera de rango. · price_currency es USD pero financial_currency es EUR. Sin type de cambio EUR/USD aplicado, los múltiplos (per_norm, per_z, etc.) no se pueden verificar como coherentes. Per_mediana_10a y per_norm están ausentes para EUR, que complica la evaluación.",
-          "score": 53.1
+          "motivo": "upside_triangulated_pct (37.0%) coincide exactamente con analyst_upside_pct, pero target_price_dcf_upside_pct es 121.0% y target_price_pe_upside_pct es solo 7.2%. Con modelos_dispersion_pts de 113.8 (extremo), la mediana de tres valoraciones (analyst 37%, DCF 121%, P/E 7.2%) no puede ser idéntica a una sola de ellas. El cálculo de upside_triangulated_pct es incorrecto o no está documentado el criterio de exclusión. · La dispersión de 113.8 puntos entre DCF y P/E sugiere un desacuerdo fundamental sobre la valoración del negocio, que no está sendo resuelto de forma coherente.",
+          "score": 50.6
         }
       ]
     }
   },
-  "generated_at": "2026-12-22T07:08:05Z"
+  "generated_at": "2026-12-23T06:30:11Z"
 }

@@ -1,18 +1,9 @@
 {
-  "generated_at": "2026-12-22T07:16:04",
+  "generated_at": "2026-12-23T06:34:49",
   "positions_checked": 36,
-  "total": 8,
-  "high_count": 7,
+  "total": 5,
+  "high_count": 5,
   "alerts": [
-    {
-      "ticker": "UBER",
-      "company_name": "Uber Technologies, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 57.96 por debajo del stop 60.57",
-      "severity": "HIGH"
-    },
     {
       "ticker": "JKHY",
       "company_name": "Jack Henry & Associates, Inc.",
@@ -48,24 +39,6 @@
       "type": "STOP_BREACHED",
       "reason": "Precio 84.31 por debajo del stop 86.35",
       "severity": "HIGH"
-    },
-    {
-      "ticker": "VRSK",
-      "company_name": "Verisk Analytics, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-04",
-      "type": "THESIS_BROKEN",
-      "reason": "fundamental_score colaps\u00f3 a 0 (m\u00edn 45)",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "VRSK",
-      "company_name": "Verisk Analytics, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-04",
-      "type": "FUND_DETERIORATING",
-      "reason": "fundamental_score cay\u00f3 56pts (56\u21920) desde la recomendaci\u00f3n",
-      "severity": "MEDIUM"
     },
     {
       "ticker": "PRI",
