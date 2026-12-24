@@ -1,44 +1,237 @@
 {
-  "date": "2026-12-24",
-  "timestamp": "2026-12-24T06:40:00.008533",
-  "narrative": "",
-  "macro_regime": "DESCONOCIDO",
-  "picks_count": 8,
-  "top_picks": [
-    {
-      "ticker": "INTU",
-      "sector": "Technology",
-      "value_score": 100.0,
-      "analyst_upside_pct": 27.4,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "BRO",
-      "sector": "Financial Services",
-      "value_score": 94.1,
-      "analyst_upside_pct": 4.7,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "PAYX",
-      "sector": "Technology",
-      "value_score": 93.2,
-      "analyst_upside_pct": 7.2,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "ADSK",
-      "sector": "Technology",
-      "value_score": 92.3,
-      "analyst_upside_pct": 42.2,
-      "conviction_grade": null
-    },
-    {
-      "ticker": "SYK",
-      "sector": "Healthcare",
-      "value_score": 90.8,
-      "analyst_upside_pct": 15.0,
-      "conviction_grade": null
-    }
-  ]
+  "fecha": "2026-12-24",
+  "texto": "<b>Hoy a comprar con dinero nuevo: INTU, BRO, PAYX, SYK y MSFT.</b>\n\n<b>INTU</b> (5,5% de cartera): cae por sentimiento, tras recortar la previsión de crecimiento de ingresos a 8-9% desde 9-10% (lastre de Credit Karma) pese a resultados trimestrales sólidos. Potencial del 209,8%, y uno de nuestros modelos le ve recorrido para doblar (225,2%). Está un 58,9% bajo su máximo anual.\n\n<b>BRO</b> (9%): cayó por crecimiento orgánico débil y compresión de margen en el Q3, sin que se retirara guidance. Ojo: sus ventas se frenan (7,4% el trimestre frente a 22,5% el año). Sigue en Prioridad sin motivo de venta. Potencial del 36,6%, un 10,3% bajo su máximo anual.\n\n<b>PAYX</b> (9,5%): el mercado castiga que Management Solutions haya frenado su crecimiento a ~4% desde el 17% anterior. También se le frenan las ventas (4,4% vs 16,5% anual). Potencial del 25,7%, un 13,4% bajo su máximo.\n\n<b>SYK</b> (9%): ventas orgánicas +7,7% y BPA +10,3%, pero recortó guidance de EPS por desaceleración en caderas/rodillas y restricciones de suministro en vascular periférico. Potencial del 22,3%, un 24,1% bajo su máximo.\n\n<b>MSFT</b> (8,5%): cae por sentimiento y hechos puntuales — nuevas reglas de la UE sobre Azure como \"gatekeeper\" y advertencias sobre riesgos de IA/ciberseguridad. Potencial del 31,2%, un 17,7% bajo su máximo.\n\nADSK sigue en Prioridad pero sin dinero nuevo: ya hay dos del mismo sector (INTU y PAYX) con mejor nota.\n\nPara vigilar, las cinco más baratas de las 21 en Observar: MKC, FDS, ESLOY, BR y RMD. A todas les falta crecer al 10% en ventas; a FDS, además, que los analistas le vean al menos un 5% hasta su objetivo; a ESLOY, historia de PER con que compararla.",
+  "hechos": {
+    "fecha": "2026-12-24",
+    "total_lista": 27,
+    "datos_incompletos": [],
+    "picks_nuevos": [],
+    "picks_que_se_van": [],
+    "comprables": [
+      {
+        "ticker": "INTU",
+        "empresa": "Intuit Inc.",
+        "score": 100.0,
+        "precio": 279.0,
+        "fcf_yield": 12.25,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Las acciones cayeron tras el informe del primer trimestre fiscal 2027 (20 de noviembre de 2026), cuando Intuit recortó su previsión de crecimiento de ingresos a 8-9% desde 9-10% (sobre todo por Credit Karma) pese a resultados trimestrales sólidos…",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -3.65,
+        "ventas_ultimo_anio_pct": 13.9,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "puede_doblar": true,
+        "recorrido_de_nuestros_modelos_pct": 225.2,
+        "potencial_pct": 209.8,
+        "bajo_su_maximo_del_ultimo_anio_pct": -58.9,
+        "peso_pct": 5.5
+      },
+      {
+        "ticker": "BRO",
+        "empresa": "Brown & Brown, Inc.",
+        "score": 94.1,
+        "precio": 73.06,
+        "fcf_yield": 6.14,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "El 26-27 de octubre de 2026 Brown & Brown reportó resultados del Q3 2026 con crecimiento orgánico débil (1.2%) y compresión de margen EBITDAC ajustado de 200pb a 34.6%, lo que provocó una caída de la acción de ~4-5%, pero sin guidance retirada ni deterioro estructural identificado.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -2.11,
+        "ventas_ultimo_anio_pct": 22.5,
+        "avisos": "sus ventas se frenan: +7,4 % el último trimestre frente a +22,5 % el último año",
+        "en_revision": false,
+        "se_mantiene": true,
+        "potencial_pct": 36.6,
+        "bajo_su_maximo_del_ultimo_anio_pct": -10.3,
+        "peso_pct": 9.0
+      },
+      {
+        "ticker": "PAYX",
+        "empresa": "Paychex, Inc.",
+        "score": 93.2,
+        "precio": 110.8,
+        "fcf_yield": 5.11,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "Desde el informe de primer trimestre fiscal 2027 (23 sep 2026) el mercado castigó a Paychex porque el crecimiento del segmento Management Solutions se frenó a ~4% frente al 17% del año anterior…",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -2.05,
+        "ventas_ultimo_anio_pct": 16.5,
+        "avisos": "sus ventas se frenan: +4,4 % el último trimestre frente a +16,5 % el último año",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 25.7,
+        "bajo_su_maximo_del_ultimo_anio_pct": -13.4,
+        "peso_pct": 9.5
+      },
+      {
+        "ticker": "SYK",
+        "empresa": "Stryker Corporation",
+        "score": 90.8,
+        "precio": 295.44,
+        "fcf_yield": 4.07,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "Según sus cuentas, Stryker reportó en Q3 2026 ventas orgánicas +7.7% y BPA ajustado +10.3%, pero recortó su guidance de EPS a $14.80-$14.90 por una desaceleración del mercado de caderas y rodillas y restricciones de suministro en vascular periférico…",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -1.72,
+        "ventas_ultimo_anio_pct": 11.2,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 22.3,
+        "bajo_su_maximo_del_ultimo_anio_pct": -24.1,
+        "peso_pct": 9.0
+      },
+      {
+        "ticker": "MSFT",
+        "empresa": "Microsoft Corporation",
+        "score": 87.0,
+        "precio": 460.21,
+        "fcf_yield": 1.75,
+        "por_que_cae": "EVENTO",
+        "por_que_cae_detalle": "Desde diciembre de 2026 la caída de MSFT se explica por preocupaciones de sentimiento y hechos puntuales: nuevas reglas de la UE sobre Azure como 'gatekeeper', advertencias sobre riesgos de IA/ciberseguridad…",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "PRIORIDAD",
+        "per_contra_su_historia_sigma": -1.05,
+        "ventas_ultimo_anio_pct": 17.8,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 31.2,
+        "bajo_su_maximo_del_ultimo_anio_pct": -17.7,
+        "peso_pct": 8.5
+      }
+    ],
+    "prioridad_sin_dinero_nuevo": [
+      {
+        "ticker": "ADSK",
+        "empresa": "Autodesk, Inc.",
+        "por_que": "Ya hay 2 del mismo tipo de negocio (Software - Application), INTU y PAYX, con mejor nota: como mucho 2 por tema para no hacer una sola apuesta."
+      }
+    ],
+    "vigilar": [
+      {
+        "ticker": "MKC",
+        "empresa": "McCormick & Company, Incorpora",
+        "score": 58.7,
+        "precio": 47.51,
+        "fcf_yield": 7.24,
+        "por_que_cae": "EVENTO",
+        "por_que_cae_detalle": "McCormick tuvo un Q3 2026 con cargos especiales no recurrentes ($0.50/acción) que deprimieron el BPA reportado -56.7%, aunque el BPA ajustado subió +1.2%. Guidance de inflación de costos elevada (6%-7%) y debilidad de volúmenes en Américas, pero operaciones y guidance reafirmadas.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -2.89,
+        "ventas_ultimo_anio_pct": 1.7,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 78.6,
+        "bajo_su_maximo_del_ultimo_anio_pct": -34.4
+      },
+      {
+        "ticker": "FDS",
+        "empresa": "FactSet Research Systems Inc.",
+        "score": 54.7,
+        "precio": 303.12,
+        "fcf_yield": 6.62,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "Desaceleración de crecimiento: ASV proyectado a 5-6,5% vs. 7% actual. Q1 2027 mostró presión en ingresos GAAP (-11,7% op. income) por crédito médico no recurrente anterior, pero márgenes ajustados se expandieron. Competencia intensificada en IA citada por Baird (14 dic), rotación de múltiplos.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.94,
+        "ventas_ultimo_anio_pct": 6.7,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 69.1,
+        "bajo_su_maximo_del_ultimo_anio_pct": -12.9
+      },
+      {
+        "ticker": "ESLOY",
+        "empresa": "EssilorLuxottica Société anony",
+        "score": 53.0,
+        "precio": 84.81,
+        "fcf_yield": 5.18,
+        "por_que_cae": "SENTIMIENTO",
+        "por_que_cae_detalle": "Controversia de privacidad en gafas conectadas desde junio 2026 genera presión de mercado.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": null,
+        "ventas_ultimo_anio_pct": 7.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 46.2,
+        "bajo_su_maximo_del_ultimo_anio_pct": -49.4
+      },
+      {
+        "ticker": "BR",
+        "empresa": "Broadridge Financial Solutions",
+        "score": 52.5,
+        "precio": 196.99,
+        "fcf_yield": 5.82,
+        "por_que_cae": "CICLICO",
+        "por_que_cae_detalle": "Broadridge experimenta presión de márgenes (down 90 bps en Q3) y volatilidad en closed sales, pero recurring revenues siguen creciendo 6-11% constant currency. El 8 de diciembre elevó guidance para FY2027-2029.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.58,
+        "ventas_ultimo_anio_pct": 8.5,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 34.4,
+        "bajo_su_maximo_del_ultimo_anio_pct": -14.3
+      },
+      {
+        "ticker": "RMD",
+        "empresa": "ResMed Inc.",
+        "score": 51.8,
+        "precio": 241.81,
+        "fcf_yield": 4.67,
+        "por_que_cae": "EVENTO",
+        "por_que_cae_detalle": "ResMed beat earnings en Q1 FY27 pero mantuvo guidance FY27 anterior (5-7% revenue, EPS $12-12.25), decepcionando al mercado el 30 de octubre 2026. La compañía discontinuó su línea Astral de ventiladores por cuestiones de seguridad.",
+        "beneficio_respaldado_por_negocio": true,
+        "grupo": "OBSERVAR",
+        "per_contra_su_historia_sigma": -1.79,
+        "ventas_ultimo_anio_pct": 9.9,
+        "avisos": "",
+        "en_revision": false,
+        "se_mantiene": false,
+        "potencial_pct": 36.5,
+        "bajo_su_maximo_del_ultimo_anio_pct": -12.9
+      }
+    ],
+    "lo_que_les_falta": [
+      {
+        "falta": "crecer al 10 % en ventas",
+        "tickers": [
+          "MKC",
+          "FDS",
+          "ESLOY",
+          "BR",
+          "RMD"
+        ]
+      },
+      {
+        "falta": "que los analistas le vean al menos un 5 % hasta su objetivo",
+        "tickers": [
+          "FDS"
+        ]
+      },
+      {
+        "falta": "historia de PER con que compararla",
+        "tickers": [
+          "ESLOY"
+        ]
+      }
+    ],
+    "vigilar_total": 21,
+    "tesis_rotas": [],
+    "rotas_son_tuyas": true,
+    "mercado": null
+  }
 }

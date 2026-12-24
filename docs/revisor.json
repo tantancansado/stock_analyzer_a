@@ -1,20 +1,30 @@
 {
-  "fecha": "2026-12-23",
+  "fecha": "2026-12-24",
   "estado": "ok",
   "hallazgos": [
     {
-      "clave": "texto_contradice_datos:668ec0ca1e",
+      "clave": "texto_contradice_datos:0544007c50",
       "ticker": null,
       "tipo": "texto_contradice_datos",
-      "titulo": "El briefing dice «cinco en Prioridad» pero hay seis",
-      "por_que": "El titular y la línea de apertura hablan de cinco valores en PRIORIDAD, pero la lista value_grupo=PRIORIDAD incluye seis (INTU, BRO, PAYX, ADSK, SYK, MSFT). El propio texto reconoce que ADSK «sigue en Prioridad» aunque sin dinero nuevo, con lo que el recuento real es seis, no cinco.",
-      "cita": "Hoy sí hay para comprar: cinco en Prioridad.",
-      "donde_mirar": "Cabecera del briefing frente al recuento de value_grupo=PRIORIDAD en la lista"
+      "titulo": "El briefing explica el tope de ADSK por 'sector' cuando la regla y los datos usan 'industry'",
+      "por_que": "La casa limita el dinero nuevo por 'industry', no por 'sector' (sector es un campo mucho más amplio: 'Technology'). El briefing dice que ADSK se queda sin dinero nuevo porque 'ya hay dos del mismo sector (INTU y PAYX)', pero MSFT también es sector Technology y sí recibe dinero nuevo ese mismo día, lo que contradice la propia explicación textual: el criterio real que se aplicó es la industry 'Software - Application' (compartida por INTU, PAYX y ADSK), no el sector.",
+      "cita": "ADSK sigue en Prioridad pero sin dinero nuevo: ya hay dos del mismo sector (INTU y PAYX) con mejor nota.",
+      "donde_mirar": "Lógica de reparto de dinero nuevo / campo industry de INTU, PAYX, ADSK y MSFT"
+    },
+    {
+      "clave": "veredicto_dudoso:FDS",
+      "ticker": "FDS",
+      "tipo": "veredicto_dudoso",
+      "titulo": "El resumen de FDS apunta a pérdida de cuota por competencia en IA, posible DETERIORO etiquetado como CICLICO",
+      "por_que": "La regla dice que si un competidor le quita cuota o posición de forma duradera, eso es DETERIORO aunque las cuentas crezcan. El resumen cita explícitamente 'Competencia intensificada en IA' como causa junto a la desaceleración del ASV, lo que podría ser una pérdida de posición y no solo una rotación de múltiplos pasajera, y sin embargo se clasifica como CICLICO.",
+      "cita": "Competencia intensificada en IA citada por Baird (14 dic), rotación de múltiplos.",
+      "donde_mirar": "Campo why_cheap de FDS"
     }
   ],
   "descartados": [],
   "incidencias_nuevas": [
-    65
+    66,
+    67
   ],
   "avisos": []
 }
