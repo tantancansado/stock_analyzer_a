@@ -1,6 +1,6 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-23T06:32:30+00:00",
+  "validated_at": "2026-12-24T06:39:03+00:00",
   "total": 180,
   "preguntados_hoy": 1,
   "results": {
@@ -345,15 +345,6 @@
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "ESLOY": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los datos de FCF son consistentes y cubren más de tres años, con proyecciones de consenso y una conversión ADR que coincide con la capitalización. El modelo indica un precio objetivo bajo y un margen de seguridad negativo, lo que sugiere que la acción está sobrevalorada. Además, el ROIC bajo y la cobertura analítica limitada refuerzan la posición de evitar la inversión.",
-      "confidence": 85,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-04T07:57:41+00:00"
-    },
     "WST": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
@@ -628,6 +619,16 @@
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
+    },
+    "VRSK": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial cubre más de tres años; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
+      "confidence": 92,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2026-12-23T06:32:30+00:00",
+      "huella": "be2d461fb64660c1"
     },
     "VEEV": {
       "data_quality": "RELIABLE",
@@ -1654,15 +1655,15 @@
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "VRSK": {
+    "ESLOY": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial cubre más de tres años; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
+      "reasoning": "Los flujos de caja libre presentan historial sólido y los cálculos están coherentes; sin embargo, el ROIC está por debajo del costo de capital y el modelo muestra un upside negativo del -42,8%, indicando sobrevaloración.",
       "confidence": 92,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-23T06:32:30+00:00",
-      "huella": "be2d461fb64660c1"
+      "validated_at": "2026-12-24T06:39:02+00:00",
+      "huella": "6e69b4323079c561"
     }
   }
 }

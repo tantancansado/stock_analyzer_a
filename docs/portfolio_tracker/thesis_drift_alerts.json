@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T06:34:49",
-  "positions_checked": 36,
-  "total": 5,
-  "high_count": 5,
+  "generated_at": "2026-12-24T06:41:19",
+  "positions_checked": 37,
+  "total": 3,
+  "high_count": 3,
   "alerts": [
     {
       "ticker": "JKHY",
@@ -11,15 +11,6 @@
       "signal_date": "2026-12-01",
       "type": "STOP_BREACHED",
       "reason": "Precio 145.70 por debajo del stop 163.60",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "GOOG",
-      "company_name": "Alphabet Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 261.96 por debajo del stop 265.41",
       "severity": "HIGH"
     },
     {
@@ -32,21 +23,12 @@
       "severity": "HIGH"
     },
     {
-      "ticker": "CRH",
-      "company_name": "CRH plc",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-02",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 84.31 por debajo del stop 86.35",
-      "severity": "HIGH"
-    },
-    {
       "ticker": "PRI",
       "company_name": "Primerica, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-08",
       "type": "STOP_BREACHED",
-      "reason": "Precio 257.33 por debajo del stop 259.46",
+      "reason": "Precio 258.98 por debajo del stop 259.46",
       "severity": "HIGH"
     }
   ]

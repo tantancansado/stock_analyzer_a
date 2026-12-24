@@ -2,22 +2,28 @@
   "listas": {
     "value_opportunities": {
       "candidatas": 36,
-      "publicadas": 34,
+      "publicadas": 33,
       "excluidos": [
         {
           "ticker": "ERIE",
           "paso": "rangos_imposibles",
           "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
-          "score": 53.4
+          "score": 53.3
         },
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_triangulated_pct (37.0%) coincide exactamente con analyst_upside_pct, pero target_price_dcf_upside_pct es 121.0% y target_price_pe_upside_pct es solo 7.2%. Con modelos_dispersion_pts de 113.8 (extremo), la mediana de tres valoraciones (analyst 37%, DCF 121%, P/E 7.2%) no puede ser idéntica a una sola de ellas. El cálculo de upside_triangulated_pct es incorrecto o no está documentado el criterio de exclusión. · La dispersión de 113.8 puntos entre DCF y P/E sugiere un desacuerdo fundamental sobre la valoración del negocio, que no está sendo resuelto de forma coherente.",
-          "score": 50.6
+          "motivo": "upside_requiere_verificacion es TRUE con analista viendo 35.3% descuento, modelos_acuerdo es DISPERSOS con dispersión de 108.9 pts: DCF ve 114.8% upside pero P/E ve solo 5.9%, diferencia abismal (108.9 pts). Uno de los dos modelos es radicalmente erróneo. upside_triangulated_pct (35.3%) privilegia el analista completamente, descartando ambos modelos internos, lo que invalida la metodología propia de la ficha · Fundamental_score de 55.9 no justifica confiar en 35.3% de descuento cuando los modelos van de 5.9% a 114.8%",
+          "score": 50.4
+        },
+        {
+          "ticker": "UBER",
+          "paso": "verificador_ia",
+          "motivo": "upside_requiere_verificacion es TRUE con analista viendo 54.6% descuento, modelos_acuerdo es DISPERSOS con dispersión de 58.1 pts: DCF ve 67.8% upside pero P/E ve solo 9.7%, diferencia abismal (58.1 pts). upside_triangulated_pct (54.6%) privilegia el analista sobre ambos modelos, descartando los análisis internos. Fundamental_score bajo (50.7%) no justifica confiar en 54.6% · PEG ratio falta: imposible auditar si el múltiplo P/E (25.0x) vs mediana (27.41x) es justo dado el crecimiento (9.6%). Con crecimiento de un dígito y múltiplo mediocre, el descuento puede ser trampa, no oportunidad",
+          "score": 50.0
         }
       ]
     }
   },
-  "generated_at": "2026-12-23T06:30:11Z"
+  "generated_at": "2026-12-24T06:35:14Z"
 }

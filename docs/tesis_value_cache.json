@@ -266,12 +266,15 @@
   "margen_op": 20.35276073619632,
   "margen_op_delta": 0.4088941355689464,
   "op_yoy": 9.850993377483451,
-  "eps_limpio": 9.68834050039093,
-  "pe_hoy": 30.113516343508746,
-  "extraordinarios_pct": 5.8835027365129005,
+  "eps_limpio": 9.963637607505865,
+  "pe_hoy": 29.651821115757706,
+  "extraordinarios_pct": 5.8835027365129,
+  "pe_hist": 39.9015865314443,
+  "compresion": -25.687613718340007,
   "crec_usado": -5.8500000000000005,
   "ret_2a_sin_reversion": -11.357775000000004,
-  "fecha": "2026-12-17"
+  "ret_2a_con_reversion": 19.28324393194267,
+  "fecha": "2026-12-24"
  },
  "AXP": {
   "ticker": "AXP",
@@ -727,26 +730,31 @@
   "margen_op_delta": 6.443158822580045,
   "op_yoy": 64.6067415730337,
   "eps_limpio": 18.40171597633136,
-  "pe_hoy": 14.972244999019258,
+  "pe_hoy": 15.161629511011645,
   "extraordinarios_pct": 4.733727810650887,
+  "compresion_con_bpa_creciendo": true,
+  "bpa_crecio_pct": 95.48693586698337,
+  "multiplo_vario_pct": -60.41283040249503,
+  "pe_antes": 55.02341669585529,
+  "pe_ahora": 21.782213285730094,
   "crec_usado": 11.036036036036041,
   "ret_2a_sin_reversion": 23.290012985958963,
-  "fecha": "2026-12-17"
+  "fecha": "2026-12-24"
  },
  "TYL": {
   "ticker": "TYL",
   "deterioro": false,
   "motivo": null,
-  "ingresos_yoy": 9.473536475064726,
-  "margen_op": 18.524110925928564,
-  "margen_op_delta": 1.5554346739662819,
+  "ingresos_yoy": 8.674076448406476,
+  "margen_op": 18.07337012752368,
+  "margen_op_delta": 1.638489891771119,
   "op_yoy": 19.508434423885966,
-  "eps_limpio": 8.01,
-  "pe_hoy": 49.66916354556805,
+  "eps_limpio": 8.08,
+  "pe_hoy": 50.13737623762376,
   "extraordinarios_pct": 0.0,
-  "crec_usado": 9.736768237532365,
-  "ret_2a_sin_reversion": 20.42158303217889,
-  "fecha": "2026-12-17"
+  "crec_usado": 9.337038224203239,
+  "ret_2a_sin_reversion": 19.545879276408783,
+  "fecha": "2026-12-24"
  },
  "NYT": {
   "ticker": "NYT",
@@ -2495,7 +2503,7 @@
   "margen_op": 31.10531803962461,
   "margen_op_delta": 1.2346375223466772,
   "op_yoy": 5.855216465578428,
-  "fecha": "2026-12-17"
+  "fecha": "2026-12-24"
  },
  "MLM": {
   "ticker": "MLM",
@@ -2542,7 +2550,7 @@
   "margen_op": 11.852865817275632,
   "margen_op_delta": -1.150755730936229,
   "op_yoy": -2.030751378009865,
-  "fecha": "2026-11-10"
+  "fecha": "2026-12-24"
  },
  "ADBE": {
   "ticker": "ADBE",
@@ -2617,11 +2625,14 @@
   "margen_op": 32.564060054809936,
   "margen_op_delta": 2.802574997588046,
   "op_yoy": 18.129712736633486,
-  "eps_limpio": 8.49,
-  "pe_hoy": 19.113074204946997,
+  "eps_limpio": 8.5,
+  "pe_hoy": 19.46588235294118,
   "extraordinarios_pct": 0.0,
+  "pe_hist": 18.762113914201983,
+  "compresion": 3.751008239036846,
   "crec_usado": 4.6,
   "ret_2a_sin_reversion": 9.411600000000009,
-  "fecha": "2026-12-17"
+  "ret_2a_con_reversion": 5.455939038126223,
+  "fecha": "2026-12-24"
  }
 }
