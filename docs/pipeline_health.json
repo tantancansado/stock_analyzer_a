@@ -1,14 +1,14 @@
 {
   "origen": "github-actions",
-  "run_id": "51262987102",
-  "generated_at": "2026-12-23T06:42:36Z",
-  "pipeline_date": "2026-12-23",
+  "run_id": "51525023268",
+  "generated_at": "2026-12-24T06:50:13Z",
+  "pipeline_date": "2026-12-24",
   "ok_count": 8,
   "total": 8,
   "modules": {
     "value_us": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities.csv",
@@ -19,7 +19,7 @@
     },
     "value_filtered": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/value_opportunities_filtered.csv",
@@ -30,7 +30,7 @@
     },
     "fundamental": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 2,
       "path": "docs/fundamental_scores.csv",
@@ -41,7 +41,7 @@
     },
     "insiders": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 3,
       "path": "docs/recurring_insiders.csv",
@@ -52,19 +52,19 @@
     },
     "portfolio": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 4,
       "path": "docs/portfolio_tracker/recommendations.csv",
       "columna_requerida": "signal_date",
       "columna_poblada": true,
-      "rows": 2051,
+      "rows": 2056,
       "min_rows": 1
     },
     "earnings": {
       "status": "ok",
       "date": "2026-12-20",
-      "days_ago": 3,
+      "days_ago": 4,
       "stale_threshold_days": 7,
       "path": "docs/tikr_earnings_data.json",
       "columna_requerida": "data",
@@ -72,14 +72,14 @@
     },
     "theses": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/theses.json"
     },
     "catalysts": {
       "status": "ok",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "days_ago": 0,
       "stale_threshold_days": 7,
       "path": "docs/catalysts.json",
