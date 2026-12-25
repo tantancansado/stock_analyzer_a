@@ -1,30 +1,10 @@
 {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-25",
   "estado": "ok",
-  "hallazgos": [
-    {
-      "clave": "texto_contradice_datos:0544007c50",
-      "ticker": null,
-      "tipo": "texto_contradice_datos",
-      "titulo": "El briefing explica el tope de ADSK por 'sector' cuando la regla y los datos usan 'industry'",
-      "por_que": "La casa limita el dinero nuevo por 'industry', no por 'sector' (sector es un campo mucho más amplio: 'Technology'). El briefing dice que ADSK se queda sin dinero nuevo porque 'ya hay dos del mismo sector (INTU y PAYX)', pero MSFT también es sector Technology y sí recibe dinero nuevo ese mismo día, lo que contradice la propia explicación textual: el criterio real que se aplicó es la industry 'Software - Application' (compartida por INTU, PAYX y ADSK), no el sector.",
-      "cita": "ADSK sigue en Prioridad pero sin dinero nuevo: ya hay dos del mismo sector (INTU y PAYX) con mejor nota.",
-      "donde_mirar": "Lógica de reparto de dinero nuevo / campo industry de INTU, PAYX, ADSK y MSFT"
-    },
-    {
-      "clave": "veredicto_dudoso:FDS",
-      "ticker": "FDS",
-      "tipo": "veredicto_dudoso",
-      "titulo": "El resumen de FDS apunta a pérdida de cuota por competencia en IA, posible DETERIORO etiquetado como CICLICO",
-      "por_que": "La regla dice que si un competidor le quita cuota o posición de forma duradera, eso es DETERIORO aunque las cuentas crezcan. El resumen cita explícitamente 'Competencia intensificada en IA' como causa junto a la desaceleración del ASV, lo que podría ser una pérdida de posición y no solo una rotación de múltiplos pasajera, y sin embargo se clasifica como CICLICO.",
-      "cita": "Competencia intensificada en IA citada por Baird (14 dic), rotación de múltiplos.",
-      "donde_mirar": "Campo why_cheap de FDS"
-    }
+  "hallazgos": [],
+  "descartados": [
+    "BRO: Brown & Brown marca value_mantiene=True pero su PER ya exige entrada propia, sin cumplir el filtro de consenso (la cita no está en los datos)"
   ],
-  "descartados": [],
-  "incidencias_nuevas": [
-    66,
-    67
-  ],
+  "incidencias_nuevas": [],
   "avisos": []
 }
