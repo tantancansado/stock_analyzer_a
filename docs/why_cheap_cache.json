@@ -30,18 +30,18 @@
   "criterio": 3
  },
  "BR": {
-  "veredicto": "CICLICO",
-  "resumen": "Broadridge experimenta presión de márgenes (down 90 bps en Q3) y volatilidad en closed sales, pero recurring revenues siguen creciendo 6-11% constant currency. El 8 de diciembre elevó guidance para FY2027-2029.",
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Broadridge reportó Q4 FY2026 con crecimiento de recurring revenue 8% y EPS ajustado 12%, mejorando guidance en Investor Day del 8 de diciembre. La caída de precio refleja rotación de múltiplos o macro, no deterioro del negocio.",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000022/ex991earningsrelease4q2026.htm",
    "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000013/ex991earningsrelease3q2026.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000013/br-20260430.htm",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-broadridge-q3-2026-beats-expectations-stock-dips-93CH-4649910"
+   "https://www.sec.gov/Archives/edgar/data/0001383312/000138331226000030/ex991earningsrelease1q2027.htm",
+   "https://finance.yahoo.com/quote/BR/earnings/BR-Q4-2026-earnings_call-658091.html"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-02",
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-25",
   "criterio": 3
  },
  "DPZ": {
@@ -61,17 +61,17 @@
  },
  "OTIS": {
   "veredicto": "DETERIORO",
-  "resumen": "Presión de márgenes de servicios por desafíos de productividad y retención de clientes, con guidance recortada dos veces consecutivas desde Q2.",
-  "confianza": 78,
+  "resumen": "Presión sostenida en márgenes de servicio por desafíos de productividad y retención de clientes, limitando el poder de fijación de precios en su línea de negocio más rentable y de mayor margen.",
+  "confianza": 72,
   "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/1781335/000178133526000004/a2025-12x318xkerexhibit99.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000072/a2026-03x318xkerexhibit99.htm",
    "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000124/a2026-09x308xkerexhibit99.htm",
-   "https://www.gurufocus.com/news/9146888/otis-worldwide-corp-reports-q3-2026-earnings-eps-of-108-beats-estimates-revenue-of-391-billion-strikes-targets",
-   "https://public.com/stocks/otis/earnings",
-   "https://6ix.com/news/otis-reports-third-quarter-2026-results"
+   "https://www.sec.gov/Archives/edgar/data/0001781335/000178133526000110/a2026-06x308xkerexhibit99.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-12-11",
+  "fecha": "2026-12-25",
   "criterio": 3
  },
  "UBER": {
@@ -196,17 +196,17 @@
  },
  "ADBE": {
   "veredicto": "DETERIORO",
-  "resumen": "Su negocio principal, Creative Cloud, ha dejado de crecer y Adobe guía su crecimiento prácticamente plano para FY2027 por la competencia de herramientas de IA generativa (Figma, Canva y otras), con el ARR total guiado a crecer solo ~3% frente al 9.5% de FY2026.",
-  "confianza": 65,
+  "resumen": "Adobe guía ingresos de Creatividad prácticamente planos en FY2027 y recorta su objetivo de crecimiento de ARR a ~3% (desde ~9-10%), señal de que la competencia de IA generativa está erosionando el crecimiento de su producto principal de forma estructural.",
+  "confianza": 70,
   "fuentes": [
    "https://finance.yahoo.com/news/adobe-stock-drops-26-wall-112203636.html",
+   "https://finance.yahoo.com/markets/stocks/articles/adobe-now-down-37-2026-164456666.html",
    "https://finance.yahoo.com/markets/stocks/articles/adobe-drops-29-ytd-buy-171300479.html",
-   "https://www.benzinga.com/trading-ideas/movers/26/12/64007728/adobe-stock-falls-ahead-of-earnings-traders-position-for-big-move",
-   "https://finance.yahoo.com/markets/stocks/articles/adobe-drops-27-discounted-stock-143000258.html"
+   "https://247wallst.com/investing/2026/12/10/adobe-stock-keeps-falling-as-its-new-ceo-admits-ai-is-a-headwind/"
   ],
   "modelo": "claude-sonnet-5",
-  "resultados": "",
-  "fecha": "2026-12-11",
+  "resultados": "2027-03-11",
+  "fecha": "2026-12-25",
   "criterio": 3
  },
  "BSX": {
@@ -238,18 +238,6 @@
   "resultados": "2027-01-25",
   "fecha": "2026-12-17",
   "criterio": 3
- },
- "PGR": {
-  "veredicto": "EVENTO",
-  "resumen": "Miss modesto en EPS (-2.1%) y primas en Q3 2026 con crecimiento ralentizado a 4% YoY, pero ratio combinado mejorando y negocio fundamentalmente sólido. Caída accionaria es reacción técnica a expectations miss tras rally previo.",
-  "confianza": 72,
-  "fuentes": [
-   "https://www.gurufocus.com/news/9123109/progressive-corp-pgr-reports-q3-results-dividend-sustainability-in-focus",
-   "https://www.tradingview.com/news/zacks:3338e456c094b:0-progressive-s-q3-earnings-top-estimates-on-higher-premiums/",
-   "https://finance.yahoo.com/markets/stocks/articles/progressive-pgr-q3-earnings-show-161738807.html",
-   "https://www.tradingview.com/news/tradingview:d6a094152d4c9:0-pgr-q3-26-earnings-revenue-estimate-is-22-54b-usd/"
-  ],
-  "fecha": "2026-11-09"
  },
  "GGG": {
   "veredicto": "CICLICO",

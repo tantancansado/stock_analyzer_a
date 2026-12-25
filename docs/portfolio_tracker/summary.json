@@ -85,9 +85,9 @@
   },
   "conviction": {
     "7d": {
-      "count": 161,
-      "win_rate": 42.2,
-      "avg_return": -0.28,
+      "count": 163,
+      "win_rate": 42.9,
+      "avg_return": -0.23,
       "basis": "golden_zone_hist"
     }
   },
@@ -196,7 +196,7 @@
     }
   },
   "momentum_strategy": {
-    "count": 37
+    "count": 38
   },
   "bounce_strategies": {
     "BOUNCE_BROAD": {
@@ -254,13 +254,13 @@
     },
     "contrato": {
       "90d": {
-        "count": 73,
-        "win_rate": 21.9,
-        "ci_low": 14.0,
-        "ci_high": 32.7,
-        "avg_return": -20.07,
-        "median_return": -21.38,
-        "best": 41.39,
+        "count": 78,
+        "win_rate": 26.9,
+        "ci_low": 18.3,
+        "ci_high": 37.7,
+        "avg_return": -13.67,
+        "median_return": -19.48,
+        "best": 85.77,
         "worst": -67.37
       },
       "180d": {
@@ -274,7 +274,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 126,
+    "edad_max_dias": 127,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -422,7 +422,7 @@
       "signal_price": 285.5,
       "sector": "Communication Services",
       "value_score": 43.1,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-31"
     },
     {
@@ -433,7 +433,7 @@
       "signal_price": 87.7,
       "sector": "Basic Materials",
       "value_score": 50.9,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-31"
     },
     {
@@ -444,7 +444,7 @@
       "signal_price": 405.11,
       "sector": "Technology",
       "value_score": 51.7,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-31"
     },
     {
@@ -455,7 +455,7 @@
       "signal_price": 84.81,
       "sector": "Healthcare",
       "value_score": 53.0,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-31"
     },
     {
@@ -466,7 +466,7 @@
       "signal_price": 47.51,
       "sector": "Consumer Defensive",
       "value_score": 58.7,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2026-12-31"
     },
     {
@@ -477,7 +477,7 @@
       "signal_price": 60.92,
       "sector": "Technology",
       "value_score": 50.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-30"
     },
     {
@@ -488,7 +488,7 @@
       "signal_price": 42.49,
       "sector": "Industrials",
       "value_score": 50.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-30"
     },
     {
@@ -499,7 +499,7 @@
       "signal_price": 323.09,
       "sector": "Financial Services",
       "value_score": 50.1,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-30"
     },
     {
@@ -510,7 +510,7 @@
       "signal_price": 70.08,
       "sector": "Industrials",
       "value_score": 52.1,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-30"
     },
     {
@@ -521,7 +521,7 @@
       "signal_price": 196.72,
       "sector": "Technology",
       "value_score": 52.6,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-30"
     },
     {
@@ -532,7 +532,7 @@
       "signal_price": 162.27,
       "sector": "Utilities",
       "value_score": 50.4,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -543,7 +543,7 @@
       "signal_price": 108.71,
       "sector": "Technology",
       "value_score": 93.7,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -554,7 +554,7 @@
       "signal_price": 291.75,
       "sector": "Healthcare",
       "value_score": 91.2,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -565,7 +565,7 @@
       "signal_price": 450.09,
       "sector": "Technology",
       "value_score": 52.5,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -576,7 +576,7 @@
       "signal_price": 237.83,
       "sector": "Healthcare",
       "value_score": 52.1,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -587,7 +587,7 @@
       "signal_price": 11.81,
       "sector": "Industrials",
       "value_score": 52.0,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -598,7 +598,7 @@
       "signal_price": 169.1301,
       "sector": "Financial Services",
       "value_score": 42.8,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -609,7 +609,7 @@
       "signal_price": 170.03,
       "sector": "Industrials",
       "value_score": 48.9,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -620,7 +620,7 @@
       "signal_price": 205.8775,
       "sector": "Financial Services",
       "value_score": 46.5,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     },
     {
@@ -631,7 +631,7 @@
       "signal_price": 77.38,
       "sector": "Consumer Cyclical",
       "value_score": 46.2,
-      "days_active": 7,
+      "days_active": 8,
       "first_result_date": "2026-12-24"
     }
   ],
@@ -681,11 +681,11 @@
       "worst_alpha": -15.3
     },
     "7d": {
-      "count": 163,
-      "avg_alpha": 0.7,
-      "avg_signal_return": 0.24,
-      "avg_benchmark_return": -0.46,
-      "positive_alpha_rate": 54.0,
+      "count": 177,
+      "avg_alpha": 0.64,
+      "avg_signal_return": 0.48,
+      "avg_benchmark_return": -0.16,
+      "positive_alpha_rate": 53.7,
       "best_alpha": 13.81,
       "worst_alpha": -12.04
     }
@@ -735,5 +735,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-24T06:41:03.384509"
+  "generated_at": "2026-12-25T06:45:23.509671"
 }

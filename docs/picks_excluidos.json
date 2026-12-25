@@ -1,29 +1,29 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 36,
-      "publicadas": 33,
+      "candidatas": 34,
+      "publicadas": 31,
       "excluidos": [
         {
           "ticker": "ERIE",
           "paso": "rangos_imposibles",
           "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
-          "score": 53.3
+          "score": 52.9
         },
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE con analista viendo 35.3% descuento, modelos_acuerdo es DISPERSOS con dispersión de 108.9 pts: DCF ve 114.8% upside pero P/E ve solo 5.9%, diferencia abismal (108.9 pts). Uno de los dos modelos es radicalmente erróneo. upside_triangulated_pct (35.3%) privilegia el analista completamente, descartando ambos modelos internos, lo que invalida la metodología propia de la ficha · Fundamental_score de 55.9 no justifica confiar en 35.3% de descuento cuando los modelos van de 5.9% a 114.8%",
-          "score": 50.4
+          "motivo": "Dispersión extrema: DCF 112.2% vs P/E 4.6%, diferencia de 107.6 pts (segunda mayor en cartera). Analista 33.7% está entre ambos pero más cercano a P/E. upside_triangulated_pct=33.7 (que es el analista, no la mediana de DCF y P/E). modelos_acuerdo=DISPERSOS y upside_requiere_verificacion=true (descuento 33.7% >= 30%). · El problema es que con una dispersión tan extrema (DCF ve casi 3x el upside del P/E), los modelos propios no pueden sustentar la recomendación. Uno de los dos está radicalmente equivocado. La ficha toma la vista del analista (33.7%) pero sin explicar por qué descarta el DCF (112.2%). Fundamental_score 55.9 es bajo, piotroski 6 es medio-bajo, rev_growth 4.6% es débil. Con estos fundamentos débiles y modelos contradictores, la recomendación es inconsistente.",
+          "score": 50.3
         },
         {
           "ticker": "UBER",
           "paso": "verificador_ia",
-          "motivo": "upside_requiere_verificacion es TRUE con analista viendo 54.6% descuento, modelos_acuerdo es DISPERSOS con dispersión de 58.1 pts: DCF ve 67.8% upside pero P/E ve solo 9.7%, diferencia abismal (58.1 pts). upside_triangulated_pct (54.6%) privilegia el analista sobre ambos modelos, descartando los análisis internos. Fundamental_score bajo (50.7%) no justifica confiar en 54.6% · PEG ratio falta: imposible auditar si el múltiplo P/E (25.0x) vs mediana (27.41x) es justo dado el crecimiento (9.6%). Con crecimiento de un dígito y múltiplo mediocre, el descuento puede ser trampa, no oportunidad",
+          "motivo": "Dispersión de 57.7 pts: DCF 66.6% vs P/E 8.9%. Analista ve 53.5% (muy cercano a DCF, casi igual). upside_triangulated_pct=53.5 (que es analista nuevamente, no la mediana de modelos). Los modelos DISPERSOS contradicen radicalmente (66.6% vs 8.9%), y la ficha toma la vista del analista sin aclaración. · Fundamental_score 50.7 (bajo), piotroski 6 (bajo-medio), pero rev_growth 9.6% YoY y ventas_anual_pct 18.3% (superior, sugiere aceleración reciente). PER norm 25.2 cercano a mediana 10a 27.41 (Z 0.15, ni barato ni caro).",
           "score": 50.0
         }
       ]
     }
   },
-  "generated_at": "2026-12-24T06:35:14Z"
+  "generated_at": "2026-12-25T06:38:24Z"
 }

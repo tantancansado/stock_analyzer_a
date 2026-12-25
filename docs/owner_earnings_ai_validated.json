@@ -1,8 +1,8 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-24T06:39:03+00:00",
+  "validated_at": "2026-12-25T06:43:32+00:00",
   "total": 180,
-  "preguntados_hoy": 1,
+  "preguntados_hoy": 0,
   "results": {
     "RSG": {
       "data_quality": "RELIABLE",
@@ -344,6 +344,16 @@
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
+    },
+    "ESLOY": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre presentan historial sólido y los cálculos están coherentes; sin embargo, el ROIC está por debajo del costo de capital y el modelo muestra un upside negativo del -42,8%, indicando sobrevaloración.",
+      "confidence": 92,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2026-12-24T06:39:02+00:00",
+      "huella": "6e69b4323079c561"
     },
     "WST": {
       "data_quality": "RELIABLE",
@@ -1654,16 +1664,6 @@
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
-    },
-    "ESLOY": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre presentan historial sólido y los cálculos están coherentes; sin embargo, el ROIC está por debajo del costo de capital y el modelo muestra un upside negativo del -42,8%, indicando sobrevaloración.",
-      "confidence": 92,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-24T06:39:02+00:00",
-      "huella": "6e69b4323079c561"
     }
   }
 }
