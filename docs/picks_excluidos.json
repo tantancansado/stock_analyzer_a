@@ -13,17 +13,17 @@
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "Dispersión extrema: DCF 112.2% vs P/E 4.6%, diferencia de 107.6 pts (segunda mayor en cartera). Analista 33.7% está entre ambos pero más cercano a P/E. upside_triangulated_pct=33.7 (que es el analista, no la mediana de DCF y P/E). modelos_acuerdo=DISPERSOS y upside_requiere_verificacion=true (descuento 33.7% >= 30%). · El problema es que con una dispersión tan extrema (DCF ve casi 3x el upside del P/E), los modelos propios no pueden sustentar la recomendación. Uno de los dos está radicalmente equivocado. La ficha toma la vista del analista (33.7%) pero sin explicar por qué descarta el DCF (112.2%). Fundamental_score 55.9 es bajo, piotroski 6 es medio-bajo, rev_growth 4.6% es débil. Con estos fundamentos débiles y modelos contradictores, la recomendación es inconsistente.",
+          "motivo": "upside_triangulated_pct (33.7%) = analista exacto. Con DCF 112.2% y P/E 4.6%, eso NO es una mediana. Mediana correcta: (112.2 + 4.6) / 2 = 58.4%, o si se incluye analista, mediana de {33.7, 112.2, 4.6} = 33.7%. Esto significa que se toma 'mediana' como 'del analista cuando hay dos modelos contradictorios', no como la definición matemática. Si ese fuera el caso, debería estar explícito. · modelos_dispersion_pts 107.6 es extremadamente alto (DCF 112.2% vs P/E 4.6%, diferencia 107.6 puntos): esto indica que los dos modelos propios se contradicen radicalmente. No hay modelo unitario. upside_requiere_verificacion es true, lo cual es correcto. Pero upside_triangulated_pct debería estar vacío o marcado como 'no disponible' si no hay acuerdo entre los modelos. Publicar 33.7% (valor del analista) como 'triangulado' cuando los modelos propios difieren 100+ puntos es ENGAÑOSO.",
           "score": 50.3
         },
         {
           "ticker": "UBER",
           "paso": "verificador_ia",
-          "motivo": "Dispersión de 57.7 pts: DCF 66.6% vs P/E 8.9%. Analista ve 53.5% (muy cercano a DCF, casi igual). upside_triangulated_pct=53.5 (que es analista nuevamente, no la mediana de modelos). Los modelos DISPERSOS contradicen radicalmente (66.6% vs 8.9%), y la ficha toma la vista del analista sin aclaración. · Fundamental_score 50.7 (bajo), piotroski 6 (bajo-medio), pero rev_growth 9.6% YoY y ventas_anual_pct 18.3% (superior, sugiere aceleración reciente). PER norm 25.2 cercano a mediana 10a 27.41 (Z 0.15, ni barato ni caro).",
+          "motivo": "upside_triangulated_pct (53.5%) = analista exacto. Con DCF 66.6% y P/E 8.9%, mediana debería ser 37.75% (punto medio de 66.6 y 8.9) o 33.7% si se toman los tres. Publicar 53.5% (valor del analista) como 'triangulado' cuando existe una divergencia de 57.7 puntos entre modelos es INCORRECTO. modelos_acuerdo DISPERSOS, upside_requiere_verificacion true: la ficha misma admite que no hay acuerdo, pero luego publica un 'triangulado' que es el valor del analista. Esto es una contradicción de método. · peg_ratio falta: no consta en los datos recibidos. Sin él, no se puede validar si el crecimiento (9.6%) justifica la valuación.",
           "score": 50.0
         }
       ]
     }
   },
-  "generated_at": "2026-12-25T06:38:24Z"
+  "generated_at": "2026-12-26T06:26:45Z"
 }

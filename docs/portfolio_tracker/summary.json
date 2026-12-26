@@ -1,8 +1,8 @@
 {
-  "total_signals": 187,
+  "total_signals": 188,
   "unique_tickers": 91,
-  "date_range": "2026-04-08 to 2026-12-24",
-  "active_signals": 50,
+  "date_range": "2026-04-08 to 2026-12-26",
+  "active_signals": 51,
   "completed_signals": 137,
   "overall": {
     "90d": {
@@ -164,7 +164,7 @@
     }
   },
   "value_strategy": {
-    "count": 187,
+    "count": 188,
     "90d": {
       "count": 82,
       "win_rate": 68.3,
@@ -274,7 +274,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 127,
+    "edad_max_dias": 128,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -415,6 +415,17 @@
   "performers_horizon": "180d",
   "recent_signals": [
     {
+      "ticker": "BAC",
+      "company_name": "Bank of America Corporation",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-26",
+      "signal_price": 47.45,
+      "sector": "Financial Services",
+      "value_score": 41.5,
+      "days_active": 0,
+      "first_result_date": "2027-01-02"
+    },
+    {
       "ticker": "GOOG",
       "company_name": "Alphabet Inc.",
       "strategy": "VALUE",
@@ -422,7 +433,7 @@
       "signal_price": 285.5,
       "sector": "Communication Services",
       "value_score": 43.1,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-31"
     },
     {
@@ -433,7 +444,7 @@
       "signal_price": 87.7,
       "sector": "Basic Materials",
       "value_score": 50.9,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-31"
     },
     {
@@ -444,7 +455,7 @@
       "signal_price": 405.11,
       "sector": "Technology",
       "value_score": 51.7,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-31"
     },
     {
@@ -455,7 +466,7 @@
       "signal_price": 84.81,
       "sector": "Healthcare",
       "value_score": 53.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-31"
     },
     {
@@ -466,30 +477,8 @@
       "signal_price": 47.51,
       "sector": "Consumer Defensive",
       "value_score": 58.7,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2026-12-31"
-    },
-    {
-      "ticker": "UBER",
-      "company_name": "Uber Technologies, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-23",
-      "signal_price": 60.92,
-      "sector": "Technology",
-      "value_score": 50.0,
-      "days_active": 2,
-      "first_result_date": "2026-12-30"
-    },
-    {
-      "ticker": "RELX",
-      "company_name": "RELX PLC",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-23",
-      "signal_price": 42.49,
-      "sector": "Industrials",
-      "value_score": 50.0,
-      "days_active": 2,
-      "first_result_date": "2026-12-30"
     },
     {
       "ticker": "AON",
@@ -499,18 +488,7 @@
       "signal_price": 323.09,
       "sector": "Financial Services",
       "value_score": 50.1,
-      "days_active": 2,
-      "first_result_date": "2026-12-30"
-    },
-    {
-      "ticker": "GGG",
-      "company_name": "Graco Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-23",
-      "signal_price": 70.08,
-      "sector": "Industrials",
-      "value_score": 52.1,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2026-12-30"
     },
     {
@@ -521,7 +499,40 @@
       "signal_price": 196.72,
       "sector": "Technology",
       "value_score": 52.6,
-      "days_active": 2,
+      "days_active": 3,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "GGG",
+      "company_name": "Graco Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 70.08,
+      "sector": "Industrials",
+      "value_score": 52.1,
+      "days_active": 3,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "RELX",
+      "company_name": "RELX PLC",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 42.49,
+      "sector": "Industrials",
+      "value_score": 50.0,
+      "days_active": 3,
+      "first_result_date": "2026-12-30"
+    },
+    {
+      "ticker": "UBER",
+      "company_name": "Uber Technologies, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-23",
+      "signal_price": 60.92,
+      "sector": "Technology",
+      "value_score": 50.0,
+      "days_active": 3,
       "first_result_date": "2026-12-30"
     },
     {
@@ -532,7 +543,7 @@
       "signal_price": 162.27,
       "sector": "Utilities",
       "value_score": 50.4,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -543,7 +554,7 @@
       "signal_price": 108.71,
       "sector": "Technology",
       "value_score": 93.7,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -554,7 +565,7 @@
       "signal_price": 291.75,
       "sector": "Healthcare",
       "value_score": 91.2,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -565,7 +576,7 @@
       "signal_price": 450.09,
       "sector": "Technology",
       "value_score": 52.5,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -576,7 +587,7 @@
       "signal_price": 237.83,
       "sector": "Healthcare",
       "value_score": 52.1,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -587,18 +598,18 @@
       "signal_price": 11.81,
       "sector": "Industrials",
       "value_score": 52.0,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
-      "ticker": "COF",
-      "company_name": "Capital One Financial Corporation",
+      "ticker": "BLK",
+      "company_name": "BlackRock, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-17",
-      "signal_price": 169.1301,
+      "signal_price": 1087.37,
       "sector": "Financial Services",
-      "value_score": 42.8,
-      "days_active": 8,
+      "value_score": 40.0,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -609,7 +620,7 @@
       "signal_price": 170.03,
       "sector": "Industrials",
       "value_score": 48.9,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     },
     {
@@ -620,18 +631,7 @@
       "signal_price": 205.8775,
       "sector": "Financial Services",
       "value_score": 46.5,
-      "days_active": 8,
-      "first_result_date": "2026-12-24"
-    },
-    {
-      "ticker": "QSR",
-      "company_name": "Restaurant Brands International Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-17",
-      "signal_price": 77.38,
-      "sector": "Consumer Cyclical",
-      "value_score": 46.2,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-24"
     }
   ],
@@ -735,5 +735,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2026-12-25T06:45:23.509671"
+  "generated_at": "2026-12-26T06:32:42.318853"
 }
