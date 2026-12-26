@@ -1,9 +1,11 @@
 {
-  "fecha": "2026-12-25",
+  "fecha": "2026-12-26",
   "estado": "ok",
   "hallazgos": [],
   "descartados": [
-    "BRO: Brown & Brown marca value_mantiene=True pero su PER ya exige entrada propia, sin cumplir el filtro de consenso (la cita no está en los datos)"
+    "-: El briefing llama 'dinero nuevo' a BRO y MSFT pero dice que ambas 'se mantienen' en Prioridad (la cita no está en los datos)",
+    "SYK: El resumen atribuye a 'sus cuentas' un BPA ajustado +10,3% que contradice el eps_growth_yoy real (-12,3%) (la cita no está en los datos)",
+    "BR: El resumen de Broadridge no explica una caída de BPA GAAP del -42,7% frente al +12% 'ajustado' que cita (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [],
   "avisos": []

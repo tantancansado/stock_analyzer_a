@@ -1,0 +1,29 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 34,
+      "publicadas": 31,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 52.9
+        },
+        {
+          "ticker": "DVA",
+          "paso": "verificador_ia",
+          "motivo": "upside_triangulated_pct (33.7%) = analista exacto. Con DCF 112.2% y P/E 4.6%, eso NO es una mediana. Mediana correcta: (112.2 + 4.6) / 2 = 58.4%, o si se incluye analista, mediana de {33.7, 112.2, 4.6} = 33.7%. Esto significa que se toma 'mediana' como 'del analista cuando hay dos modelos contradictorios', no como la definición matemática. Si ese fuera el caso, debería estar explícito. · modelos_dispersion_pts 107.6 es extremadamente alto (DCF 112.2% vs P/E 4.6%, diferencia 107.6 puntos): esto indica que los dos modelos propios se contradicen radicalmente. No hay modelo unitario. upside_requiere_verificacion es true, lo cual es correcto. Pero upside_triangulated_pct debería estar vacío o marcado como 'no disponible' si no hay acuerdo entre los modelos. Publicar 33.7% (valor del analista) como 'triangulado' cuando los modelos propios difieren 100+ puntos es ENGAÑOSO.",
+          "score": 50.3
+        },
+        {
+          "ticker": "UBER",
+          "paso": "verificador_ia",
+          "motivo": "upside_triangulated_pct (53.5%) = analista exacto. Con DCF 66.6% y P/E 8.9%, mediana debería ser 37.75% (punto medio de 66.6 y 8.9) o 33.7% si se toman los tres. Publicar 53.5% (valor del analista) como 'triangulado' cuando existe una divergencia de 57.7 puntos entre modelos es INCORRECTO. modelos_acuerdo DISPERSOS, upside_requiere_verificacion true: la ficha misma admite que no hay acuerdo, pero luego publica un 'triangulado' que es el valor del analista. Esto es una contradicción de método. · peg_ratio falta: no consta en los datos recibidos. Sin él, no se puede validar si el crecimiento (9.6%) justifica la valuación.",
+          "score": 50.0
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-26T06:26:45Z"
+}
