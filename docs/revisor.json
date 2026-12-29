@@ -1,11 +1,10 @@
 {
-  "fecha": "2026-12-26",
+  "fecha": "2026-12-29",
   "estado": "ok",
   "hallazgos": [],
   "descartados": [
-    "-: El briefing llama 'dinero nuevo' a BRO y MSFT pero dice que ambas 'se mantienen' en Prioridad (la cita no está en los datos)",
-    "SYK: El resumen atribuye a 'sus cuentas' un BPA ajustado +10,3% que contradice el eps_growth_yoy real (-12,3%) (la cita no está en los datos)",
-    "BR: El resumen de Broadridge no explica una caída de BPA GAAP del -42,7% frente al +12% 'ajustado' que cita (la cita no está en los datos)"
+    "PAYX: value_mantiene=True con per_z muy por debajo de -1 (la cita no está en los datos)",
+    "BRO: value_mantiene=True con per_z muy por debajo de -1 (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [],
   "avisos": []
