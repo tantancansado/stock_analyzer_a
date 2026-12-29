@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-26T06:32:59",
-  "positions_checked": 37,
-  "total": 3,
-  "high_count": 3,
+  "generated_at": "2026-12-29T07:48:13",
+  "positions_checked": 38,
+  "total": 4,
+  "high_count": 4,
   "alerts": [
     {
       "ticker": "JKHY",
@@ -11,6 +11,15 @@
       "signal_date": "2026-12-01",
       "type": "STOP_BREACHED",
       "reason": "Precio 145.70 por debajo del stop 163.60",
+      "severity": "HIGH"
+    },
+    {
+      "ticker": "NYT",
+      "company_name": "The New York Times Company",
+      "strategy": "VALUE",
+      "signal_date": "2026-12-01",
+      "type": "THESIS_BROKEN",
+      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
       "severity": "HIGH"
     },
     {

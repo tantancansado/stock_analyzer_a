@@ -1,8 +1,8 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 34,
-      "publicadas": 31,
+      "candidatas": 35,
+      "publicadas": 28,
       "excluidos": [
         {
           "ticker": "ERIE",
@@ -13,17 +13,41 @@
         {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "upside_triangulated_pct (33.7%) = analista exacto. Con DCF 112.2% y P/E 4.6%, eso NO es una mediana. Mediana correcta: (112.2 + 4.6) / 2 = 58.4%, o si se incluye analista, mediana de {33.7, 112.2, 4.6} = 33.7%. Esto significa que se toma 'mediana' como 'del analista cuando hay dos modelos contradictorios', no como la definición matemática. Si ese fuera el caso, debería estar explícito. · modelos_dispersion_pts 107.6 es extremadamente alto (DCF 112.2% vs P/E 4.6%, diferencia 107.6 puntos): esto indica que los dos modelos propios se contradicen radicalmente. No hay modelo unitario. upside_requiere_verificacion es true, lo cual es correcto. Pero upside_triangulated_pct debería estar vacío o marcado como 'no disponible' si no hay acuerdo entre los modelos. Publicar 33.7% (valor del analista) como 'triangulado' cuando los modelos propios difieren 100+ puntos es ENGAÑOSO.",
-          "score": 50.3
+          "motivo": "modelos_dispersion_pts de 107.4 es crítico: DCF 111.8% vs P/E 4.4%. Esto es una contradicción grave que sugiere un error de modelo. El P/E modelo ve casi ningún upside (4.4%) mientras que el DCF ve >100%. Para una empresa de servicios de salud, esta divergencia es anómala. Per_norm de 15.3 vs per_mediana_10a de 16.03 son casi iguales, lo que sugiere que el múltiplo actual es \"justo\" según el P/E histórico, pero entonces ¿por qué el DCF ve 111.8%? Esto implica que el DCF asume un crecimiento de flujo futuro muy agresivo no reflejado en el actual P/E normalizado. · upside_requiere_verificacion es TRUE con analyst_upside_pct de 33.5% (justo en medio), pero la dispersión de modelos invalida la coherencia de la valoración.",
+          "score": 50.2
+        },
+        {
+          "ticker": "ESLOY",
+          "paso": "verificador_ia",
+          "motivo": "PEG ratio de 18.17 es anómalo. Con rev_growth_yoy de 7.5%, un PEG de 18.17 implicaría un multiple de earnings de ~136x, que es absurdo. Esto sugiere un error de unidad, divisa o escala. La ficha tiene price_currency USD pero financial_currency EUR, lo que podría explicar una desconexión de 10x o 100x, pero 18x sigue siendo muy alto. · PEG de 18.17 invalida la coherencia de la ficha de valoración.",
+          "score": 53.0
+        },
+        {
+          "ticker": "MKC",
+          "paso": "verificador_ia",
+          "motivo": "rev_growth_yoy es 17.4% pero ventas_anual_pct es 1.7%: esto es una contradicción interna grave. YoY growth de 17.4% no es coherente con crecimiento anual de 1.7%. O uno de los dos datos está mal (posible confusión entre trimestral y anual, o entre nominal e inflación-ajustada), o la empresa ha tenido un repunte puntual que no se sostiene. · PEG ratio de 2.94 con ese crecimiento (si es 1.7% anual) sería muy alto. Si es 17.4%, sería más razonable (~1.0). Esta contradicción invalida la coherencia de la ficha.",
+          "score": 58.3
+        },
+        {
+          "ticker": "OTIS",
+          "paso": "verificador_ia",
+          "motivo": "rev_growth_yoy es 6.1% pero ventas_anual_pct es 1.2%: mismo patrón que MKC. Contradicción interna que invalida la comparabilidad de métricas de crecimiento. PEG de 2.79 con estos datos también es inconsistente.",
+          "score": 55.2
+        },
+        {
+          "ticker": "SAP",
+          "paso": "verificador_ia",
+          "motivo": "ebit_ev_yield de 0.29% es extremadamente bajo, casi cero. Combinado con ebit_ev_yield y un descuento grande del analista (38.5% vs modelos), esto sugiere que el EBIT es muy deprimido o hay un problema de valoración por cambio de divisa (EUR vs USD). SAP reporta en EUR, el precio está en USD. · modelos_dispersion_pts de 37.9 entre DCF (15.7%) y P/E (53.6%) es alto. Combined with analyst upside of 38.5%, el analista está casi en P/E pero lejos de DCF. Esto puede reflejar un cambio de tasa de descuento no explicitado, pero un EBIT_EV yield de 0.29% es sospechoso.",
+          "score": 50.4
         },
         {
           "ticker": "UBER",
           "paso": "verificador_ia",
-          "motivo": "upside_triangulated_pct (53.5%) = analista exacto. Con DCF 66.6% y P/E 8.9%, mediana debería ser 37.75% (punto medio de 66.6 y 8.9) o 33.7% si se toman los tres. Publicar 53.5% (valor del analista) como 'triangulado' cuando existe una divergencia de 57.7 puntos entre modelos es INCORRECTO. modelos_acuerdo DISPERSOS, upside_requiere_verificacion true: la ficha misma admite que no hay acuerdo, pero luego publica un 'triangulado' que es el valor del analista. Esto es una contradicción de método. · peg_ratio falta: no consta en los datos recibidos. Sin él, no se puede validar si el crecimiento (9.6%) justifica la valuación.",
+          "motivo": "modelos_dispersion_pts de 58.5 es muy alto: DCF 68.8% vs P/E 10.3%. El P/E ve casi ningún upside mientras que el DCF ve ~70%. Esto es una contradicción que sugiere un modelo mal calibrado. Per_norm de 24.8 es relativamente alto, pero si el P/E normalizado es \"justo\", el P/E yield model no debería diferir tanto del DCF. · upside_requiere_verificacion es TRUE con analyst_upside_pct de 55.6% (el más alto), pero la divergencia de los dos modelos propios (DCF vs P/E) invalida la confianza en ambos. Revisa si el DCF asume hipótesis de crecimiento a largo plazo no sostenidas por el mercado (P/E).",
           "score": 50.0
         }
       ]
     }
   },
-  "generated_at": "2026-12-26T06:26:45Z"
+  "generated_at": "2026-12-29T07:39:51Z"
 }

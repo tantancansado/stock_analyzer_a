@@ -1,17 +1,17 @@
 {
  "ADSK": {
-  "veredicto": "EVENTO",
-  "resumen": "En su informe del tercer trimestre (24 nov 2026) Autodesk superó expectativas y elevó su guía de ingresos, pero las acciones cayeron porque el margen operativo se mantuvo plano y el flujo de caja libre no mejoró, al absorber los costes de la adquisición de MaintainX.",
-  "confianza": 65,
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Autodesk superó estimaciones y elevó su guía en los tres últimos trimestres (mayo, agosto y noviembre de 2026), pero la acción cae por el miedo a que la IA generativa (nuevos modelos de Anthropic) erosione su negocio de diseño 3D y por una repreciación sectorial del software…",
+  "confianza": 70,
   "fuentes": [
    "https://es.investing.com/news/transcripts/informe-de-resultados-autodesk-inc-supera-estimaciones-del-tercer-trimestre-de-2026-y-sus-acciones-caen-en-el-mercado-fuera-de-horario-93CH-3942798",
-   "https://microsofters.com/software/windows-11/windows-11-kb5135566-novedades-fallos-diciembre-2026",
-   "https://es.investing.com/news/transcripts/autodesk-en-la-conferencia-tecnologica-de-ubs-crecimiento-estable-y-apuesta-por-la-ia-93CH-3948805",
-   "https://bitfinanzas.com/resultados-autodesk-ingresos-suscripciones/"
+   "https://es.investing.com/news/stock-market-news/el-ultimo-lanzamiento-de-anthropic-golpea-las-acciones-de-autodesk-y-synopsys-3971919",
+   "https://mx.investing.com/news/stock-market-news/lanzamiento-de-anthropic-golpea-acciones-de-autodesk-y-synopsys-3889379",
+   "https://es.investing.com/news/transcripts/las-acciones-de-autodesk-caen-pese-a-superar-estimaciones-en-el-tercer-trimestre-3942639"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-25",
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-29",
   "criterio": 3
  },
  "SAP": {
@@ -42,21 +42,6 @@
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-02",
   "fecha": "2026-12-25",
-  "criterio": 3
- },
- "DPZ": {
-  "veredicto": "DETERIORO",
-  "resumen": "El negocio pierde velocidad de crecimiento de comps: de 5.2% a 0.3% en EE.UU. en un año. La dirección ha cortado guidance de expansion de tiendas. El crecimiento de ganancias se sostiene solo por subidas de precios a franquicias, no por demanda.",
-  "confianza": 78,
-  "fuentes": [
-   "https://www.tikr.com/es/blog/dominos-pizza-has-fallen-26-from-its-highs-heres-where-the-stock-could-go-in-2026",
-   "https://www.marketbeat.com/stocks/NASDAQ/DPZ/",
-   "https://www.gurufocus.com/news/9121838/dominos-pizza-inc-dpz-stock-down-48-now-undervalued-gf-score-72100",
-   "https://www.gurufocus.com/news/9082883/is-dominos-pizza-inc-dpz-a-bargain-after-40-drop-gf-value-says-undervalued"
-  ],
-  "modelo": "claude-haiku-4-5",
-  "resultados": "2027-02-22",
-  "fecha": "2026-11-13",
   "criterio": 3
  },
  "OTIS": {
@@ -150,9 +135,9 @@
   "criterio": 3
  },
  "RMD": {
-  "veredicto": "EVENTO",
-  "resumen": "ResMed beat earnings en Q1 FY27 pero mantuvo guidance FY27 anterior (5-7% revenue, EPS $12-12.25), decepcionando al mercado el 30 de octubre 2026. La compañía discontinuó su línea Astral de ventiladores por cuestiones de seguridad.",
-  "confianza": 78,
+  "veredicto": "SENTIMIENTO",
+  "resumen": "Precio máximo de $277.67 (hace meses) fue expansión de múltiplos. Hoy $242 refleja normalización. Negocio crece: ingresos +6%, operaciones +1.4%, BPA +20% en último trimestre. Guidance mantenida, deuda refinanciada el 23 de diciembre sin presiones.",
+  "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000943819/000119312526197192/d146862dex991.htm",
    "https://www.sec.gov/Archives/edgar/data/943819/000119312526029326/d80310dex991.htm",
@@ -161,7 +146,7 @@
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-28",
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-29",
   "criterio": 3
  },
  "INTU": {
@@ -240,18 +225,18 @@
   "criterio": 3
  },
  "GGG": {
-  "veredicto": "CICLICO",
-  "resumen": "Según sus cuentas, resultado operativo bajó 1.7% y BPA cayó 11.7% en Q3 2026 vs Q3 2025, impulsado por mezcla de productos y canales desfavorable que redujo el margen operativo ajustado 180 pb.",
+  "veredicto": "EVENTO",
+  "resumen": "Presión de márgenes en Q3 2026 (down ~1% en Industrial) por mezcla de producto y canal desfavorable. EPS bajó 11.7% pero adjusted EPS subió 5%; caída coincide con Q3 earnings el 22 octubre con compression de márgenes, no deterioro de demanda (backlog +18%, órdenes +7%).",
   "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000123/ggg07222026exhibit991q2.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000145/ggg-20260925.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000098/ggg04222026exhibit991q1.htm",
    "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000145/ggg10212026exhibit991q3.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000123/ggg-20260626.htm"
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000123/ggg07222026exhibit991q2.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000042888/000004288826000145/ggg-20260925.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-29",
   "criterio": 3
  },
  "MKC": {
