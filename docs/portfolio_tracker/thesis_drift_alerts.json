@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T07:48:13",
+  "generated_at": "2026-12-30T07:12:09",
   "positions_checked": 38,
-  "total": 4,
-  "high_count": 4,
+  "total": 2,
+  "high_count": 2,
   "alerts": [
     {
       "ticker": "JKHY",
@@ -14,30 +14,12 @@
       "severity": "HIGH"
     },
     {
-      "ticker": "NYT",
-      "company_name": "The New York Times Company",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-01",
-      "type": "THESIS_BROKEN",
-      "reason": "analyst_upside ahora -0% \u2014 sobrevalorado",
-      "severity": "HIGH"
-    },
-    {
       "ticker": "CSU.TO",
       "company_name": "Constellation Software Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-02",
       "type": "STOP_BREACHED",
       "reason": "Precio 2769.08 por debajo del stop 2996.77",
-      "severity": "HIGH"
-    },
-    {
-      "ticker": "PRI",
-      "company_name": "Primerica, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-08",
-      "type": "STOP_BREACHED",
-      "reason": "Precio 258.98 por debajo del stop 259.46",
       "severity": "HIGH"
     }
   ]

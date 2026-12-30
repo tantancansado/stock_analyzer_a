@@ -1,8 +1,8 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 35,
-      "publicadas": 28,
+      "candidatas": 34,
+      "publicadas": 27,
       "excluidos": [
         {
           "ticker": "ERIE",
@@ -11,43 +11,43 @@
           "score": 52.9
         },
         {
+          "ticker": "ATO",
+          "paso": "verificador_ia",
+          "motivo": "FCF_yield_pct es -7.41 (negativo) mientras capex es 201% del flujo operativo: negocio que consume más caja de la que genera, es una avería clara · upside_requiere_verificacion=false pero el FCF negativo debería elevar la alerta; la ficha muestra dcf_no_aplicable por razón correcta, pero el upside_triangulated 12.9% (punto medio de analista 10.1% y P/E 15.7%) no se puede defender con un FCF negativo",
+          "score": 48.9
+        },
+        {
           "ticker": "DVA",
           "paso": "verificador_ia",
-          "motivo": "modelos_dispersion_pts de 107.4 es crítico: DCF 111.8% vs P/E 4.4%. Esto es una contradicción grave que sugiere un error de modelo. El P/E modelo ve casi ningún upside (4.4%) mientras que el DCF ve >100%. Para una empresa de servicios de salud, esta divergencia es anómala. Per_norm de 15.3 vs per_mediana_10a de 16.03 son casi iguales, lo que sugiere que el múltiplo actual es \"justo\" según el P/E histórico, pero entonces ¿por qué el DCF ve 111.8%? Esto implica que el DCF asume un crecimiento de flujo futuro muy agresivo no reflejado en el actual P/E normalizado. · upside_requiere_verificacion es TRUE con analyst_upside_pct de 33.5% (justo en medio), pero la dispersión de modelos invalida la coherencia de la valoración.",
-          "score": 50.2
+          "motivo": "Modelos_dispersion 112.8 pts (DCF 118.9% vs P/E 6.1%), extrema, pero upside_triangulated_pct es 35.7% (el del analista, no la mediana de los modelos) · El campo debería ser la mediana de {118.9%, 6.1%, 35.7%} = 35.7% (coincide), BUT esto sugiere que cuando hay enorme divergencia de modelos (112.8 pts), tomar la mediana del analista como triangulated es problemático: ¿es este el comportamiento del sistema o un error?",
+          "score": 50.5
         },
         {
           "ticker": "ESLOY",
           "paso": "verificador_ia",
-          "motivo": "PEG ratio de 18.17 es anómalo. Con rev_growth_yoy de 7.5%, un PEG de 18.17 implicaría un multiple de earnings de ~136x, que es absurdo. Esto sugiere un error de unidad, divisa o escala. La ficha tiene price_currency USD pero financial_currency EUR, lo que podría explicar una desconexión de 10x o 100x, pero 18x sigue siendo muy alto. · PEG de 18.17 invalida la coherencia de la ficha de valoración.",
-          "score": 53.0
+          "motivo": "PER normalizado y mediana no reportados, pero el PEG de 17.87 con crecimiento de 7.5% sugiere un múltiplo de P/E de ~134x, lo que es imposible en una ficha seria sin aclaración · Moneda es EUR pero precio es USD: falta aclaración de si upside_triangulated 49.4% ya incorpora tipo de cambio o no",
+          "score": 53.2
         },
         {
           "ticker": "MKC",
           "paso": "verificador_ia",
-          "motivo": "rev_growth_yoy es 17.4% pero ventas_anual_pct es 1.7%: esto es una contradicción interna grave. YoY growth de 17.4% no es coherente con crecimiento anual de 1.7%. O uno de los dos datos está mal (posible confusión entre trimestral y anual, o entre nominal e inflación-ajustada), o la empresa ha tenido un repunte puntual que no se sostiene. · PEG ratio de 2.94 con ese crecimiento (si es 1.7% anual) sería muy alto. Si es 17.4%, sería más razonable (~1.0). Esta contradicción invalida la coherencia de la ficha.",
-          "score": 58.3
+          "motivo": "Rev_growth_yoy (17.4%) vs ventas_anual_pct (1.7%): diferencia de 15.7 pp es IMPOSIBLE en la misma moneda/escala. Sugiere error de unidad (1.7% podría ser en otra moneda o factor de escala perdido)",
+          "score": 58.6
         },
         {
           "ticker": "OTIS",
           "paso": "verificador_ia",
-          "motivo": "rev_growth_yoy es 6.1% pero ventas_anual_pct es 1.2%: mismo patrón que MKC. Contradicción interna que invalida la comparabilidad de métricas de crecimiento. PEG de 2.79 con estos datos también es inconsistente.",
-          "score": 55.2
+          "motivo": "Rev_growth_yoy (6.1%) vs ventas_anual_pct (1.2%): diferencia de 4.9 pp es muy alta para ser coherente; similar a MKC, sugiere error de escala/moneda en uno de los dos campos",
+          "score": 55.1
         },
         {
-          "ticker": "SAP",
+          "ticker": "RELX",
           "paso": "verificador_ia",
-          "motivo": "ebit_ev_yield de 0.29% es extremadamente bajo, casi cero. Combinado con ebit_ev_yield y un descuento grande del analista (38.5% vs modelos), esto sugiere que el EBIT es muy deprimido o hay un problema de valoración por cambio de divisa (EUR vs USD). SAP reporta en EUR, el precio está en USD. · modelos_dispersion_pts de 37.9 entre DCF (15.7%) y P/E (53.6%) es alto. Combined with analyst upside of 38.5%, el analista está casi en P/E pero lejos de DCF. Esto puede reflejar un cambio de tasa de descuento no explicitado, pero un EBIT_EV yield de 0.29% es sospechoso.",
-          "score": 50.4
-        },
-        {
-          "ticker": "UBER",
-          "paso": "verificador_ia",
-          "motivo": "modelos_dispersion_pts de 58.5 es muy alto: DCF 68.8% vs P/E 10.3%. El P/E ve casi ningún upside mientras que el DCF ve ~70%. Esto es una contradicción que sugiere un modelo mal calibrado. Per_norm de 24.8 es relativamente alto, pero si el P/E normalizado es \"justo\", el P/E yield model no debería diferir tanto del DCF. · upside_requiere_verificacion es TRUE con analyst_upside_pct de 55.6% (el más alto), pero la divergencia de los dos modelos propios (DCF vs P/E) invalida la confianza en ambos. Revisa si el DCF asume hipótesis de crecimiento a largo plazo no sostenidas por el mercado (P/E).",
-          "score": 50.0
+          "motivo": "Per_norm y per_mediana_10a no reportados, no se puede validar múltiplo · Moneda GBP pero precio USD: falta aclaración de si upside_triangulated 10.7% ya incorpora FX",
+          "score": 49.9
         }
       ]
     }
   },
-  "generated_at": "2026-12-29T07:39:51Z"
+  "generated_at": "2026-12-30T07:05:08Z"
 }

@@ -60,18 +60,18 @@
   "criterio": 3
  },
  "UBER": {
-  "veredicto": "EVENTO",
-  "resumen": "Q3 mostró operaciones sólidas (Bookings +20%, Op Income +30%) pero guidance decepciona por segunda vez consecutiva. Pérdida puntual de $476M por revaluación de inversiones presionó GAAP EPS.",
+  "veredicto": "DETERIORO",
+  "resumen": "Su posición de duopolio está bajo presión creciente de Waymo y Tesla en robotaxis; guidance recortada significativamente; ARPU y márgenes de movilidad bajo presión; cambios regulatorios en UK impactan contabilidad",
   "confianza": 72,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000039/uberq326earningspressrelea.htm",
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000019/uberq126earningspressrelea.htm",
    "https://www.sec.gov/Archives/edgar/data/0001543151/000154315126000027/uberq226earningspressrelea.htm",
-   "https://www.tradingview.com/news/stockstory:dcf1bc44d094b:0-uber-s-nyse-uber-q3-2026-earnings-results-revenue-in-line-with-expectations/"
+   "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000011/uberq425earningspressrelea.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-03",
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-30",
   "criterio": 3
  },
  "DVA": {
@@ -166,17 +166,17 @@
  },
  "GOOG": {
   "veredicto": "EVENTO",
-  "resumen": "Caída de BPA (-24.3%) causada por dilución masiva de $84.75 mil millones en capital raising (junio-2026) para financiar infraestructura de IA, aunque operaciones crecen 25% en ingresos. No es deterioro: Google Cloud duplica crecimiento y márgenes operativos se sostienen.",
-  "confianza": 75,
+  "resumen": "Alphabet reportó Q3 fuerte (ingresos +25%, operativo +30%) pero FCF negativo ($-9.1B) por capex récord de $51.4B destinado a infraestructura IA, con expectativa de mayor gasto en 2027. EPS cayó -24% principalmente por pérdida no realizada de $8.2B en SpaceX, no deterioro operativo.",
+  "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm",
-   "https://es.investing.com/news/company-news/alphabet-t1-2026-cloud-sube-63-inversiones-en-ia-se-aceleran-93CH-3635961",
    "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm",
-   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000043/googexhibit991q12026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0001652044/000119312526257724/d83560dex991.htm"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-03",
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-30",
   "criterio": 3
  },
  "ADBE": {
@@ -285,33 +285,33 @@
   "criterio": 3
  },
  "COF": {
-  "veredicto": "SENTIMIENTO",
-  "resumen": "Capital One reportó Q3 2026 con EPS beating 21% y márgenes expandiendo, pero el mercado descuenta una caída de EPS del -27% en Q4 y mayor gasto en marketing para 2027. No hay deterioro operativo; es rotación hacia valuaciones menores por inversión deliberada.",
-  "confianza": 72,
+  "veredicto": "CICLICO",
+  "resumen": "Capital One mostró en Q3 2026 (30 de septiembre) ganancias +10.9%, credit performance mejorando, pero guid guidance enfatiza inversión en marketing (+14% YoY) y capex para 2027, con riesgo de márgenes. Sector tarjetas en parte alta del ciclo crediticio.",
+  "confianza": 65,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000142/ex992q32026earningsrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000083/ex992q22026earningsrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000039/ex992q12026earningsrelease.htm",
+   "https://stockanalysis.com/stocks/cof/transcripts/711461-q3-2026/",
+   "https://www.benzinga.com/news/26/10/62485024/capital-one-finl-q3-2026-earnings-call-transcript",
    "https://finance.yahoo.com/markets/stocks/articles/capital-one-financial-corp-cof-230049374.html"
   ],
   "modelo": "claude-haiku-4-5",
-  "resultados": "2027-01-19",
-  "fecha": "2026-12-16",
+  "resultados": "2027-01-26",
+  "fecha": "2026-12-30",
   "criterio": 3
  },
  "CRH": {
   "veredicto": "CICLICO",
-  "resumen": "CRH reportó Q3 2026 con márgenes presionados: EBITDA operativo plano (-80 pb año a año) por inflación de costos y demanda residencial débil, pero orientación de 2026 reafirmada a $7.8-8.0B EBITDA. Según sus cuentas, resultado operativo +2.2% pero BPA -17.2% por gestión de capital (Arcosa, buyback).",
+  "resumen": "CRH cortó guidance en octubre 2026 por inflación de costos energéticos (diesel +40%), demanda residencial débil y compresión de márgenes; según sus cuentas, operativo +2.2% pero BPA -17.2% por deterioro de márgenes (gestión de impairments y costos no recuperables).",
   "confianza": 72,
   "fuentes": [
-   "https://www.gurufocus.com/news/9150911/crh-plc-reports-q3-2026-earnings-186-eps-misses-estimates-114-billion-revenue-falls-short-of-expectations",
+   "https://www.sec.gov/Archives/edgar/data/0000849395/000162828026050752/q2resultsannouncement2026.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000849395/000084939526000012/q3resultsannouncement2026.htm",
    "https://www.gurufocus.com/news/9160210/crh-plc-crh-q3-2026-earnings-call-highlights-resilient-revenue-growth-6-billion-buyback-and-velocity-initiative-drive-longterm-margin-ambitions",
-   "https://finance.yahoo.com/markets/stocks/articles/crh-plc-crh-q3-2026-230422058.html",
    "https://stockanalysis.com/stocks/crh/transcripts/719813-q3-2026/"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-17",
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-30",
   "criterio": 3
  },
  "PAYX": {
