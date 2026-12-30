@@ -4,6 +4,7 @@ import type { CarteraModelo } from '../api/client'
 import CifrasClave from './CifrasClave'
 import TickerLogo from './TickerLogo'
 import SignalBadge from './SignalBadge'
+import TuCuentaFrente from './TuCuentaFrente'
 
 /**
  * La cartera modelo en vivo (cartera_modelo.py, 3-dic-2026): la app seguida al pie de la letra
@@ -77,6 +78,8 @@ export default function CarteraEnVivo({ modelo }: { readonly modelo: CarteraMode
         </ResponsiveContainer>
         <figcaption className="text-mini text-muted-foreground mt-1">100 € el {fecha(modelo.inicio)}. Precios sin dividendos en los dos lados.</figcaption>
       </figure>
+
+      <TuCuentaFrente modelo={modelo} />
 
       <section className="glass rounded-2xl p-4 mb-5">
         <h2 className="flex items-center gap-2 text-cuerpo font-semibold text-foreground mb-2"><Target size={16} className="text-muted-foreground" />Cuándo fiarse de la app</h2>

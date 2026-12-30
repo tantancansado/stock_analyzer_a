@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
 import { Landmark } from 'lucide-react'
-import { supabase } from '@/lib/supabase'
-import { useAuth } from '@/context/AuthContext'
+import { useCuentaIbkr } from '@/hooks/useCuentaIbkr'
 import { precio } from '@/lib/moneda'
 import { cn } from '@/lib/utils'
-import { anoDeCuenta, anosConDatos, type AnoDeCuenta, type DiaDeCuenta, type Movimiento, type ValorDiario } from '@/lib/cuentaIbkr'
+import { anoDeCuenta, anosConDatos, type AnoDeCuenta, type DiaDeCuenta } from '@/lib/cuentaIbkr'
 import CifrasClave from './CifrasClave'
 import { BotonMasDatos, useMasDatos } from './MasDatos'
 
@@ -137,29 +136,9 @@ function Detalle({ a }: { readonly a: AnoDeCuenta }) {
 }
 
 export default function CuentaIbkr() {
-  const { user } = useAuth()
-  const [datos, setDatos] = useState<{ valores: ValorDiario[]; movimientos: Movimiento[] } | null>(null)
+  const datos = useCuentaIbkr()
   const [ano, setAno] = useState<number | null>(null)
   const [mas, alternarMas] = useMasDatos('cuenta-ibkr')
-
-  useEffect(() => {
-    if (!user) { setDatos(null); return }
-    let vivo = true
-    // Lo más reciente primero: el servidor corta en 1.000 filas, unos cuatro años de días.
-    Promise.all([
-      supabase.from('ibkr_valor_diario').select('fecha,total,moneda,sp500')
-        .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
-      supabase.from('ibkr_movimientos').select('id,fecha,tipo,simbolo,importe,moneda,cambio_a_base')
-        .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
-    ]).then(([v, m]) => {
-      if (!vivo || v.error || m.error) return
-      setDatos({
-        valores: (v.data ?? []).map(r => ({ ...r, total: Number(r.total), sp500: r.sp500 == null ? null : Number(r.sp500) })),
-        movimientos: (m.data ?? []).map(r => ({ ...r, importe: Number(r.importe), cambio_a_base: r.cambio_a_base == null ? null : Number(r.cambio_a_base) })),
-      })
-    }).catch(() => { /* sin historial, la sección no se pinta */ })
-    return () => { vivo = false }
-  }, [user])
 
   const anos = useMemo(() => (datos ? anosConDatos(datos.valores) : []), [datos])
   const elegido = ano ?? anos[0] ?? null
