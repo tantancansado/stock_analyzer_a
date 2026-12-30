@@ -155,28 +155,28 @@ function TusOperaciones({ meses, moneda }: { readonly meses: readonly MesDeOrden
         <table className="w-full text-mini tabular-nums">
           <thead>
             <tr className="text-muted-foreground text-right">
-              <th className="px-3 py-2 font-medium text-left">Mes</th>
-              <th className="px-3 py-2 font-medium">Órdenes</th>
-              <th className="px-3 py-2 font-medium">Pequeñas</th>
-              <th className="px-3 py-2 font-medium">Por empresa</th>
-              <th className="px-3 py-2 font-medium">Comisiones</th>
+              <th style={{ letterSpacing: 0 }} className="px-2 py-2 font-medium text-left">Mes</th>
+              <th style={{ letterSpacing: 0 }} className="px-2 py-2 font-medium">Órdenes</th>
+              <th style={{ letterSpacing: 0 }} className="px-2 py-2 font-medium">Pequeñas</th>
+              <th style={{ letterSpacing: 0 }} className="px-2 py-2 font-medium">Por emp.</th>
+              <th style={{ letterSpacing: 0 }} className="px-2 py-2 font-medium">Coste</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border/30">
             {meses.map(m => (
               <tr key={m.mes} className="text-right text-foreground">
-                <td className="px-3 py-2 text-left">{nombre(m.mes)}</td>
-                <td className="px-3 py-2">{n(m.ordenes)}</td>
-                <td className="px-3 py-2">{n(m.pequenas)}</td>
-                <td className="px-3 py-2">{n(m.porEmpresa, 1)}</td>
-                <td className="px-3 py-2">{importe(m.comisiones, moneda)}</td>
+                <td className="px-2 py-2 text-left">{nombre(m.mes)}</td>
+                <td className="px-2 py-2">{n(m.ordenes)}</td>
+                <td className="px-2 py-2">{n(m.pequenas)}</td>
+                <td className="px-2 py-2">{n(m.porEmpresa, 1)}</td>
+                <td className="px-2 py-2">{importe(m.comisiones, moneda)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="text-mini text-muted-foreground mt-2">
-        Pequeñas: órdenes de acciones de menos de 1.500 $, donde la comisión pesa más. Por empresa: cuántas órdenes haces
+        Coste: lo pagado en comisiones. Pequeñas: órdenes de acciones de menos de 1.500 $, donde la comisión pesa más. Por empresa: cuántas órdenes haces
         de media en cada una; cuanto más alto, más troceas. No cuentan los cambios de divisa, pero su comisión sí.
       </p>
     </section>
