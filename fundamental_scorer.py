@@ -330,6 +330,18 @@ def crecimiento_sostenible(info: Dict) -> Optional[float]:
                 destino.append(float(v))
         except (TypeError, ValueError):
             continue
+    # Si las cuentas anuales no traen con qué calcular el BPA, el beneficio no
+    # puede quedarse sin voto: las ventas solas son el lado optimista del mínimo.
+    # El 17-dic-2026, con esas filas ausentes en toda la versión de Yahoo, PSA
+    # pasó de un DCF de 233 $ a 334 $ y LEN de 35 $ a 45 $, y volvieron al día
+    # siguiente. Ahí vota el beneficio del trimestre, como antes de leer las
+    # ventas a 3 años. Con un BPA negativo en un extremo (filas presentes) no
+    # cambia nada.
+    if largos and info.get('bpaAnualSinFilas') and info.get('earningsGrowth') is not None:
+        try:
+            largos.append(float(info['earningsGrowth']))
+        except (TypeError, ValueError):
+            pass
     candidatos = largos or trimestrales
     if not candidatos:
         return None

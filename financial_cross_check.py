@@ -815,6 +815,18 @@ def derive_from_statements(stock, info: dict, fields: list[str] | None = None,
     if ge3 is not None:
         out['earningsGrowth3y'] = ge3
         filled.append(f'earningsGrowth3y({ge3:.1%})')
+    else:
+        # Del 7 al 17-dic-2026 la versión de Yahoo sin «Total Revenue» tampoco traía
+        # «Diluted Average Shares»: ninguna de las 172 tuvo este crecimiento. Que no
+        # se pueda leer no es lo mismo que un BPA negativo en un extremo, y
+        # `crecimiento_sostenible` lo trata distinto (ver allí).
+        try:
+            _anual = stock.income_stmt
+        except Exception:
+            _anual = None
+        if (isinstance(_anual, pd.DataFrame) and not _anual.empty
+                and not {'Net Income', 'Diluted Average Shares'} <= set(_anual.index)):
+            out['bpaAnualSinFilas'] = True
 
     # ¿Vive del diferencial de tipos? Es lo que separa a un prestamista de
     # una red de pagos, y la industria de yfinance no lo distingue: Visa,

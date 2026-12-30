@@ -215,3 +215,54 @@ class TestLaBetaDeAyer:
         (tmp_path / 'docs').mkdir()
         (tmp_path / 'docs' / 'fundamental_scores.csv').write_text('ticker,target_price_dcf\nZZZQ,1\n')
         assert fs.FundamentalScorer()._beta_anterior('ZZZQ') is None
+
+
+class TestSinFilasDeBpaElBeneficioSigueVotando:
+    """17-dic-2026: la versión de Yahoo sin «Diluted Average Shares» dejó a las 172
+    sin crecimiento del BPA a 3 años, el DCF se quedó con las ventas solas y PSA
+    pasó de 233 $ a 334 $ (LEN de 35 $ a 45 $) para volver al día siguiente."""
+
+    @staticmethod
+    def _stock(filas):
+        import pandas as pd
+        fechas = [pd.Timestamp(f'{a}-12-31') for a in (2025, 2024, 2023, 2022)]
+        datos = {'Total Revenue': [4824e6, 4696e6, 4518e6, 4182e6],
+                 'Net Income': [2.0e9, 2.6e9, 4.2e9, 4.4e9],
+                 'Diluted Average Shares': [176e6, 176e6, 176e6, 176e6]}
+        estado = pd.DataFrame({k: v for k, v in datos.items() if k in filas}, index=fechas).T
+
+        class _S:
+            income_stmt = estado
+            quarterly_income_stmt = pd.DataFrame()
+            cashflow = pd.DataFrame()
+            quarterly_cashflow = pd.DataFrame()
+            financials = estado
+            balance_sheet = pd.DataFrame()
+            quarterly_balance_sheet = pd.DataFrame()
+        return _S()
+
+    def test_sin_las_filas_vota_el_beneficio_del_trimestre(self):
+        g = fs.crecimiento_sostenible({'revenueGrowth3y': 0.049, 'bpaAnualSinFilas': True,
+                                       'earningsGrowth': -0.282, 'revenueGrowth': 0.03})
+        assert g == fs.SUELO_CRECIMIENTO
+
+    def test_con_las_filas_no_cambia_nada(self):
+        """BPA negativo en un extremo: no hay tasa, y el trimestre sigue sin votar."""
+        g = fs.crecimiento_sostenible({'revenueGrowth3y': 0.049, 'earningsGrowth': -0.282})
+        assert g == pytest.approx(0.049)
+
+    def test_el_cruce_marca_las_filas_ausentes(self):
+        from financial_cross_check import derive_from_statements
+        info, _ = derive_from_statements(self._stock({'Total Revenue', 'Net Income'}),
+                                         {'freeCashflow': None})
+        assert info.get('revenueGrowth3y') == pytest.approx(0.0488, abs=1e-3)
+        assert 'earningsGrowth3y' not in info
+        assert info.get('bpaAnualSinFilas') is True
+
+    def test_con_las_filas_el_cruce_no_marca_nada(self):
+        from financial_cross_check import derive_from_statements
+        info, _ = derive_from_statements(
+            self._stock({'Total Revenue', 'Net Income', 'Diluted Average Shares'}),
+            {'freeCashflow': None})
+        assert info.get('earningsGrowth3y') == pytest.approx((2.0 / 4.4) ** (1 / 3) - 1)
+        assert 'bpaAnualSinFilas' not in info
