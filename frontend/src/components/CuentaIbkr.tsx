@@ -97,7 +97,8 @@ function Detalle({ a }: { readonly a: AnoDeCuenta }) {
 
       <section>
         <h3 className="etiqueta-seccion mb-2">Mes a mes</h3>
-        <table className="glass rounded-2xl w-full text-mini tabular-nums">
+        <div className="glass rounded-2xl table-x-wrap">
+        <table className="w-full text-mini tabular-nums">
           <thead>
             <tr className="text-muted-foreground text-left">
               <th className="px-4 py-2 font-medium">Mes</th>
@@ -115,6 +116,7 @@ function Detalle({ a }: { readonly a: AnoDeCuenta }) {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
 
       {a.dividendos.porEmpresa.length > 0 && (
