@@ -45,6 +45,30 @@ describe('anoDeCuenta', () => {
     expect(a.ganado).toBeCloseTo(100)
   })
 
+  it('vaciar la cuenta un día no convierte unos euros en una rentabilidad enorme', () => {
+    const vaciada = [v('2025-12-31', 42000), v('2026-05-13', 10), v('2026-06-01', 15010)]
+    const a = anoDeCuenta(vaciada, [
+      m('1', '2026-05-13', 'Deposits/Withdrawals', -42410),
+      m('2', '2026-06-01', 'Deposits/Withdrawals', 15000),
+    ], 2026)!
+    expect(a.ganado).toBeCloseTo(420)
+    expect(a.rentabilidad).toBeCloseTo(1, 6)
+  })
+
+  it('una cuenta abierta ese año cuenta desde el primer ingreso, con lo ganado el primer día', () => {
+    const nueva = [v('2026-03-09', 1020), v('2026-03-10', 1040)]
+    const a = anoDeCuenta(nueva, [m('1', '2026-03-06', 'Deposits/Withdrawals', 1000)], 2026)!
+    expect(a.ganado).toBeCloseTo(40)
+    expect(a.aportado).toBe(1000)
+    expect(a.rentabilidad).toBeCloseTo(4, 6)
+  })
+
+  it('un ingreso el primer día del informe no convierte en ganancia lo que ya había', () => {
+    const a = anoDeCuenta([v('2026-03-09', 50000), v('2026-03-10', 50500)], [m('1', '2026-03-09', 'Deposits/Withdrawals', 1000)], 2026)!
+    expect(a.ganado).toBeCloseTo(500)
+    expect(a.rentabilidad).toBeCloseTo(1, 6)
+  })
+
   it('un año sin datos no se inventa', () => {
     expect(anoDeCuenta(valores, movimientos, 2024)).toBeNull()
   })

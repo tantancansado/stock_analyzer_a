@@ -9,7 +9,9 @@
  * Lo ganado un día es lo que sube el valor menos lo que se ingresó ese día (o más
  * lo que se retiró): meter 1.000 € no es ganar 1.000 €. La rentabilidad es la
  * encadenada día a día (la que usan los brókers para que los ingresos no la
- * muevan), con el dinero del día contado desde por la mañana.
+ * muevan): lo que entra cuenta desde por la mañana y lo que sale, al cierre. Una
+ * retirada restada por la mañana dejaba el día en manos de los euros que quedan:
+ * con 42.000 € fuera y 10 € dentro, ganar 5 € ese día salía +100 %.
  */
 
 export interface ValorDiario {
@@ -95,20 +97,29 @@ export function anoDeCuenta(valores: readonly ValorDiario[], movimientos: readon
   const previo = [...orden].reverse().find(v => v.fecha < inicio) ?? null
 
   const aportaciones = movimientos.filter(m => esAportacion(m.tipo))
-  let anterior: ValorDiario = previo ?? delAno[0]
+  // Una cuenta abierta ese primer día empieza en cero: lo que hay es lo que se
+  // ingresó más lo ganado ya ese día. Solo si el ingreso explica el valor; si no,
+  // es una cuenta de antes y el informe empieza ahí.
+  const primero = delAno[0]
+  const alAbrir = aportaciones.filter(m => m.fecha <= primero.fecha).reduce((s, m) => s + (enBase(m, moneda) || 0), 0)
+  const recienAbierta = !previo && alAbrir > 0 && Math.abs(primero.total / alAbrir - 1) < 0.2
+  let anterior: ValorDiario = previo ?? (recienAbierta ? { ...primero, fecha: '', total: 0 } : primero)
   let ganado = 0, indice = 1, aportado = 0
   const porMes: (number | null)[] = Array(12).fill(null)
   const serie: DiaDeCuenta[] = []
   for (const v of delAno) {
     // El dinero de un fin de semana cuenta el siguiente día con valor.
-    const flujo = aportaciones
-      .filter(m => m.fecha > anterior.fecha && m.fecha <= v.fecha && m.fecha >= inicio)
-      .reduce((s, m) => s + (enBase(m, moneda) || 0), 0)
+    const importes = aportaciones
+      .filter(m => m.fecha > anterior.fecha && m.fecha <= v.fecha && (m.fecha >= inicio || recienAbierta))
+      .map(m => enBase(m, moneda) || 0)
+    const entra = importes.filter(x => x > 0).reduce((s, x) => s + x, 0)
+    const sale = -importes.filter(x => x < 0).reduce((s, x) => s + x, 0)
+    const flujo = entra - sale
     aportado += flujo
     const base = anterior.total
     const dia = v.total - base - flujo
-    const capital = base + flujo
-    if (capital > 0) indice *= v.total / capital
+    const capital = base + entra
+    if (capital > 0) indice *= (v.total + sale) / capital
     ganado += dia
     const mes = Number(v.fecha.slice(5, 7)) - 1
     porMes[mes] = (porMes[mes] ?? 0) + dia
