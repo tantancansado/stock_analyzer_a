@@ -99,6 +99,12 @@ class TestCalculateConvictionScore:
 
 
 class TestFilterByConviction:
+    @pytest.fixture(autouse=True)
+    def _cache_de_tesis_aparte(self, tmp_path, monkeypatch):
+        """El filtro entero escribe el caché de tesis: el real es docs/, que CI publica."""
+        import conviction_filter
+        monkeypatch.setattr(conviction_filter, 'CACHE_TESIS', tmp_path / 'tesis_value_cache.json')
+
     def test_empty_csv(self):
         with tempfile.NamedTemporaryFile(suffix='.csv', mode='w', delete=False) as f:
             f.write('ticker,value_score\n')
