@@ -1385,12 +1385,16 @@ export default function PersonalPortfolio() {
             <CifrasClave className="mb-0" cifras={[
               { etiqueta: 'Valor total',
                 valor: `$${result.total_value.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}` },
-              { etiqueta: 'P&L total',
+              // No es la rentabilidad de la cuenta (30-dic-2026: se leía como tal y no
+              // cuadraba con la de IBKR): no cuenta lo ya vendido ni los dividendos. La
+              // del año va en «Tu cuenta en IBKR».
+              { etiqueta: 'Ganancia sin vender',
                 valor: <span className="flex items-center gap-1">
                   {totalPL >= 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
                   {totalPL >= 0 ? '+' : ''}${totalPL.toFixed(0)}
                 </span>,
                 unidad: `(${totalPLPct >= 0 ? '+' : ''}${totalPLPct.toFixed(2)}%)`,
+                sub: 'Lo que tienes hoy frente a lo que te costó. No cuenta lo vendido ni los dividendos.',
                 tono: totalPL >= 0 ? 'favor' : 'alarma' },
               { etiqueta: 'Posiciones', valor: positions.length },
               ...(annualDividends > 0

@@ -21,12 +21,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Sincronizar
+        id: sync
         env:
           IBKR_FLEX_TOKEN:           ${{ secrets.IBKR_FLEX_TOKEN }}
           IBKR_FLEX_QUERY_ID:        ${{ secrets.IBKR_FLEX_QUERY_ID }}
@@ -35,11 +39,59 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_MONITOR_USER_ID:  ${{ secrets.SUPABASE_MONITOR_USER_ID }}
         run: |
+          set -o pipefail
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python3 ibkr_flex_sync.py --dry-run
+            python3 ibkr_flex_sync.py --dry-run 2>&1 | tee salida_sync.txt
           else
-            python3 ibkr_flex_sync.py
+            python3 ibkr_flex_sync.py 2>&1 | tee salida_sync.txt
           fi
+      # Del 18 al 30-dic-2026 falló dos veces al día por el token caducado y no se
+      # enteró nadie: la cartera de la app se quedó con las posiciones del 17. El arreglo
+      # (generar otro token) solo lo puede hacer el usuario, así que el primer fallo abre
+      # incidencia y manda un Telegram; los siguientes solo comentan. Al volver a ir, se
+      # cierra sola. La línea del motivo es la que el script ya imprime en el log público.
+      - name: Si falla, avisar
+        if: failure() && steps.sync.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          motivo=$(grep '^IBKR:' salida_sync.txt 2>/dev/null | tail -1 | sed 's/^IBKR: //')
+          [ -n "$motivo" ] || motivo='el script falló sin decir por qué (ver el log)'
+          que_hacer='Mirar el log.'
+          case "$motivo" in
+            *1012*|*[Tt]oken*) que_hacer='El token de Flex ha caducado o no vale: hay que generar otro en IBKR (Rendimiento e informes → Consultas Flex → Configuración del servicio Flex Web) y guardarlo en el secreto IBKR_FLEX_TOKEN.' ;;
+          esac
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh label create revisor --color 5319e7 --description 'Lo encontró el revisor nocturno' --force
+          abierta=$(gh issue list --label revisor --state open --search 'revisor:ibkr:sync in:body' --json number --jq '.[0].number')
+          if [ -n "$abierta" ]; then
+            gh issue comment "$abierta" --body "Sigue fallando: $motivo — $run_url"
+            exit 0
+          fi
+          gh issue create --label revisor \
+            --title 'La cartera no se sincroniza con IBKR' \
+            --body "**Qué no cuadra:** la sincronización con IBKR ha fallado: $motivo. Mi cartera y las acciones de la portada siguen con las posiciones de la última vez que fue bien.
+
+          **Qué hacer:** $que_hacer
+
+          **La ejecución:** $run_url
+
+          <!-- revisor:ibkr:sync -->"
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=La cartera de la app ha dejado de sincronizarse con IBKR: $motivo. $que_hacer" \
+              || echo 'Telegram no respondió'
+          fi
+      - name: Si vuelve a ir, cerrar el aviso
+        if: success() && steps.sync.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          abierta=$(gh issue list --label revisor --state open --search 'revisor:ibkr:sync in:body' --json number --jq '.[0].number')
+          [ -z "$abierta" ] || gh issue close "$abierta" --reason completed --comment "Vuelve a sincronizar: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       # El historial del año (ibkr_rendimiento.py): el valor de la cuenta cada día y
       # cada movimiento de dinero, con otra consulta Flex de 365 días. Corre aunque
       # falle la cartera: son informes distintos.
