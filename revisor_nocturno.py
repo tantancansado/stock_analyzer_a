@@ -406,12 +406,17 @@ def revisar_con_claude(datos: dict, ya_abiertas: list[str]) -> tuple[list[dict],
     # Sin acotar, el 13-nov pensó hasta el tope y no escribió la respuesta. Un
     # timeout puntual (como el del 6-dic) se reintenta una vez: es un paso de QA
     # posterior al pipeline, no corre prisa, y así no abre incidencia por nada.
-    texto = None
+    # Si se queda pensando (18-dic, con esfuerzo medio), el segundo intento va con
+    # el esfuerzo bajo: la respuesta es una lista corta, no le hace falta más.
+    texto, esfuerzo = None, 'medium'
     for intento in range(2):
         texto = claude_chat([{'role': 'user', 'content': entrada}], model=MODEL, system=SYSTEM,
-                            max_tokens=MAX_TOKENS, esfuerzo='medium', timeout=TIMEOUT_REVISOR)
-        if texto or groq_utils.motivo_ultimo_fallo() not in ('timeout', 'api'):
+                            max_tokens=MAX_TOKENS, esfuerzo=esfuerzo, timeout=TIMEOUT_REVISOR)
+        motivo = groq_utils.motivo_ultimo_fallo()
+        if texto or motivo not in ('timeout', 'api', 'cortada_pensando'):
             break
+        if motivo == 'cortada_pensando':
+            esfuerzo = 'low'
         if intento == 0:
             time.sleep(5)
     if not texto:

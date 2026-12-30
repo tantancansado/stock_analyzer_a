@@ -122,6 +122,22 @@ class TestNoPuedeInventarse:
         _, _, motivo = rv.revisar_con_claude({'lista_value_us': []}, [])
         assert len(llamadas) == 2 and motivo is None
 
+    def test_si_se_corta_pensando_reintenta_con_menos_esfuerzo(self, monkeypatch):
+        """18-dic: con esfuerzo medio pensó hasta el tope y no escribió nada."""
+        import groq_utils
+        monkeypatch.setenv('ANTHROPIC_API_KEY', 'x')
+        monkeypatch.setattr(rv.time, 'sleep', lambda *_: None)
+        monkeypatch.setattr(groq_utils, 'motivo_ultimo_fallo', lambda: 'cortada_pensando')
+        esfuerzos = []
+
+        def chat(*a, **k):
+            esfuerzos.append(k.get('esfuerzo'))
+            return None if len(esfuerzos) == 1 else json.dumps({'hallazgos': []})
+
+        monkeypatch.setattr(groq_utils, 'claude_chat', chat)
+        _, _, motivo = rv.revisar_con_claude({'lista_value_us': []}, [])
+        assert esfuerzos == ['medium', 'low'] and motivo is None
+
 
 class _GitHub:
     def __init__(self, conocidas=None, falla=False):
