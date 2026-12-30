@@ -1,0 +1,215 @@
+import { useEffect, useMemo, useState } from 'react'
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
+import { Landmark } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
+import { useAuth } from '@/context/AuthContext'
+import { precio } from '@/lib/moneda'
+import { cn } from '@/lib/utils'
+import { anoDeCuenta, anosConDatos, type AnoDeCuenta, type DiaDeCuenta, type Movimiento, type ValorDiario } from '@/lib/cuentaIbkr'
+import CifrasClave from './CifrasClave'
+import { BotonMasDatos, useMasDatos } from './MasDatos'
+
+/**
+ * «Tu cuenta en IBKR»: lo ganado en el año día a día y los dividendos, con los
+ * datos de la cuenta y no los de la cartera del último día (`lib/cuentaIbkr.ts`).
+ * Los llena `ibkr_rendimiento.py` con un informe Flex en dos tablas privadas de
+ * Supabase: solo las lee su dueño, y nada de esto pasa por `docs/` (el repo es
+ * público). Sin datos (sin sesión o sin la consulta Flex), no se pinta.
+ */
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const MESES_LARGOS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+const COLOR_CUENTA = 'var(--primary)'
+const COLOR_SP = 'var(--muted-foreground)'
+
+const fecha = (iso: string, conAno = false) => {
+  const [a, m, d] = iso.split('-').map(Number)
+  return `${d} ${MESES[m - 1]}${conAno ? ` ${a}` : ''}`
+}
+
+/** Dinero en la divisa de la cuenta, sin decimales: «+1.234 €», como la portada. */
+function importe(x: number, moneda: string, conSigno = false): string {
+  const r = Math.round(x)
+  const signo = r > 0 && conSigno ? '+' : r < 0 ? '−' : ''
+  if (moneda === 'EUR') return `${signo}${Math.abs(r).toLocaleString('es-ES')} €`
+  return `${signo}${precio(Math.abs(r), null, moneda, 0)}`
+}
+
+function pct(v: number | null | undefined): string {
+  if (v == null) return '—'
+  const r = Math.round(v * 10) / 10
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toLocaleString('es-ES', { maximumFractionDigits: 1 })} %`
+}
+
+function TooltipGanado({ active, payload, moneda }: { active?: boolean; payload?: { payload: DiaDeCuenta }[]; moneda: string }) {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div className="rounded-md border border-border/50 bg-card px-3 py-2 text-mini shadow-sm tabular-nums">
+      <div className="text-muted-foreground mb-0.5">{fecha(d.fecha, true)}</div>
+      <div className="text-foreground">En el año: {importe(d.ganado, moneda, true)}</div>
+      <div className="text-muted-foreground">Ese día: {importe(d.dia, moneda, true)}</div>
+    </div>
+  )
+}
+
+function TooltipFrente({ active, payload }: { active?: boolean; payload?: { payload: DiaDeCuenta }[] }) {
+  if (!active || !payload?.length) return null
+  const d = payload[0].payload
+  return (
+    <div className="rounded-md border border-border/50 bg-card px-3 py-2 text-mini shadow-sm tabular-nums">
+      <div className="text-muted-foreground mb-0.5">{fecha(d.fecha, true)}</div>
+      <div className="text-foreground">Tu cuenta: {pct(d.rentabilidad)}</div>
+      {d.sp500 != null && <div className="text-foreground">S&P 500: {pct(d.sp500)}</div>}
+    </div>
+  )
+}
+
+const eje = { fontSize: 11, fill: 'var(--muted-foreground)' }
+
+function Detalle({ a }: { readonly a: AnoDeCuenta }) {
+  const conSp = a.serie.some(d => d.sp500 != null)
+  const meses = a.porMes.map((g, i) => ({ mes: i, ganado: g, dividendos: a.dividendos.porMes[i] })).filter(x => x.ganado != null || x.dividendos)
+  return (
+    <>
+      {conSp && (
+        <figure className="glass rounded-2xl p-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-mini text-muted-foreground mb-1" aria-hidden>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_CUENTA }} />Tu cuenta</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: COLOR_SP }} />S&P 500</span>
+          </div>
+          <ResponsiveContainer width="100%" height={180}>
+            <LineChart data={a.serie as DiaDeCuenta[]} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+              <XAxis dataKey="fecha" tickFormatter={(v: string) => fecha(v)} minTickGap={40} tick={eje} axisLine={false} tickLine={false} />
+              <YAxis width={46} tickFormatter={(v: number) => `${Math.round(v)}\u00a0%`} domain={['auto', 'auto']} tickCount={5} tick={eje} axisLine={false} tickLine={false} />
+              <ReferenceLine y={0} stroke="var(--border)" />
+              <Tooltip content={<TooltipFrente />} cursor={{ stroke: 'var(--border)' }} />
+              <Line type="monotone" dataKey="sp500" stroke={COLOR_SP} strokeWidth={2} dot={false} isAnimationActive={false} />
+              <Line type="monotone" dataKey="rentabilidad" stroke={COLOR_CUENTA} strokeWidth={2} dot={false} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer>
+          <figcaption className="text-mini text-muted-foreground mt-1">
+            Rentabilidad encadenada día a día: lo que ingresas o retiras no la mueve.
+            El S&P 500, con dividendos{a.moneda !== 'USD' ? ` y pasado a ${a.moneda === 'EUR' ? 'euros' : a.moneda}` : ''}, desde el mismo día.
+          </figcaption>
+        </figure>
+      )}
+
+      <section>
+        <h3 className="etiqueta-seccion mb-2">Mes a mes</h3>
+        <table className="glass rounded-2xl w-full text-mini tabular-nums">
+          <thead>
+            <tr className="text-muted-foreground text-left">
+              <th className="px-4 py-2 font-medium">Mes</th>
+              <th className="px-4 py-2 font-medium text-right">Ganado</th>
+              <th className="px-4 py-2 font-medium text-right">Dividendos netos</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/30">
+            {meses.map(x => (
+              <tr key={x.mes}>
+                <td className="px-4 py-2 text-foreground">{MESES_LARGOS[x.mes]}</td>
+                <td className="px-4 py-2 text-right text-foreground">{x.ganado != null ? importe(x.ganado, a.moneda, true) : '—'}</td>
+                <td className="px-4 py-2 text-right text-muted-foreground">{x.dividendos ? importe(x.dividendos, a.moneda) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      {a.dividendos.porEmpresa.length > 0 && (
+        <section>
+          <h3 className="etiqueta-seccion mb-2">Dividendos por empresa</h3>
+          <ul className="glass rounded-2xl divide-y divide-border/30">
+            {a.dividendos.porEmpresa.map(e => (
+              <li key={e.simbolo} className="flex items-baseline justify-between gap-3 px-4 py-2.5">
+                <span className="font-mono font-bold text-apoyo text-foreground">{e.simbolo}</span>
+                <span className="text-apoyo tabular-nums text-foreground">{importe(e.neto, a.moneda)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}
+
+export default function CuentaIbkr() {
+  const { user } = useAuth()
+  const [datos, setDatos] = useState<{ valores: ValorDiario[]; movimientos: Movimiento[] } | null>(null)
+  const [ano, setAno] = useState<number | null>(null)
+  const [mas, alternarMas] = useMasDatos('cuenta-ibkr')
+
+  useEffect(() => {
+    if (!user) { setDatos(null); return }
+    let vivo = true
+    // Lo más reciente primero: el servidor corta en 1.000 filas, unos cuatro años de días.
+    Promise.all([
+      supabase.from('ibkr_valor_diario').select('fecha,total,moneda,sp500')
+        .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
+      supabase.from('ibkr_movimientos').select('id,fecha,tipo,simbolo,importe,moneda,cambio_a_base')
+        .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
+    ]).then(([v, m]) => {
+      if (!vivo || v.error || m.error) return
+      setDatos({
+        valores: (v.data ?? []).map(r => ({ ...r, total: Number(r.total), sp500: r.sp500 == null ? null : Number(r.sp500) })),
+        movimientos: (m.data ?? []).map(r => ({ ...r, importe: Number(r.importe), cambio_a_base: r.cambio_a_base == null ? null : Number(r.cambio_a_base) })),
+      })
+    }).catch(() => { /* sin historial, la sección no se pinta */ })
+    return () => { vivo = false }
+  }, [user])
+
+  const anos = useMemo(() => (datos ? anosConDatos(datos.valores) : []), [datos])
+  const elegido = ano ?? anos[0] ?? null
+  const a = useMemo(() => (datos && elegido ? anoDeCuenta(datos.valores, datos.movimientos, elegido) : null), [datos, elegido])
+  if (!a) return null
+
+  const ultimo = a.serie[a.serie.length - 1]
+  const d = a.dividendos
+
+  return (
+    <section className="space-y-4" aria-labelledby="cuenta-ibkr">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="cuenta-ibkr" className="flex items-center gap-2 text-cuerpo font-semibold text-foreground">
+          <Landmark size={16} className="text-muted-foreground" />Tu cuenta en IBKR en {a.ano}
+        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          {anos.length > 1 && (
+            <div className="flex gap-1 p-1 bg-muted/20 rounded-lg border border-border/30">
+              {anos.map(x => (
+                <button key={x} type="button" onClick={() => setAno(x)} className={cn('seg-tab', x === elegido && 'active')}>{x}</button>
+              ))}
+            </div>
+          )}
+          <BotonMasDatos activo={mas} onClick={alternarMas} />
+        </div>
+      </div>
+
+      <CifrasClave cifras={[
+        { etiqueta: 'Ganado en el año', valor: importe(a.ganado, a.moneda, true), sub: 'sin contar lo que ingresaste o retiraste',
+          tono: a.ganado >= 0 ? 'favor' : 'alarma' },
+        { etiqueta: 'Rentabilidad', valor: pct(a.rentabilidad), sub: a.sp500 != null ? `S&P 500: ${pct(a.sp500)}` : undefined },
+        { etiqueta: 'Dividendos', valor: importe(d.neto, a.moneda),
+          sub: d.retencion >= 0.5 ? `${importe(d.bruto, a.moneda)} menos ${importe(d.retencion, a.moneda)} de retención` : 'cobrados en el año' },
+      ]} />
+
+      <figure className="glass rounded-2xl p-4">
+        <ResponsiveContainer width="100%" height={200}>
+          <LineChart data={a.serie as DiaDeCuenta[]} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+            <XAxis dataKey="fecha" tickFormatter={(v: string) => fecha(v)} minTickGap={40} tick={eje} axisLine={false} tickLine={false} />
+            <YAxis width={48} tickFormatter={(v: number) => Math.round(v).toLocaleString('es-ES')} domain={['auto', 'auto']} tickCount={5} tick={eje} axisLine={false} tickLine={false} />
+            <ReferenceLine y={0} stroke="var(--border)" />
+            <Tooltip content={<TooltipGanado moneda={a.moneda} />} cursor={{ stroke: 'var(--border)' }} />
+            <Line type="monotone" dataKey="ganado" stroke={COLOR_CUENTA} strokeWidth={2} dot={false} isAnimationActive={false} />
+          </LineChart>
+        </ResponsiveContainer>
+        <figcaption className="text-mini text-muted-foreground mt-1">
+          Lo ganado en {a.ano}, día a día, hasta el {fecha(ultimo.fecha)}. Sale del valor de la cuenta al cierre de cada
+          día según IBKR{a.moneda === 'EUR' ? ', en euros' : ` (${a.moneda})`}, quitando lo que ingresaste o retiraste.
+        </figcaption>
+      </figure>
+
+      {mas && <Detalle a={a} />}
+    </section>
+  )
+}

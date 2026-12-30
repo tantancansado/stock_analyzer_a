@@ -17,6 +17,7 @@ import PageHeader from '../components/PageHeader'
 import { Button } from '@/components/ui/button'
 import EmptyState from '@/components/EmptyState'
 import CifrasClave from '../components/CifrasClave'
+import CuentaIbkr from '../components/CuentaIbkr'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -1368,6 +1369,9 @@ export default function PersonalPortfolio() {
       <PageHeader
         title={<span className="flex items-center gap-2"><Wallet size={22} className="text-primary" />Mi Cartera Personal</span>}
       />
+
+      {/* Lo ganado en el año día a día y los dividendos, de la cuenta de IBKR. */}
+      <CuentaIbkr />
 
       {/* Summary (after analysis) */}
       {result && (

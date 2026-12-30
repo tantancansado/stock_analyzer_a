@@ -40,3 +40,21 @@ jobs:
           else
             python3 ibkr_flex_sync.py
           fi
+      # El historial del año (ibkr_rendimiento.py): el valor de la cuenta cada día y
+      # cada movimiento de dinero, con otra consulta Flex de 365 días. Corre aunque
+      # falle la cartera: son informes distintos.
+      - name: Historial del año
+        if: success() || failure()
+        env:
+          IBKR_FLEX_TOKEN:             ${{ secrets.IBKR_FLEX_TOKEN }}
+          IBKR_FLEX_QUERY_RENDIMIENTO: ${{ secrets.IBKR_FLEX_QUERY_RENDIMIENTO }}
+          SUPABASE_URL:                ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY:   ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_MONITOR_USER_ID:    ${{ secrets.SUPABASE_MONITOR_USER_ID }}
+        run: |
+          pip install --quiet yfinance pandas
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 ibkr_rendimiento.py --dry-run
+          else
+            python3 ibkr_rendimiento.py
+          fi

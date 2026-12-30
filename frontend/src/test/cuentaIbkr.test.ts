@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { anoDeCuenta, anosConDatos, dividendosDelAno, type Movimiento, type ValorDiario } from '../lib/cuentaIbkr'
+
+const v = (fecha: string, total: number, sp500: number | null = null): ValorDiario => ({ fecha, total, moneda: 'EUR', sp500 })
+const m = (id: string, fecha: string, tipo: string, importe: number, extra: Partial<Movimiento> = {}): Movimiento =>
+  ({ id, fecha, tipo, simbolo: null, importe, moneda: 'EUR', cambio_a_base: 1, ...extra })
+
+const valores = [
+  v('2025-12-31', 10000, 500),
+  v('2026-01-02', 10100, 505),
+  v('2026-01-05', 11150, 510),
+  v('2026-01-06', 11200, 505),
+]
+const movimientos = [
+  // Ingreso en sábado: cuenta el lunes, el siguiente día con valor.
+  m('1', '2026-01-03', 'Deposits & Withdrawals', 1000),
+  m('2', '2026-01-05', 'Dividends', 15.425, { simbolo: 'ITUB', moneda: 'USD', cambio_a_base: 0.8 }),
+  m('3', '2026-01-05', 'Withholding Tax', -2.3125, { simbolo: 'ITUB', moneda: 'USD', cambio_a_base: 0.8 }),
+]
+
+describe('anoDeCuenta', () => {
+  it('lo ingresado no es ganancia y la rentabilidad no se mueve por ingresar', () => {
+    const a = anoDeCuenta(valores, movimientos, 2026)!
+    expect(a.serie.map(d => Math.round(d.dia))).toEqual([100, 50, 50])
+    expect(a.ganado).toBeCloseTo(200)
+    expect(a.aportado).toBe(1000)
+    expect(a.valorFinal).toBe(11200)
+    const twr = (10100 / 10000) * (11150 / 11100) * (11200 / 11150) - 1
+    expect(a.rentabilidad).toBeCloseTo(twr * 100, 6)
+    expect(a.sp500).toBeCloseTo(1, 6)
+    expect(a.porMes[0]).toBeCloseTo(200)
+    expect(a.porMes[1]).toBeNull()
+  })
+
+  it('una retirada tampoco es pérdida', () => {
+    const conRetirada = [...valores, v('2026-01-07', 10700)]
+    const a = anoDeCuenta(conRetirada, [...movimientos, m('4', '2026-01-07', 'Deposits/Withdrawals', -500)], 2026)!
+    expect(Math.round(a.serie[a.serie.length - 1].dia)).toBe(0)
+    expect(a.aportado).toBe(500)
+  })
+
+  it('sin el cierre del año anterior, empieza a contar el primer día y no desde cero', () => {
+    const a = anoDeCuenta(valores.slice(1), movimientos, 2026)!
+    expect(a.serie[0].ganado).toBe(0)
+    expect(a.ganado).toBeCloseTo(100)
+  })
+
+  it('un año sin datos no se inventa', () => {
+    expect(anoDeCuenta(valores, movimientos, 2024)).toBeNull()
+  })
+})
+
+describe('dividendosDelAno', () => {
+  it('pasa cada uno a la divisa de la cuenta y separa la retención', () => {
+    const d = dividendosDelAno(movimientos, 2026, 'EUR')
+    expect(d.bruto).toBeCloseTo(12.34)
+    expect(d.retencion).toBeCloseTo(1.85)
+    expect(d.neto).toBeCloseTo(10.49)
+    expect(d.porMes[0]).toBeCloseTo(10.49)
+    expect(d.porEmpresa).toEqual([{ simbolo: 'ITUB', neto: expect.closeTo(10.49, 6) }])
+  })
+})
+
+describe('anosConDatos', () => {
+  it('los últimos días del año anterior son el punto de partida, no un año', () => {
+    expect(anosConDatos(valores)).toEqual([2026])
+    const conAnoEntero = [...['01-02', '03-02', '06-01', '09-01', '12-30'].map(d => v(`2025-${d}`, 9000)), ...valores]
+    expect(anosConDatos(conAnoEntero)).toEqual([2026, 2025])
+  })
+})
