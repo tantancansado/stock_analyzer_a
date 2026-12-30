@@ -395,3 +395,19 @@ def test_la_cuenta_de_observar_tiene_que_cuadrar():
     f = {'vigilar_total': 24}
     assert cuenta_que_no_cuadra('las cinco más baratas de las 23 que hay en Observar', f)
     assert cuenta_que_no_cuadra('las cinco más baratas de las 24 en Observar', f) is None
+
+
+def test_la_cuenta_de_prioridad_tiene_que_cuadrar_tambien_en_letra():
+    """23-dic: «cinco en Prioridad» con seis (ADSK, sin dinero nuevo, también lo es)."""
+    from daily_briefing import cuenta_que_no_cuadra
+    f = {'vigilar_total': 24, 'prioridad_total': 6}
+    assert cuenta_que_no_cuadra('Hoy sí hay para comprar: cinco en Prioridad.', f)
+    assert cuenta_que_no_cuadra('Hoy hay seis en Prioridad; cinco para comprar.', f) is None
+    assert cuenta_que_no_cuadra('las cinco más baratas de las doce en Observar', f)
+    assert cuenta_que_no_cuadra('Entran en Prioridad: INTU.', f) is None
+
+
+def test_el_tope_es_por_tipo_de_negocio_no_por_sector():
+    """24-dic, ADSK: el tope es por `industry`; MSFT, del mismo sector, sí tenía dinero."""
+    assert db.contradice_a_la_casa('ADSK sin dinero nuevo: ya hay dos del mismo sector (INTU y PAYX).')
+    assert db.contradice_a_la_casa('ADSK sin dinero nuevo: ya hay dos del mismo tipo de negocio.') is None

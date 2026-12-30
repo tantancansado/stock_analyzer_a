@@ -462,6 +462,7 @@ def gather_facts() -> dict:
         'picks_que_se_van': se_van,
         'comprables': comprables,
         **({'prioridad_sin_dinero_nuevo': sin_dinero_nuevo} if sin_dinero_nuevo else {}),
+        'prioridad_total': len(comprables) + len(sin_dinero_nuevo),
         'vigilar': vigilar_hoy,
         **({'lo_que_les_falta': faltas} if faltas else {}),
         # Sin el total, «para vigilar quedan [las cinco]» decía que no había más (había 20).
@@ -490,6 +491,9 @@ Estructura, en este orden y omitiendo lo que esté vacío:
    nuevo; di su peso ("peso_pct", % de la cartera) si viene. Las de "prioridad_sin_dinero_nuevo"
    siguen en Prioridad pero la app no les da dinero nuevo (su "por_que"): di en media frase que, si
    la tienes, se mantiene, y NUNCA las llames compra ni las cuentes entre las compras.
+   Las compras se cuentan como compras («cinco para comprar»); «en Prioridad» son
+   "prioridad_total", con o sin dinero nuevo. El "por_que" se dice con sus palabras: el
+   tope es por TIPO DE NEGOCIO, nunca digas «sector», que es otra cosa.
    Ese es el veredicto de la casa y no lo cambias: son comprables. NUNCA escribas
    «mejor esperar», «no hay prisa», «espera a los resultados», «vigílala de cerca» ni «sumar en caídas»,
    ni pongas condiciones o precios de entrada, stops o soportes. Si la lista de
@@ -577,7 +581,10 @@ _CONTRADICE = re.compile(
     r'|\bvig[ií]la(?:la|lo)?\s+de\s+cerca\b'          # 4-dic-2026, PAYX: «vigílala de cerca aunque el veredicto no cambia»
     r'|\besperar?\s+a\s+(?:ver|que|los resultados|el trimestre|la reacción)'
     r'|\ben (?:las )?caídas\b'
-    r'|\bsoportes?\b|medias?\s+móvil', re.I)
+    r'|\bsoportes?\b|medias?\s+móvil'
+    # 24-dic, ADSK: «ya hay dos del mismo sector (INTU y PAYX)». El tope es por tipo
+    # de negocio (`industry`); MSFT es del mismo sector y tenía dinero nuevo.
+    r'|\bmismo sector\b', re.I)
 
 
 def _frases_enteras(texto: str, tope: int = 450) -> str:
@@ -613,14 +620,21 @@ def sin_frases_de_nada(texto: str) -> str:
 
 
 # El 16-dic: «las cinco más baratas de las 23 que hay en Observar» con 24 en la lista.
-_CUENTA_OBSERVAR = re.compile(r'(\d+)\s+(?:que hay\s+|que están\s+)?en Observar', re.IGNORECASE)
+# El 23-dic: «Hoy sí hay para comprar: cinco en Prioridad» con seis (ADSK, sin dinero
+# nuevo, también lo es). En cifra o en letra.
+_EN_LETRA = {'una': 1, 'uno': 1, 'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6,
+             'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10, 'once': 11, 'doce': 12}
+_CUENTA = re.compile(r'\b(\d+|' + '|'.join(_EN_LETRA) + r')\s+(?:que hay\s+|que están\s+)?en (Observar|Prioridad)\b',
+                     re.IGNORECASE)
 
 
 def cuenta_que_no_cuadra(texto: str, facts: dict) -> str | None:
-    total = facts.get('vigilar_total')
-    for m in _CUENTA_OBSERVAR.finditer(texto or ''):
-        if total is not None and int(m.group(1)) != int(total):
-            return f'«{m.group(0)}» con {total} en Observar'
+    totales = {'observar': facts.get('vigilar_total'), 'prioridad': facts.get('prioridad_total')}
+    for m in _CUENTA.finditer(texto or ''):
+        n, grupo = m.group(1).lower(), m.group(2).lower()
+        total = totales[grupo]
+        if total is not None and (int(n) if n.isdigit() else _EN_LETRA[n]) != int(total):
+            return f'«{m.group(0)}» con {total} en {m.group(2)}'
     return None
 
 
