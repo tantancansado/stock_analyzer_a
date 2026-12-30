@@ -134,3 +134,14 @@ def test_el_cambio_que_falta_sale_del_mercado_de_ese_dia():
 
     assert completar_cambio(movs, 'EUR', cierres) == (1, 1)
     assert [m['cambio_a_base'] for m in movs] == [0.8, 1.0, 0.9, None]
+
+
+def test_dos_ingresos_iguales_el_mismo_dia_son_dos():
+    from ibkr_rendimiento import leer_informe
+    fila = '<CashTransaction type="Deposits/Withdrawals" currency="EUR" amount="1000" dateTime="20260601" description="CASH RECEIPTS"/>'
+    xml = f'<F><AccountInformation currency="EUR"/>{fila * 3}</F>'
+    movs = leer_informe(xml)['movimientos']
+    assert sum(m['importe'] for m in movs) == 3000
+    # Otro informe con las mismas filas da las mismas claves: no se duplican al guardar.
+    assert [m['id'] for m in movs] == [m['id'] for m in leer_informe(xml)['movimientos']]
+    assert len({m['id'] for m in movs}) == 3

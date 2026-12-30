@@ -97,6 +97,7 @@ def leer_informe(xml: str) -> dict:
             v[campo] += _f(e.get(xml_campo)) or 0.0
 
     movimientos: dict[str, dict] = {}
+    repetidos: Counter = Counter()
     for e in raiz.iter('CashTransaction'):
         # Las filas de resumen repiten las de detalle, sumadas.
         if (e.get('levelOfDetail') or 'DETAIL').upper() not in ('DETAIL', ''):
@@ -109,10 +110,16 @@ def leer_informe(xml: str) -> dict:
         mov = {'fecha': fecha, 'tipo': tipo, 'simbolo': (e.get('symbol') or '').strip() or None,
                'descripcion': (e.get('description') or '').strip() or None, 'importe': importe,
                'moneda': (e.get('currency') or moneda or '').upper(), 'cambio_a_base': _f(e.get('fxRateToBase'))}
-        # Sin transactionID (informes viejos), una huella del movimiento: la misma
-        # fila de dos informes da la misma clave y no se duplica.
-        mov['id'] = e.get('transactionID') or 'h' + hashlib.sha1(
-            json.dumps([fecha, tipo, mov['simbolo'], importe, mov['moneda'], mov['descripcion']]).encode()).hexdigest()[:20]
+        # Sin transactionID, una huella del movimiento: la misma fila de dos informes da
+        # la misma clave y no se duplica. Dos filas iguales del mismo informe son dos
+        # movimientos (tres ingresos de 1.000 € el mismo día) y la huella lleva su orden:
+        # el 30-dic-2026 se perdían 38 de 67.
+        mov['id'] = e.get('transactionID')
+        if not mov['id']:
+            huella = 'h' + hashlib.sha1(
+                json.dumps([fecha, tipo, mov['simbolo'], importe, mov['moneda'], mov['descripcion']]).encode()).hexdigest()[:20]
+            repetidos[huella] += 1
+            mov['id'] = huella if repetidos[huella] == 1 else f'{huella}-{repetidos[huella]}'
         movimientos[mov['id']] = mov
 
     resumen = None
