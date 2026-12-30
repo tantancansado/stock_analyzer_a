@@ -193,6 +193,47 @@ def sp500_en_base(fechas: list[str], moneda: str) -> dict[str, float]:
         return {}
 
 
+def _cierres(simbolo: str, fechas: list[str]):
+    import pandas as pd
+    import yfinance as yf
+    desde = (pd.Timestamp(min(fechas)) - pd.Timedelta(days=10)).date().isoformat()
+    hasta = (pd.Timestamp(max(fechas)) + pd.Timedelta(days=1)).date().isoformat()
+    c = yf.download(simbolo, start=desde, end=hasta, progress=False)['Close']
+    if isinstance(c, pd.DataFrame):
+        c = c.iloc[:, 0]
+    c.index = pd.to_datetime(c.index).tz_localize(None).normalize()
+    return c.dropna()
+
+
+def completar_cambio(movimientos: list[dict], moneda: str, cierres=_cierres) -> tuple[int, int]:
+    """El cambio a la divisa de la cuenta de los movimientos que no lo traen (la consulta
+    Flex puede no llevar «FX Rate to Base»): el de mercado de ese día. Sin él, un
+    ingreso en dólares se contaría como ganancia. Devuelve (completados, sin cambio)."""
+    import pandas as pd
+    faltan: dict[str, list[dict]] = {}
+    for m in movimientos:
+        if m['cambio_a_base'] is None:
+            if m['moneda'] == moneda:
+                m['cambio_a_base'] = 1.0
+            else:
+                faltan.setdefault(m['moneda'], []).append(m)
+    puestos = 0
+    for divisa, movs in faltan.items():
+        try:
+            # Yahoo da dólares por euro (EURUSD=X); las demás, directas (GBPEUR=X).
+            serie = 1 / cierres(f'{moneda}USD=X', [m['fecha'] for m in movs]) if divisa == 'USD' \
+                else cierres(f'{divisa}{moneda}=X', [m['fecha'] for m in movs])
+        except Exception as e:
+            print(f'IBKR historial: sin cambio de divisa ({type(e).__name__})')
+            continue
+        for m in movs:
+            v = serie.asof(pd.Timestamp(m['fecha'])) if len(serie) else float('nan')
+            if v == v and v > 0:
+                m['cambio_a_base'] = round(float(v), 6)
+                puestos += 1
+    return puestos, sum(m['cambio_a_base'] is None for m in movimientos)
+
+
 class Supabase:
     def __init__(self, url: str, clave: str, usuario: str):
         self.base, self.clave, self.usuario = url.rstrip('/'), clave, usuario
@@ -241,6 +282,9 @@ def main() -> int:
     tipos = Counter('aportaciones' if es_aportacion(m['tipo']) else m['tipo'] for m in movimientos)
     print(f"IBKR historial: {len(valores)} días ({valores[0]['fecha'][:7]} a {valores[-1]['fecha'][:7]}) · "
           f"{len(movimientos)} movimientos ({', '.join(f'{n} {t}' for t, n in tipos.most_common())})")
+    puestos, sin_cambio = completar_cambio(movimientos, datos['moneda'])
+    if puestos or sin_cambio:
+        print(f'IBKR historial: {puestos} movimientos con el cambio de mercado de su día; {sin_cambio} sin cambio')
     avisos = comprobar(datos)
     print('IBKR historial: cuadra con el resumen de IBKR' if not avisos else 'IBKR historial: OJO, ' + '; '.join(avisos))
 

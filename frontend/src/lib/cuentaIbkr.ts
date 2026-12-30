@@ -87,23 +87,31 @@ export function anosConDatos(valores: readonly ValorDiario[]): number[] {
 }
 
 export function anoDeCuenta(valores: readonly ValorDiario[], movimientos: readonly Movimiento[], ano: number): AnoDeCuenta | null {
-  const orden = [...valores].sort((a, b) => a.fecha.localeCompare(b.fecha))
+  const todos = [...valores].sort((a, b) => a.fecha.localeCompare(b.fecha))
+  // IBKR da a cero los días de antes de abrir la cuenta: el año empieza al abrirla,
+  // también para el S&P, y el último día a cero es el punto de partida.
+  const apertura = todos.findIndex(v => v.total > 0)
+  if (apertura < 0) return null
+  const orden = todos.slice(Math.max(0, apertura - 1))
   const inicio = `${ano}-01-01`, fin = `${ano}-12-31`
-  const delAno = orden.filter(v => v.fecha >= inicio && v.fecha <= fin)
+  const desde = todos[apertura].fecha
+  const delAno = orden.filter(v => v.fecha >= inicio && v.fecha <= fin && v.fecha >= desde)
   if (delAno.length === 0) return null
   const moneda = delAno[delAno.length - 1].moneda
   // El punto de partida: el cierre del último día del año anterior. Sin él, el
   // primer día con datos: contar desde cero daría por ganado todo lo que había.
-  const previo = [...orden].reverse().find(v => v.fecha < inicio) ?? null
+  const previo = [...orden].reverse().find(v => v.fecha < delAno[0].fecha) ?? null
 
   const aportaciones = movimientos.filter(m => esAportacion(m.tipo))
+  // Un ingreso que no se puede pasar a la divisa de la cuenta saldría como ganancia.
+  if (aportaciones.some(m => !Number.isFinite(enBase(m, moneda)))) return null
   // Una cuenta abierta ese primer día empieza en cero: lo que hay es lo que se
   // ingresó más lo ganado ya ese día. Solo si el ingreso explica el valor; si no,
   // es una cuenta de antes y el informe empieza ahí.
   const primero = delAno[0]
   const alAbrir = aportaciones.filter(m => m.fecha <= primero.fecha).reduce((s, m) => s + (enBase(m, moneda) || 0), 0)
-  const recienAbierta = !previo && alAbrir > 0 && Math.abs(primero.total / alAbrir - 1) < 0.2
-  let anterior: ValorDiario = previo ?? (recienAbierta ? { ...primero, fecha: '', total: 0 } : primero)
+  const recienAbierta = previo?.total === 0 || !previo && alAbrir > 0 && Math.abs(primero.total / alAbrir - 1) < 0.2
+  let anterior: ValorDiario = recienAbierta ? { ...primero, fecha: '', total: 0 } : previo ?? primero
   let ganado = 0, indice = 1, aportado = 0
   const porMes: (number | null)[] = Array(12).fill(null)
   const serie: DiaDeCuenta[] = []

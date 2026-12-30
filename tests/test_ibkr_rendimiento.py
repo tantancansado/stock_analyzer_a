@@ -117,3 +117,20 @@ def test_el_sp500_de_un_festivo_es_el_del_ultimo_dia_de_bolsa(monkeypatch):
     fechas = ['2026-06-15', '2026-11-25', '2026-11-26', '2026-11-27']
     assert r.sp500_en_base(fechas, 'USD') == {'2026-06-15': 600.0, '2026-11-25': 700.0, '2026-11-26': 700.0, '2026-11-27': 710.0}
     assert r.sp500_en_base(fechas, 'EUR')['2026-11-26'] == 560.0
+
+
+def test_el_cambio_que_falta_sale_del_mercado_de_ese_dia():
+    import pandas as pd
+    from ibkr_rendimiento import completar_cambio
+    movs = [{'fecha': '2026-03-14', 'moneda': 'USD', 'cambio_a_base': None},   # sábado: el del viernes
+            {'fecha': '2026-03-13', 'moneda': 'EUR', 'cambio_a_base': None},
+            {'fecha': '2026-03-13', 'moneda': 'USD', 'cambio_a_base': 0.9},
+            {'fecha': '2026-03-13', 'moneda': 'GBP', 'cambio_a_base': None}]
+
+    def cierres(simbolo, fechas):
+        if simbolo != 'EURUSD=X':
+            raise ValueError(simbolo)
+        return pd.Series([1.25], index=pd.to_datetime(['2026-03-13']))
+
+    assert completar_cambio(movs, 'EUR', cierres) == (1, 1)
+    assert [m['cambio_a_base'] for m in movs] == [0.8, 1.0, 0.9, None]

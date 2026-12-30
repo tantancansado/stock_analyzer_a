@@ -63,6 +63,20 @@ describe('anoDeCuenta', () => {
     expect(a.rentabilidad).toBeCloseTo(4, 6)
   })
 
+  it('los días a cero de antes de abrir la cuenta no cuentan, tampoco para el S&P', () => {
+    const a = anoDeCuenta(
+      [v('2025-12-31', 0, 400), v('2026-03-06', 0, 500), v('2026-03-09', 1020, 505), v('2026-03-10', 1040, 510)],
+      [m('1', '2026-03-06', 'Deposits/Withdrawals', 1000)], 2026)!
+    expect(a.serie.map(d => d.fecha)).toEqual(['2026-03-09', '2026-03-10'])
+    expect(a.rentabilidad).toBeCloseTo(4, 6)
+    expect(a.sp500).toBeCloseTo(2, 6)
+  })
+
+  it('un ingreso en otra divisa sin su cambio no sale como ganancia: no se enseña el año', () => {
+    const sinCambio = m('9', '2026-01-05', 'Deposits/Withdrawals', 1000, { moneda: 'USD', cambio_a_base: null })
+    expect(anoDeCuenta(valores, [sinCambio], 2026)).toBeNull()
+  })
+
   it('un ingreso el primer día del informe no convierte en ganancia lo que ya había', () => {
     const a = anoDeCuenta([v('2026-03-09', 50000), v('2026-03-10', 50500)], [m('1', '2026-03-09', 'Deposits/Withdrawals', 1000)], 2026)!
     expect(a.ganado).toBeCloseTo(500)
