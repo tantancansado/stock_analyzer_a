@@ -139,6 +139,23 @@ def estructura(xml: str) -> str:
     return ' · '.join(partes) + (f" · faltan campos: {', '.join(faltan)}" if faltan else '')
 
 
+def pistas(xml: str, datos: dict) -> str:
+    """Por qué los ingresos pueden no sumar lo del resumen: recuentos y una desviación
+    en %, sin importes."""
+    filas = [e for e in ET.fromstring(xml).iter('CashTransaction') if es_aportacion(e.get('type') or '')]
+    niveles = Counter((e.get('levelOfDetail') or 'sin nivel').upper() for e in filas)
+    huellas = Counter(tuple(sorted(e.attrib.items())) for e in filas)
+    r = datos['resumen'] or {}
+    ibkr = _f(r.get('depositsWithdrawals'))
+    suma = sum(m['importe'] * (m['cambio_a_base'] or 1.0) for m in datos['movimientos'] if es_aportacion(m['tipo']))
+    return (f"aportaciones por nivel {dict(niveles)} · sin transactionID {sum(not e.get('transactionID') for e in filas)}"
+            f" · filas idénticas {sum(n - 1 for n in huellas.values())}"
+            f" · en otra divisa {sum((e.get('currency') or '').upper() != datos['moneda'] for e in filas)}"
+            f" · retiradas {sum((_f(e.get('amount')) or 0) < 0 for e in filas)}"
+            f" · campo del resumen {'no viene' if ibkr is None else 'viene'}"
+            + (f" · desviación {(suma / ibkr - 1) * 100:+.1f} %" if ibkr else ''))
+
+
 def comprobar(datos: dict) -> list[str]:
     """Lo que no cuadra con el resumen de IBKR, en palabras y sin cifras."""
     r, valores = datos['resumen'], datos['valores']
@@ -287,6 +304,8 @@ def main() -> int:
         print(f'IBKR historial: {puestos} movimientos con el cambio de mercado de su día; {sin_cambio} sin cambio')
     avisos = comprobar(datos)
     print('IBKR historial: cuadra con el resumen de IBKR' if not avisos else 'IBKR historial: OJO, ' + '; '.join(avisos))
+    if avisos:
+        print(f'IBKR historial: {pistas(xml, datos)}')
 
     sp = sp500_en_base([v['fecha'] for v in valores], datos['moneda'])
     if sp:
