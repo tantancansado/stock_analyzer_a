@@ -145,3 +145,28 @@ def test_dos_ingresos_iguales_el_mismo_dia_son_dos():
     # Otro informe con las mismas filas da las mismas claves: no se duplican al guardar.
     assert [m['id'] for m in movs] == [m['id'] for m in leer_informe(xml)['movimientos']]
     assert len({m['id'] for m in movs}) == 3
+
+
+def test_ordenes_por_mes():
+    import json
+    import pandas as pd
+    from ibkr_rendimiento import ordenes_por_mes
+
+    def op(orden, dia, simbolo, dinero, comision='-1', clase='STK', extra=''):
+        return (f'<Trade ibOrderID="{orden}" tradeDate="{dia}" assetCategory="{clase}" symbol="{simbolo}" tradeMoney="{dinero}" '
+                f'ibCommission="{comision}" ibCommissionCurrency="USD" {extra}/>')
+
+    filas = [op('1', '20251231', 'A', '5000'),                                   # mes a medias: no sale
+             op('2', '20260105', 'NVDA', '1000'), op('2', '20260105', 'NVDA', '1000', '0'),   # una orden en dos trozos
+             op('3', '20260106', 'NVDA', '-500'),                                 # venta pequeña
+             op('4', '20260107', 'UBER 260116C', '100', clase='OPT', extra='underlyingSymbol="UBER"'),
+             op('5', '20260108', 'EUR.USD', '9000', '-2', clase='CASH'),
+             op('', '20260109', 'UBER', '6000', '0', extra='transactionType="BookTrade"')]
+    xml = f'<F><FlexStatement fromDate="20251230"><Trades>{"".join(filas)}</Trades></FlexStatement></F>'
+    cierres = lambda s, f: pd.Series([1.25], index=pd.to_datetime(['2025-12-30']))
+    [enero] = ordenes_por_mes(xml, 'EUR', cierres)
+    assert enero['id'] == 'ordenes-2026-01' and enero['fecha'] == '2026-01-01'
+    assert json.loads(enero['descripcion']) == {'ordenes': 3, 'empresas': 2, 'pequenas': 1}
+    assert enero['importe'] == -4.0                                               # 5 $ a 0,8
+    assert ordenes_por_mes(xml.replace('ibOrderID', 'otro'), 'EUR', cierres) == []   # sin el campo no se inventa
+    assert ordenes_por_mes('<F/>', 'EUR', cierres) == []

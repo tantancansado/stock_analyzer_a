@@ -11,6 +11,9 @@ días y tres secciones:
 - «Cash Transactions»: ingresos y retiradas, dividendos, retenciones, intereses
   y comisiones, cada uno con su fecha.
 - «Change in NAV»: el resumen del periodo, solo para comprobar que todo cuadra.
+- «Trades» (30-dic-2026, para operar menos): cada ejecución, de donde sale una fila por
+  mes con órdenes, comisiones y cuánto se trocea. Se guarda en `ibkr_movimientos` con
+  tipo `TIPO_ORDENES` y las cuentas en `descripcion`, en JSON; las órdenes, no.
 Cada pasada reescribe los días y movimientos que trae; lo de hace más de un año
 sigue guardado en Supabase.
 
@@ -64,6 +67,13 @@ TABLA_MOVIMIENTOS = 'ibkr_movimientos'
 # Lo que se comprueba que trae el informe; si falta, se dice el nombre, nunca el valor.
 CAMPOS_VALOR = ('reportDate', 'total')
 CAMPOS_MOVIMIENTO = ('type', 'amount', 'currency', 'fxRateToBase')
+
+
+CAMPOS_OPERACION = ('ibOrderID', 'tradeDate', 'assetCategory', 'symbol', 'tradeMoney', 'ibCommission', 'ibCommissionCurrency')
+
+TIPO_ORDENES = 'Órdenes del mes'
+# Con 1 $ por orden, por debajo de esto la comisión empieza a pesar.
+ORDEN_PEQUENA = 1500
 
 
 def es_aportacion(tipo: str) -> bool:
@@ -133,16 +143,63 @@ def leer_informe(xml: str) -> dict:
             'resumen': resumen, 'moneda': moneda}
 
 
+def ordenes_por_mes(xml: str, moneda: str, cierres=None) -> list[dict]:
+    """Una fila por mes. Una orden puede ejecutarse en varios trozos: cuentan como una,
+    el día del primero. Los cambios de divisa no son órdenes, pero su comisión sí se
+    paga. El mes que el informe empieza a medias no se da: pisaría el que ya estaba
+    guardado entero."""
+    raiz = ET.fromstring(xml)
+    filas = [e for e in raiz.iter('Trade') if (e.get('levelOfDetail') or 'EXECUTION').upper() == 'EXECUTION']
+    filas = filas or list(raiz.iter('Order'))
+    # Ejercicios y asignaciones de opciones no son órdenes de nadie.
+    filas = [e for e in filas if (e.get('transactionType') or 'ExchTrade') == 'ExchTrade']
+    if not filas or any(e.get(c) is None for c in CAMPOS_OPERACION for e in filas[:1]):
+        return []
+    comisiones = []
+    ordenes: dict[str, dict] = {}
+    for e in filas:
+        fecha = _dia(e.get('tradeDate')) or _dia(e.get('dateTime'))
+        if not fecha:
+            continue
+        comisiones.append({'fecha': fecha, 'moneda': (e.get('ibCommissionCurrency') or moneda).upper(),
+                           'cambio_a_base': None, 'importe': -(_f(e.get('ibCommission')) or 0.0)})
+        if (e.get('assetCategory') or '').upper() == 'CASH' or not e.get('ibOrderID'):
+            continue
+        o = ordenes.setdefault(e.get('ibOrderID'), {'fecha': fecha, 'importe': 0.0, 'accion': False, 'empresa': ''})
+        o['fecha'] = min(o['fecha'], fecha)
+        o['importe'] += abs(_f(e.get('tradeMoney')) or 0.0)
+        o['accion'] = (e.get('assetCategory') or '').upper() == 'STK'
+        o['empresa'] = (e.get('underlyingSymbol') or e.get('symbol') or '').strip()
+    completar_cambio(comisiones, moneda, *([cierres] if cierres else []))
+    if any(c['cambio_a_base'] is None for c in comisiones):
+        return []
+
+    desde = min((d for d in (_dia(e.get('fromDate')) for e in raiz.iter('FlexStatement')) if d), default=None)
+    meses = sorted({c['fecha'][:7] for c in comisiones})
+    salida = []
+    for mes in meses:
+        if desde is None or f'{mes}-01' < desde:
+            continue
+        del_mes = [o for o in ordenes.values() if o['fecha'][:7] == mes]
+        coste = sum(c['importe'] * c['cambio_a_base'] for c in comisiones if c['fecha'][:7] == mes)
+        cuentas = {'ordenes': len(del_mes), 'empresas': len({o['empresa'] for o in del_mes}),
+                   'pequenas': sum(o['accion'] and o['importe'] < ORDEN_PEQUENA for o in del_mes)}
+        salida.append({'id': f'ordenes-{mes}', 'fecha': f'{mes}-01', 'tipo': TIPO_ORDENES, 'simbolo': None,
+                       'descripcion': json.dumps(cuentas), 'importe': -round(coste, 2), 'moneda': moneda, 'cambio_a_base': 1.0})
+    return salida
+
+
 def estructura(xml: str) -> str:
     """Qué secciones trae y qué campos esperados faltan. Sin un solo valor."""
     raiz = ET.fromstring(xml)
-    n = Counter(e.tag for e in raiz.iter() if e.tag in ('EquitySummaryByReportDateInBase', 'CashTransaction', 'ChangeInNAV'))
+    n = Counter(e.tag for e in raiz.iter() if e.tag in ('EquitySummaryByReportDateInBase', 'CashTransaction', 'ChangeInNAV', 'Trade'))
     faltan = []
-    for etiqueta, campos in (('EquitySummaryByReportDateInBase', CAMPOS_VALOR), ('CashTransaction', CAMPOS_MOVIMIENTO)):
+    for etiqueta, campos in (('EquitySummaryByReportDateInBase', CAMPOS_VALOR), ('CashTransaction', CAMPOS_MOVIMIENTO),
+                              ('Trade', CAMPOS_OPERACION)):
         primero = next(raiz.iter(etiqueta), None)
         if primero is not None:
             faltan += [f'{etiqueta}.{c}' for c in campos if c not in primero.attrib]
-    partes = [f'{t}: {n.get(t, 0)}' for t in ('EquitySummaryByReportDateInBase', 'CashTransaction', 'ChangeInNAV')]
+    partes = [f'{t}: {n.get(t, 0)}' for t in ('EquitySummaryByReportDateInBase', 'CashTransaction', 'ChangeInNAV', 'Trade')]
     return ' · '.join(partes) + (f" · faltan campos: {', '.join(faltan)}" if faltan else '')
 
 
@@ -314,6 +371,10 @@ def main() -> int:
     if avisos:
         print(f'IBKR historial: {pistas(xml, datos)}')
 
+    meses = ordenes_por_mes(xml, datos['moneda'])
+    print(f"IBKR historial: órdenes de {len(meses)} meses, {sum(json.loads(m['descripcion'])['ordenes'] for m in meses)} en total"
+          if meses else 'IBKR historial: sin órdenes por mes (la consulta no trae «Trades», le faltan campos o no hay cambio)')
+
     sp = sp500_en_base([v['fecha'] for v in valores], datos['moneda'])
     if sp:
         for v in valores:
@@ -325,7 +386,7 @@ def main() -> int:
     sb = Supabase(sb_url, sb_key, usuario)
     try:
         sb.guardar(TABLA_VALOR, valores, 'fecha')
-        sb.guardar(TABLA_MOVIMIENTOS, movimientos, 'id')
+        sb.guardar(TABLA_MOVIMIENTOS, movimientos + meses, 'id')
     except Exception as e:
         print(f'IBKR historial: la escritura en Supabase falló ({type(e).__name__}); la próxima pasada lo completa')
         return 1

@@ -4,7 +4,7 @@ import { Landmark } from 'lucide-react'
 import { useCuentaIbkr } from '@/hooks/useCuentaIbkr'
 import { precio } from '@/lib/moneda'
 import { cn } from '@/lib/utils'
-import { anoDeCuenta, anosConDatos, type AnoDeCuenta, type DiaDeCuenta } from '@/lib/cuentaIbkr'
+import { anoDeCuenta, anosConDatos, ordenesDelAno, type MesDeOrdenes, type AnoDeCuenta, type DiaDeCuenta } from '@/lib/cuentaIbkr'
 import CifrasClave from './CifrasClave'
 import { BotonMasDatos, useMasDatos } from './MasDatos'
 
@@ -135,6 +135,54 @@ function Detalle({ a }: { readonly a: AnoDeCuenta }) {
   )
 }
 
+/** Cuánto opera, mes a mes (30-dic-2026, el usuario: «tengo que aprender a hacer menos
+ *  operaciones»). Se cuenta, no se puntúa: sin verde ni rojo. */
+function TusOperaciones({ meses, moneda }: { readonly meses: readonly MesDeOrdenes[]; readonly moneda: string }) {
+  const [ultimo, ...antes] = meses
+  const media = (f: (m: MesDeOrdenes) => number) => antes.reduce((s, m) => s + f(m), 0) / antes.length
+  const n = (x: number, decimales = 0) => x.toLocaleString('es-ES', { maximumFractionDigits: decimales })
+  const nombre = (m: string) => MESES_LARGOS[Number(m.slice(5, 7)) - 1]
+  const sub = (texto: string) => (antes.length ? `media de los meses anteriores: ${texto}` : undefined)
+  return (
+    <section aria-labelledby="tus-operaciones">
+      <h3 id="tus-operaciones" className="etiqueta-seccion mb-2">Cuánto operas · {nombre(ultimo.mes)}</h3>
+      <CifrasClave cifras={[
+        { etiqueta: 'Órdenes', valor: n(ultimo.ordenes), sub: sub(n(media(m => m.ordenes))) },
+        { etiqueta: 'Comisiones', valor: importe(ultimo.comisiones, moneda), sub: sub(importe(media(m => m.comisiones), moneda)) },
+        { etiqueta: 'Órdenes por empresa', valor: n(ultimo.porEmpresa, 1), sub: sub(n(media(m => m.porEmpresa), 1)) },
+      ]} />
+      <div className="glass rounded-2xl table-x-wrap">
+        <table className="w-full text-mini tabular-nums">
+          <thead>
+            <tr className="text-muted-foreground text-right">
+              <th className="px-3 py-2 font-medium text-left">Mes</th>
+              <th className="px-3 py-2 font-medium">Órdenes</th>
+              <th className="px-3 py-2 font-medium">Pequeñas</th>
+              <th className="px-3 py-2 font-medium">Por empresa</th>
+              <th className="px-3 py-2 font-medium">Comisiones</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/30">
+            {meses.map(m => (
+              <tr key={m.mes} className="text-right text-foreground">
+                <td className="px-3 py-2 text-left">{nombre(m.mes)}</td>
+                <td className="px-3 py-2">{n(m.ordenes)}</td>
+                <td className="px-3 py-2">{n(m.pequenas)}</td>
+                <td className="px-3 py-2">{n(m.porEmpresa, 1)}</td>
+                <td className="px-3 py-2">{importe(m.comisiones, moneda)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-mini text-muted-foreground mt-2">
+        Pequeñas: órdenes de acciones de menos de 1.500 $, donde la comisión pesa más. Por empresa: cuántas órdenes haces
+        de media en cada una; cuanto más alto, más troceas. No cuentan los cambios de divisa, pero su comisión sí.
+      </p>
+    </section>
+  )
+}
+
 export default function CuentaIbkr() {
   const datos = useCuentaIbkr()
   const [ano, setAno] = useState<number | null>(null)
@@ -143,6 +191,7 @@ export default function CuentaIbkr() {
   const anos = useMemo(() => (datos ? anosConDatos(datos.valores) : []), [datos])
   const elegido = ano ?? anos[0] ?? null
   const a = useMemo(() => (datos && elegido ? anoDeCuenta(datos.valores, datos.movimientos, elegido) : null), [datos, elegido])
+  const ordenes = useMemo(() => (datos && elegido ? ordenesDelAno(datos.movimientos, elegido) : []), [datos, elegido])
   if (!a) return null
 
   const ultimo = a.serie[a.serie.length - 1]
@@ -189,6 +238,8 @@ export default function CuentaIbkr() {
           día según IBKR{a.moneda === 'EUR' ? ', en euros' : ` (${a.moneda})`}, quitando lo que ingresaste o retiraste.
         </figcaption>
       </figure>
+
+      {ordenes.length > 0 && <TusOperaciones meses={ordenes} moneda={a.moneda} />}
 
       {mas && <Detalle a={a} />}
     </section>

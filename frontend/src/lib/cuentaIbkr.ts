@@ -26,6 +26,7 @@ export interface Movimiento {
   readonly fecha: string
   readonly tipo: string
   readonly simbolo: string | null
+  readonly descripcion?: string | null
   readonly importe: number
   readonly moneda: string
   readonly cambio_a_base: number | null
@@ -167,4 +168,30 @@ export function dividendosDelAno(movimientos: readonly Movimiento[], ano: number
     bruto, retencion, neto: bruto - retencion, porMes,
     porEmpresa: [...porEmpresa.entries()].map(([simbolo, neto]) => ({ simbolo, neto })).sort((a, b) => b.neto - a.neto),
   }
+}
+
+export interface MesDeOrdenes {
+  /** «2026-12» */
+  readonly mes: string
+  readonly ordenes: number
+  /** Lo pagado en comisiones, en positivo y en la divisa de la cuenta. */
+  readonly comisiones: number
+  /** Órdenes de acciones de menos de 1.500. */
+  readonly pequenas: number
+  readonly porEmpresa: number
+}
+
+/** Una fila por mes, que ya llega contada de `ibkr_rendimiento.py`; el más reciente primero. */
+export function ordenesDelAno(movimientos: readonly Movimiento[], ano: number): MesDeOrdenes[] {
+  return movimientos
+    .filter(m => m.tipo === 'Órdenes del mes' && m.fecha.startsWith(`${ano}-`))
+    .flatMap(m => {
+      try {
+        const c = JSON.parse(m.descripcion ?? '') as { ordenes: number; empresas: number; pequenas: number }
+        if (![c.ordenes, c.empresas, c.pequenas].every(Number.isFinite)) return []
+        return [{ mes: m.fecha.slice(0, 7), ordenes: c.ordenes, comisiones: -m.importe, pequenas: c.pequenas,
+          porEmpresa: c.empresas ? c.ordenes / c.empresas : 0 }]
+      } catch { return [] }
+    })
+    .sort((a, b) => b.mes.localeCompare(a.mes))
 }

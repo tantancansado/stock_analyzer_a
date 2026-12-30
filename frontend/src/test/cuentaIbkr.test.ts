@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { anoDeCuenta, anosConDatos, dividendosDelAno, type Movimiento, type ValorDiario } from '../lib/cuentaIbkr'
+import { anoDeCuenta, anosConDatos, dividendosDelAno, ordenesDelAno, type Movimiento, type ValorDiario } from '../lib/cuentaIbkr'
 
 const v = (fecha: string, total: number, sp500: number | null = null): ValorDiario => ({ fecha, total, moneda: 'EUR', sp500 })
 const m = (id: string, fecha: string, tipo: string, importe: number, extra: Partial<Movimiento> = {}): Movimiento =>
@@ -96,6 +96,20 @@ describe('dividendosDelAno', () => {
     expect(d.neto).toBeCloseTo(10.49)
     expect(d.porMes[0]).toBeCloseTo(10.49)
     expect(d.porEmpresa).toEqual([{ simbolo: 'ITUB', neto: expect.closeTo(10.49, 6) }])
+  })
+})
+
+describe('ordenesDelAno', () => {
+  const mes = (ym: string, importe: number, descripcion: string | null) =>
+    m(`ordenes-${ym}`, `${ym}-01`, 'Órdenes del mes', importe, { descripcion })
+  it('un mes por fila, el último primero, y lo que no se entiende no sale', () => {
+    const filas = [mes('2026-11', -500, '{"ordenes":500,"empresas":25,"pequenas":200}'), mes('2026-12', -300, '{"ordenes":300,"empresas":10,"pequenas":90}'),
+      mes('2026-10', -1, null), mes('2025-12', -9, '{"ordenes":1,"empresas":1,"pequenas":0}')]
+    expect(ordenesDelAno(filas, 2026)).toEqual([
+      { mes: '2026-12', ordenes: 300, comisiones: 300, pequenas: 90, porEmpresa: 30 },
+      { mes: '2026-11', ordenes: 500, comisiones: 500, pequenas: 200, porEmpresa: 20 },
+    ])
+    expect(anoDeCuenta(valores, [...movimientos, ...filas], 2026)).toEqual(anoDeCuenta(valores, movimientos, 2026))
   })
 })
 

@@ -18,7 +18,7 @@ export function useCuentaIbkr(): HistorialCuenta | null {
     Promise.all([
       supabase.from('ibkr_valor_diario').select('fecha,total,moneda,sp500')
         .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
-      supabase.from('ibkr_movimientos').select('id,fecha,tipo,simbolo,importe,moneda,cambio_a_base')
+      supabase.from('ibkr_movimientos').select('id,fecha,tipo,simbolo,descripcion,importe,moneda,cambio_a_base')
         .eq('user_id', user.id).order('fecha', { ascending: false }).limit(1000),
     ]).then(([v, m]) => {
       if (!vivo || v.error || m.error) return
