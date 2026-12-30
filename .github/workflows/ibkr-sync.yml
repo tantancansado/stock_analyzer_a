@@ -57,7 +57,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          motivo=$(grep '^IBKR:' salida_sync.txt 2>/dev/null | tail -1 | sed 's/^IBKR: //')
+          motivo=$(grep '^IBKR:' salida_sync.txt 2>/dev/null | tail -1 | sed 's/^IBKR: //; s/\.$//')
           [ -n "$motivo" ] || motivo='el script falló sin decir por qué (ver el log)'
           que_hacer='Mirar el log.'
           case "$motivo" in
