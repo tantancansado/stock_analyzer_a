@@ -1,10 +1,11 @@
 {
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "estado": "ok",
   "hallazgos": [],
   "descartados": [
-    "PAYX: value_mantiene=True con per_z muy por debajo de -1 (la cita no está en los datos)",
-    "BRO: value_mantiene=True con per_z muy por debajo de -1 (la cita no está en los datos)"
+    "BRO / PAYX: value_mantiene=True con per_z ya por debajo de -1 (debería ser False) (la cita no está en los datos)",
+    "BR: El resumen dice BPA +12% mientras el dato de la ficha muestra -42,7% (la cita no está en los datos)",
+    "ADSK: upside_triangulated_pct coincide exactamente con analyst_upside_pct pese a existir también objetivo por PER y por DCF (la cita no está en los datos)"
   ],
   "incidencias_nuevas": [],
   "avisos": []

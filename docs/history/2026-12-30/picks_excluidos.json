@@ -1,0 +1,53 @@
+{
+  "listas": {
+    "value_opportunities": {
+      "candidatas": 34,
+      "publicadas": 27,
+      "excluidos": [
+        {
+          "ticker": "ERIE",
+          "paso": "rangos_imposibles",
+          "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
+          "score": 52.9
+        },
+        {
+          "ticker": "ATO",
+          "paso": "verificador_ia",
+          "motivo": "FCF_yield_pct es -7.41 (negativo) mientras capex es 201% del flujo operativo: negocio que consume más caja de la que genera, es una avería clara · upside_requiere_verificacion=false pero el FCF negativo debería elevar la alerta; la ficha muestra dcf_no_aplicable por razón correcta, pero el upside_triangulated 12.9% (punto medio de analista 10.1% y P/E 15.7%) no se puede defender con un FCF negativo",
+          "score": 48.9
+        },
+        {
+          "ticker": "DVA",
+          "paso": "verificador_ia",
+          "motivo": "Modelos_dispersion 112.8 pts (DCF 118.9% vs P/E 6.1%), extrema, pero upside_triangulated_pct es 35.7% (el del analista, no la mediana de los modelos) · El campo debería ser la mediana de {118.9%, 6.1%, 35.7%} = 35.7% (coincide), BUT esto sugiere que cuando hay enorme divergencia de modelos (112.8 pts), tomar la mediana del analista como triangulated es problemático: ¿es este el comportamiento del sistema o un error?",
+          "score": 50.5
+        },
+        {
+          "ticker": "ESLOY",
+          "paso": "verificador_ia",
+          "motivo": "PER normalizado y mediana no reportados, pero el PEG de 17.87 con crecimiento de 7.5% sugiere un múltiplo de P/E de ~134x, lo que es imposible en una ficha seria sin aclaración · Moneda es EUR pero precio es USD: falta aclaración de si upside_triangulated 49.4% ya incorpora tipo de cambio o no",
+          "score": 53.2
+        },
+        {
+          "ticker": "MKC",
+          "paso": "verificador_ia",
+          "motivo": "Rev_growth_yoy (17.4%) vs ventas_anual_pct (1.7%): diferencia de 15.7 pp es IMPOSIBLE en la misma moneda/escala. Sugiere error de unidad (1.7% podría ser en otra moneda o factor de escala perdido)",
+          "score": 58.6
+        },
+        {
+          "ticker": "OTIS",
+          "paso": "verificador_ia",
+          "motivo": "Rev_growth_yoy (6.1%) vs ventas_anual_pct (1.2%): diferencia de 4.9 pp es muy alta para ser coherente; similar a MKC, sugiere error de escala/moneda en uno de los dos campos",
+          "score": 55.1
+        },
+        {
+          "ticker": "RELX",
+          "paso": "verificador_ia",
+          "motivo": "Per_norm y per_mediana_10a no reportados, no se puede validar múltiplo · Moneda GBP pero precio USD: falta aclaración de si upside_triangulated 10.7% ya incorpora FX",
+          "score": 49.9
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-12-30T07:05:08Z"
+}
