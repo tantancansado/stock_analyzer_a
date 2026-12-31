@@ -57,8 +57,9 @@ def fila_del_mes(td: dict, cierres: pd.Series, mes_fiscal: int, hoy: pd.Timestam
     return f
 
 
-def clasificar(panel: pd.DataFrame) -> pd.DataFrame:
-    """Añade puerta, entra (cumple la entrada) y prio (en Prioridad, con la histéresis de hoy)."""
+def clasificar(panel: pd.DataFrame, solo_entra_si=None) -> pd.DataFrame:
+    """Añade puerta, entra (cumple la entrada) y prio (en Prioridad, con la histéresis de hoy).
+    `solo_entra_si(p)`: la condición de más de una candidata del laboratorio."""
     p = panel.sort_values(['ticker', 'mes']).reset_index(drop=True).copy()
     # Sin tope de cordura: el universo es de misma divisa (ver `main`), y ahí un modelo
     # muy alto es lo barata que está, no un dato roto (17-dic-2026).
@@ -69,6 +70,8 @@ def clasificar(panel: pd.DataFrame) -> pd.DataFrame:
     p['puerta'] = (p['ventas'] >= 0) & (p['recorrido'] >= UPSIDE_MIN) & ~p['pico']
     dobla = p['puerta'] & (p['recorrido'] >= RECORRIDO_DE_DOBLAR) & p['tend'].notna()
     p['entra'] = p['puerta'] & (((p['ventas'] >= CRECIMIENTO_QUE_JUSTIFICA) & (p['z'] < PER_BAJO_SU_MEDIA)) | dobla)
+    if solo_entra_si is not None:
+        p['entra'] &= solo_entra_si(p)
     se_queda = p['puerta'] & (p['z'] < PER_DE_SALIDA) & (p['ventas'] >= CRECIMIENTO_QUE_JUSTIFICA)
     prio = []
     for _, g in p.groupby('ticker', sort=False):
@@ -239,6 +242,53 @@ def resumen_cartera(serie: list[dict]) -> dict | None:
             'meses_sin_ideas': int((df['ideas'] == 0).sum())}
 
 
+# ── El laboratorio (31-dic-2026) ─────────────────────────────────────────────
+# El usuario: «investigar e intentar mejorar la app aprendiendo de todo lo que puedas y
+# seguir automejorándola todo el tiempo». Hacia atrás, probando lo bastante, algo gana por
+# azar: ese día 25 variantes, y la mejor (+5 puntos al año en 2024-26) no ganó nada en 736
+# empresas que no son de la app. Así que una candidata compite con la regla de hoy en los
+# meses que aún no han pasado, con la meta puesta antes. Si llega, el revisor abre una
+# incidencia (`revisor_nocturno.candidatas_que_ganan`); la regla no se cambia sola.
+LAB_DESDE = '2027-01'
+LAB_MESES, LAB_VENTAJA_PTS, LAB_DISTINTAS = 12, 3.0, 5
+CANDIDATAS = {
+    'no_comprar_cayendo': ('No comprar mientras la acción siga cayendo en los últimos tres meses',
+                           lambda p: p['r3'] > 0),
+}
+
+
+def subida_3m(precios: pd.Series, mes: pd.Timestamp) -> float:
+    """Lo que había subido (%) en los tres meses hasta el cierre con que se decide."""
+    a, b = (precios.get(mes - pd.DateOffset(months=n)) for n in (4, 1))
+    return (b / a - 1) * 100 if a and b else np.nan
+
+
+def laboratorio(panel: pd.DataFrame, regla: pd.DataFrame, serie: list[dict], ajustado, sp500, temas, oro) -> list[dict]:
+    """Cada candidata frente a la regla de hoy, tras impuestos, desde LAB_DESDE."""
+    def vivo(s: list[dict]) -> float | None:
+        v = {f['mes']: f['app_neto'] for f in s}
+        previos = [m for m in v if m < LAB_DESDE]
+        return (v[max(v)] / v[max(previos)] - 1) * 100 if previos and max(v) >= LAB_DESDE else None
+
+    def compras(p: pd.DataFrame) -> set:
+        antes = p.groupby('ticker')['prio'].shift(fill_value=False)
+        n = p[p['prio'] & ~antes & (p['mes'] >= LAB_DESDE)]
+        return set(zip(n['ticker'], n['mes']))
+
+    meses = len([f for f in serie if f['mes'] >= LAB_DESDE])
+    salida = []
+    for clave, (texto, condicion) in CANDIDATAS.items():
+        p = clasificar(panel, condicion)
+        suya, hoy = vivo(cartera(p, ajustado, sp500, temas, oro)), vivo(serie)
+        distintas = len(compras(p) ^ compras(regla))
+        ventaja = None if suya is None or hoy is None else round(suya - hoy, 1)
+        salida.append({'clave': clave, 'texto': texto, 'desde': LAB_DESDE, 'meses': meses, 'ventaja_pts': ventaja,
+                       'compras_distintas': distintas,
+                       'gana': bool(meses >= LAB_MESES and ventaja is not None and ventaja >= LAB_VENTAJA_PTS
+                                    and distintas >= LAB_DISTINTAS)})
+    return salida
+
+
 def cambio_de_ventaja(antes: dict | None, ahora: dict | None) -> str | None:
     """El aviso del día en que la cartera de la app pasa a ir por detrás del S&P en los
     últimos 12 meses, o vuelve a ir por delante. Solo el día del cambio: mientras dure
@@ -309,7 +359,7 @@ def main() -> None:
         for m in meses:
             f = fila_del_mes(datos[t], cierres, mes_fiscal, m, financiero)
             if f:
-                filas.append({'ticker': t, **f})
+                filas.append({'ticker': t, **f, 'r3': subida_3m(ajustado[t], m)})
     if not filas:
         print('  ⚠️ Simulación vacía: no se reescribe')
         return
@@ -319,14 +369,17 @@ def main() -> None:
         antes = json.loads(SALIDA.read_text()).get('resumen_cartera')
     except (OSError, ValueError):
         antes = None
-    clasif = clasificar(pd.DataFrame(filas))
+    panel = pd.DataFrame(filas)
+    clasif = clasificar(panel)
     ops = operaciones(clasif, ajustado, spy)
     temas = {t: str(fund.at[t, 'industry']) for t in ajustado if 'industry' in fund.columns and pd.notna(fund.at[t, 'industry'])}
     oro = crudo['GLD']['Adj Close'].dropna()
-    serie = cartera(clasif, ajustado, spy, temas, oro[oro.index < hoy])
+    oro = oro[oro.index < hoy]
+    serie = cartera(clasif, ajustado, spy, temas, oro)
     SALIDA.write_text(json.dumps({'generado': pd.Timestamp.now().strftime('%Y-%m-%d'), 'desde': DESDE[:7],
                                   'empresas': len(ajustado), 'operaciones': ops, 'resumen': resumen(ops),
-                                  'cartera': serie, 'resumen_cartera': resumen_cartera(serie)},
+                                  'cartera': serie, 'resumen_cartera': resumen_cartera(serie),
+                                  'laboratorio': laboratorio(panel, clasif, serie, ajustado, spy, temas, oro)},
                                  ensure_ascii=False, indent=1, allow_nan=False))
     aviso = cambio_de_ventaja(antes, resumen_cartera(serie))
     if aviso:

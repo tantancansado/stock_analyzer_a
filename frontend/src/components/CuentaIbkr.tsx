@@ -4,7 +4,7 @@ import { Landmark } from 'lucide-react'
 import { useCuentaIbkr } from '@/hooks/useCuentaIbkr'
 import { precio } from '@/lib/moneda'
 import { cn } from '@/lib/utils'
-import { anoDeCuenta, anosConDatos, ordenesDelAno, type MesDeOrdenes, type AnoDeCuenta, type DiaDeCuenta } from '@/lib/cuentaIbkr'
+import { anoDeCuenta, anosConDatos, ideasPropias, ordenesDelAno, type GrupoDeIdeas, type IdeaPropia, type MesDeOrdenes, type AnoDeCuenta, type DiaDeCuenta } from '@/lib/cuentaIbkr'
 import CifrasClave from './CifrasClave'
 import { BotonMasDatos, useMasDatos } from './MasDatos'
 
@@ -183,6 +183,62 @@ function TusOperaciones({ meses, moneda }: { readonly meses: readonly MesDeOrden
   )
 }
 
+const conSigno = (x: number) => `${x > 0 ? '+' : ''}${x.toLocaleString('es-ES', { maximumFractionDigits: 1 })}`
+
+/** Qué clase de compras le funciona, sacado solo de sus operaciones (31-dic-2026). Se mide
+ *  la elección a 90 días contra el S&P; con menos de diez ideas en un grupo no se dice. */
+function LoQueTeFunciona({ ideas, grupos, mas }: { readonly ideas: readonly IdeaPropia[]; readonly grupos: readonly GrupoDeIdeas[]; readonly mas: boolean }) {
+  const todas = grupos.find(g => g.grupo === 'Todas')
+  const clases = grupos.filter(g => g !== todas && g.basta && g.mediana != null)
+  if (!todas?.basta) return null
+  return (
+    <section aria-labelledby="lo-que-te-funciona">
+      <h3 id="lo-que-te-funciona" className="etiqueta-seccion mb-2">Tus ideas, medidas</h3>
+      <p className="text-apoyo text-foreground mb-3">
+        De {todas.ideas} empresas que compraste hace más de 90 días, {todas.le_ganan} subieron más que el S&P 500 en los
+        90 días siguientes.
+      </p>
+      <ul className="glass rounded-2xl divide-y divide-border/30 text-apoyo">
+        {clases.map(g => (
+          <li key={g.grupo} className="px-3 py-2.5">
+            <p className="text-foreground">{g.grupo}</p>
+            <p className="text-mini text-muted-foreground tabular-nums">
+              {g.le_ganan} de {g.ideas} le ganaron · lo normal, {conSigno(g.mediana!)} puntos frente al S&P
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="text-mini text-muted-foreground mt-2">
+        Sale solo de tus compras de acciones en dólares, sin opciones. Cuenta comprarla el primer día y no tocarla; son
+        pocas ideas y es una pista, no una regla.
+      </p>
+      {mas && (
+        <div className="glass rounded-2xl table-x-wrap mt-3">
+          <table className="w-full text-mini tabular-nums">
+            <thead>
+              <tr className="text-muted-foreground text-right">
+                {['Empresa', 'A 90 días', 'S&P', 'Sacaste'].map((t, i) => (
+                  <th key={t} style={{ letterSpacing: 0 }} className={`px-2 py-2 font-medium ${i ? '' : 'text-left'}`}>{t}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/30">
+              {ideas.map(i => (
+                <tr key={`${i.simbolo}-${i.entra}`} className="text-right text-foreground">
+                  <td className="px-2 py-2 text-left">{i.simbolo} <span className="text-muted-foreground">{i.entra.slice(8)}/{i.entra.slice(5, 7)}</span></td>
+                  <td className="px-2 py-2">{i.eleccion == null ? 'aún no' : `${conSigno(i.eleccion)} %`}</td>
+                  <td className="px-2 py-2">{i.eleccion_sp == null ? '' : `${conSigno(i.eleccion_sp)} %`}</td>
+                  <td className="px-2 py-2">{i.sacado == null ? (i.abierta ? 'la tienes' : '') : `${conSigno(i.sacado)} %`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )
+}
+
 export default function CuentaIbkr() {
   const datos = useCuentaIbkr()
   const [ano, setAno] = useState<number | null>(null)
@@ -192,6 +248,7 @@ export default function CuentaIbkr() {
   const elegido = ano ?? anos[0] ?? null
   const a = useMemo(() => (datos && elegido ? anoDeCuenta(datos.valores, datos.movimientos, elegido) : null), [datos, elegido])
   const ordenes = useMemo(() => (datos && elegido ? ordenesDelAno(datos.movimientos, elegido) : []), [datos, elegido])
+  const propias = useMemo(() => ideasPropias(datos?.movimientos ?? []), [datos])
   if (!a) return null
 
   const ultimo = a.serie[a.serie.length - 1]
@@ -240,6 +297,8 @@ export default function CuentaIbkr() {
       </figure>
 
       {ordenes.length > 0 && <TusOperaciones meses={ordenes} moneda={a.moneda} />}
+
+      <LoQueTeFunciona {...propias} mas={mas} />
 
       {mas && <Detalle a={a} />}
     </section>

@@ -350,3 +350,11 @@ def test_una_prioridad_en_revision_abre_incidencia():
     assert [x['clave'] for x in h] == ['en_revision:ADBE'] and h[0]['cita'] == 'el P/E no cuadra'
     assert h[0]['tipo'] in rn.TIPOS
     assert rn.prioridades_en_revision(pd.DataFrame([{'ticker': 'A', 'value_grupo': 'PRIORIDAD'}])) == []
+
+
+def test_una_candidata_que_cumple_su_meta_abre_incidencia():
+    from revisor_nocturno import candidatas_que_ganan
+    c = {'clave': 'x', 'texto': 'T', 'meses': 12, 'ventaja_pts': 4.0, 'compras_distintas': 9, 'gana': True}
+    [h] = candidatas_que_ganan({'laboratorio': [c, {**c, 'clave': 'y', 'gana': False}]})
+    assert h['clave'] == 'candidata:x' and '4.0 puntos' in h['por_que']
+    assert candidatas_que_ganan(None) == candidatas_que_ganan({}) == []

@@ -375,6 +375,15 @@ def main() -> int:
     print(f"IBKR historial: órdenes de {len(meses)} meses, {sum(json.loads(m['descripcion'])['ordenes'] for m in meses)} en total"
           if meses else 'IBKR historial: sin órdenes por mes (la consulta no trae «Trades», le faltan campos o no hay cambio)')
 
+    try:
+        import ideas_propias
+        propias = ideas_propias.filas_para_guardar(xml)
+        print(f'IBKR historial: {max(0, len(propias) - 1)} ideas propias medidas')
+    except Exception as e:
+        # Es un añadido: si falla, el historial se guarda igual.
+        propias = []
+        print(f'IBKR historial: ideas propias sin medir ({type(e).__name__})')
+
     sp = sp500_en_base([v['fecha'] for v in valores], datos['moneda'])
     if sp:
         for v in valores:
@@ -386,7 +395,7 @@ def main() -> int:
     sb = Supabase(sb_url, sb_key, usuario)
     try:
         sb.guardar(TABLA_VALOR, valores, 'fecha')
-        sb.guardar(TABLA_MOVIMIENTOS, movimientos + meses, 'id')
+        sb.guardar(TABLA_MOVIMIENTOS, movimientos + meses + propias, 'id')
     except Exception as e:
         print(f'IBKR historial: la escritura en Supabase falló ({type(e).__name__}); la próxima pasada lo completa')
         return 1

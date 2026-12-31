@@ -204,7 +204,7 @@ function Simulacion({ sim, avanzada }: { readonly sim: SimulacionValue; readonly
         habría entrado en Prioridad y con cuánto se habría vendido. Es una simulación, no dinero real.
       </p>
       {sim.cartera && sim.resumen_cartera && (
-        <CarteraFrenteAlSp500 serie={sim.cartera} resumen={sim.resumen_cartera} empresas={empresas} />
+        <CarteraFrenteAlSp500 serie={sim.cartera} resumen={sim.resumen_cartera} empresas={empresas} aPrueba={sim.laboratorio ?? []} />
       )}
       <h2 className="etiqueta-seccion mb-2">Cada operación por separado</h2>
       <CifrasClave cifras={[

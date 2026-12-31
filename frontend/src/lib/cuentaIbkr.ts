@@ -195,3 +195,34 @@ export function ordenesDelAno(movimientos: readonly Movimiento[], ano: number): 
     })
     .sort((a, b) => b.mes.localeCompare(a.mes))
 }
+
+export interface IdeaPropia {
+  readonly simbolo: string
+  readonly entra: string
+  readonly abierta: boolean
+  /** Comprarla el primer día y no tocarla 90 días (%), y el S&P en los mismos días. */
+  readonly eleccion: number | null
+  readonly eleccion_sp: number | null
+  /** Lo ganado operándola, sobre lo más que tuvo invertido (%). */
+  readonly sacado: number | null
+}
+
+export interface GrupoDeIdeas {
+  readonly grupo: string
+  readonly ideas: number
+  readonly basta: boolean
+  readonly mediana: number | null
+  readonly le_ganan: number
+}
+
+/** Tus ideas, sacadas y medidas por `ideas_propias.py` con tus compras de IBKR. */
+export function ideasPropias(movimientos: readonly Movimiento[]): { ideas: IdeaPropia[]; grupos: GrupoDeIdeas[] } {
+  const leer = <T,>(m: Movimiento): T | null => { try { return JSON.parse(m.descripcion ?? '') as T } catch { return null } }
+  const resumen = movimientos.find(m => m.tipo === 'Resumen de ideas')
+  const grupos = resumen ? leer<GrupoDeIdeas[]>(resumen) : null
+  return {
+    ideas: movimientos.filter(m => m.tipo === 'Idea propia').flatMap(m => leer<IdeaPropia>(m) ?? [])
+      .sort((a, b) => b.entra.localeCompare(a.entra)),
+    grupos: Array.isArray(grupos) ? grupos : [],
+  }
+}

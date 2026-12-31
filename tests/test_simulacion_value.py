@@ -181,3 +181,29 @@ def test_la_base_lleva_un_20_por_ciento_de_oro():
     serie = cartera(p, {}, sp, {}, oro)
     assert BASE_ORO_PCT == 20.0
     assert serie[0]['app'] == round(100 * (1 + 0.8 * 0.10 + 0.2 * 0.20), 2) and serie[0]['sp500'] == 110.0
+
+
+def test_el_laboratorio_solo_cuenta_lo_que_pasa_desde_su_inicio():
+    from simulacion_value import LAB_VENTAJA_PTS, cartera, clasificar, laboratorio, subida_3m
+    idx = pd.date_range('2025-06-01', '2028-01-01', freq='MS')
+    precios, filas = {}, []
+    for k in range(6):
+        # Cada empresa cae hasta julio de 2027 y sube después: la candidata espera, la regla no.
+        v = [100.0]
+        for m in idx[1:]:
+            v.append(v[-1] * ((0.90 if m.month % 2 else 0.96) if m < pd.Timestamp('2027-07-01') else 1.06))
+        precios[f'T{k}'] = pd.Series(v, index=idx)
+        for m in pd.date_range('2027-02-01', '2027-12-01', freq='MS'):
+            filas.append({'ticker': f'T{k}', 'mes': m, 'ventas': 15.0, 'z': -1.5, 'pe_up': 40.0, 'dcf_up': 30.0,
+                          'tend': 0.0, 'r3': subida_3m(precios[f'T{k}'], m)})
+        filas.append({**filas[-1], 'mes': pd.Timestamp('2026-12-01'), 'z': 1.0})
+    sp = pd.Series(100.0, index=idx)
+    panel, temas = pd.DataFrame(filas), {f'T{k}': f's{k}' for k in range(6)}
+    regla = clasificar(panel)
+    serie = cartera(regla, precios, sp, temas)
+    [c] = laboratorio(panel, regla, serie, precios, sp, temas, None)
+    assert c['ventaja_pts'] > LAB_VENTAJA_PTS and c['compras_distintas'] == 12
+    assert c['meses'] == 11 and not c['gana']                    # aún no hay un año
+    hasta_2026 = [f for f in serie if f['mes'] < '2027-01']
+    [c] = laboratorio(panel[panel['mes'] < '2027-01-01'], regla[regla['mes'] < '2027-01-01'], hasta_2026, precios, sp, temas, None)
+    assert c['ventaja_pts'] is None and not c['gana']

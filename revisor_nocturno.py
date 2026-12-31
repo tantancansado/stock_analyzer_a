@@ -282,6 +282,17 @@ def incoherencias(coherencia: dict) -> list[dict]:
     return hallazgos
 
 
+def candidatas_que_ganan(simulacion: dict | None) -> list[dict]:
+    """Una regla candidata que ha cumplido su meta en vivo (simulacion_value.laboratorio)."""
+    return [{'clave': f"candidata:{c['clave']}", 'ticker': None, 'tipo': 'candidata',
+             'titulo': f"Laboratorio: «{c['texto']}» ha cumplido su meta",
+             'por_que': (f"En {c['meses']} meses en vivo va {c['ventaja_pts']} puntos por delante de la regla de hoy tras "
+                         f"impuestos, con {c['compras_distintas']} compras distintas. La meta se fijó el 31-dic-2026. Antes "
+                         'de cambiar la regla, repetir el examen con empresas de fuera del universo.'),
+             'cita': json.dumps(c, ensure_ascii=False), 'donde_mirar': 'simulacion_value.CANDIDATAS y value_bands.nota_value'}
+            for c in (simulacion or {}).get('laboratorio') or [] if c.get('gana')]
+
+
 def _limpio(v):
     if isinstance(v, float):
         return None if pd.isna(v) else round(v, 2)
@@ -346,7 +357,7 @@ def hechos(hoy: str, docs: Path = DOCS) -> tuple[dict, list[dict]]:
         'coherencia': {k: v[:3] for k, v in (coherencia.get('detalle') or {}).items() if v},
         'datos_que_van_y_vuelven': [f"{h['ticker']} {h['titulo']}: {h['por_que']}" for h in deterministas],
     }
-    return datos, deterministas + incoherencias(coherencia)
+    return datos, deterministas + incoherencias(coherencia) + candidatas_que_ganan(_json(docs / 'simulacion_value.json'))
 
 
 # ── Claude ───────────────────────────────────────────────────────────────────

@@ -579,6 +579,9 @@ export interface ResumenCartera {
   ultimos_12_meses: TramoCartera | null; invertido_medio_pct: number; meses_sin_ideas: number
 }
 
+/** Una regla candidata que compite en vivo con la de hoy; no cambia nada hasta cumplir su meta. */
+export interface CandidataEnPrueba { clave: string; texto: string; desde: string; meses: number; ventaja_pts: number | null; compras_distintas: number; gana: boolean }
+
 export interface SimulacionValue {
   generado: string
   desde: string
@@ -586,6 +589,7 @@ export interface SimulacionValue {
   /** La cartera entera siguiendo la app (pesos de la app, el resto en el S&P), desde 100. */
   cartera?: PuntoCartera[]
   resumen_cartera?: ResumenCartera | null
+  laboratorio?: CandidataEnPrueba[]
   operaciones: OperacionSimulada[]
   resumen: { todas: TramoSimulacion | null; '2021-23': TramoSimulacion | null; '2024-26': TramoSimulacion | null; abiertas: TramoSimulacion | null }
 }

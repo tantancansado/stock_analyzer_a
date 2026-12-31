@@ -1,5 +1,5 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts'
-import type { PuntoCartera, ResumenCartera } from '../api/client'
+import type { CandidataEnPrueba, PuntoCartera, ResumenCartera } from '../api/client'
 import CifrasClave from './CifrasClave'
 
 /**
@@ -29,12 +29,16 @@ function TooltipCartera({ active, payload }: { active?: boolean; payload?: { pay
   )
 }
 
-export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compacta = false }: {
+const puntos = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('es-ES', { maximumFractionDigits: 1 })} puntos`
+
+export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compacta = false, aPrueba = [] }: {
   readonly serie: PuntoCartera[]
   readonly resumen: ResumenCartera
   readonly empresas: number
   /** En la portada: sin los periodos ni la letra pequeña larga. */
   readonly compacta?: boolean
+  /** Las reglas candidatas que compiten en vivo con la de hoy (simulacion_value.laboratorio). */
+  readonly aPrueba?: readonly CandidataEnPrueba[]
 }) {
   const t = resumen.todo
   if (!t || serie.length < 2) return null
@@ -102,6 +106,20 @@ export default function CarteraFrenteAlSp500({ serie, resumen, empresas, compact
             con todas ellas por igual); el impuesto es una aproximación al 21 % y no cuenta lo que tributa vender parte del S&P para
             comprar cada idea; rebalancea cada mes; y no ve analistas ni noticias.
           </p>
+          <p className="text-mini text-muted-foreground leading-relaxed mt-2">
+            No esperes que se repita sin más. El 31-dic-2026 se pasó la misma regla por otras 736 empresas grandes: en
+            2013-20 dio un 6,4&nbsp;% al año tras impuestos frente al 14,5&nbsp;% del S&P, y en 2021-26, un 15,2&nbsp;% frente
+            al 13,5&nbsp;%. Comprar barato funciona unos años y otros no.
+          </p>
+          {aPrueba.map(c => (
+            <p key={c.clave} className="text-mini text-muted-foreground leading-relaxed mt-2">
+              <span className="text-foreground">A prueba: {c.texto.charAt(0).toLowerCase() + c.texto.slice(1)}.</span>{' '}
+              {c.ventaja_pts == null
+                ? 'Compite con la regla de hoy desde enero de 2027; aún no hay ningún mes cerrado.'
+                : `En ${c.meses} ${c.meses === 1 ? 'mes' : 'meses'}, ${puntos(c.ventaja_pts)} frente a la regla de hoy.`}
+              {' '}Solo entrará si en un año le saca 3 puntos.
+            </p>
+          ))}
         </>
       )}
       {compacta && (

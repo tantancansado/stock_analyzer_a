@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { anoDeCuenta, anosConDatos, dividendosDelAno, ordenesDelAno, type Movimiento, type ValorDiario } from '../lib/cuentaIbkr'
+import { anoDeCuenta, anosConDatos, dividendosDelAno, ideasPropias, ordenesDelAno, type Movimiento, type ValorDiario } from '../lib/cuentaIbkr'
 
 const v = (fecha: string, total: number, sp500: number | null = null): ValorDiario => ({ fecha, total, moneda: 'EUR', sp500 })
 const m = (id: string, fecha: string, tipo: string, importe: number, extra: Partial<Movimiento> = {}): Movimiento =>
@@ -96,6 +96,20 @@ describe('dividendosDelAno', () => {
     expect(d.neto).toBeCloseTo(10.49)
     expect(d.porMes[0]).toBeCloseTo(10.49)
     expect(d.porEmpresa).toEqual([{ simbolo: 'ITUB', neto: expect.closeTo(10.49, 6) }])
+  })
+})
+
+describe('ideasPropias', () => {
+  it('lee las ideas y el resumen, y lo roto no rompe', () => {
+    const idea = { simbolo: 'X', entra: '2026-05-04', abierta: false, eleccion: 5, eleccion_sp: 2, sacado: 1 }
+    const grupo = { grupo: 'Todas', ideas: 12, basta: true, mediana: 3, le_ganan: 7 }
+    const r = ideasPropias([
+      m('idea-X-2026-05-04', '2026-05-04', 'Idea propia', 1, { descripcion: JSON.stringify(idea) }),
+      m('idea-Y', '2026-05-05', 'Idea propia', 1, { descripcion: '{' }),
+      m('ideas-resumen', '2026-12-31', 'Resumen de ideas', 0, { descripcion: JSON.stringify([grupo]) }),
+    ])
+    expect(r).toEqual({ ideas: [idea], grupos: [grupo] })
+    expect(ideasPropias([])).toEqual({ ideas: [], grupos: [] })
   })
 })
 
