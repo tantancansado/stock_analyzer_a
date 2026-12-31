@@ -39,6 +39,19 @@ def test_sin_peso_no_se_compra():
     assert r['serie'][-1]['valor'] == 108.0 and r['posiciones'] == []      # solo la base: 0,8 × 10 %
 
 
+def test_entre_todas_como_mucho_la_mitad_y_sin_vender_nada():
+    """31-dic-2026: con 45 % en ideas, la sexta solo entra por lo que cabe y la séptima no entra;
+    si las compradas suben por encima de la mitad, no se venden."""
+    dias = ['2027-01-04', '2027-01-05', '2027-01-06']
+    n = [f'T{k}' for k in range(7)]
+    c = _cierres(dias, SPY=[100] * 3, GLD=[100] * 3, **{t: [10, 10, 20] for t in n})
+    ops = [{'ticker': t, 'entrada': dias[min(k // 5, 1)], 'precio_entrada': 10.0, 'peso_pct': 9.0,
+            'salida': None, 'precio_salida': None, 'motivo': None} for k, t in enumerate(n)]
+    r = recalcular(ops, c, 20.0, 50.0)
+    assert [f['en_ideas_pct'] for f in r['serie']] == [45.0, 50.0, 66.7]
+    assert len(r['posiciones']) == 6 and 'T6' not in {p['ticker'] for p in r['posiciones']}
+
+
 def test_el_libro_no_cambia_el_peso_ya_apuntado_ni_lo_inventa():
     ideas = pd.DataFrame([
         {'ticker': 'ADBE', 'signal_date': '2026-11-12', 'signal_price': 237.6, 'exit_reason': None},

@@ -144,7 +144,8 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
             oro: pd.Series | None = None) -> list[dict]:
     """La cartera entera siguiendo la app: cada mes, el peso de la app para cada idea en
     Prioridad (position_sizer.peso_completo con su volatilidad, dos como mucho por tema,
-    las más baratas contra su historia) y el resto en el S&P. Rebalanceo mensual.
+    las más baratas contra su historia), entre todas la mitad como mucho (TOPE_IDEAS_PCT), y el
+    resto en la base. Rebalanceo mensual.
 
     Devuelve [{mes, app, sp500, universo, app_neto, invertido, ideas}], índices desde 100:
     «¿me compensa usar la app frente a comprar el S&P?», que es la pregunta de verdad.
@@ -152,7 +153,7 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
     supervivencia, así que la distancia entre la app y él es lo que añade la regla.
     `app_neto` descuenta, de forma aproximada, el impuesto del 21 % sobre lo ganado al
     vender cada idea (con pérdidas compensadas); el S&P comprado no tributa hasta venderse."""
-    from position_sizer import peso_completo
+    from position_sizer import TOPE_IDEAS_PCT, peso_completo
     serie, app, spy, universo, neto = [], 100.0, 100.0, 100.0, 100.0
     posiciones: dict[str, list[float]] = {}          # ticker → [coste, valor], en la cartera bruta
     realizado, arrastre = 0.0, 0.0
@@ -178,7 +179,7 @@ def cartera(p: pd.DataFrame, ajustado: dict[str, pd.Series], sp500: pd.Series, t
                 pesos[t] = w
                 por_tema[tema] = por_tema.get(tema, 0) + 1
         total = sum(pesos.values())
-        escala = 100.0 / total if total > 100 else 1.0
+        escala = TOPE_IDEAS_PCT / total if total > TOPE_IDEAS_PCT else 1.0
         # Lo que deja de estar se vendió al cierre de antes: esa ganancia tributa este año.
         for t in [t for t in posiciones if t not in pesos]:
             coste, valor = posiciones.pop(t)

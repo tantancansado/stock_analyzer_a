@@ -6,6 +6,7 @@ import EmptyState from '../components/EmptyState'
 import PageHeader from '@/components/PageHeader'
 import PageShell from '@/components/PageShell'
 import CifrasClave from '../components/CifrasClave'
+import { TOPE_IDEAS_PCT } from '../lib/hoyEnAcciones'
 
 /**
  * Cuánto poner en cada idea de Value US (position_sizer.py).
@@ -45,6 +46,11 @@ export default function PositionSizing() {
         entran dos como mucho, las más baratas, y del mismo tipo de negocio, otras dos. Observar no recibe dinero nuevo.
       </p>
       <p className="text-cuerpo text-muted-foreground leading-relaxed mb-5 max-w-3xl">
+        <b className="text-foreground">Entre todas las ideas, como mucho el {TOPE_IDEAS_PCT} % de la cartera.</b> Si un día suman más, se
+        recortan todas por igual. Es prudencia: la regla sale bien en las pruebas, pero con una lista de empresas elegida
+        sabiendo cuáles habían ido bien, y hasta noviembre de 2027 la cartera en vivo no dirá si se repite. No hace vender lo que ya tienes.
+      </p>
+      <p className="text-cuerpo text-muted-foreground leading-relaxed mb-5 max-w-3xl">
         <b className="text-foreground">El resto, la base: 80 % en un fondo del S&P 500 y 20 % en oro.</b> No es una apuesta: medido
         desde 2005, el oro no ha costado rentabilidad (10,8 % al año frente a 10,7 %) y ha recortado la peor caída de -51 % a -41 %.
         El riesgo geopolítico no sirve para moverlo: tras meses de riesgo alto, el oro unas décadas hizo lo mismo y otras peor.
@@ -62,7 +68,7 @@ export default function PositionSizing() {
         <>
           <CifrasClave cifras={[
             { etiqueta: 'Ideas con peso', valor: conPeso.length, sub: 'en Prioridad' },
-            { etiqueta: 'Entre todas', valor: total.toLocaleString('es-ES', { maximumFractionDigits: 1 }), unidad: '%', sub: 'de la cartera' },
+            { etiqueta: 'Entre todas', valor: total.toLocaleString('es-ES', { maximumFractionDigits: 1 }), unidad: '%', sub: `de la cartera, ${TOPE_IDEAS_PCT} % como mucho` },
             { etiqueta: 'Fuera por ciclo o tema', valor: porCiclo.length, sub: 'ya hay dos que se mueven igual o del mismo negocio' },
           ]} />
 

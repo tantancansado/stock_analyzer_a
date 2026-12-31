@@ -68,6 +68,12 @@ MAX_POR_TEMA = 2
 # El riesgo geopolítico NO sirve para mover ese 20 %: tras meses de riesgo alto el oro hizo lo
 # mismo que el resto en 2000-09 y peor en 2010-19; solo 2020-26 sale mejor.
 BASE_ORO_PCT = 20.0
+# Entre todas las ideas, como mucho la mitad (31-dic-2026, aprobado por el usuario). Es prudencia,
+# no una mejora medida: con la lista de hoy, elegida sabiendo a quién le fue bien, cuesta 1,6-2,7
+# puntos al año; con listas hechas sin saberlo da 0,5-3,9 más y la peor caída baja del 36-45 %
+# al 26-30 %. Hasta que la cartera modelo diga (nov-2027) cuál de las dos es la de verdad. No
+# hace vender lo que ya se tiene: solo entra menos en lo nuevo.
+TOPE_IDEAS_PCT = 50.0
 SESIONES_MINIMAS = 120       # medio año: con menos, la volatilidad no se conoce
 
 
@@ -171,6 +177,13 @@ def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame) -> p
                     partes.append(f'comparte ciclo con {_lista(otros)}')
                 fila['peso_motivo'] = '; '.join(partes) + '.'
         filas.append(fila)
+    total = sum(f['peso_objetivo_pct'] or 0 for f in filas)
+    if total > TOPE_IDEAS_PCT:
+        for f in filas:
+            if f['peso_objetivo_pct']:
+                f['peso_objetivo_pct'] = max(PESO_MINIMO, math.floor(f['peso_objetivo_pct'] * TOPE_IDEAS_PCT / total * 2) / 2)
+                f['peso_motivo'] += (f' Hoy las ideas sumarían un {_fmt(total)} %: se recortan todas por igual para no '
+                                     f'pasar del {TOPE_IDEAS_PCT:.0f} % de la cartera, y esta queda en {_fmt(f["peso_objetivo_pct"])} %.')
     return pd.DataFrame(filas)
 
 
@@ -197,11 +210,14 @@ def motivos_de_venta(docs: Path = DOCS) -> dict[str, str]:
     return dict(zip(estado['ticker'].astype(str).str.upper(), motivo_de_venta(estado, veredictos)))
 
 
-def peso_de_posicion(peso_actual: float, grupo: str, vol: float | None, venta: str = '') -> dict:
+def peso_de_posicion(peso_actual: float, grupo: str, vol: float | None, venta: str = '',
+                     publicado: float | None = None, motivo_publicado: str = '') -> dict:
     """Qué peso debería tener una posición que ya se tiene, y qué hacer.
 
     `grupo`: PRIORIDAD / OBSERVAR / '' (fuera de la lista o fuera del universo).
     `venta`: el motivo de `motivos_de_venta` si fue Prioridad y ya no lo es.
+    `publicado`: el peso de `pesos_de_ideas` (topes por ciclo, por tema y del total). Hasta ahí se
+    puede subir; el techo no lo mira, porque esos topes no hacen vender lo que ya se tiene.
     Devuelve {objetivo, techo, accion, motivo}; accion es AÑADIR, MANTENER, REDUCIR o VENDER.
     """
     if venta:
@@ -212,11 +228,14 @@ def peso_de_posicion(peso_actual: float, grupo: str, vol: float | None, venta: s
         return {'objetivo': None, 'techo': None, 'accion': 'MANTENER',
                 'motivo': 'Sin un año de precios no se conoce su riesgo: sin peso calculado.'}
     if grupo == 'PRIORIDAD':
-        objetivo, techo = completo, completo * 2
+        objetivo, techo = completo if publicado is None else min(completo, publicado), completo * 2
         if peso_actual > techo:
             return {'objetivo': objetivo, 'techo': techo, 'accion': 'REDUCIR',
                     'motivo': f'Pesa un {_fmt(peso_actual)} %, más del doble de una posición completa para su riesgo '
-                              f'({_fmt(objetivo)} %): recorta hasta {_fmt(techo)} %.'}
+                              f'({_fmt(completo)} %): recorta hasta {_fmt(techo)} %.'}
+        if objetivo == 0:
+            return {'objetivo': objetivo, 'techo': techo, 'accion': 'MANTENER',
+                    'motivo': f'Sigue en Prioridad, sin dinero nuevo. {motivo_publicado}'.strip()}
         if peso_actual < objetivo - 0.5:
             return {'objetivo': objetivo, 'techo': techo, 'accion': 'AÑADIR',
                     'motivo': f'Es Prioridad y pesa un {_fmt(peso_actual)} %: puedes subir hasta {_fmt(objetivo)} %.'}

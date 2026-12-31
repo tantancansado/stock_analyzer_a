@@ -110,12 +110,14 @@ export default function Hoy() {
   const modelo = resultados.data?.modelo
   const en = cot.data && modelo
     ? enAcciones(positions, comprar.map(r => ({ ticker: r.ticker, pesoPct: peso.get(r.ticker)?.peso_objetivo_pct ?? 0 })),
-                 ventas.map(v => v.ticker), cot.data, modelo.base_oro_pct)
+                 ventas.map(v => v.ticker), cot.data, modelo.base_oro_pct,
+                 [...prioridad.map(r => r.ticker), ...ideas.filter(i => i.abierta).map(i => i.ticker)])
     : null
   const enAccionesDe = (t: string) => {
     const c = en?.compras[t]
     if (!c) return undefined
     if (c.acciones > 0) return `Para tu cartera: ${c.acciones.toLocaleString('es-ES')} acciones (≈ ${euros(c.importeEur)})`
+    if (c.sinHueco) return 'Ya tienes la mitad de la cartera en ideas de la app: de momento, nada más'
     return c.yaTienesEur > 0 ? 'Ya tienes lo que le toca' : 'Con tu cartera, no llega a una acción'
   }
 

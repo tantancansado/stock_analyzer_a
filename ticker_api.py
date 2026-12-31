@@ -4165,6 +4165,12 @@ def _casa_para_cartera() -> dict:
         for t, r in lista.iterrows():
             grupo = str(r.get('value_grupo') or '')
             casa.setdefault(t, {})['value_grupo'] = grupo if grupo in ('PRIORIDAD', 'OBSERVAR') else ''
+    # El peso publicado, con sus topes: Mi cartera no puede decir «sube al 9 %» donde la portada dice 6.
+    pesos = _load_csv(DOCS / 'position_sizing.csv')
+    if 'peso_objetivo_pct' in pesos.columns:
+        for t, r in pesos.iterrows():
+            if pd.notna(r['peso_objetivo_pct']):
+                casa.setdefault(t, {}).update(peso_publicado=float(r['peso_objetivo_pct']), peso_publicado_motivo=str(r.get('peso_motivo') or ''))
     # Lo que fue Prioridad se vende cuando deja de serlo, no al objetivo (11-nov-2026).
     import position_sizer as ps
     for t, motivo in ps.motivos_de_venta(DOCS).items():
@@ -4196,9 +4202,10 @@ def _pesos_de_cartera(enriched: list[dict], casa: dict) -> list[str]:
         _logger.warning('Sin precios para el peso de la cartera: %s', e)
         vol, corr = pd.Series(dtype=float), pd.DataFrame()
     for p in acciones:
-        v = vol.get(p['ticker'])
+        v, datos = vol.get(p['ticker']), casa.get(p['ticker'], {})
         s = ps.peso_de_posicion(p['portfolio_pct'], p['value_grupo'], None if v is None else float(v),
-                                venta=casa.get(p['ticker'], {}).get('motivo_venta', ''))
+                                venta=datos.get('motivo_venta', ''), publicado=datos.get('peso_publicado'),
+                                motivo_publicado=datos.get('peso_publicado_motivo', ''))
         p.update(volatility_pct=None if v is None else round(float(v), 1), peso_objetivo_pct=s['objetivo'],
                  peso_techo_pct=s['techo'], peso_accion=s['accion'], peso_motivo=s['motivo'])
         # «Deberías tener»: subir al objetivo, bajar al techo, nada o quedarse donde está.

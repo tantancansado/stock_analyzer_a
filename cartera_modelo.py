@@ -4,7 +4,8 @@ cuando empezó la regla de Prioridad de hoy. Es lo que decide si el usuario pued
 
 - Cada idea de Prioridad se compra el día que entra (el registro de portfolio_tracker), con el
   peso que la app le daba ESE día (position_sizing.csv); con peso 0 (tope por ciclo o por tema)
-  no se compra. Se vende el día que la regla dice vender, al precio de ese día.
+  no se compra, y si con ella las ideas pasaran de la mitad de la cartera, solo entra lo que cabe
+  (position_sizer.TOPE_IDEAS_PCT, 31-dic-2026; hasta ese día nunca pasaron del 44 %). Se vende el día que la regla dice vender, al precio de ese día.
 - Lo que no está en ideas va a la base: 80 % S&P (SPY) y 20 % oro (GLD), position_sizer.BASE_ORO_PCT.
   El dinero de cada compra sale de la base, y el de cada venta vuelve a ella. Sin rebalanceos.
 - El libro de operaciones solo crece: el peso de una idea se apunta el día que entra y no se
@@ -59,7 +60,7 @@ def libro(ideas: pd.DataFrame, anterior: list[dict], pesos_hoy: dict[str, float]
     return out
 
 
-def recalcular(operaciones: list[dict], cierres: pd.DataFrame, base_oro_pct: float) -> dict:
+def recalcular(operaciones: list[dict], cierres: pd.DataFrame, base_oro_pct: float, tope_ideas_pct: float = 100.0) -> dict:
     """Valor de cada día desde el inicio. `cierres`: columnas SPY, GLD y cada ticker, índice de días."""
     dias = cierres.index[cierres.index >= pd.Timestamp(INICIO)]
     if len(dias) == 0:
@@ -112,8 +113,11 @@ def recalcular(operaciones: list[dict], cierres: pd.DataFrame, base_oro_pct: flo
                 continue
             hechas.add(clave)
             if (o.get('peso_pct') or 0) > 0 and not (o.get('salida') and o['salida'] <= dia):
-                total = valor_base(d) + sum(p['unidades'] * (precio(t, d) or p['precio']) for (t, _), p in en_cartera.items())
-                importe = min(total * o['peso_pct'] / 100, valor_base(d))
+                en_ideas = sum(p['unidades'] * (precio(t, d) or p['precio']) for (t, _), p in en_cartera.items())
+                total = valor_base(d) + en_ideas
+                importe = min(total * o['peso_pct'] / 100, valor_base(d), total * tope_ideas_pct / 100 - en_ideas)
+                if importe <= 0:
+                    continue
                 de_la_base(importe, d)
                 en_cartera[(o['ticker'], o['entrada'])] = {'unidades': importe / o['precio_entrada'], 'coste': importe,
                                                           'precio': o['precio_entrada']}
@@ -176,8 +180,8 @@ def main() -> None:
         return
     cierres = crudo if isinstance(crudo, pd.DataFrame) else crudo.to_frame()
     cierres.index = pd.to_datetime(cierres.index).tz_localize(None)
-    from position_sizer import BASE_ORO_PCT
-    r = recalcular(ops, cierres.dropna(subset=['SPY', 'GLD']), BASE_ORO_PCT)
+    from position_sizer import BASE_ORO_PCT, TOPE_IDEAS_PCT
+    r = recalcular(ops, cierres.dropna(subset=['SPY', 'GLD']), BASE_ORO_PCT, TOPE_IDEAS_PCT)
     salida = {'generado': hoy, 'inicio': INICIO, 'base_oro_pct': BASE_ORO_PCT, 'operaciones': ops, **r,
               'criterio': criterio(r['serie'], r['realizado'])}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False))

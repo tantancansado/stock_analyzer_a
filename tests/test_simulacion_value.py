@@ -91,6 +91,15 @@ def test_la_cartera_pone_el_peso_de_la_app_y_el_resto_en_el_sp500():
     assert serie[-1]['sp500'] == 102.0
 
 
+def test_entre_todas_las_ideas_como_mucho_la_mitad():
+    from simulacion_value import cartera
+    idx = pd.date_range('2023-01-01', periods=15, freq='MS')
+    precios = {f'T{k}': pd.Series([100 * (1.0866 if i % 2 else 1.0) for i in range(15)], index=idx) for k in range(8)}
+    p = pd.DataFrame([{'ticker': t, 'mes': idx[-1], 'prio': True, 'z': -2.0} for t in precios])
+    serie = cartera(p, precios, pd.Series(100.0, index=idx), {t: t for t in precios})
+    assert serie[-1]['ideas'] == 8 and serie[-1]['invertido'] == 50.0
+
+
 def test_sin_ideas_el_mes_va_entero_al_sp500():
     from simulacion_value import cartera
     idx = pd.date_range('2024-01-01', periods=3, freq='MS')

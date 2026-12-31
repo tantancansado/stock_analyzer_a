@@ -46,6 +46,17 @@ describe('Qué hacer hoy en acciones y euros', () => {
     expect(r.totalEur).toBeCloseTo(10800)
   })
 
+  it('entre todas las ideas, como mucho la mitad: lo que ya tienes en ellas cuenta', () => {
+    // CSPX 10.800 € + AAPL 40 × 180 = 7.200 € → total 18.000 €, tope 9.000 €: caben 1.800 €
+    const mias = [{ ticker: 'CSPX', shares: 20 }, { ticker: 'AAPL', shares: 40 }]
+    const pide = [{ ticker: 'PAYX', pesoPct: 20 }]
+    expect(enAcciones(mias, pide, [], cot, 20).compras.PAYX.acciones).toBe(40)                    // AAPL no es idea de la app
+    expect(enAcciones(mias, pide, [], cot, 20, ['PAYX', 'AAPL']).compras.PAYX.acciones).toBe(20)
+    expect(enAcciones(mias, pide, ['AAPL'], cot, 20, ['PAYX', 'AAPL']).compras.PAYX.acciones).toBe(40)   // si toca venderla, deja sitio
+    const lleno = enAcciones([{ ticker: 'CSPX', shares: 20 }, { ticker: 'AAPL', shares: 80 }], pide, [], cot, 20, ['PAYX', 'AAPL'])
+    expect(lleno.compras.PAYX).toMatchObject({ acciones: 0, sinHueco: true })
+  })
+
   it('sin cartera, no hay compras en acciones', () => {
     const r = enAcciones([], [{ ticker: 'PAYX', pesoPct: 10 }], [], cot, 20)
     expect(r.compras).toEqual({})

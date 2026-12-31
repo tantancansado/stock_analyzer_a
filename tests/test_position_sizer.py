@@ -136,3 +136,29 @@ def test_como_mucho_dos_por_tema():
     assert r.loc['ADBE', 'peso_objetivo_pct'] > 0 and r.loc['PAYX', 'peso_objetivo_pct'] > 0
     assert r.loc['ADSK', 'peso_objetivo_pct'] == 0
     assert 'mismo tipo de negocio (Software - Application), ADBE y PAYX' in r.loc['ADSK', 'peso_motivo']
+
+
+def test_entre_todas_como_mucho_la_mitad():
+    """31-dic-2026: ocho ideas al 9 % serían un 72 %. Se recortan todas por igual, y la fila lo dice."""
+    n = [f'T{k}' for k in range(8)]
+    vol, corr = pd.Series(34.0, index=n), pd.DataFrame(0.1, index=n, columns=n)
+    r = ps.pesos_de_ideas(_lista(*[(t, 'PRIORIDAD', 90 - k) for k, t in enumerate(n)], ('X', 'OBSERVAR', 50)), vol, corr).set_index('ticker')
+    assert (r.loc[n, 'peso_objetivo_pct'] == 6.0).all() and r['peso_objetivo_pct'].sum() <= ps.TOPE_IDEAS_PCT
+    assert 'sumarían un 72 %' in r.loc['T0', 'peso_motivo'] and 'queda en 6 %' in r.loc['T0', 'peso_motivo']
+    pocas = ps.pesos_de_ideas(_lista(*[(t, 'PRIORIDAD', 90) for t in n[:5]]), vol, corr)
+    assert (pocas['peso_objetivo_pct'] == 9.0).all() and not pocas['peso_motivo'].str.contains('sumarían').any()
+
+
+def test_mi_cartera_sube_hasta_el_peso_publicado_y_el_tope_no_hace_vender():
+    r = ps.peso_de_posicion(2.0, 'PRIORIDAD', 34.0, publicado=6.0)
+    assert r['accion'] == 'AÑADIR' and 'hasta 6 %' in r['motivo']
+    assert ps.peso_de_posicion(15.0, 'PRIORIDAD', 34.0, publicado=6.0)['accion'] == 'MANTENER'     # techo, 18
+    r = ps.peso_de_posicion(2.0, 'PRIORIDAD', 34.0, publicado=0.0, motivo_publicado='Ya hay 2 del mismo tipo de negocio.')
+    assert r['accion'] == 'MANTENER' and 'sin dinero nuevo. Ya hay 2' in r['motivo']
+
+
+def test_la_portada_usa_el_mismo_tope():
+    import re
+    from pathlib import Path
+    ts = (Path(__file__).parent.parent / 'frontend/src/lib/hoyEnAcciones.ts').read_text()
+    assert float(re.search(r'TOPE_IDEAS_PCT = (\d+)', ts).group(1)) == ps.TOPE_IDEAS_PCT
