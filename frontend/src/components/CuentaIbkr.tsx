@@ -195,7 +195,7 @@ function LoQueTeFunciona({ ideas, grupos, mas }: { readonly ideas: readonly Idea
     <section aria-labelledby="lo-que-te-funciona">
       <h3 id="lo-que-te-funciona" className="etiqueta-seccion mb-2">Tus ideas, medidas</h3>
       <p className="text-apoyo text-foreground mb-3">
-        De {todas.ideas} empresas que compraste hace más de 90 días, {todas.le_ganan} subieron más que el S&P 500 en los
+        De {todas.ideas} ideas de compra con más de 90 días, {todas.le_ganan} subieron más que el S&P 500 en los
         90 días siguientes.
       </p>
       <ul className="glass rounded-2xl divide-y divide-border/30 text-apoyo">
