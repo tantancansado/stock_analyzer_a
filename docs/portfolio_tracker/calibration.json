@@ -1,30 +1,30 @@
 {
   "score_buckets": [
     {
-      "count": 147,
-      "win_rate": 77.6,
-      "ci_low": 70.2,
-      "ci_high": 83.5,
-      "avg_return": 10.68,
-      "median_return": 14.62,
+      "count": 150,
+      "win_rate": 78.0,
+      "ci_low": 70.7,
+      "ci_high": 83.9,
+      "avg_return": 10.98,
+      "median_return": 14.84,
       "range": "50-55"
     },
     {
-      "count": 159,
-      "win_rate": 84.9,
-      "ci_low": 78.5,
-      "ci_high": 89.6,
-      "avg_return": 15.35,
-      "median_return": 16.91,
+      "count": 160,
+      "win_rate": 85.0,
+      "ci_low": 78.7,
+      "ci_high": 89.7,
+      "avg_return": 15.57,
+      "median_return": 17.1,
       "range": "55-60"
     },
     {
-      "count": 157,
-      "win_rate": 83.4,
-      "ci_low": 76.8,
-      "ci_high": 88.4,
-      "avg_return": 17.6,
-      "median_return": 18.46,
+      "count": 158,
+      "win_rate": 83.5,
+      "ci_low": 77.0,
+      "ci_high": 88.5,
+      "avg_return": 17.53,
+      "median_return": 18.4,
       "range": "60-65"
     },
     {
@@ -57,12 +57,12 @@
   ],
   "regime_analysis": [
     {
-      "count": 607,
-      "win_rate": 78.6,
-      "ci_low": 75.1,
-      "ci_high": 81.7,
-      "avg_return": 18.1,
-      "median_return": 15.5,
+      "count": 612,
+      "win_rate": 78.8,
+      "ci_low": 75.3,
+      "ci_high": 81.8,
+      "avg_return": 18.17,
+      "median_return": 15.56,
       "regime": "CONFIRMED_UPTREND"
     },
     {
@@ -77,20 +77,20 @@
   ],
   "sector_calibration": [
     {
-      "count": 364,
+      "count": 366,
       "win_rate": 91.5,
       "ci_low": 88.2,
-      "ci_high": 93.9,
-      "avg_return": 23.63,
+      "ci_high": 94.0,
+      "avg_return": 23.62,
       "median_return": 18.4,
       "sector": "Financial Services"
     },
     {
-      "count": 30,
-      "win_rate": 83.3,
-      "ci_low": 66.4,
-      "ci_high": 92.7,
-      "avg_return": 18.24,
+      "count": 32,
+      "win_rate": 84.4,
+      "ci_low": 68.2,
+      "ci_high": 93.1,
+      "avg_return": 19.11,
       "median_return": 27.7,
       "sector": "Healthcare"
     },
@@ -113,12 +113,12 @@
       "sector": "Communication Services"
     },
     {
-      "count": 129,
-      "win_rate": 62.0,
-      "ci_low": 53.4,
-      "ci_high": 69.9,
-      "avg_return": 1.47,
-      "median_return": 3.58,
+      "count": 130,
+      "win_rate": 62.3,
+      "ci_low": 53.7,
+      "ci_high": 70.2,
+      "avg_return": 1.66,
+      "median_return": 3.9,
       "sector": "Industrials"
     },
     {
@@ -187,37 +187,37 @@
       "range": "0-3%"
     },
     {
-      "count": 161,
-      "win_rate": 59.6,
-      "ci_low": 51.9,
-      "ci_high": 66.9,
-      "avg_return": 4.58,
-      "median_return": 6.25,
+      "count": 164,
+      "win_rate": 60.4,
+      "ci_low": 52.7,
+      "ci_high": 67.5,
+      "avg_return": 4.93,
+      "median_return": 6.68,
       "range": "3-6%"
     },
     {
-      "count": 69,
-      "win_rate": 91.3,
-      "ci_low": 82.3,
+      "count": 70,
+      "win_rate": 91.4,
+      "ci_low": 82.5,
       "ci_high": 96.0,
-      "avg_return": 53.25,
-      "median_return": 15.99,
+      "avg_return": 52.68,
+      "median_return": 15.28,
       "range": "6-12%"
     },
     {
-      "count": 45,
+      "count": 46,
       "win_rate": 100.0,
-      "ci_low": 92.1,
+      "ci_low": 92.3,
       "ci_high": 100.0,
-      "avg_return": 16.73,
-      "median_return": 16.69,
+      "avg_return": 17.46,
+      "median_return": 16.95,
       "range": "12%+"
     }
   ],
-  "total_completed": 766,
+  "total_completed": 771,
   "poblacion": "VALUE US, todo el historico (incluye el periodo anterior al filtrado correcto)",
   "muestra_desde": "2026-02-26",
-  "muestra_hasta": "2026-05-07",
+  "muestra_hasta": "2026-07-03",
   "horizon": "180d",
-  "generated_at": "2026-12-30T07:11:49.553279"
+  "generated_at": "2026-12-31T07:05:39.123314"
 }
