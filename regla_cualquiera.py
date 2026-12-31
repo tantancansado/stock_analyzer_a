@@ -132,7 +132,7 @@ def trimestre_yoy(ventas_trimestrales: pd.Series) -> float | None:
 def veredicto(ticker: str) -> dict:
     import requests
     import yfinance as yf
-    from cuentas_sec import hechos_de_companyfacts, td_desde_hechos
+    from cuentas_sec import hechos_de_companyfacts, td_desde_hechos, ventas_al_dia
 
     t = ticker.upper().strip()
     ciks = json.loads(CIKS.read_text())
@@ -143,7 +143,8 @@ def veredicto(ticker: str) -> dict:
                           'ventas de 500 M$ o más algún año)'}
     r = requests.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(ficha['cik']):010d}.json", headers=UA, timeout=30)
     r.raise_for_status()
-    hechos = hechos_de_companyfacts(r.json())
+    cf = r.json()
+    hechos = hechos_de_companyfacts(cf)
     yt = yf.Ticker(t)
     res = td_desde_hechos(hechos, yt.splits)
     if not res:
@@ -161,9 +162,13 @@ def veredicto(ticker: str) -> dict:
     try:
         from financial_cross_check import con_ventas
         q = con_ventas(yt.quarterly_income_stmt)
-        trimestre = trimestre_yoy(q.loc['Total Revenue']) if q is not None and 'Total Revenue' in q.index else None
+        fila = q.loc['Total Revenue'].dropna() if q is not None and 'Total Revenue' in q.index else pd.Series(dtype=float)
+        trimestre, fin = trimestre_yoy(fila), max(fila.index, default=None)
     except Exception:
-        trimestre = None
+        trimestre = fin = None
+    nuevas = ventas_al_dia(t, trimestre, fin, hoy, cuentas=lambda _: cf)
+    if nuevas:
+        trimestre = nuevas[0]
     objetivo = info.get('targetMeanPrice')
     analistas = (float(objetivo) / precio - 1) * 100 if objetivo and (info.get('numberOfAnalystOpinions') or 0) > 0 else None
     roe = info.get('returnOnEquity')

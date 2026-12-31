@@ -23,6 +23,7 @@ import random
 import argparse
 from typing import Dict, List, Optional
 
+from cuentas_sec import ventas_al_dia
 from currency_normalizer import normalize_info
 from value_bands import PER_ANCLA_MAX, PER_ANCLA_MIN, UPSIDE_ALTO, UPSIDE_PE_ABSURDO
 from financial_cross_check import (con_ventas, derive_from_statements, check_coherence, mismo_periodo_hace,
@@ -270,7 +271,7 @@ def ventas_con_memoria(crec, fuente: str, trimestre, anterior: Optional[tuple], 
     if fuente != 'Operating Revenue' or not anterior:
         return hoy_dato
     c_ant, f_ant, t_ant, fecha_ant = anterior
-    if (f_ant == 'Total Revenue' and c_ant is not None and not pd.isna(c_ant) and t_ant and fecha_ant
+    if (f_ant in ('Total Revenue', 'SEC') and c_ant is not None and not pd.isna(c_ant) and t_ant and fecha_ant
             and 0 <= (hoy - fecha_ant).days <= VENTAS_VALIDAS_DIAS
             and (trimestre is None or t_ant >= trimestre)):
         return {'rev_growth_yoy': float(c_ant), 'ventas_fuente': f_ant,
@@ -690,9 +691,16 @@ class FundamentalScorer:
                 growth_score.get('rev_growth_yoy'), financials.get('ventas_de', 'Total Revenue'),
                 _ultimo_periodo_con_ventas(financials.get('quarterly_financials')),
                 self._ventas_anterior(ticker), self.as_of_date_dt.date())
+            # Yahoo se deja a veces el último trimestre: STZ seguía en mayo (-3,3 %) en diciembre.
+            nuevas = None if self.as_of_date else ventas_al_dia(
+                ticker, ventas_meta['rev_growth_yoy'], ventas_meta['ventas_trimestre'], self.as_of_date_dt.date())
+            if nuevas:
+                ventas_meta.update(rev_growth_yoy=nuevas[0], ventas_fuente='SEC',
+                                   ventas_trimestre=nuevas[1].isoformat())
             if ventas_meta['rev_growth_yoy'] != growth_score.get('rev_growth_yoy'):
-                print(f"   ↩️  ventas: {growth_score.get('rev_growth_yoy')} solo con «Operating Revenue»; "
-                      f"se queda {ventas_meta['rev_growth_yoy']} del {ventas_meta['ventas_fecha']}")
+                print(f"   ↩️  ventas: {growth_score.get('rev_growth_yoy')} en Yahoo hoy; se publica "
+                      f"{ventas_meta['rev_growth_yoy']} ({ventas_meta['ventas_fuente']}, "
+                      f"trimestre {ventas_meta['ventas_trimestre']})")
                 growth_score['rev_growth_yoy'] = ventas_meta['rev_growth_yoy']
                 growth_score.setdefault('details', {})['revenue_growth_yoy'] = ventas_meta['rev_growth_yoy']
 
@@ -1715,6 +1723,7 @@ class FundamentalScorer:
             # Value Quality Metrics
             'fcf_yield_pct': None,
             'fcf_per_share': None,
+            'fcf_hasta': None,
             'fcf_minoritarios_pct': None,
             'dividend_yield_pct': None,
             'payout_ratio_pct': None,
@@ -2113,6 +2122,7 @@ class FundamentalScorer:
             # FCF
             'fcf_yield_pct': None,
             'fcf_per_share': None,
+            'fcf_hasta': None,
             'fcf_minoritarios_pct': None,
             # Dividends
             'dividend_yield_pct': None,
@@ -2149,6 +2159,7 @@ class FundamentalScorer:
             # ── FCF YIELD ──────────────────────────────────────────────
             fcf = fcf_fiable(info)
             shares = info.get('sharesOutstanding')
+            result['fcf_hasta'] = info.get('fcfHasta')
             if fcf and market_cap and market_cap > 0:
                 result['fcf_yield_pct'] = round((float(fcf) / float(market_cap)) * 100, 2)
             # `fcf_per_share` sale del YIELD y del PRECIO, no de dividir el FCF

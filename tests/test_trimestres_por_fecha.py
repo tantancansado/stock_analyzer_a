@@ -133,6 +133,10 @@ class TestLasDosVersionesDeYahoo:
         m = fs.ventas_con_memoria(2.0, 'Total Revenue', self.SEP, self.TOTAL_AYER, self.HOY)
         assert m['rev_growth_yoy'] == 2.0 and m['ventas_fecha'] == '2026-12-18'
 
+    def test_la_operativa_tampoco_pisa_a_la_sec(self):
+        m = fs.ventas_con_memoria(2.4, 'Operating Revenue', self.SEP, (-1.3, 'SEC') + self.TOTAL_AYER[2:], self.HOY)
+        assert m['rev_growth_yoy'] == -1.3 and m['ventas_fuente'] == 'SEC'
+
     def test_la_memoria_caduca(self):
         viejo = (-1.3, 'Total Revenue', self.SEP, pd.Timestamp('2026-08-01').date())
         m = fs.ventas_con_memoria(2.4, 'Operating Revenue', self.SEP, viejo, self.HOY)

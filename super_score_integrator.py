@@ -298,7 +298,7 @@ class SuperScoreIntegrator:
             'shares_change_es_gasto',
             'dividend_rate',
             # Value Quality Metrics (FCF, dividends, buyback, earnings timing)
-            'fcf_yield_pct', 'fcf_per_share', 'fcf_minoritarios_pct',
+            'fcf_yield_pct', 'fcf_per_share', 'fcf_hasta', 'fcf_minoritarios_pct',
             'dividend_yield_pct', 'payout_ratio_pct', 'five_yr_avg_dividend_yield_pct',
             'buyback_active', 'shares_change_pct',
             'interest_coverage', 'interest_coverage_base', 'interest_coverage_ebit',

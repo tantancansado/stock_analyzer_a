@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import time
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -215,6 +216,157 @@ def corregir_ventas_financieras(datos: dict, sectores: dict, ciks: dict, bajar=_
                               for n in (3, 5, 7) if str(int(ultimo) - n) in sec}
         corregidas.append(t)
     return corregidas, quitadas
+
+
+# ── Lo último publicado, cuando Yahoo no lo tiene (31-dic-2026) ──────────────
+# Yahoo deja a veces el último trimestre vacío semanas después de publicarse, y la app
+# seguía con lo anterior sin decirlo. Ese día: STZ «ventas cayendo -3,3 %» con el trimestre
+# de agosto en +6,1; AMZN con la caja libre del ejercicio 2025 (+7.700 M$) cuando la de doce
+# meses era de -46.900; y 26 de 144 con la caja libre de hace un trimestre o más. Pasados
+# estos días puede haber uno nuevo, y se mira. Solo se usa la SEC si en el periodo que los
+# dos tienen dicen lo mismo: JKHY capitaliza software que la SEC pone en otra partida.
+DIAS_SIN_TRIMESTRE = 110
+FORMAS_DE_PERIODO = FORMAS_ANUALES | {'10-Q', '10-Q/A', '10-QT', '10-QT/A'}
+FLUJO = 'NetCashProvidedByUsedInOperatingActivities'
+CAPEX = ('PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets',
+         'PaymentsToAcquireOtherPropertyPlantAndEquipment', 'PaymentsForCapitalImprovements')
+MISMA_CLASE = {'GOOG': 'GOOGL'}
+CIKS = Path(__file__).parent / 'data' / 'cik_por_ticker.json'
+UN_TRIMESTRE = (75, 125)        # KR y PEP tienen uno de 16 semanas
+TODAS_LAS_VENTAS = VENTAS + ('RevenuesNetOfInterestExpense',)       # la de AXP
+
+
+@lru_cache(maxsize=2)
+def _cuentas(ticker: str) -> dict | None:
+    ficha = json.loads(CIKS.read_text()).get(MISMA_CLASE.get(ticker, ticker))
+    return _companyfacts(int(ficha['cik'])) if ficha else None
+
+
+def _periodos(cf: dict, etiqueta_: str) -> dict[tuple, float]:
+    """{(inicio, fin): valor} de los informes trimestrales y anuales; lo último publicado."""
+    unidades = (((cf.get('facts') or {}).get('us-gaap') or {}).get(etiqueta_) or {}).get('units') or {}
+    ultimo: dict[tuple, dict] = {}
+    for h in unidades.get('USD') or []:
+        if 'start' in h and h.get('form') in FORMAS_DE_PERIODO:
+            k = (h['start'], h['end'])
+            if k not in ultimo or str(h.get('filed', '')) >= str(ultimo[k].get('filed', '')):
+                ultimo[k] = h
+    return {(pd.Timestamp(i), pd.Timestamp(f)): float(h['val']) for (i, f), h in ultimo.items()}
+
+
+def _hace_un_anio(serie: dict[pd.Timestamp, float], fin: pd.Timestamp) -> float | None:
+    cerca = [f for f in serie if abs((fin - f).days - 365) <= 12]
+    return serie[cerca[0]] if cerca else None
+
+
+def _trimestres(periodos: dict[tuple, float]) -> dict[pd.Timestamp, float]:
+    """{fin: valor del trimestre}. El cuarto no se publica suelto: el año menos nueve meses."""
+    out = {f: v for (i, f), v in periodos.items() if UN_TRIMESTRE[0] <= (f - i).days <= UN_TRIMESTRE[1]}
+    for (i, f), v in periodos.items():
+        if DIAS_ANUAL[0] <= (f - i).days <= DIAS_ANUAL[1] and f not in out:
+            for (i2, f2), v2 in periodos.items():
+                if i2 == i and UN_TRIMESTRE[0] <= (f - f2).days <= UN_TRIMESTRE[1]:
+                    out[f] = v - v2
+    return out
+
+
+def _doce_meses(periodos: dict[tuple, float]) -> dict[pd.Timestamp, float]:
+    """{fin: doce meses}: el ejercicio, más lo que va del siguiente, menos lo mismo del anterior."""
+    anios = {(i, f): v for (i, f), v in periodos.items() if DIAS_ANUAL[0] <= (f - i).days <= DIAS_ANUAL[1]}
+    out = {f: v for (_, f), v in anios.items()}
+    for (i, f), v in anios.items():
+        for (i2, f2), v2 in periodos.items():
+            if 0 <= (i2 - f).days <= 7 and (f2 - i2).days < DIAS_ANUAL[0] and f2 not in out:
+                antes = [v3 for (i3, f3), v3 in periodos.items()
+                         if abs((i3 - i).days) <= 7 and abs((f2 - f3).days - 365) <= 12]
+                if antes:
+                    out[f2] = v + v2 - antes[0]
+    return out
+
+
+def _el_de(serie: dict[pd.Timestamp, float], dia) -> float | None:
+    """El valor del periodo que acaba ese día: Yahoo lo lleva a fin de mes y la SEC no."""
+    cerca = [f for f in serie if dia is not None and abs((f - pd.Timestamp(dia)).days) <= 20]
+    return serie[min(cerca, key=lambda f: abs((f - pd.Timestamp(dia)).days))] if cerca else None
+
+
+def crecimiento_por_trimestre(cf: dict) -> dict[pd.Timestamp, float]:
+    """{fin: % de ventas frente al trimestre de hace un año}, con la etiqueta que tenga el
+    último trimestre; con varias, la mayor (una parcial no es el total)."""
+    series = [s for s in (_trimestres(_periodos(cf, e)) for e in TODAS_LAS_VENTAS) if s]
+    if not series:
+        return {}
+    ultimo = max(max(s) for s in series)
+    s = max((s for s in series if ultimo in s), key=lambda s: s[ultimo])
+    pares = {f: (v, _hace_un_anio(s, f)) for f, v in s.items()}
+    return {f: round((v / a - 1) * 100, 1) for f, (v, a) in pares.items() if a and a > 0}
+
+
+def _toca_mirar(dia, hoy) -> bool:
+    return dia is None or (pd.Timestamp(hoy) - pd.Timestamp(dia)).days > DIAS_SIN_TRIMESTRE
+
+
+def ventas_al_dia(ticker: str, crecimiento: float | None, trimestre, hoy, cuentas=_cuentas) -> tuple | None:
+    """(crecimiento, fin) del último trimestre según la SEC, si es más nuevo que el de Yahoo."""
+    if crecimiento is not None and not _toca_mirar(trimestre, hoy):
+        return None
+    sec = crecimiento_por_trimestre(cuentas(ticker) or {})
+    if not sec or (pd.Timestamp(hoy) - max(sec)).days > 2 * DIAS_SIN_TRIMESTRE:
+        return None
+    fin = max(sec)
+    if crecimiento is not None:
+        mismo = _el_de(sec, trimestre)
+        if (fin - pd.Timestamp(trimestre)).days <= 20 or mismo is None or abs(mismo - crecimiento) > 1:
+            return None
+    return sec[fin], fin.date()
+
+
+def flujo_al_dia(ticker: str, flujo: float, capex: float, hasta, hoy, cuentas=_cuentas) -> tuple | None:
+    """(flujo operativo, capex, fin) de doce meses según la SEC, si son más nuevos que los de Yahoo."""
+    if hasta is None or not _toca_mirar(hasta, hoy):
+        return None
+    cf = cuentas(ticker) or {}
+    flujos = _doce_meses(_periodos(cf, FLUJO))
+    for e in CAPEX:
+        inversion = _doce_meses(_periodos(cf, e))
+        f0, c0 = _el_de(flujos, hasta), _el_de(inversion, hasta)
+        nuevos = [f for f in flujos if f in inversion and (f - pd.Timestamp(hasta)).days > 20]
+        if f0 is None or c0 is None or not nuevos:
+            continue
+        if abs((f0 - c0) - (flujo - abs(capex))) <= 0.02 * abs(flujo) and abs(f0 - flujo) <= 0.02 * abs(flujo):
+            fin = max(nuevos)
+            return flujos[fin], -inversion[fin], fin.date()
+    return None
+
+
+def contraste(ventas: dict[str, dict], hoy, cuentas=_cuentas) -> list[dict]:
+    """Donde la SEC le daría a la regla una respuesta distinta: ventas del año o del trimestre
+    con otro signo, o el año al otro lado del 10 %.
+
+    `ventas`: {ticker: {'anual', 'anio', 'trimestre', 'fin'}}, lo publicado."""
+    def cambia(app, sec, cortes) -> bool:
+        return abs(app - sec) > 1.5 and any((app < c) != (sec < c) for c in cortes)
+
+    out = []
+    for t, v in ventas.items():
+        cf = cuentas(t)
+        if not cf:
+            continue
+        if v.get('anual') is not None:
+            anios = [{etiqueta(f): x for (i, f), x in _periodos(cf, e).items()
+                      if DIAS_ANUAL[0] <= (f - i).days <= DIAS_ANUAL[1]} for e in TODAS_LAS_VENTAS]
+            pares = [(s[v['anio']], s[v['anio'] - 1]) for s in anios if v['anio'] in s and s.get(v['anio'] - 1)]
+            sec = round((max(pares)[0] / max(pares)[1] - 1) * 100, 1) if pares else v['anual']
+            if cambia(v['anual'], sec, (0, 10)):
+                out.append({'ticker': t, 'dato': 'año', 'periodo': str(v['anio']), 'app': v['anual'], 'sec': sec})
+        sec = crecimiento_por_trimestre(cf)
+        if v.get('trimestre') is not None and sec:
+            fin = max(sec)
+            if (pd.Timestamp(hoy) - fin).days <= 2 * DIAS_SIN_TRIMESTRE and \
+                    (fin - pd.Timestamp(v['fin'])).days > -20 and cambia(v['trimestre'], sec[fin], (0,)):
+                out.append({'ticker': t, 'dato': 'trimestre', 'periodo': fin.date().isoformat(),
+                            'app': v['trimestre'], 'sec': sec[fin]})
+    return out
 
 
 def main() -> None:

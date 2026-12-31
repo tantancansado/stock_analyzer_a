@@ -358,3 +358,19 @@ def test_una_candidata_que_cumple_su_meta_abre_incidencia():
     [h] = candidatas_que_ganan({'laboratorio': [c, {**c, 'clave': 'y', 'gana': False}]})
     assert h['clave'] == 'candidata:x' and '4.0 puntos' in h['por_que']
     assert candidatas_que_ganan(None) == candidatas_que_ganan({}) == []
+
+
+def test_las_ventas_que_no_cuadran_con_la_sec_abren_incidencia(tmp_path):
+    from revisor_nocturno import contra_la_sec
+    pd.DataFrame([{'ticker': 'FCNCA', 'mes_cierre_fiscal': 12, 'rev_growth_yoy': 0.6, 'ventas_trimestre': '2026-09-30'}]
+                 ).to_csv(tmp_path / 'fundamental_scores.csv', index=False)
+    (tmp_path / 'tikr_earnings_data.json').write_text(json.dumps({'data': {'FCNCA': {'financials_history': {
+        'metrics': {'total_revenue': {'2024': 2618, '2025': 2736}}}}}}))
+    vistas = {}
+
+    def contraste(ventas, hoy):
+        vistas.update(ventas)
+        return [{'ticker': 'FCNCA', 'dato': 'año', 'periodo': '2025', 'app': 4.5, 'sec': -2.2}]
+    [h] = contra_la_sec('2026-12-31', tmp_path, contraste)
+    assert vistas['FCNCA'] == {'anual': 4.5, 'anio': 2025, 'trimestre': 0.6, 'fin': '2026-09-30'}
+    assert h['clave'] == 'sec:FCNCA:año:2025' and '-2.2 %' in h['por_que']

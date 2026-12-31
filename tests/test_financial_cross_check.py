@@ -248,6 +248,20 @@ class TestFlujoYCapexDelMismoPeriodo:
         assert info['fcfPeriodo'] == 'anual'
         assert fcf_fiable(info) == pytest.approx(139.5e9 - 131.8e9), 'no 168,3 menos 131,8'
 
+    def test_lo_que_yahoo_no_tiene_lo_pone_la_sec(self, monkeypatch):
+        """AMZN, 31-dic-2026: se quedaba con el ejercicio 2025 (+7.700 M) y va por -46.900."""
+        import financial_cross_check as fcc
+        from fundamental_scorer import fcf_fiable
+        pedidos = []
+        monkeypatch.setattr(fcc, 'flujo_al_dia', lambda t, f, c, h, hoy: pedidos.append((t, f, c, str(h)[:10])) or
+                            (168.3e9, -215.192e9, pd.Timestamp('2026-09-30').date()))
+        st = self._stock({}, {'2025-12-31': (139.514e9, -131.819e9)})
+        st.ticker = 'AMZN'
+        info, _ = derive_from_statements(st, {'operatingCashflow': 168.3e9})
+        assert pedidos == [('AMZN', 139.514e9, -131.819e9, '2025-12-31')]
+        assert info['fcfHasta'] == '2026-09-30' and info['fcfPeriodo'] == 'ttm'
+        assert fcf_fiable(info) == pytest.approx(-46.892e9) == info['freeCashflow']
+
     def _con_inmovilizado(self, trimestres, anual):
         """Como `_stock`, con la compra de inmovilizado: trimestres {fecha: (flujo, capex, inmovilizado)}."""
         st = self._stock({f: (o, c) for f, (o, c, _) in trimestres.items()}, anual)

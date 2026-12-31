@@ -30,9 +30,12 @@ Dos funciones, en este orden:
 """
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 import pandas as pd
+
+from cuentas_sec import flujo_al_dia
 
 # Cuánto puede desviarse shares×price de marketCap y seguir siendo cuadre.
 # Holgura para recompras y acciones emitidas entre el cierre y el dato.
@@ -233,8 +236,8 @@ def fcf_del_estado_de_flujos(stock):
     return fcf, capex
 
 
-def flujo_y_capex(stock) -> tuple[float, float, str] | None:
-    """Flujo operativo y capex DEL MISMO PERIODO: (flujo, capex, 'ttm' | 'anual').
+def flujo_y_capex(stock) -> tuple[float, float, str, pd.Timestamp] | None:
+    """Flujo operativo y capex DEL MISMO PERIODO: (flujo, capex, 'ttm' | 'anual', hasta cuándo).
 
     `operatingCashflow` de `info` es de doce meses y `capitalExpenditure` lo
     rellenaba el estado ANUAL, así que el FCF restaba la inversión del último
@@ -253,7 +256,7 @@ def flujo_y_capex(stock) -> tuple[float, float, str] | None:
         qc = None
     ocf, capex = _ttm(qc, 'Operating Cash Flow'), _capex_ttm(qc)
     if ocf is not None and capex is not None:
-        return ocf, capex, 'ttm'
+        return ocf, capex, 'ttm', ultimos_seguidos(qc.loc['Operating Cash Flow'], 4).index[0]
     try:
         anual = stock.cashflow
         ambos = anual.loc[['Operating Cash Flow', 'Capital Expenditure']].dropna(axis=1)
@@ -262,7 +265,8 @@ def flujo_y_capex(stock) -> tuple[float, float, str] | None:
     if ambos.empty:
         return None
     ultimo = ambos[max(ambos.columns)]
-    return float(ultimo['Operating Cash Flow']), float(ultimo['Capital Expenditure']), 'anual'
+    return (float(ultimo['Operating Cash Flow']), float(ultimo['Capital Expenditure']), 'anual',
+            pd.Timestamp(max(ambos.columns)))
 
 
 
@@ -745,9 +749,19 @@ def derive_from_statements(stock, info: dict, fields: list[str] | None = None,
     # anual y el capex de doce meses no llegaba a entrar nunca.
     par = flujo_y_capex(stock)
     if par is not None:
-        ocf_p, capex_p, periodo = par
-        out['fcfOperativo'], out['fcfCapex'], out['fcfPeriodo'] = (
-            ocf_p * fx_to_major, capex_p * fx_to_major, periodo)
+        ocf_p, capex_p, periodo, hasta = par
+        # Yahoo se deja a veces los últimos trimestres (ver cuentas_sec.DIAS_SIN_TRIMESTRE).
+        simbolo = getattr(stock, 'ticker', None)
+        nuevo = (flujo_al_dia(simbolo, ocf_p, capex_p, hasta, date.today())
+                 if isinstance(simbolo, str) else None)
+        if nuevo is not None:
+            ocf_p, capex_p, hasta = nuevo
+            periodo = 'ttm'
+            derivado_local = ocf_p - abs(capex_p)
+            derivado = derivado_local * fx_to_major
+            filled.append(f'flujo de doce meses de la SEC, hasta {hasta}')
+        out['fcfOperativo'], out['fcfCapex'], out['fcfPeriodo'], out['fcfHasta'] = (
+            ocf_p * fx_to_major, capex_p * fx_to_major, periodo, str(hasta)[:10])
         out['capitalExpenditure'] = capex_p * fx_to_major
         filled.append(f'capitalExpenditure({periodo})')
     if derivado is None and par is not None and out.get('freeCashflow') is None:

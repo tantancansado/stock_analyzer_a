@@ -331,6 +331,31 @@ def cambios_desde_ayer(ayer: pd.DataFrame, hoy: pd.DataFrame) -> dict:
     return cambios
 
 
+
+def contra_la_sec(hoy: str, docs: Path = DOCS, contraste=None) -> list[dict]:
+    """Las ventas publicadas frente a las de la SEC, los sábados: solo lo que le daría a la
+    regla otra respuesta. Las de los bancos (FCNCA +4,5 % cuando caía un 2,2) estaban mal y
+    salieron por casualidad (31-dic-2026)."""
+    from bandas_per import _mes_fiscal, ventas_anuales
+    if contraste is None:
+        from cuentas_sec import contraste
+    fund = _csv(docs / 'fundamental_scores.csv')
+    tikr = (_json(docs / 'tikr_earnings_data.json') or {}).get('data') or {}
+    ventas = {}
+    for f in fund.drop_duplicates('ticker').to_dict('records'):
+        anual = ventas_anuales(tikr.get(f['ticker']) or {}, _mes_fiscal(f.get('mes_cierre_fiscal')), pd.Timestamp(hoy))
+        trimestre, fin = _limpio(f.get('rev_growth_yoy')), _limpio(f.get('ventas_trimestre'))
+        ventas[f['ticker']] = {'anual': anual.get('ventas_anual_pct'), 'anio': anual.get('ventas_anual_anio'),
+                               'trimestre': trimestre if fin else None, 'fin': fin}
+    return [{'clave': f"sec:{d['ticker']}:{d['dato']}:{d['periodo']}", 'ticker': d['ticker'], 'tipo': 'dato',
+             'titulo': f"ventas del {d['dato']} distintas de las de la SEC",
+             'por_que': (f"La app usa {d['app']:+.1f} % y la SEC da {d['sec']:+.1f} % ({d['dato']} {d['periodo']}): con el dato "
+                         'oficial la regla contesta otra cosa. Mirar primero si las dos cifras miden lo mismo.'),
+             'cita': json.dumps(d, ensure_ascii=False),
+             'donde_mirar': 'cuentas_sec.py (contraste), bandas_per.ventas_anuales y fundamental_scorer (rev_growth_yoy)'}
+            for d in contraste(ventas, hoy)]
+
+
 def hechos(hoy: str, docs: Path = DOCS) -> tuple[dict, list[dict]]:
     """(lo que se le enseña a Claude, los vaivenes encontrados sin IA)."""
     value = _csv(docs / 'value_opportunities.csv')
@@ -522,6 +547,11 @@ def main(argv=None) -> int:
     try:
         datos, deterministas = hechos(hoy)
         conocidas = gh.conocidas() if gh else {}
+        if date.today().weekday() == 5:
+            try:
+                deterministas += contra_la_sec(hoy)
+            except Exception as e:
+                informe['avisos'].append(f'sin contraste con la SEC: {type(e).__name__}: {e}'[:300])
 
         con_ia: list[dict] = []
         if not args.sin_ia:
