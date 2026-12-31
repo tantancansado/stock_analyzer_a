@@ -114,6 +114,10 @@ Reglas de la casa (son correctas; no las discutas):
   definiciones (ingresos totales, orgánico). Una diferencia de pocos puntos entre ambos no es un
   hallazgo; solo lo es si no puede deberse a la definición o si cambiaría el grupo. El umbral del 10 %
   es de ventas_anual_pct, no del trimestre.
+- ventas_anual_pct es el último ejercicio cerrado contra el anterior y rev_growth_yoy el último trimestre
+  contra el de hace un año. Si compró una empresa grande, el ejercicio salta y el trimestre ya compara con
+  ella dentro: decenas de puntos entre los dos son correctos (COF con Discover, comprada en mayo de 2025:
+  +36,6 % el año y +6,4 % el trimestre).
 - eps_growth_yoy es el BPA contable (GAAP o IFRS); las notas de prensa suelen dar el ajustado que
   publica la empresa, y difieren varios puntos sin error (SAP: +19 % ajustado, +12,2 % contable).
 - fcf_yield_pct es la caja libre de los últimos 12 meses. Que el resumen diga que un trimestre fue
@@ -127,7 +131,9 @@ Reglas de la casa (son correctas; no las discutas):
   resumen describe que un regulador o un competidor le quita precio, cuota o posición de forma
   duradera, eso es DETERIORO aunque las cuentas aún crezcan. La parte baja de un ciclo que se da la
   vuelta no lo es (tarifas que bajan en un mercado blando, clientes que vuelven a otro canal mientras
-  dura): eso es CICLICO, y solo es hallazgo si el resumen dice que la pérdida es para años.
+  dura): eso es CICLICO, y solo es hallazgo si el resumen dice que la pérdida es para años. Que los
+  márgenes bajen porque suben la energía o los materiales, o porque la demanda está floja, también es
+  CICLICO: nadie le ha quitado precio, cuota ni posición (CRH, 31-dic-2026).
 
 Es un hallazgo:
 1. Un dato que no puede ser verdad para esa empresa, o mal escalado (una fracción leída como

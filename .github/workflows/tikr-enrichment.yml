@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests pycognito boto3 botocore
+          pip install requests pycognito boto3 botocore pandas
 
       - name: Run TIKR Scraper — Full Universe (~105 tickers)
         env:
@@ -45,6 +45,9 @@ jobs:
           else
             python3 tikr_scraper.py --run
           fi
+
+      - name: Ventas totales de bancos y prestamistas (SEC)
+        run: python3 cuentas_sec.py
 
       - name: Verify output
         run: |

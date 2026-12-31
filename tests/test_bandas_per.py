@@ -333,3 +333,14 @@ class TestLoQueDescuentaElPrecio:
         assert r.loc['AAA', 'crecimiento_analistas_hasta'] == 2029
         assert pd.isna(r.loc['BBB', 'crecimiento_descontado_pct'])
         assert r.loc['BBB', 'crecimiento_descontado_motivo'] == 'sin el beneficio esperado a 12 meses (TIKR)'
+
+
+def test_un_ejercicio_corto_por_cambio_de_cierre_no_es_un_anio():
+    """FERG, 31-dic-2026: 12.833 M$ de agosto a diciembre tras 29.635 del año entero."""
+    from bandas_per import ventas_anuales
+    hoy = pd.Timestamp('2026-12-31')
+    td = {'financials_history': {'metrics': {'total_revenue': {'2024': 29635, '2025': 12833}}},
+          'analyst_estimates': {'forward': {'2026': {'revenue': 33517.4}}}}
+    assert ventas_anuales(td, 12, hoy) == {}
+    td['analyst_estimates']['forward']['2026']['revenue'] = 12000        # se ha hundido de verdad
+    assert ventas_anuales(td, 12, hoy)['ventas_anual_pct'] == -56.7

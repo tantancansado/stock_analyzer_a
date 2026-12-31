@@ -84,6 +84,12 @@ Qué NO es un problema (contrato de la ficha, respétalo):
 - `upside_triangulated_pct` es la MEDIANA de las valoraciones que hay (analista, DCF
   y P/E). Si falta una, es la de las otras dos, es decir, su punto medio: la que
   falta no está dentro, ni de forma implícita.
+- `modelos_acuerdo` DISPERSOS quiere decir que DCF y P/E ven los dos barata (o los dos
+  cara), con distinta fuerza: ya va señalado con ese campo y con `modelos_dispersion_pts`.
+  Que el analista quede entre los dos es lo normal, no una contradicción: los dos modelos
+  propios lo SOSTIENEN (ADSK, 31-dic-2026: DCF +20,5 %, analistas +42 %, P/E +70,2 %).
+- `ma_filter_pass` y la tendencia del precio dicen cómo va la acción, no si la valoración
+  cuadra: una empresa barata suele venir de caer. No son un problema por sí mismos.
 
 Cuando `upside_requiere_verificacion` es verdadero, el analista ve un descuento
 grande (>=30%). Eso NO es motivo de rechazo por sí solo: puede ser la

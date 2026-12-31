@@ -109,6 +109,11 @@ def ventas_anuales(td: dict, mes: int, hoy: pd.Timestamp) -> dict:
     anios = [y for y in sorted(serie) if cierre_conocido(y, mes) <= hoy]
     if len(anios) < 2 or anios[-1] - anios[-2] != 1 or serie[anios[-2]] <= 0:
         return {}
+    # Al cambiar el cierre fiscal queda un «año» de pocos meses: FERG, 12.833 M$ de agosto a
+    # diciembre de 2025 tras 29.635 (-56,7 %), con los analistas esperando 33.517 el siguiente.
+    siguiente = (((td.get('analyst_estimates') or {}).get('forward') or {}).get(str(anios[-1] + 1)) or {}).get('revenue')
+    if serie[anios[-1]] < 0.6 * serie[anios[-2]] and siguiente and float(siguiente) > 0.9 * serie[anios[-2]]:
+        return {}
     return {'ventas_anual_pct': round((serie[anios[-1]] / serie[anios[-2]] - 1) * 100, 1), 'ventas_anual_anio': anios[-1]}
 
 

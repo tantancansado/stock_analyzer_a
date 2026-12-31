@@ -16,6 +16,11 @@ Diferencias con TIKR, dichas donde se use:
 """
 from __future__ import annotations
 
+import json
+import time
+import urllib.request
+from pathlib import Path
+
 import pandas as pd
 
 VENTAS = ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet',
@@ -158,3 +163,71 @@ def hechos_de_companyfacts(cf: dict) -> dict[str, list[dict]]:
         if ultimo:
             hechos[e] = list(ultimo.values())
     return hechos
+
+
+# ── Las ventas de los bancos en TIKR (31-dic-2026) ───────────────────────────
+# En bancos y prestamistas, lo que TIKR llama ventas totales son solo las comisiones, sin
+# los intereses: COF 10.556 M$ de 53.434. El crecimiento salía de esa parte: FCNCA +4,5 %
+# con las ventas cayendo un 2,2 %, y FHN +17,4 % en vez de +7,2 %. Se reconocen porque no
+# llegan al 60 % de lo que los analistas esperan para los próximos doce meses.
+VENTAS_PARCIALES = 0.6
+UA = {'User-Agent': 'stock-research-script/1.0'}
+
+
+def _companyfacts(cik: int) -> dict | None:
+    for _ in range(3):
+        try:
+            url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json'
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+                return json.load(r)
+        except Exception:
+            time.sleep(2)
+    return None
+
+
+def _son_parciales(ventas: dict[str, float], esperadas: float) -> bool:
+    return bool(ventas) and esperadas > 0 and ventas[max(ventas)] < VENTAS_PARCIALES * esperadas
+
+
+def corregir_ventas_financieras(datos: dict, sectores: dict, ciks: dict, bajar=_companyfacts) -> tuple[list, list]:
+    """Pone las ventas totales de la SEC donde las de TIKR son una parte. Si no se
+    consiguen, las quita: sin dato antes que uno que engaña. Devuelve (corregidas, quitadas)."""
+    corregidas, quitadas = [], []
+    for t, td in datos.items():
+        fh = (td or {}).get('financials_history') or {}
+        m = fh.get('metrics') or {}
+        ventas = {y: v for y, v in (m.get('total_revenue') or {}).items() if v}
+        esperadas = float(((td or {}).get('ntm') or {}).get('ntm_revenue') or 0)
+        if sectores.get(t) != 'Financial Services' or not _son_parciales(ventas, esperadas):
+            continue
+        cf = bajar(int(ciks[t]['cik'])) if t in ciks else None
+        sec = {str(etiqueta(fin)): round(v / 1e6, 1)
+               for fin, (v, _) in sorted(anuales(hechos_de_companyfacts(cf or {}).get('Revenues') or []).items())}
+        sec = {y: v for y, v in sec.items() if y in (m.get('total_revenue') or {})}
+        if max(ventas) not in sec or _son_parciales(sec, esperadas):
+            m.pop('total_revenue')
+            fh['revenue_cagr'] = {}
+            quitadas.append(t)
+            continue
+        m['total_revenue'] = sec
+        ultimo = max(sec)
+        fh['revenue_cagr'] = {f'{n}y': round(((sec[ultimo] / sec[str(int(ultimo) - n)]) ** (1 / n) - 1) * 100, 2)
+                              for n in (3, 5, 7) if str(int(ultimo) - n) in sec}
+        corregidas.append(t)
+    return corregidas, quitadas
+
+
+def main() -> None:
+    ruta = Path('docs/tikr_earnings_data.json')
+    salida = json.loads(ruta.read_text())
+    fund = pd.read_csv('docs/fundamental_scores.csv', usecols=['ticker', 'sector']).drop_duplicates('ticker')
+    corregidas, quitadas = corregir_ventas_financieras(
+        salida['data'], dict(zip(fund['ticker'], fund['sector'])), json.loads(Path('data/cik_por_ticker.json').read_text()))
+    if corregidas or quitadas:
+        ruta.write_text(json.dumps(salida, indent=2, ensure_ascii=False))
+    print(f"Ventas de financieras: con las de la SEC {', '.join(corregidas) or 'ninguna'}; "
+          f"sin dato {', '.join(quitadas) or 'ninguna'}")
+
+
+if __name__ == '__main__':
+    main()
