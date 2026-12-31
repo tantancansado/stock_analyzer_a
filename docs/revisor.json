@@ -1,12 +1,43 @@
 {
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "estado": "ok",
-  "hallazgos": [],
-  "descartados": [
-    "BRO / PAYX: value_mantiene=True con per_z ya por debajo de -1 (debería ser False) (la cita no está en los datos)",
-    "BR: El resumen dice BPA +12% mientras el dato de la ficha muestra -42,7% (la cita no está en los datos)",
-    "ADSK: upside_triangulated_pct coincide exactamente con analyst_upside_pct pese a existir también objetivo por PER y por DCF (la cita no está en los datos)"
+  "hallazgos": [
+    {
+      "clave": "en_revision:ADSK",
+      "ticker": "ADSK",
+      "tipo": "datos_que_se_contradicen",
+      "titulo": "el verificador de fichas pone pegas a una Prioridad",
+      "por_que": "Se publica marcada «en revisión» en vez de ocultarse. Hay que ver si el dato está mal (arreglar la causa) o si al verificador le falta contexto de la ficha (su contrato).",
+      "cita": "upside_requiere_verificacion=true (descuento analista 42% vs DCF 20.5%) pero modelos_dispersion_pts (49.7 pts) y modelos_acuerdo='DISPERSOS'. El descuento grande del analista no es sostenido por los modelos propios: DCF da solo 20.5%, P/E 70.2%, y analista ve 42%. Con ma_filter_pass=false ('weak tre",
+      "donde_mirar": "docs/value_opportunities.csv (en_revision) y ai_pick_verifier.SYSTEM"
+    },
+    {
+      "clave": "datos_que_se_contradicen:COF",
+      "ticker": "COF",
+      "tipo": "datos_que_se_contradicen",
+      "titulo": "Crecimiento de ventas anual y trimestral totalmente incompatibles",
+      "por_que": "ventas_anual_pct (33,6%) y rev_growth_yoy (6,4%) para la misma empresa y año difieren en 27 puntos, muy por encima de lo que explica una diferencia de definición entre fuentes; el resumen why_cheap no menciona ninguna causa (fusión, base de comparación) que justifique ese salto.",
+      "cita": "\"ventas_anual_pct\": 33.6, \"ventas_anual_anio\": 2025, \"rev_growth_yoy\": 6.4",
+      "donde_mirar": "Cálculo de ventas_anual_pct vs rev_growth_yoy en la ficha de COF"
+    },
+    {
+      "clave": "texto_contradice_datos:CRH",
+      "ticker": "CRH",
+      "tipo": "texto_contradice_datos",
+      "titulo": "why_cheap=CICLICO pero el resumen describe un deterioro duradero de márgenes",
+      "por_que": "El resumen habla de 'compresión de márgenes' y 'costos no recuperables' por inflación estructural de energía y demanda residencial débil, lo que según la propia regla ('si el resumen describe que algo le quita precio o posición de forma duradera, eso es DETERIORO') apunta a DETERIORO, no a un ciclo que se da la vuelta.",
+      "cita": "\"operativo +2.2% pero BPA -17.2% por deterioro de márgenes (gestión de impairments y costos no recuperables)\"",
+      "donde_mirar": "Clasificación why_cheap vs why_cheap_resumen de CRH"
+    }
   ],
-  "incidencias_nuevas": [],
+  "descartados": [
+    "BRO: value_mantiene=True con PER muy por debajo del umbral de entrada (la cita no está en los datos)",
+    "PAYX: value_mantiene=True con PER muy por debajo del umbral de entrada (la cita no está en los datos)"
+  ],
+  "incidencias_nuevas": [
+    69,
+    70,
+    71
+  ],
   "avisos": []
 }

@@ -1,6 +1,6 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-30T07:09:43+00:00",
+  "validated_at": "2026-12-31T07:03:39+00:00",
   "total": 180,
   "preguntados_hoy": 1,
   "results": {
@@ -529,6 +529,16 @@
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
+    "SAP": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre presentan historial consistente y los supuestos son razonables, pero el modelo muestra un precio objetivo inferior al actual y un margen de seguridad negativo, indicando que la acción está sobrevalorada.",
+      "confidence": 92,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2026-12-30T07:09:42+00:00",
+      "huella": "bc7a36bfaeee8cd4"
+    },
     "WTKWY": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
@@ -619,16 +629,6 @@
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
-    },
-    "VRSK": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial cubre más de tres años; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual y un margen de seguridad negativo, indicando sobrevaloración.",
-      "confidence": 92,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-23T06:32:30+00:00",
-      "huella": "be2d461fb64660c1"
     },
     "VEEV": {
       "data_quality": "RELIABLE",
@@ -1655,15 +1655,15 @@
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "SAP": {
+    "VRSK": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre presentan historial consistente y los supuestos son razonables, pero el modelo muestra un precio objetivo inferior al actual y un margen de seguridad negativo, indicando que la acción está sobrevalorada.",
-      "confidence": 92,
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando una sobrevaloración significativa.",
+      "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-30T07:09:42+00:00",
-      "huella": "bc7a36bfaeee8cd4"
+      "validated_at": "2026-12-31T07:03:38+00:00",
+      "huella": "c3e86c6cd2364153"
     }
   }
 }

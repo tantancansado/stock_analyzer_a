@@ -34,9 +34,23 @@
  },
  "BR": {
   "ticker": "BR",
-  "deterioro": null,
-  "motivo": "sin dos periodos comparables (ni trimestrales ni anuales)",
-  "fecha": "2026-12-16"
+  "deterioro": true,
+  "motivo": null,
+  "ingresos_yoy": 4.98930413992702,
+  "margen_op": 10.397315275364056,
+  "margen_op_delta": -1.4750894056476458,
+  "op_yoy": -8.055113937466874,
+  "eps_limpio": 9.03,
+  "pe_hoy": 21.815060908084167,
+  "extraordinarios_pct": 0.0,
+  "compresion_con_bpa_creciendo": true,
+  "bpa_crecio_pct": 81.13207547169812,
+  "multiplo_vario_pct": -39.126119039156784,
+  "pe_antes": 29.018594463996166,
+  "pe_ahora": 17.664744650522866,
+  "crec_usado": -10.0,
+  "ret_2a_sin_reversion": -18.999999999999982,
+  "fecha": "2026-12-31"
  },
  "V": {
   "ticker": "V",
@@ -266,15 +280,15 @@
   "margen_op": 20.35276073619632,
   "margen_op_delta": 0.4088941355689464,
   "op_yoy": 9.850993377483451,
-  "eps_limpio": 9.963637607505865,
-  "pe_hoy": 29.651821115757706,
-  "extraordinarios_pct": 5.8835027365129,
-  "pe_hist": 39.9015865314443,
-  "compresion": -25.687613718340007,
+  "eps_limpio": 9.68834050039093,
+  "pe_hoy": 30.182671633826317,
+  "extraordinarios_pct": 5.8835027365129005,
+  "pe_hist": 39.90158653270085,
+  "compresion": -24.357214194752675,
   "crec_usado": -5.8500000000000005,
   "ret_2a_sin_reversion": -11.357775000000004,
-  "ret_2a_con_reversion": 19.28324393194267,
-  "fecha": "2026-12-24"
+  "ret_2a_con_reversion": 17.18529937305786,
+  "fecha": "2026-12-31"
  },
  "AXP": {
   "ticker": "AXP",
@@ -730,16 +744,16 @@
   "margen_op_delta": 6.443158822580045,
   "op_yoy": 64.6067415730337,
   "eps_limpio": 18.40171597633136,
-  "pe_hoy": 15.161629511011645,
+  "pe_hoy": 14.982298409268495,
   "extraordinarios_pct": 4.733727810650887,
   "compresion_con_bpa_creciendo": true,
   "bpa_crecio_pct": 95.48693586698337,
-  "multiplo_vario_pct": -60.41283040249503,
-  "pe_antes": 55.02341669585529,
-  "pe_ahora": 21.782213285730094,
+  "multiplo_vario_pct": -60.55250811547123,
+  "pe_antes": 55.02341633341375,
+  "pe_ahora": 21.705357692713868,
   "crec_usado": 11.036036036036041,
   "ret_2a_sin_reversion": 23.290012985958963,
-  "fecha": "2026-12-24"
+  "fecha": "2026-12-31"
  },
  "TYL": {
   "ticker": "TYL",
@@ -749,12 +763,12 @@
   "margen_op": 18.07337012752368,
   "margen_op_delta": 1.638489891771119,
   "op_yoy": 19.508434423885966,
-  "eps_limpio": 8.08,
-  "pe_hoy": 50.13737623762376,
+  "eps_limpio": 8.01,
+  "pe_hoy": 51.75031210986267,
   "extraordinarios_pct": 0.0,
   "crec_usado": 9.337038224203239,
-  "ret_2a_sin_reversion": 19.545879276408783,
-  "fecha": "2026-12-24"
+  "ret_2a_sin_reversion": 19.545879276408805,
+  "fecha": "2026-12-31"
  },
  "NYT": {
   "ticker": "NYT",
@@ -1242,14 +1256,14 @@
   "margen_op_delta": 0.133035756949468,
   "op_yoy": 5.6085573865279015,
   "eps_limpio": 6.685967349774227,
-  "pe_hoy": 30.64328455132501,
+  "pe_hoy": 32.05220558057863,
   "extraordinarios_pct": 1.3025356026398056,
-  "pe_hist": 39.60801694274166,
-  "compresion": -22.63363097520458,
+  "pe_hist": 39.60801723052228,
+  "compresion": -19.076470316522375,
   "crec_usado": 2.7,
   "ret_2a_sin_reversion": 5.472899999999981,
-  "ret_2a_con_reversion": 36.32913283832229,
-  "fecha": "2026-12-18"
+  "ret_2a_con_reversion": 30.336504614349092,
+  "fecha": "2026-12-31"
  },
  "ECL": {
   "ticker": "ECL",
@@ -2503,7 +2517,7 @@
   "margen_op": 31.10531803962461,
   "margen_op_delta": 1.2346375223466772,
   "op_yoy": 5.855216465578428,
-  "fecha": "2026-12-24"
+  "fecha": "2026-12-31"
  },
  "MLM": {
   "ticker": "MLM",
@@ -2625,14 +2639,14 @@
   "margen_op": 32.564060054809936,
   "margen_op_delta": 2.802574997588046,
   "op_yoy": 18.129712736633486,
-  "eps_limpio": 8.5,
-  "pe_hoy": 19.46588235294118,
+  "eps_limpio": 8.49,
+  "pe_hoy": 19.38515901060071,
   "extraordinarios_pct": 0.0,
-  "pe_hist": 18.762113914201983,
-  "compresion": 3.751008239036846,
+  "pe_hist": 18.757349856261634,
+  "compresion": 3.347003490098577,
   "crec_usado": 4.6,
   "ret_2a_sin_reversion": 9.411600000000009,
-  "ret_2a_con_reversion": 5.455939038126223,
-  "fecha": "2026-12-24"
+  "ret_2a_con_reversion": 5.8681880510280005,
+  "fecha": "2026-12-31"
  }
 }

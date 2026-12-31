@@ -91,17 +91,17 @@
  },
  "FICO": {
   "veredicto": "DETERIORO",
-  "resumen": "La FHFA abrió el mercado hipotecario (que suponía la mayor parte del negocio de scoring de FICO) a VantageScore, poniendo fin a la exclusividad de FICO Score en los préstamos de Fannie Mae y Freddie Mac.",
-  "confianza": 75,
+  "resumen": "La FHFA unificó la rejilla de precios hipotecarios de Fannie Mae y Freddie Mac, dando a VantageScore paridad de acceso frente a FICO y rompiendo su posición dominante y su poder de fijar precios en el scoring hipotecario.",
+  "confianza": 80,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000814547/000081454726000042/fico-20260930.htm",
-   "https://finance.yahoo.com/markets/stocks/article/fair-isaac-stock-plunges-20-after-fannie-and-freddie-open-door-to-fico-credit-score-rival-142841650.html",
-   "https://www.sec.gov/Archives/edgar/data/814547/000119312526024429/d35169dars.pdf",
-   "https://rollingout.com/2026/09/30/fair-isaac-fico-stock-mortgage-rule/"
+   "https://finance.yahoo.com/markets/stocks/articles/why-fair-isaac-corporation-fico-220802714.html",
+   "https://finance.yahoo.com/markets/stocks/articles/fair-isaac-t-win-losing-152315037.html",
+   "https://www.schaeffersresearch.com/content/news/2026/09/29/fair-issac-stock-crumbles-after-mortgage-pricing-monopoly-ends"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-27",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-31",
   "criterio": 3
  },
  "WTKWY": {
@@ -151,17 +151,17 @@
  },
  "INTU": {
   "veredicto": "SENTIMIENTO",
-  "resumen": "Las acciones cayeron tras el informe del primer trimestre fiscal 2027 (20 de noviembre de 2026), cuando Intuit recortó su previsión de crecimiento de ingresos a 8-9% desde 9-10% (sobre todo por Credit Karma) pese a resultados trimestrales sólidos…",
-  "confianza": 60,
+  "resumen": "Desde julio de 2026 Intuit sigue batiendo expectativas (ingresos +12%, resultado operativo y BPA muy por encima de lo esperado en el Q1 FY2027) pero la acción se ha hundido por el miedo a que la IA generativa vuelva irrelevante a TurboTax…",
+  "confianza": 70,
   "fuentes": [
-   "https://finance.yahoo.com/markets/stocks/articles/intuit-stock-down-58-date-163600932.html",
-   "https://investors.intuit.com/stock-data/historical-data",
-   "https://news.jkn.co.kr/editions/english/post/1143665",
-   "https://finance.yahoo.com/technology/ai/articles/intuit-stock-plunged-59-ytd-123002293.html"
+   "https://www.gurufocus.com/news/9212965/intuit-intu-shares-drop-97-after-fy2027-revenue-forecast-cut-and-mailchimp-sale-announcement",
+   "https://fourweekmba.com/intuit-stock-intu-2026-down-turbotax-ai/",
+   "https://www.prnewswire.com/news-releases/intu-stock-drop-intuit-investigated-for-securities-fraud-after-stock-plummets-20-on-pricing-issues-302787918.html",
+   "https://www.prnewswire.com/news-releases/stock-drop-alert-intuit-intu-20-stock-drop-on-pricing-issues-trigger-securities-fraud-investigation-on-behalf-of-investors-302794408.html"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-25",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-31",
   "criterio": 3
  },
  "GOOG": {
@@ -196,32 +196,32 @@
  },
  "BSX": {
   "veredicto": "DETERIORO",
-  "resumen": "Pérdida de cuota y presión de precios sostenida en sus dos franquicias de mayor crecimiento (Watchman y electrofisiología), agravada por recortes de precio en China, según reconoce la propia compañía",
+  "resumen": "Boston Scientific está perdiendo cuota en su negocio de electrofisiología (EP) y en WATCHMAN, su producto líder de cierre de orejuela, frente a nueva competencia, además de presión de precios estructural en China.",
   "confianza": 72,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000885725/000088572526000066/earningsrelease_live.htm",
-   "https://www.sec.gov/Archives/edgar/data/0000885725/000088572526000051/q22026earningsrelease.htm",
-   "https://www.sec.gov/Archives/edgar/data/885725/000088572526000006/q42025earningsrelease.htm",
-   "https://www.webull.com/news/15828181475222528"
+   "https://www.cnbc.com/quotes/BSX",
+   "https://www.morningstar.com/stocks/xnys/bsx/quote",
+   "https://news.bostonscientific.com/news-releases",
+   "https://news.bostonscientific.com/"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-02-10",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-31",
   "criterio": 3
  },
  "BRO": {
   "veredicto": "CICLICO",
-  "resumen": "El 26-27 de octubre de 2026 Brown & Brown reportó resultados del Q3 2026 con crecimiento orgánico débil (1.2%) y compresión de margen EBITDAC ajustado de 200pb a 34.6%, lo que provocó una caída de la acción de ~4-5%, pero sin guidance retirada ni deterioro estructural identificado.",
-  "confianza": 70,
+  "resumen": "En el Q3 2026 (publicado el 26 de octubre) Brown & Brown reportó ingresos +7.4% pero el segmento Specialty Distribution cayó orgánicamente un 0.8% porque las aseguradoras admitted recuperaron negocio del mercado E&S y los precios de propiedad CAT siguieron blandos…",
+  "confianza": 65,
   "fuentes": [
-   "https://in.investing.com/news/stock-market-news/brown--brown-q3-2026-slides-growth-continues-amid-margin-pressure-93CH-5657296",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-brown--brown-q3-2026-profit-miss-weighs-on-shares-93CH-4975862",
    "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526432142/bro-ex99_1.htm",
-   "https://www.webull.com/news/15822550562123776"
+   "https://www.fool.com/earnings/call-transcripts/2026/10/27/brown-brown-bro-q3-2026-earnings-call-transcript/",
+   "https://www.gurufocus.com/news/9145324/brown-brown-inc-bro-q3-2026-earnings-call-highlights-revenue-up-74-to-17-billion-as-accession-synergies-accelerate",
+   "https://ca.investing.com/news/company-news/brown--brown-inc-bro-q3-2026-earnings-call-highlights-revenue-up-74-to-1--4906966"
   ],
   "modelo": "claude-sonnet-5",
   "resultados": "2027-01-25",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-31",
   "criterio": 3
  },
  "GGG": {
@@ -240,9 +240,9 @@
   "criterio": 3
  },
  "MKC": {
-  "veredicto": "EVENTO",
-  "resumen": "McCormick tuvo un Q3 2026 con cargos especiales no recurrentes ($0.50/acción) que deprimieron el BPA reportado -56.7%, aunque el BPA ajustado subió +1.2%. Guidance de inflación de costos elevada (6%-7%) y debilidad de volúmenes en Américas, pero operaciones y guidance reafirmadas.",
-  "confianza": 72,
+  "veredicto": "DETERIORO",
+  "resumen": "Capacidad de crecer en volumen; dependencia de aumentos de precio que erocionan volumen, con márgenes bajo presión en 2027",
+  "confianza": 78,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000274/mkc-20260531.htm",
    "https://www.sec.gov/Archives/edgar/data/63754/000006375426000192/mkc-20260228.htm",
@@ -250,8 +250,8 @@
    "https://www.sec.gov/Archives/edgar/data/0000063754/000006375426000270/mkcreportsstrongsecondqu.htm"
   ],
   "modelo": "claude-haiku-4-5",
-  "resultados": "2027-01-21",
-  "fecha": "2026-12-15",
+  "resultados": "2027-01-28",
+  "fecha": "2026-12-31",
   "criterio": 3
  },
  "ESLOY": {
