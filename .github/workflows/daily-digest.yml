@@ -11,12 +11,39 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  digest:
-    # Solo la ejecución programada de cada mañana, no cada relanzamiento manual
-    # del pipeline: dos correos el mismo día por una prueba sería ruido.
+  # Un correo por cálculo, no por ejecución (31-dic-2026). Desde el 3-dic hay cuatro
+  # avisos programados y tres se saltan porque ya está hecho, pero salen en verde: llegaban
+  # cuatro correos iguales al día. Solo cuenta la que ha calculado (core-scoring con éxito).
+  toca:
+    # Solo la ejecución programada, no cada relanzamiento manual del pipeline.
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      enviar: ${{ steps.decide.outputs.enviar }}
+    steps:
+      - name: ¿Ha calculado o se ha saltado?
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          PIPELINE_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "enviar=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          core=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PIPELINE_ID/jobs?per_page=100" \
+                 --jq '.jobs[] | select(.name == "core-scoring") | .conclusion')
+          echo "core-scoring: ${core:-no ha corrido}"
+          [ "$core" = "success" ] && enviar=true || enviar=false
+          echo "enviar=$enviar" >> "$GITHUB_OUTPUT"
+
+  digest:
+    needs: toca
+    if: needs.toca.outputs.enviar == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

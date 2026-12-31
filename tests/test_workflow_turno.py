@@ -142,3 +142,20 @@ def test_tras_un_fallo_el_reintento_que_sale_bien_lo_dice(tmp_path):
 
 def test_sin_fallo_previo_no_avisa(tmp_path):
     assert not _aviso_recuperacion(tmp_path, {})
+
+
+@pytest.mark.parametrize('evento,core,enviar', [
+    ('workflow_run', 'success', 'true'), ('workflow_run', 'skipped', 'false'), ('workflow_run', '', 'false'),
+    ('workflow_run', 'failure', 'false'), ('workflow_dispatch', '', 'true')])
+def test_un_solo_correo_por_calculo(tmp_path, evento, core, enviar):
+    """31-dic-2026: cuatro correos iguales al día, porque las ejecuciones saltadas también acaban bien."""
+    jobs = yaml.safe_load((RAIZ / '.github/workflows/daily-digest.yml').read_text())['jobs']
+    assert jobs['digest']['needs'] == 'toca' and jobs['digest']['if'] == "needs.toca.outputs.enviar == 'true'"
+    gh = tmp_path / 'gh'
+    gh.write_text('#!/bin/bash\nprintf %s "$CORE"\n')
+    gh.chmod(0o755)
+    salida = tmp_path / 'salida'
+    env = {**os.environ, 'PATH': f'{tmp_path}:{os.environ["PATH"]}', 'EVENTO': evento, 'CORE': core,
+           'PIPELINE_ID': '1', 'GITHUB_REPOSITORY': 'x/y', 'GITHUB_OUTPUT': str(salida)}
+    subprocess.run(['bash', '-e', '-c', jobs['toca']['steps'][0]['run']], check=True, env=env, capture_output=True)
+    assert salida.read_text().strip() == f'enviar={enviar}'
