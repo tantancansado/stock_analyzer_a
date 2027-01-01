@@ -1,8 +1,8 @@
 {
   "model": "openai/gpt-oss-120b",
-  "validated_at": "2026-12-31T07:03:39+00:00",
+  "validated_at": "2027-01-01T07:27:40+00:00",
   "total": 180,
-  "preguntados_hoy": 1,
+  "preguntados_hoy": 4,
   "results": {
     "RSG": {
       "data_quality": "RELIABLE",
@@ -630,6 +630,16 @@
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
+    "VRSK": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando una sobrevaloración significativa.",
+      "confidence": 85,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2026-12-31T07:03:38+00:00",
+      "huella": "c3e86c6cd2364153"
+    },
     "VEEV": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
@@ -941,16 +951,6 @@
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "COF": {
-      "data_quality": "UNRELIABLE",
-      "thesis_verdict": "INSUFFICIENT",
-      "reasoning": "Capital One es una entidad financiera donde el flujo de caja libre no captura adecuadamente la generación de valor; además los datos presentados parecen inconsistentes con la naturaleza del negocio y la capitalización mostrada.",
-      "confidence": 85,
-      "score_adjustment": 0,
-      "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
-      "validated_at": "2026-12-29T07:44:03+00:00",
-      "huella": "0c800f9536bc0aa6"
-    },
     "LPX": {
       "data_quality": "MIXED",
       "thesis_verdict": "INSUFFICIENT",
@@ -968,16 +968,6 @@
       "score_adjustment": -5,
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
-    },
-    "DVA": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y cuentan con al menos tres años de historial, pero el modelo muestra un precio objetivo inferior al actual y un margen de seguridad negativo, indicando sobrevaloración. Además, la caída del FCF en los últimos años refuerza la cautela.",
-      "confidence": 85,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-22T07:11:10+00:00",
-      "huella": "b2224ecc864cda4f"
     },
     "GPK": {
       "data_quality": "RELIABLE",
@@ -1070,16 +1060,6 @@
       "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
       "validated_at": "2026-12-29T07:44:03+00:00",
       "huella": "138adf2d03857410"
-    },
-    "BAC": {
-      "data_quality": "UNRELIABLE",
-      "thesis_verdict": "INSUFFICIENT",
-      "reasoning": "Los flujos de caja libre son extremadamente volátiles y presentan varios años negativos sin explicación, además falta proyección de FCF y datos clave como EV/FCF. La baja ROIC frente al costo de capital indica problemas de rentabilidad, por lo que el modelo no es fiable para sustentar una tesis.",
-      "confidence": 85,
-      "score_adjustment": 0,
-      "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
-      "validated_at": "2026-12-29T07:44:03+00:00",
-      "huella": "5cad8dde50fcf584"
     },
     "KVUE": {
       "data_quality": "RELIABLE",
@@ -1627,16 +1607,6 @@
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "PRI": {
-      "data_quality": "RELIABLE",
-      "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre históricos y proyectados son coherentes y el número de años es suficiente; sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual, lo que implica un upside negativo y un margen de seguridad muy bajo, confirmando la tesis de sobrevaloración.",
-      "confidence": 92,
-      "score_adjustment": -8,
-      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-29T07:44:03+00:00",
-      "huella": "0f8a4f25e9bccc43"
-    },
     "GRMN": {
       "data_quality": "UNRELIABLE",
       "thesis_verdict": "AVOID",
@@ -1655,15 +1625,45 @@
       "oe_ai_verdict": "MIXED/AVOID (-5)",
       "validated_at": "2026-12-04T07:57:41+00:00"
     },
-    "VRSK": {
+    "COF": {
+      "data_quality": "UNRELIABLE",
+      "thesis_verdict": "INSUFFICIENT",
+      "reasoning": "Capital One es una entidad financiera donde el flujo de caja libre no captura adecuadamente la generación de valor; además los datos presentados parecen inconsistentes con la naturaleza del negocio y la capitalización mostrada.",
+      "confidence": 85,
+      "score_adjustment": 0,
+      "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
+      "validated_at": "2027-01-01T07:27:36+00:00",
+      "huella": "442205993a29ba94"
+    },
+    "DVA": {
       "data_quality": "RELIABLE",
       "thesis_verdict": "AVOID",
-      "reasoning": "Los flujos de caja libre son consistentes y el historial es suficiente; sin embargo, el precio objetivo calculado está muy por debajo del precio actual, indicando una sobrevaloración significativa.",
+      "reasoning": "Los flujos de caja libre son consistentes y cuentan con al menos tres años de historial, pero la tendencia a la baja y el precio objetivo por debajo del actual generan un upside negativo y margen de seguridad negativo, lo que indica sobrevaloración.",
       "confidence": 85,
       "score_adjustment": -8,
       "oe_ai_verdict": "RELIABLE/AVOID (-8)",
-      "validated_at": "2026-12-31T07:03:38+00:00",
-      "huella": "c3e86c6cd2364153"
+      "validated_at": "2027-01-01T07:27:36+00:00",
+      "huella": "bf4d7fdebeed5e78"
+    },
+    "BAC": {
+      "data_quality": "UNRELIABLE",
+      "thesis_verdict": "INSUFFICIENT",
+      "reasoning": "Los flujos de caja libre son extremadamente volátiles, con varios años negativos y sin proyección de consenso; además el ROIC es bajo y no hay datos clave como EV/FCF. El modelo carece de información fiable para validar la tesis.",
+      "confidence": 85,
+      "score_adjustment": 0,
+      "oe_ai_verdict": "UNRELIABLE/INSUFFICIENT (0)",
+      "validated_at": "2027-01-01T07:27:36+00:00",
+      "huella": "c57906c1ab5d0fdc"
+    },
+    "PRI": {
+      "data_quality": "RELIABLE",
+      "thesis_verdict": "AVOID",
+      "reasoning": "Los flujos de caja libre históricos son consistentes y el número de años es suficiente, por lo que los datos son fiables. Sin embargo, el modelo muestra un precio objetivo de compra muy por debajo del precio actual, con un upside negativo del -33,7% y margen de seguridad negativo, lo que confirma la tesis de sobrevaloración.",
+      "confidence": 85,
+      "score_adjustment": -8,
+      "oe_ai_verdict": "RELIABLE/AVOID (-8)",
+      "validated_at": "2027-01-01T07:27:36+00:00",
+      "huella": "93643f8e1ec6c642"
     }
   }
 }

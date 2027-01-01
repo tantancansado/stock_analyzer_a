@@ -1,41 +1,29 @@
 {
   "listas": {
     "value_opportunities": {
-      "candidatas": 36,
-      "publicadas": 31,
+      "candidatas": 35,
+      "publicadas": 32,
       "excluidos": [
         {
           "ticker": "ERIE",
           "paso": "rangos_imposibles",
           "motivo": "Falta analyst_upside_pct: no se recomienda lo que no se puede evaluar",
-          "score": 53.1
-        },
-        {
-          "ticker": "DVA",
-          "paso": "verificador_ia",
-          "motivo": "Modelos dispersos con 113.1 pts (DCF 119.5% vs P/E 6.4%) es una divergencia monstruosa. Analyst upside (36.0%) = upside_triangulated (36.0%), lo que significa que el analista impone su criterio porque los dos modelos propios se contradicen sin remedio. upside_requiere_verificacion=true es correcto. PERO: la ficha no explica por qué creer en 36% cuando DCF ve 119% y P/E solo 6%. El crecimiento es bajo (4.6%), el PEG es 0.51 (muy barato) pero FCF yield (9.74%) es altísimo, sugiriendo que el beneficio medido es sospechoso o hay una trampa oculta. Esto requiere investigación a nivel de modelo, no validación de coherencia interna. La contradicción es explícita pero no resuelta.",
-          "score": 50.5
+          "score": 52.9
         },
         {
           "ticker": "ESLOY",
           "paso": "verificador_ia",
-          "motivo": "PEG ratio de 17.9 es absurdo incluso para una empresa en transición. Con crecimiento de 7.5%, un PEG de 17.9 implicaría un PER de ~134, pero per_norm no está publicado. Esto sugiere un error de unidad o de dato. La ficha no proporciona per_norm para verificar. · Analyst upside (49.1%) vs upside_triangulated (49.1%): coinciden, pero modelos_dispersion (26.9 pts) y modelos_acuerdo='DISPERSOS'. Si analista = triangulated, significa que los dos modelos propios se anulan entre sí en la mediana. upside_requiere_verificacion=true es correcto. Sin embargo, el PEG anómalo invalida cualquier conclusión sobre si el descuento es real u oculto.",
-          "score": 53.1
-        },
-        {
-          "ticker": "SAP",
-          "paso": "verificador_ia",
-          "motivo": "Modelos dispersos con 38.4 pts (DCF 13.8% vs P/E 52.2%), pero analyst upside (37.3%) ≠ upside_triangulated (37.3% coincide). Espera: si analista = triangulated, significa que mediana de DCF y P/E es 37.3%. Pero DCF (13.8%) y P/E (52.2%) tienen mediana de 33%, no 37.3%. INCONSISTENCIA MATEMÁTICA en la triangulación. · EBIT/EV yield de 0.29% es alarmantemente bajo para una empresa con revenue_growth de 13.2%. Esto sugiere que el margen operativo es minúsculo o que hay una distorsión de escala (posible con empresa en EUR convertida a USD). upside_requiere_verificacion=true pero el error de triangulación invalida la ficha.",
-          "score": 50.2
+          "motivo": "peg_ratio (17.69) es extremadamente alto (>10), sugiere error de cálculo o escala. Con rev_growth_yoy de 7.5%, un PEG de 17.69 es imposible sin un PER de ~133x, que no se reporta. · upside_requiere_verificacion es true (analyst ve +50.9% descuento) pero fundamental_score es bajo (54.0), piotroski_score muy bajo (4), y per_norm falta. La ficha no proporciona suficiente información para sostener un descuento tan grande.",
+          "score": 53.2
         },
         {
           "ticker": "UBER",
           "paso": "verificador_ia",
-          "motivo": "Modelos dispersos con 61.1 pts (DCF 76.3% vs P/E 15.2%). Analyst upside (62.5%) = upside_triangulated (62.5%), pero mediana de DCF y P/E es 45.75%, no 62.5%. INCONSISTENCIA en triangulación. · upside_requiere_verificacion=true es correcto porque el analista ve 62.5% de descuento. Pero con revenue creciendo 9.6%, ventas anuales de 18.3% (ACELERACIÓN), FCF yield de 8.76% es moderado. PER norm (23.8x) vs mediana de 27.41x sugiere un descuento real. SIN EMBARGO, el error en upside_triangulated (debería ser 45.75%, no 62.5%) hace que la ficha sea INCOHERENTE.",
+          "motivo": "upside_triangulated_pct (62.0%) coincide exactamente con analyst_upside_pct (62.0%), pero modelos_dispersion_pts es 63.2 (DCF +76.0% vs P/E +12.8%). La mediana de 76.0 y 12.8 es 44.4, no 62.0. Si los dos modelos propios dan 76 y 12.8, la triangulación debería ser 44.4 o 62.0 solo si se incluyera el analyst. El campo no cuadra con los componentes reportados. · fundamental_score bajo (50.7) con analyst viendo +62% descuento y upside_requiere_verificacion true: la ficha necesita justificar un descuento tan grande, pero no hay margen ni crecimiento excepcionales que lo sustenten.",
           "score": 50.0
         }
       ]
     }
   },
-  "generated_at": "2026-12-31T06:58:50Z"
+  "generated_at": "2027-01-01T07:24:30Z"
 }

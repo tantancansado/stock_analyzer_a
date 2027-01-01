@@ -361,32 +361,32 @@
  },
  "PEP": {
   "veredicto": "DETERIORO",
-  "resumen": "Poder de fijación de precios en América del Norte: consumidores sensibles al precio reducen volumen ante intentos de trasladar inflación; North America no recupera traction tras 18+ meses de restructuring fallido.",
+  "resumen": "Cuota y poder de fijación de precios en North America (bebidas débiles, mix negativo, volumen bajo presión) con margen comprimido por costos de input que la empresa no puede trasladar completamente",
   "confianza": 78,
   "fuentes": [
    "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000050/q320268-kxexhibit991.htm",
-   "https://www.sec.gov/Archives/edgar/data/77476/000007747626000019/q120268-kxexhibit991.htm",
    "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000037/q220268-kxexhibit991.htm",
-   "https://www.sec.gov/Archives/edgar/data/77476/000007747626000009/q420258-kxexhibit991.htm"
+   "https://www.sec.gov/Archives/edgar/data/77476/000007747626000019/q120268-kxexhibit991.htm",
+   "https://www.fool.com/earnings/call-transcripts/2026/10/08/pepsico-pep-q3-2026-earnings-call-transcript/"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-10",
-  "fecha": "2026-12-18",
+  "fecha": "2027-01-01",
   "criterio": 3
  },
  "JKHY": {
-  "veredicto": "DETERIORO",
-  "resumen": "Margen operativo bajo presión por inversión acelerada en quantum computing e IA, que la dirección señala podría exceder guía actual.",
-  "confianza": 72,
+  "veredicto": "EVENTO",
+  "resumen": "Contracción de márgenes GAAP de 410 puntos base en Q4 FY2026 (trim. finalizado 30 junio) por timing de costos médicos y comisiones, advirtiendo management en Q3; negocio mantiene crecimiento de ingresos 7% no-GAAP y Q1 FY2027 muestra recuperación de ganancias (+15.6% EPS).",
+  "confianza": 78,
   "fuentes": [
-   "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000021/jkhy-20260331xex99pressrel.htm",
-   "https://www.investing.com/news/transcripts/earnings-call-transcript-jack-henry-q3-2026-earnings-beat-expectations-93CH-4684825",
-   "https://za.investing.com/news/stock-market-news/earnings-call-transcript-jack-henry-q3-2026-earnings-beat-expectations-93CH-4276818",
-   "https://finance.yahoo.com/quote/JKHY/earnings/JKHY-Q3-2026-earnings_call-551699.html"
+   "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000057/jkhy-20260630xex99pressrel.htm",
+   "https://www.sec.gov/Archives/edgar/data/0000779152/000077915226000067/jkhy-20260630.htm",
+   "https://finance.yahoo.com/markets/stocks/articles/jkhy-q4-earnings-beat-revenues-152200914.html",
+   "https://seekingalpha.com/article/4938327-jack-henry-and-associates-inc-jkhy-q4-2026-earnings-call-transcript"
   ],
   "modelo": "claude-haiku-4-5",
   "resultados": "2027-02-02",
-  "fecha": "2026-12-18",
+  "fecha": "2027-01-01",
   "criterio": 3
  },
  "META": {

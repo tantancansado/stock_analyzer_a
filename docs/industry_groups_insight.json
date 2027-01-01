@@ -1,41 +1,41 @@
 {
-  "date": "2026-12-31",
-  "timestamp": "2026-12-31T07:04:25.986099",
-  "narrative": "La rotaci\u00f3n muestra una clara preferencia por sectores defensivos y de alta barrera de entrada: salud (Diagnostics & Research) lidera con RS\u202f87, seguido de servicios financieros de datos y seguros, y de infraestructura industrial (Railroads, Specialty Business Services). En contraste, los c\u00edclicos m\u00e1s sensibles al consumo (Apparel Retail, Residential Construction) y los sub\u2011ciclos de capital intensivo (Semiconductor Equipment, Building Products) est\u00e1n en la base, indicando aversi\u00f3n al riesgo y a la exposici\u00f3n a ciclos econ\u00f3micos. Dado que el entorno macro es \u201cdesconocido\u201d, la falta de una se\u00f1al clara de crecimiento o inflaci\u00f3n refuerza la inclinaci\u00f3n hacia activos defensivos y de cash\u2011flow estable. Prioriza b\u00fasquedas en salud, infraestructura de transporte",
+  "date": "2027-01-01",
+  "timestamp": "2027-01-01T07:28:28.610387",
+  "narrative": "La rotaci\u00f3n muestra una clara preferencia por sectores defensivos y de alta barrera de entrada: salud (Diagnostics & Research) lidera con RS\u202f88, mientras que servicios financieros de nicho (Financial Data & Stock Exchanges) y seguros P&C tambi\u00e9n est\u00e1n en la c\u00faspide. En contraste, los c\u00edclicos tradicionales (Apparel Retail, Residential Construction) y algunos industriales (Building Products, Semiconductor Equipment) est\u00e1n profundamente rezagados, indicando aversi\u00f3n a la exposici\u00f3n a consumo discrecional y a la cadena de suministro. Dado que el entorno macro es incierto, la fortaleza de los defensivos y de negocios con flujos recurrentes es coherente con una postura de \u201crisk\u2011off\u201d impl\u00edcita. Enf\u00f3quese ahora en salud",
   "macro_regime": "DESCONOCIDO",
   "top_sectors": [
     {
       "industry": "Diagnostics & Research",
       "sector": "Healthcare",
-      "avg_rs_percentile": 86.9,
+      "avg_rs_percentile": 87.6,
       "num_tickers": 4,
       "label": "Top 10%"
     },
     {
       "industry": "Railroads",
       "sector": "Industrials",
-      "avg_rs_percentile": 81.7,
+      "avg_rs_percentile": 80.5,
       "num_tickers": 3,
       "label": "Top 10%"
     },
     {
       "industry": "Financial Data & Stock Exchanges",
       "sector": "Financial Services",
-      "avg_rs_percentile": 78.6,
+      "avg_rs_percentile": 79.5,
       "num_tickers": 9,
       "label": "Top 10%"
     },
     {
       "industry": "Specialty Business Services",
       "sector": "Industrials",
-      "avg_rs_percentile": 77.8,
+      "avg_rs_percentile": 78.2,
       "num_tickers": 4,
       "label": "Top 10%"
     },
     {
       "industry": "Insurance - Property & Casualty",
       "sector": "Financial Services",
-      "avg_rs_percentile": 73.4,
+      "avg_rs_percentile": 75.2,
       "num_tickers": 2,
       "label": "Top 25%"
     }
@@ -44,35 +44,35 @@
     {
       "industry": "Apparel Retail",
       "sector": "Consumer Cyclical",
-      "avg_rs_percentile": 21.0,
+      "avg_rs_percentile": 21.3,
       "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
       "industry": "Banks - Regional",
       "sector": "Financial Services",
-      "avg_rs_percentile": 11.9,
+      "avg_rs_percentile": 11.4,
+      "num_tickers": 2,
+      "label": "Bottom 25%"
+    },
+    {
+      "industry": "Building Products & Equipment",
+      "sector": "Industrials",
+      "avg_rs_percentile": 7.6,
       "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
       "industry": "Semiconductor Equipment & Materials",
       "sector": "Technology",
-      "avg_rs_percentile": 8.8,
+      "avg_rs_percentile": 5.1,
       "num_tickers": 4,
-      "label": "Bottom 25%"
-    },
-    {
-      "industry": "Building Products & Equipment",
-      "sector": "Industrials",
-      "avg_rs_percentile": 8.0,
-      "num_tickers": 2,
       "label": "Bottom 25%"
     },
     {
       "industry": "Residential Construction",
       "sector": "Consumer Cyclical",
-      "avg_rs_percentile": 0.0,
+      "avg_rs_percentile": 0.3,
       "num_tickers": 2,
       "label": "Bottom 25%"
     }
