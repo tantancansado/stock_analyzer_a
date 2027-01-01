@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31",
+ "generado": "2027-01-01",
  "inicio": "2026-11-09",
  "base_oro_pct": 20.0,
  "operaciones": [
@@ -364,6 +364,12 @@
    "valor": 95.803,
    "sp500": 96.934,
    "en_ideas_pct": 39.6
+  },
+  {
+   "fecha": "2026-12-31",
+   "valor": 95.306,
+   "sp500": 96.11,
+   "en_ideas_pct": 39.6
   }
  ],
  "posiciones": [
@@ -371,31 +377,31 @@
    "ticker": "INTU",
    "entrada": "2026-11-09",
    "peso_hoy_pct": 2.5,
-   "resultado_pct": -19.27
+   "resultado_pct": -19.48
   },
   {
    "ticker": "MSFT",
    "entrada": "2026-12-06",
    "peso_hoy_pct": 9.2,
-   "resultado_pct": 2.7
+   "resultado_pct": 1.62
   },
   {
    "ticker": "BRO",
    "entrada": "2026-12-17",
    "peso_hoy_pct": 9.1,
-   "resultado_pct": 2.79
+   "resultado_pct": 2.34
   },
   {
    "ticker": "PAYX",
    "entrada": "2026-12-17",
    "peso_hoy_pct": 9.9,
-   "resultado_pct": 5.14
+   "resultado_pct": 4.76
   },
   {
    "ticker": "SYK",
    "entrada": "2026-12-17",
    "peso_hoy_pct": 8.9,
-   "resultado_pct": 0.23
+   "resultado_pct": -0.73
   }
  ],
  "realizado": {
@@ -405,10 +411,10 @@
   "texto": "A los 12 meses en vivo (9-nov-2027): la cartera modelo por delante del S&P después de impuestos estimados, y su ventaja dentro del rango de lo que daba la simulación en 12 meses.",
   "fijado_el": "2026-12-03",
   "juzgar_el": "2027-11-09",
-  "dias_en_vivo": 51,
-  "dias_que_faltan": 314,
-  "valor_tras_impuestos": 95.8,
-  "ventaja_tras_impuestos_pts": -1.13,
+  "dias_en_vivo": 52,
+  "dias_que_faltan": 313,
+  "valor_tras_impuestos": 95.31,
+  "ventaja_tras_impuestos_pts": -0.8,
   "rango_simulacion_12m_pts": [
    -5.3,
    17.8
