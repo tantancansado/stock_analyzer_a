@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: "pages-deploy-${{ github.ref }}"
@@ -18,7 +19,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.segundo.outputs.page_url || steps.tercero.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +33,50 @@ jobs:
         with:
           path: './docs'
 
+      # GitHub dice a veces que no encuentra lo que acaba de subir («No artifacts named
+      # github-pages»): 10 de 300 publicaciones. Cuando era la del cálculo diario nadie la
+      # repetía y la web se quedaba con los datos de antes (34 horas el 15-dic-2026, 12 el
+      # 1-ene-2027). Se reintenta sin volver a subirlo: con dos copias también falla.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del segundo intento
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Segundo intento
+        id: segundo
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del tercer intento
+        if: steps.segundo.outcome == 'failure'
+        run: sleep 120
+
+      - name: Tercer intento
+        id: tercero
+        if: steps.segundo.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      # Si ni así, lo relanza el vigilante (data-watchdog.yml) y queda incidencia.
+      - name: Incidencia si no se publica, y cerrarla al volver
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESULTADO: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          abierta=$(gh issue list --label revisor --state open --search 'revisor:web:publicar in:body' --json number --jq '.[0].number')
+          if [ "$RESULTADO" = "success" ]; then
+            [ -z "$abierta" ] || gh issue close "$abierta" --reason completed --comment "Publicada: $RUN_URL"
+          elif [ -z "$abierta" ]; then
+            gh issue create --label revisor --title 'La web no se ha publicado' \
+              --body "**Qué no cuadra:** tres intentos de publicar la web han fallado: la app sigue enseñando los datos de la última vez que fue bien.
+
+          **La ejecución:** $RUN_URL
+
+          <!-- revisor:web:publicar -->"
+          fi

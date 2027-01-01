@@ -162,3 +162,34 @@ def test_la_portada_usa_el_mismo_tope():
     from pathlib import Path
     ts = (Path(__file__).parent.parent / 'frontend/src/lib/hoyEnAcciones.ts').read_text()
     assert float(re.search(r'TOPE_IDEAS_PCT = (\d+)', ts).group(1)) == ps.TOPE_IDEAS_PCT
+
+
+def test_sin_precios_un_dia_conserva_su_peso_y_su_hueco(tmp_path, monkeypatch):
+    """30-dic-2026: Yahoo no dio los precios de INTU, se quedó sin peso y ADSK se llevó un 7 % por un solo día."""
+    import numpy as np
+    n = ['INTU', 'PAYX', 'ADSK']
+    lista = pd.DataFrame([{'ticker': t, 'value_grupo': 'PRIORIDAD', 'value_score': 90 - k, 'industry': 'Software - Application'}
+                          for k, t in enumerate(n)])
+    lista.to_csv(tmp_path / 'lista.csv', index=False)
+    salida = tmp_path / 'pesos.csv'
+    pd.DataFrame({'ticker': n, 'volatilidad_pct': [55.0, 30.0, 40.0]}).to_csv(salida, index=False)
+    azar = np.random.default_rng(1)
+    dias = pd.bdate_range('2026-01-01', periods=250)
+    precios = pd.DataFrame(100 * np.exp(azar.normal(0, 0.02, (250, 3)).cumsum(0)), index=dias, columns=n)
+    pedidos = []
+
+    def baja(tickers, vuelve=False):
+        pedidos.append(list(tickers))
+        return precios[[t for t in tickers if t != 'INTU' or vuelve]]
+    monkeypatch.setattr(ps, 'LISTA', tmp_path / 'lista.csv')
+    monkeypatch.setattr(ps, 'SALIDA', salida)
+    monkeypatch.setattr(ps, 'precios_diarios', baja)
+    ps.main()
+    r = pd.read_csv(salida).set_index('ticker')
+    assert pedidos == [n, ['INTU']]
+    assert r.loc['INTU', 'peso_objetivo_pct'] == 5.5 and 'riesgo de ayer' in r.loc['INTU', 'peso_motivo']
+    assert r.loc['PAYX', 'peso_objetivo_pct'] > 0 and r.loc['ADSK', 'peso_objetivo_pct'] == 0
+    monkeypatch.setattr(ps, 'precios_diarios', lambda t: baja(t, vuelve=len(t) == 1))      # al segundo intento llegan
+    ps.main()
+    r = pd.read_csv(salida).set_index('ticker')
+    assert r.loc['INTU', 'volatilidad_pct'] != 55.0 and not r['peso_motivo'].str.contains('de ayer').any()

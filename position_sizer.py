@@ -130,8 +130,9 @@ def _lista(nombres) -> str:
     return nombres[0] if len(nombres) == 1 else ', '.join(nombres[:-1]) + ' y ' + nombres[-1]
 
 
-def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame) -> pd.DataFrame:
-    """Peso objetivo de cada idea de la lista publicada, con su motivo."""
+def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame, de_ayer=frozenset()) -> pd.DataFrame:
+    """Peso objetivo de cada idea de la lista publicada, con su motivo. `de_ayer`: las que hoy
+    no tienen precios y van con la volatilidad de ayer."""
     df = lista.copy()
     df['value_score'] = pd.to_numeric(df.get('value_score'), errors='coerce')
     df = df.sort_values('value_score', ascending=False)
@@ -176,6 +177,8 @@ def pesos_de_ideas(lista: pd.DataFrame, vol: pd.Series, corr: pd.DataFrame) -> p
                 if otros:
                     partes.append(f'comparte ciclo con {_lista(otros)}')
                 fila['peso_motivo'] = '; '.join(partes) + '.'
+                if t in de_ayer:
+                    fila['peso_motivo'] += ' Hoy no han llegado sus precios: se usa su riesgo de ayer.'
         filas.append(fila)
     total = sum(f['peso_objetivo_pct'] or 0 for f in filas)
     if total > TOPE_IDEAS_PCT:
@@ -282,6 +285,18 @@ def precios_diarios(tickers: list[str]) -> pd.DataFrame:
     return cierres.dropna(how='all')
 
 
+def riesgo_de_ayer(faltan: list[str], salida: Path | None = None) -> pd.Series:
+    """La volatilidad publicada ayer de las que hoy no tienen precios.
+
+    El 30-dic-2026 Yahoo no dio los de INTU: se quedó sin peso y su hueco (dos por tipo de
+    negocio) se lo llevó ADSK con un 7 % por un solo día. La de un año no cambia de un día a otro."""
+    try:
+        ayer = pd.read_csv(salida or SALIDA).drop_duplicates('ticker').set_index('ticker')['volatilidad_pct']
+    except (OSError, ValueError, KeyError):
+        return pd.Series(dtype=float)
+    return pd.to_numeric(ayer, errors='coerce').reindex(faltan).dropna()
+
+
 def main() -> None:
     if not LISTA.exists():
         print(f'❌ No está {LISTA}: nada que dimensionar')
@@ -300,7 +315,19 @@ def main() -> None:
     if vol.empty:
         print('❌ Ningún ticker con un año de precios: se mantiene el CSV anterior')
         raise SystemExit(1)
-    salida = pesos_de_ideas(lista, vol, corr)
+    faltan = [t for t in tickers if t not in vol.index]
+    if faltan:
+        try:
+            precios = precios.drop(columns=faltan, errors='ignore').join(precios_diarios(faltan), how='outer')
+            vol, corr = riesgo(precios)
+        except Exception as e:
+            print(f'  ⚠️ segundo intento de precios de {_lista(faltan)}: {e}')
+        faltan = [t for t in faltan if t not in vol.index]
+    de_ayer = riesgo_de_ayer(faltan)
+    if len(de_ayer):
+        print(f'  ⚠️ sin precios hoy, con el riesgo de ayer: {_lista(de_ayer.index)}')
+        vol = pd.concat([vol, de_ayer])
+    salida = pesos_de_ideas(lista, vol, corr, set(de_ayer.index))
     salida.to_csv(SALIDA, index=False)
     con = salida[salida['peso_objetivo_pct'] > 0]
     print(f'💾 {SALIDA}: {len(con)} ideas con peso, {con["peso_objetivo_pct"].sum():.1f} % entre todas')

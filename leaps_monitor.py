@@ -21,12 +21,16 @@ Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_MONITOR_USER_ID (opcional
 """
 import html
 import json
+import logging
 import os
 import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
 import leaps_analyzer as la
+
+# El log de Actions es público y yfinance escribe en él el ticker que no encuentra.
+logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 
 DOCS = Path('docs')
 # PRIVADO: el repo es público. Con la cartera sincronizada desde IBKR este
@@ -110,7 +114,7 @@ def current_option_price(ticker: str, strike: float, expiry: str):
         iv = float(r.get('impliedVolatility', 0) or 0) or None
         return mid, bid, ask, last, iv
     except Exception as e:
-        print(f'    {ticker}: error precio opción — {e}')
+        print(f'    error al leer el precio de una opción ({type(e).__name__})')   # log público: sin decir cuál
         return None, None, None, None, None
 
 

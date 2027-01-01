@@ -48,6 +48,20 @@ jobs:
             python3 data_freshness_watchdog.py
           fi
 
+      # El dato puede estar al día en el repo y la web seguir con el de antes: el vigilante
+      # solo miraba lo primero. Si la última publicación falló, se relanza.
+      - name: Si la web no se publicó, relanzarla
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ultima=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages-deploy.yml/runs?branch=main&per_page=1" \
+                   --jq '.workflow_runs[0].conclusion // ""')
+          echo "última publicación: ${ultima:-en marcha}"
+          case "$ultima" in
+            failure|timed_out) gh workflow run pages-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main ;;
+          esac
+
       - name: Commit watchdog state (anti-spam dedup)
         if: always()
         run: |

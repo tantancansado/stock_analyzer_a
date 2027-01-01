@@ -59,7 +59,7 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install anthropic groq pandas yfinance
+        run: pip install anthropic groq pandas scipy yfinance   # scipy: las LEAPS (leaps_analyzer)
 
       - name: Enviar el resumen
         env:

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import html
 import json
+import logging
 import os
 import sys
 import urllib.request
@@ -27,6 +28,8 @@ DRIFT = DOCS / 'portfolio_tracker' / 'thesis_drift_alerts.json'
 LEAPS = DOCS / 'leaps_opportunities.json'
 APP_URL = 'https://tantancansado.github.io/stock_analyzer_a/app/'
 REMITENTE = 'Stock Analyzer <onboarding@resend.dev>'
+# El log de Actions es público y yfinance escribe en él el ticker que no encuentra.
+logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 
 
 def _json(path: Path) -> dict:
@@ -73,8 +76,9 @@ def cartera() -> list[dict] | None:
 
 # ── 2. Tesis rotas, confirmadas por IA ───────────────────────────────────────
 
-def _estado_leaps() -> list[dict]:
-    """Estado de tus LEAPS, calculado en el momento (ya no se publica en docs/)."""
+def _estado_leaps() -> list[dict] | None:
+    """Estado de tus LEAPS, calculado en el momento (ya no se publica en docs/). None si no se
+    ha podido: hasta el 1-ene-2027 faltaba scipy y el correo callaba, como si no hubiera nada."""
     try:
         import leaps_analyzer as la
         import leaps_monitor as lm
@@ -84,18 +88,18 @@ def _estado_leaps() -> list[dict]:
         senales = la.load_app_signals()
         return [lm.analyze_position(p, senales) for p in posiciones]
     except Exception as e:
-        print(f'  sin estado de LEAPS ({type(e).__name__})')
-        return []
+        print(f'  ⚠️  sin estado de LEAPS ({type(e).__name__})')   # log público: sin el mensaje, que puede llevar un ticker
+        return None
 
 
-def posibles_rupturas(tenidos: set[str]) -> list[dict]:
+def posibles_rupturas(tenidos: set[str], leaps: list[dict] | None) -> list[dict]:
     """Lo que los vigilantes marcan en posiciones que tienes de verdad."""
     out = []
     for a in _json(DRIFT).get('alerts') or []:
         if str(a.get('ticker', '')).upper() in tenidos:
             out.append({'ticker': a['ticker'], 'origen': 'acción',
                         'señal': a.get('reason') or a.get('type'), 'gravedad': a.get('severity')})
-    for p in _estado_leaps():
+    for p in leaps or []:
         for al in p.get('alerts') or []:
             # leaps_monitor las guarda como pares [tipo, mensaje]
             tipo, msg = (al[0], al[1]) if isinstance(al, (list, tuple)) else (al.get('type'), al.get('reason'))
@@ -136,6 +140,7 @@ def ideas() -> dict:
     hoy = date.today().isoformat()
     return {
         'value_nuevas': hechos.get('picks_nuevos') or [],
+        'value_salen': hechos.get('picks_que_se_van') or [],
         'comprables': [c.get('ticker') for c in hechos.get('comprables') or []],
         'leaps': [{'ticker': o['ticker'],
                    'contrato': (o.get('recommended_contract') or {}),
@@ -152,7 +157,8 @@ def _h2(t: str) -> str:
             f'border-bottom:1px solid #e5e5ea;padding-bottom:4px">{t}</h2>')
 
 
-def construir_html(pos: list[dict] | None, rupturas: list[dict], ide: dict, resumen: str) -> str:
+def construir_html(pos: list[dict] | None, rupturas: list[dict], ide: dict, resumen: str,
+                   leaps_revisadas: bool = True) -> str:
     e = html.escape
     partes = [f'<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:600px;'
               f'margin:0 auto;color:#1d1d1f;font-size:14px;line-height:1.5">',
@@ -187,11 +193,16 @@ def construir_html(pos: list[dict] | None, rupturas: list[dict], ide: dict, resu
         partes.append('<table cellpadding="4" style="border-collapse:collapse;font-size:13px">'
                       + ''.join(filas) + '</table>')
 
+    if not leaps_revisadas:
+        partes.append('<p>Hoy no he podido revisar tus opciones.</p>')
+
     lineas = []
     if ide['comprables']:
         lineas.append(f"<b>Para entrar hoy (Value):</b> {e(', '.join(ide['comprables']))}")
     if ide['value_nuevas']:
-        lineas.append(f"<b>Nuevas en la lista Value:</b> {e(', '.join(ide['value_nuevas']))}")
+        lineas.append(f"<b>Entran en Prioridad:</b> {e(', '.join(ide['value_nuevas']))}")
+    if ide.get('value_salen'):
+        lineas.append(f"<b>Salen de Prioridad:</b> {e(', '.join(ide['value_salen']))}")
     for l in ide['leaps']:
         c = l['contrato']
         marca = ' (nueva)' if l['nueva'] else ''
@@ -215,8 +226,11 @@ def asunto(rupturas: list[dict], ide: dict) -> str:
     n = sum(1 for r in rupturas if r.get('confirmada'))
     if n:
         return f'🔴 {n} tesis rota{"s" if n > 1 else ""} en tu cartera · resumen del día'
-    if ide['comprables'] or any(l['nueva'] for l in ide['leaps']):
+    # Con `comprables` decía «Hay ideas nuevas» todos los días: las de ayer también se pueden comprar.
+    if ide['value_nuevas'] or any(l['nueva'] for l in ide['leaps']):
         return 'Hay ideas nuevas · resumen del día'
+    if ide.get('value_salen'):
+        return 'Sale una idea de Prioridad · resumen del día' if len(ide['value_salen']) == 1 else 'Salen ideas de Prioridad · resumen del día'
     return 'Tu resumen del día'
 
 
@@ -246,10 +260,11 @@ def main() -> None:
     dry = '--dry-run' in sys.argv
     pos = cartera()
     tenidos = {p['ticker'] for p in pos or []}
-    rupturas = [confirmar(r) for r in posibles_rupturas(tenidos)]
+    leaps = _estado_leaps()
+    rupturas = [confirmar(r) for r in posibles_rupturas(tenidos, leaps)]
     ide = ideas()
     resumen = (_json(BRIEFING).get('texto') or '') if _json(BRIEFING).get('fecha') == date.today().isoformat() else ''
-    cuerpo = construir_html(pos, rupturas, ide, resumen)
+    cuerpo = construir_html(pos, rupturas, ide, resumen, leaps is not None)
     titulo = asunto(rupturas, ide)
     print(f'  {len(pos or [])} posiciones · {len(rupturas)} posibles rupturas '
           f'({sum(1 for r in rupturas if r.get("confirmada"))} confirmadas) · asunto: {titulo}')
