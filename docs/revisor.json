@@ -1,11 +1,20 @@
 {
-  "fecha": "2027-01-01",
+  "fecha": "2027-01-02",
   "estado": "ok",
-  "hallazgos": [],
-  "descartados": [
-    "SAP: SAP tiene un target_price_pe calculado pese a decir que no hay historia de PER (la cita no está en los datos)",
-    "RELX: RELX tiene un target_price_pe calculado pese a decir que no hay historia de PER (la cita no está en los datos)"
+  "hallazgos": [
+    {
+      "clave": "veredicto_dudoso:MSFT",
+      "ticker": "MSFT",
+      "tipo": "veredicto_dudoso",
+      "titulo": "why_cheap=EVENTO para una amenaza regulatoria que suena duradera",
+      "por_que": "El resumen describe nuevas reglas de la UE que tratan a Azure como 'gatekeeper', lo que según las propias reglas de la casa (regulador que quita posición de forma duradera = DETERIORO) no encaja con EVENTO, que debe ser un golpe puntual.",
+      "cita": "nuevas reglas de la UE sobre Azure como 'gatekeeper', advertencias sobre riesgos de IA/ciberseguridad",
+      "donde_mirar": "campo why_cheap y why_cheap_resumen de MSFT"
+    }
   ],
-  "incidencias_nuevas": [],
+  "descartados": [],
+  "incidencias_nuevas": [
+    72
+  ],
   "avisos": []
 }
