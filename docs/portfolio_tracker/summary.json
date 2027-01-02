@@ -1,8 +1,8 @@
 {
-  "total_signals": 195,
+  "total_signals": 196,
   "unique_tickers": 92,
-  "date_range": "2026-04-08 to 2027-01-01",
-  "active_signals": 47,
+  "date_range": "2026-04-08 to 2027-01-02",
+  "active_signals": 48,
   "completed_signals": 148,
   "overall": {
     "90d": {
@@ -164,7 +164,7 @@
     }
   },
   "value_strategy": {
-    "count": 195,
+    "count": 196,
     "90d": {
       "count": 83,
       "win_rate": 68.7,
@@ -273,7 +273,7 @@
         "ci_high": null
       }
     },
-    "edad_max_dias": 134,
+    "edad_max_dias": 135,
     "dias_hasta_primera_lectura": 0,
     "con_contrato": 151,
     "nota": "el contrato se sigue por su s\u00edmbolo OCC; son opciones poco l\u00edquidas, as\u00ed que un checkpoint sin cotizaci\u00f3n en 10 d\u00edas se queda vac\u00edo en vez de arrastrar un precio viejo"
@@ -414,6 +414,17 @@
   "performers_horizon": "180d",
   "recent_signals": [
     {
+      "ticker": "JKHY",
+      "company_name": "Jack Henry & Associates, Inc.",
+      "strategy": "VALUE",
+      "signal_date": "2027-01-02",
+      "signal_price": 154.92,
+      "sector": "Technology",
+      "value_score": 53.6,
+      "days_active": 0,
+      "first_result_date": "2027-01-09"
+    },
+    {
       "ticker": "DVA",
       "company_name": "DaVita Inc.",
       "strategy": "VALUE",
@@ -421,7 +432,7 @@
       "signal_price": 160.98,
       "sector": "Healthcare",
       "value_score": 50.6,
-      "days_active": 0,
+      "days_active": 1,
       "first_result_date": "2027-01-08"
     },
     {
@@ -432,7 +443,7 @@
       "signal_price": 214.3,
       "sector": "Industrials",
       "value_score": 48.0,
-      "days_active": 1,
+      "days_active": 2,
       "first_result_date": "2027-01-07"
     },
     {
@@ -443,7 +454,7 @@
       "signal_price": 722.07,
       "sector": "Communication Services",
       "value_score": 42.1,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2027-01-06"
     },
     {
@@ -454,7 +465,7 @@
       "signal_price": 206.49,
       "sector": "Technology",
       "value_score": 50.2,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2027-01-06"
     },
     {
@@ -465,7 +476,7 @@
       "signal_price": 262.42,
       "sector": "Financial Services",
       "value_score": 50.8,
-      "days_active": 2,
+      "days_active": 3,
       "first_result_date": "2027-01-06"
     },
     {
@@ -476,7 +487,7 @@
       "signal_price": 274.04,
       "sector": "Consumer Cyclical",
       "value_score": 43.9,
-      "days_active": 3,
+      "days_active": 4,
       "first_result_date": "2027-01-05"
     },
     {
@@ -487,7 +498,7 @@
       "signal_price": 312.78,
       "sector": "Financial Services",
       "value_score": 54.1,
-      "days_active": 3,
+      "days_active": 4,
       "first_result_date": "2027-01-05"
     },
     {
@@ -498,18 +509,18 @@
       "signal_price": 47.45,
       "sector": "Financial Services",
       "value_score": 41.5,
-      "days_active": 6,
+      "days_active": 7,
       "first_result_date": "2027-01-02"
     },
     {
-      "ticker": "ESLOY",
-      "company_name": "EssilorLuxottica Soci\u00e9t\u00e9 anonyme",
+      "ticker": "TYL",
+      "company_name": "Tyler Technologies, Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-24",
-      "signal_price": 84.81,
-      "sector": "Healthcare",
-      "value_score": 53.0,
-      "days_active": 8,
+      "signal_price": 405.11,
+      "sector": "Technology",
+      "value_score": 51.7,
+      "days_active": 9,
       "first_result_date": "2026-12-31"
     },
     {
@@ -520,18 +531,18 @@
       "signal_price": 47.51,
       "sector": "Consumer Defensive",
       "value_score": 58.7,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-31"
     },
     {
-      "ticker": "TYL",
-      "company_name": "Tyler Technologies, Inc.",
+      "ticker": "ESLOY",
+      "company_name": "EssilorLuxottica Soci\u00e9t\u00e9 anonyme",
       "strategy": "VALUE",
       "signal_date": "2026-12-24",
-      "signal_price": 405.11,
-      "sector": "Technology",
-      "value_score": 51.7,
-      "days_active": 8,
+      "signal_price": 84.81,
+      "sector": "Healthcare",
+      "value_score": 53.0,
+      "days_active": 9,
       "first_result_date": "2026-12-31"
     },
     {
@@ -542,7 +553,7 @@
       "signal_price": 87.7,
       "sector": "Basic Materials",
       "value_score": 50.9,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-31"
     },
     {
@@ -553,7 +564,7 @@
       "signal_price": 285.5,
       "sector": "Communication Services",
       "value_score": 43.1,
-      "days_active": 8,
+      "days_active": 9,
       "first_result_date": "2026-12-31"
     },
     {
@@ -564,7 +575,7 @@
       "signal_price": 60.92,
       "sector": "Technology",
       "value_score": 50.0,
-      "days_active": 9,
+      "days_active": 10,
       "first_result_date": "2026-12-30"
     },
     {
@@ -575,7 +586,7 @@
       "signal_price": 42.49,
       "sector": "Industrials",
       "value_score": 50.0,
-      "days_active": 9,
+      "days_active": 10,
       "first_result_date": "2026-12-30"
     },
     {
@@ -586,7 +597,7 @@
       "signal_price": 323.09,
       "sector": "Financial Services",
       "value_score": 50.1,
-      "days_active": 9,
+      "days_active": 10,
       "first_result_date": "2026-12-30"
     },
     {
@@ -597,7 +608,7 @@
       "signal_price": 70.08,
       "sector": "Industrials",
       "value_score": 52.1,
-      "days_active": 9,
+      "days_active": 10,
       "first_result_date": "2026-12-30"
     },
     {
@@ -608,29 +619,18 @@
       "signal_price": 196.72,
       "sector": "Technology",
       "value_score": 52.6,
-      "days_active": 9,
+      "days_active": 10,
       "first_result_date": "2026-12-30"
     },
     {
-      "ticker": "MRSH",
-      "company_name": "Marsh & McLennan Companies, Inc.",
+      "ticker": "QSR",
+      "company_name": "Restaurant Brands International Inc.",
       "strategy": "VALUE",
       "signal_date": "2026-12-17",
-      "signal_price": 205.8775,
-      "sector": "Financial Services",
-      "value_score": 46.5,
-      "days_active": 15,
-      "first_result_date": "2026-12-24"
-    },
-    {
-      "ticker": "BLK",
-      "company_name": "BlackRock, Inc.",
-      "strategy": "VALUE",
-      "signal_date": "2026-12-17",
-      "signal_price": 1087.37,
-      "sector": "Financial Services",
-      "value_score": 40.0,
-      "days_active": 15,
+      "signal_price": 77.38,
+      "sector": "Consumer Cyclical",
+      "value_score": 46.2,
+      "days_active": 16,
       "first_result_date": "2026-12-24"
     }
   ],
@@ -734,5 +734,5 @@
       "worst_alpha": -15.3
     }
   },
-  "generated_at": "2027-01-01T07:29:29.620583"
+  "generated_at": "2027-01-02T07:01:07.735775"
 }

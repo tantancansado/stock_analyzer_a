@@ -113,12 +113,6 @@
   "ok": true,
   "ticker": "BAC"
  },
- "BAC|Financial Services|2|5|n/d|0|3|5|-6|79|84|23": {
-  "aviso": "",
-  "fecha": "2026-12-02T22:01:51.167611+00:00",
-  "ok": true,
-  "ticker": "BAC"
- },
  "BAC|Financial Services|2|5|n/d|0|3|6|-6|78|84|23": {
   "aviso": "",
   "fecha": "2026-12-06T11:16:39.384921+00:00",
@@ -281,12 +275,6 @@
   "ok": true,
   "ticker": "CRH"
  },
- "CSU.TO|Technology|4|1|2|3|5|5|-2|165|171|12": {
-  "aviso": "",
-  "fecha": "2026-12-02T22:01:49.109916+00:00",
-  "ok": true,
-  "ticker": "CSU.TO"
- },
  "CSU.TO|Technology|4|1|2|3|5|6|-3|164|170|12": {
   "aviso": "",
   "fecha": "2026-12-06T11:16:17.258759+00:00",
@@ -328,6 +316,12 @@
   "fecha": "2026-12-17T19:00:34.765519+00:00",
   "ok": true,
   "ticker": "DVA"
+ },
+ "ESLOY|Healthcare|1|1|0|1|5|10|-11|90|98|2": {
+  "aviso": "Claude dudaba de current_price, pero la fuente lo confirma (82.18 publicado vs 82.18 real (0.0% de desv\u00edo))",
+  "fecha": "2027-01-02T06:56:34.283777+00:00",
+  "ok": true,
+  "ticker": "ESLOY"
  },
  "ESLOY|Healthcare|1|1|0|1|5|9|-10|91|98|2": {
   "aviso": "Claude dudaba de current_price, pero la fuente lo confirma (84.81 publicado vs 84.81 real (0.0% de desv\u00edo))",
@@ -476,6 +470,12 @@
  "JKHY|Technology|4|4|0|1|4|3|-5|105|108|19": {
   "aviso": "",
   "fecha": "2026-12-16T00:09:34.589248+00:00",
+  "ok": true,
+  "ticker": "JKHY"
+ },
+ "JKHY|Technology|4|4|0|1|4|5|-4|103|108|19": {
+  "aviso": "",
+  "fecha": "2027-01-02T06:56:25.568551+00:00",
   "ok": true,
   "ticker": "JKHY"
  },
