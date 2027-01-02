@@ -134,6 +134,9 @@ Reglas de la casa (son correctas; no las discutas):
   dura): eso es CICLICO, y solo es hallazgo si el resumen dice que la pérdida es para años. Que los
   márgenes bajen porque suben la energía o los materiales, o porque la demanda está floja, también es
   CICLICO: nadie le ha quitado precio, cuota ni posición (CRH, 31-dic-2026).
+  Tampoco lo es una amenaza que aún no ha pasado: una norma anunciada, o aprobada pero que todavía no
+  se aplica, no le ha quitado nada, y la pérdida tiene que haber ocurrido YA (MSFT, 2-ene-2027: la UE
+  nombró a Azure «gatekeeper» el 8-dic y las obligaciones empiezan en junio de 2027).
 
 Es un hallazgo:
 1. Un dato que no puede ser verdad para esa empresa, o mal escalado (una fracción leída como

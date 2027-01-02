@@ -5,10 +5,10 @@ import PageHeader from '@/components/PageHeader'
 import SignalBadge, { type TonoSenal } from '../components/SignalBadge'
 import TickerLogo from '../components/TickerLogo'
 import {
-  fetchEstadoValue, fetchValueOpportunities, fetchReglaParaCualquiera,
+  fetchEstadoValue, fetchEstudioNoticias, fetchValueOpportunities, fetchReglaParaCualquiera,
   type VeredictoRegla,
 } from '../api/client'
-import { getValueDecision } from '@/lib/valueDecision'
+import { loPublicado } from '@/lib/loPublicado'
 import { precio } from '@/lib/moneda'
 
 /**
@@ -37,16 +37,14 @@ type Resultado =
 async function consultar(ticker: string): Promise<Resultado> {
   const [estado, lista] = await Promise.all([
     fetchEstadoValue().catch(() => []),
-    fetchValueOpportunities().then(r => r.data.data).catch(() => []),
+    fetchValueOpportunities().then(r => r.data.data).catch(() => null),
   ])
   const e = estado.find(x => x.ticker.toUpperCase() === ticker)
   if (e) {
+    if (!lista) return { tipo: 'error', ticker, texto: 'Ahora no se ha podido leer la lista de hoy. Prueba en un rato.' }
     const fila = lista.find(r => r.ticker.toUpperCase() === ticker)
-    const grupo = e.value_grupo || 'FUERA'
-    const porque = fila && (grupo === 'PRIORIDAD' || grupo === 'OBSERVAR')
-      ? getValueDecision({ row: fila }).headline
-      : e.motivo_fuera ? `${primeraMayuscula(e.motivo_fuera)}.` : 'No pasa la puerta de la regla hoy.'
-    return { tipo: 'universo', ticker, grupo, porque }
+    const noticias = !fila && e.value_grupo ? await fetchEstudioNoticias(ticker).catch(() => null) : null
+    return { tipo: 'universo', ticker, ...loPublicado(e, fila, noticias) }
   }
   try {
     return { tipo: 'calculado', v: await fetchReglaParaCualquiera(ticker) }

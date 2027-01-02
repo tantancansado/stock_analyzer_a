@@ -480,6 +480,14 @@ export async function fetchEstadoValue(): Promise<EstadoValue[]> {
   return parseCsvRows(await res.text()).map(r => ({ ticker: r.ticker, value_grupo: r.value_grupo ?? '', motivo_fuera: r.motivo_fuera ?? '' }))
 }
 
+/** Lo que dijeron las noticias de por qué ha caído (why_cheap_analyzer): DETERIORO veta. Sin estudio, null. */
+export interface EstudioNoticias { veredicto?: string; resumen?: string }
+export async function fetchEstudioNoticias(ticker: string): Promise<EstudioNoticias | null> {
+  const res = await fetch(`${STATIC_DATA_BASE}/why_cheap_cache.json`, { cache: 'no-store' })
+  if (!res.ok) throw new Error(`JSON fetch failed: ${res.status}`)
+  return ((await res.json()) as Record<string, EstudioNoticias>)[ticker] ?? null
+}
+
 /** «¿Y esta?»: la regla aplicada hoy a una empresa de fuera del universo (Railway, regla_cualquiera.py). */
 export interface VeredictoRegla {
   ticker: string

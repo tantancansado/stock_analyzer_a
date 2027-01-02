@@ -167,6 +167,9 @@ def entorno(monkeypatch, tmp_path):
     monkeypatch.delenv('ANTHROPIC_API_KEY', raising=False)
     gh = {'actual': _GitHub()}
     monkeypatch.setattr(rv, 'GitHub', lambda repo, token: gh['actual'])
+    # Los sábados el revisor contrasta con la SEC: sin esto, los tests del sábado 2-ene-2027
+    # se bajaban las cuentas de todo el universo.
+    monkeypatch.setattr(rv, 'contra_la_sec', lambda hoy: [])
     return gh, tmp_path / 'revisor.json'
 
 
@@ -205,6 +208,20 @@ class TestIncidencias:
         monkeypatch.setattr(rv, 'hechos', lambda hoy: ({'lista_value_us': []}, muchos))
         rv.main(['--sin-ia'])
         assert len(gh['actual'].abiertas) == rv.MAX_NUEVAS
+
+    @pytest.mark.parametrize('dia, llamadas', [((2027, 1, 2), 1), ((2027, 1, 5), 0)])
+    def test_el_contraste_con_la_sec_solo_los_sabados(self, entorno, monkeypatch, dia, llamadas):
+        import datetime
+
+        class Hoy(datetime.date):
+            @classmethod
+            def today(cls):
+                return cls(*dia)
+        vistas = []
+        monkeypatch.setattr(rv, 'date', Hoy)
+        monkeypatch.setattr(rv, 'contra_la_sec', lambda hoy: vistas.append(hoy) or [])
+        rv.main(['--sin-ia'])
+        assert len(vistas) == llamadas
 
 
 class TestFalloTransitorioDeClaude:
@@ -310,6 +327,13 @@ class TestLasReglasQueLeDaAClaude:
         from why_cheap_analyzer import SYSTEM
         assert 'parte baja de un ciclo que se da la vuelta' in ' '.join(SYSTEM.split())
         assert 'parte baja de un ciclo que se da la' in ' '.join(rv.SYSTEM.split())
+
+    def test_una_amenaza_que_aun_no_ha_pasado_no_es_deterioro_para_ninguno_de_los_dos(self):
+        # MSFT, 2-ene-2027: la UE nombró a Azure «gatekeeper», con obligaciones desde
+        # junio. why_cheap excluye lo que aún no ha pasado y el revisor no lo sabía.
+        from why_cheap_analyzer import SYSTEM
+        assert 'una amenaza que aún no ha pasado' in ' '.join(SYSTEM.split())
+        assert 'una amenaza que aún no ha pasado' in ' '.join(rv.SYSTEM.split())
 
 
 class TestElRojoDelCoherenceCheck:
